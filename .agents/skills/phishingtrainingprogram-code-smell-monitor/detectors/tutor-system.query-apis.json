@@ -1,0 +1,58 @@
+{
+  "apis": [
+    {
+      "bounds": [
+        "limit",
+        "range",
+        "single",
+        "maybeSingle"
+      ],
+      "entry": {
+        "methods": [
+          "from"
+        ]
+      },
+      "name": "supabase",
+      "read": [
+        "select"
+      ],
+      "resource_arg": 0,
+      "write": [
+        "insert",
+        "update",
+        "upsert",
+        "delete"
+      ]
+    },
+    {
+      "bounded_by_server": true,
+      "entry": {
+        "methods": [
+          "request"
+        ]
+      },
+      "name": "assessment-api",
+      "read": [],
+      "read_resources": [
+        "read_learning_evidence",
+        "read_review",
+        "read_history_readiness"
+      ],
+      "resource_arg": 0,
+      "write_resources": [
+        "configure_assessment",
+        "initialize_checklist",
+        "join_room",
+        "edit_learning_progress",
+        "post_message",
+        "analyze_message",
+        "prepare_turn",
+        "send_reviewed",
+        "process_message",
+        "clear_chat_history"
+      ]
+    }
+  ],
+  "observations": [],
+  "schema": "csm-query-apis/1"
+}
