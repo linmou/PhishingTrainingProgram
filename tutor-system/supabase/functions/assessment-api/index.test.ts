@@ -296,10 +296,12 @@ Deno.test(`${practiceType} bounds evidence quote repair and applies only valid p
   assertEquals(response.status, repairFails ? 502 : 200);
   assertEquals(providerCalls, repairFails ? 6 : 4);
   assertEquals(applications, repairFails ? 0 : 1);
-  if (practiceType === 'cyberbullying') {
-    assertEquals(audits.filter(audit => audit.p_validation_outcome === 'invalid').length, repairFails ? 6 : 1);
-    assert(audits.some(audit => audit.p_attempt_ordinal === 2));
-    assertEquals(audits[0].p_error_code, 'AI_OUTPUT_INVALID');
+  assertEquals(audits.length, providerCalls);
+  assertEquals(audits.filter(audit => audit.p_validation_outcome === 'invalid').length, repairFails ? 6 : 1);
+  assert(audits.some(audit => audit.p_attempt_ordinal === 2));
+  assertEquals(audits[0].p_error_code, 'AI_OUTPUT_INVALID');
+  for (const audit of audits.filter(audit => audit.p_attempt_ordinal === 2)) {
+    assert(audits.some(first => first.p_request_id === audit.p_request_id && first.p_attempt_ordinal === 1));
   }
   for (const providerRequest of requests) {
     assertEquals(providerRequest.messages.map((message: { role: string }) => message.role), ['system', 'user']);
@@ -816,6 +818,7 @@ Deno.test('accepts direct understanding evidence for the current learner message
       stored = args.p_analysis as Record<string, unknown>;
       return { data: { applied: [{ status: 'covered', understanding_level: 'good' }] }, error: null };
     }
+    if (name === 'record_transfer_provider_attempt_v1') return { data: 'audit-id', error: null };
     throw new Error(`unexpected RPC ${name}`);
   };
   const response = await createAssessmentApiHandler(deps)(request('analyze_message', {
@@ -866,6 +869,7 @@ Deno.test('keeps one target evidence from advancing a related target', async () 
       applied = args.p_analysis as Record<string, unknown>;
       return { data: { applied: [{ status: 'covered', understanding_level: 'good' }] }, error: null };
     }
+    if (name === 'record_transfer_provider_attempt_v1') return { data: 'audit-id', error: null };
     throw new Error(`unexpected RPC ${name}`);
   };
   const response = await createAssessmentApiHandler(deps)(request('analyze_message', {
@@ -896,6 +900,8 @@ Deno.test('accepts action evidence for a detection-area target', async () => {
       items: [{ id: 'item-1', area_text: 'Open the official app independently', item_type: 'detection_area', status: 'pending', understanding_level: 'none' }],
       dialogue_history: [{ id: 'focus-1', source: 'message', user_id: 'learner-1', user_role: 'student', content: 'I will open the official app.' }],
     }, error: null };
+    if (name === 'record_transfer_provider_attempt_v1') return { data: 'audit-id', error: null };
+    assertEquals(name, 'apply_transfer_message_analysis_v1');
     stored = args.p_analysis as Record<string, any>;
     return { data: { applied: [] }, error: null };
   };
@@ -932,6 +938,8 @@ Deno.test('records and omits ineligible transitions for unified targets', async 
           dialogue_history: [{ id: 'focus-1', source: 'message', user_id: 'learner-1',
             user_role: 'student', content: 'I will check the app.' }],
       }, error: null };
+      if (name === 'record_transfer_provider_attempt_v1') return { data: 'audit-id', error: null };
+      assertEquals(name, 'apply_transfer_message_analysis_v1');
       applyCalls += 1;
       stored = args.p_analysis as Record<string, any>;
       return { data: { applied: [] }, error: null };
@@ -976,6 +984,7 @@ Deno.test('rejects historical speaker evidence before updating learner status', 
         applyCalls += 1;
         return { data: { applied: [] }, error: null };
       }
+      if (name === 'record_transfer_provider_attempt_v1') return { data: 'audit-id', error: null };
       throw new Error(`unexpected RPC ${name}`);
     };
 

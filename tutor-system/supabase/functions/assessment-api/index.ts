@@ -354,8 +354,18 @@ async function analyzeMessage(
     } catch {
       throw new Error('AI_PROVIDER_ERROR');
     }
-    const payload = asRecord(await providerResponse.json().catch(() => ({})));
-    rawResponse = payload;
+    let responseText: string;
+    try {
+      responseText = await providerResponse.text();
+    } catch {
+      throw new Error('AI_PROVIDER_ERROR');
+    }
+    try {
+      rawResponse = JSON.parse(responseText);
+    } catch {
+      rawResponse = responseText;
+    }
+    const payload = asRecord(rawResponse);
     if (!providerResponse.ok) throw new Error('AI_PROVIDER_ERROR');
     const choice = asRecord(payload.choices?.[0]);
     finishReason = typeof choice.finish_reason === 'string' ? choice.finish_reason : null;
@@ -395,17 +405,15 @@ async function analyzeMessage(
       }
       throw error;
     } finally {
-      if (scope.practice_type === 'cyberbullying') {
-        await rpc(deps, 'record_transfer_provider_attempt_v1', {
-          p_request_id: auditRequestId, p_room_id: roomId, p_student_id: scope.student_id,
-          p_checklist_id: scope.checklist_id, p_focus_student_message_id: messageId,
-          p_attempt_ordinal: ordinal, p_provider_base_url: provider.baseUrl, p_provider_model: provider.model,
-          p_max_tokens: 2400, p_request_hash: await sha256(JSON.stringify(requestPayload)),
-          p_request_payload: { operation: 'analyze_message', analysis_request_id: requestId, provider_request: requestPayload },
-          p_raw_response: rawResponse, p_finish_reason: finishReason,
-          p_validation_outcome: errorCode ? 'invalid' : 'valid', p_error_code: errorCode,
-        });
-      }
+      await rpc(deps, 'record_transfer_provider_attempt_v1', {
+        p_request_id: auditRequestId, p_room_id: roomId, p_student_id: scope.student_id,
+        p_checklist_id: scope.checklist_id, p_focus_student_message_id: messageId,
+        p_attempt_ordinal: ordinal, p_provider_base_url: provider.baseUrl, p_provider_model: provider.model,
+        p_max_tokens: 2400, p_request_hash: await sha256(JSON.stringify(requestPayload)),
+        p_request_payload: { operation: 'analyze_message', analysis_request_id: requestId, provider_request: requestPayload },
+        p_raw_response: rawResponse, p_finish_reason: finishReason,
+        p_validation_outcome: errorCode ? 'invalid' : 'valid', p_error_code: errorCode,
+      });
     }
     }
     throw new Error('AI_OUTPUT_INVALID');
