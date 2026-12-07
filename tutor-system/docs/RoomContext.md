@@ -1,7 +1,7 @@
 # RoomContext.tsx - Real-time Messaging System
 
 <!-- Intent: explain room-message state, restore behavior, and learner assessment presentation. -->
-<!-- Updated: 2026-11-08. Checklist state consolidation baseline commit: a69b836. -->
+<!-- Updated: 2026-12-07. Baseline commit: 2390533b (temporary consolidation auto-cover note). -->
 
 ## Purpose
 Central orchestration layer for real-time room interactions, messaging, AI integration, and educational progress tracking. Manages the complete room lifecycle and user interactions.
@@ -27,6 +27,8 @@ const [aiInteractions, setAIInteractions] = useState<AIInteraction[]>([]);
 
 ### Guard Mode Review State
 The AI review state contains `rawDecision`, `finalMode`, and `finalResponse` in addition to the legacy `aiSuggestion` display value. Tutors can edit wording and rectify the mode independently. A reviewed send uses one `send_reviewed_tutor_response` RPC, adopts the returned message and room state, and clears the review only after success; a failed send leaves the draft and review state intact.
+
+A **TEMPORARY display patch** in that RPC (remove once the AI tutor and classifier are fixed) forces the replied-to learner's open targets to Covered when the raw instruction is `consolidation`, the final turn is not Guard, the parent is a student message and that student has at least 3 messages up to it. The checklist panel receives the change through its existing `checklist_items` realtime subscription; no client code is involved. Caveats, identification (`consolidation_auto_cover:` dedupe prefix) and the issue #130 dependency are in [database-schema.md](database-schema.md) and the [release record](doc_update_record/documentation_update_record_v2026_12_07_consolidation_cover_min_dialogue.md).
 
 Room mode updates are received through the room realtime subscription. Historical message identity is derived from each message's persisted `response_mode`, so a prior Guard response remains `Security Supervisor` after the room returns to tutoring. Realtime message insertion is de-duplicated by message ID because an atomic send can be received both from the RPC response and the subscription.
 

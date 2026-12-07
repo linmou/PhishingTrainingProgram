@@ -4,6 +4,8 @@ Intent: record why a reviewed consolidation turn now forces all of the learner's
 
 Date: 2026-12-07. Release commit: `3b83c72a` (PR #133, candidate `0fd88fe8`).
 
+> Superseded the same day by the TEMPORARY minimum-dialogue revision (learner must have ≥3 messages): see [its record](documentation_update_record_v2026_12_07_consolidation_cover_min_dialogue.md). The function hash below is no longer live after that release.
+
 ## Change
 
 | Item | Value |
