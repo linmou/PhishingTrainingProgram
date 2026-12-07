@@ -6,14 +6,14 @@ Record authorized prompt refinement, case-level regression checks, and complete 
 
 ## Metadata
 
-- Log status: running (Candidates 02–04 diagnostics rejected; next candidate pending)
+- Log status: running (Candidates 02–05 diagnostics rejected; next candidate pending)
 - Created: 2026-12-07T20:27:55Z
-- Updated: 2026-12-07T20:44:00Z
+- Updated: 2026-12-07T20:49:39Z
 - Author or agent: Codex experiment runner; experiment-log-writer maintains this log.
 - Repository: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`
 - Initial source commit: `f4e6dd2ce7572e9bedcf6d4d24234522cbea958a`
 - Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`
-- Results address: `output/prompt-only-refinement-20261207/candidate-04-diagnostic/summary-1796676192159.json` (latest candidate; earlier result addresses retained below)
+- Results address: `output/prompt-only-refinement-20261207/candidate-05-diagnostic/summary-1796676529191.json` (latest candidate; earlier result addresses retained below)
 - Experiment directory: `evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/`
 - Raw evidence location: `output/prompt-only-refinement-20261207/candidate-02-diagnostic/`, relative to the working directory above.
 
@@ -99,6 +99,22 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 
 ## Results
 
+### Result 4: Candidate 05 improves diagnostic accuracy but still fails H1
+
+- Informs: RQ1/H1.
+- Run status: completed diagnostic; full validation and new holdout calls not run.
+- Input: Same 59 scored targets in 48 message jobs, baseline reused unchanged.
+- Configuration: Source `90b33d2ae45bc5856db7f25ab5243426424df226`; final prompt-file SHA256 `c881490f39632542ce2b471d7872af2a27abe4f275b8692436ac7222ab131df5`; frozen manifest object SHA256 `e0c4096a9b71488934c6335163cba6a6604f1ec04f49e368e65b456407fff40b`.
+- Output: `output/prompt-only-refinement-20261207/candidate-05-diagnostic/summary-1796676529191.json`, file SHA256 `b4ff3401e17692d65b39fac9fa29a426a26cf5c61c296463da4a84db1475d217`.
+- Metric and value: 147 calls = 144 initial + three repairs; all 59 target outcomes valid. Baseline → candidate events 37/59 → 48/59; states 37/59 → 49/59; routes 55/59 → 58/59; false covered 8 → 5; missed covered 12 → 4.
+- Case-level regressions: `E08`, `E11`, `inventory_REAL-9-KP4`, and `propagated_S05` (route-only).
+- Event improvements: `E05`, `R06`, `V06`, `af86353_N02`, `af86353_NH08`, `af86353_NH16`, `af86353_V04`, `focused_F06`, `focused_F07`, `focused_F14`, `inventory_REAL-8-KP3`, `inventory_REAL-9-KP3`, `inventory_REAL-9-KP5`, and `propagated_S04`.
+- Remaining false-covered cases: `FH06`, `af86353_N05`, `af86353_NH03`, `focused_F03`, and `inventory_REAL-2-KP2`. Missed-covered cases: `D08`, `E08`, `inventory_REAL-8-KP2`, and `inventory_REAL-9-KP4`.
+- Observation: This candidate has the best diagnostic event count among Candidates 02–05 and substantially reduces missed coverage, but five false-covered outcomes and four case-level regressions remain.
+- Interpretation: Reject Candidate 05 under unchanged H1. Diagnostic improvement is useful development evidence and does not establish acceptance or independent generalization.
+- Representative input/output pairs: `candidate-05-diagnostic/generations/candidate--focused_F06.json`, `candidate--focused_F07.json`, and `candidate--focused_F14.json` retain improvements; `candidate--focused_F03.json`, `candidate--FH06.json`, and `candidate--E08.json` retain remaining failure evidence. All generation files preserve full inputs, provider outputs and applied results.
+- Evidence path: `output/prompt-only-refinement-20261207/candidate-05-diagnostic/generations/`; 48 files, 4,181,171 bytes; sorted filename-record collection SHA256 `abf08081ad0c828f0f624328c8db0e039100761acc7e45daba55170e1bb8e880`, calculated using the prior method. Run identifier `candidate-05-diagnostic`; generation command: Command 5.
+
 ### Result 3: Candidate 04 reduces false coverage but introduces more regressions
 
 - Informs: RQ1/H1.
@@ -147,6 +163,17 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 
 ## Iterations
 
+### Iteration 4: 2026-12-07T20:49:39Z
+
+- Hypothesis: H1, addressing RQ1.
+- Source commit: `90b33d2ae45bc5856db7f25ab5243426424df226` with the final main-agent Candidate 05 prompt frozen by hash.
+- Files or configs changed: Prompt literal rewritten as shorter rules, six generic contrastive examples, semantic event priority and 150-word factual explanation; audit/manifest/summary documentation and this log. Provider settings and handler remain fixed.
+- Commands: Command 5.
+- Results: Result 4.
+- Decision: reject.
+- Decision reason: Five false-covered outcomes and four case-level regressions violate H1 despite 48/59 correct diagnostic events and fewer missed-covered cases.
+- Revision note: Preserve Candidate 05 before the main agent's next authorized refinement; no unseen holdout calls occurred.
+
 ### Iteration 3: 2026-12-07T20:44:00Z
 
 - Hypothesis: H1, addressing RQ1.
@@ -182,6 +209,10 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 
 ## Corrections And Deviations
 
+- 2026-12-07T20:49:39Z: Latest-results index advances from retained Candidate 04 summary to Candidate 05 summary. Earlier evidence remains unchanged.
+
+- 2026-12-07, Candidate 05 before calls: Independent audit prompted broadening the contradiction condition from direct denial alone to direct denial or a conflicting claim/action about required meaning. Unsafe behavior outside required target scope is still not automatically contradiction. Final prompt-file SHA256 `c881490f39632542ce2b471d7872af2a27abe4f275b8692436ac7222ab131df5` supersedes `3a75763017747ba06da5f204fa331a3b1af1401ca60e91c0cb61cac5a277ec1d`. The prior freeze is retained as `candidate-05-diagnostic/pre-audit-superseded-frozen.json`, with zero API calls under it. Final manifest object SHA256 `e0c4096a9b71488934c6335163cba6a6604f1ec04f49e368e65b456407fff40b`; counts remain 59 targets, 48 jobs, 144 initial calls. Final audit is pending before calls.
+
 - 2026-12-07T20:44:00Z: Latest-results index advances from retained Candidate 03 summary to Candidate 04 summary. Earlier evidence remains unchanged.
 
 - 2026-12-07, Candidate 04 before calls: Prompt hash `713bb92a7952133b070de46d79b6f0c93718e82905fce805453a028eb9b1bdcc` is superseded by `7e54d039bf72d2a89c1f3c91b9fabfd9cd65188bf45e8c8cfa29ed51ae48b5b0`. The main agent added a general instruction that examples use abbreviated targets, so their verdicts must not transfer when actual `area_text` contains additional or different tasks. An initial freeze attempt detected the concurrent source/hash mismatch and produced no manifest or API calls. The final manifest is `output/prompt-only-refinement-20261207/candidate-04-diagnostic/frozen.json`, object SHA256 `f2baad882c84fc166bcd788f286133ba08b809ee43dad7de8569760f1a8e6d5d`; counts remain 59 targets, 48 jobs, 144 initial calls. Initial-hash audit was clear; the final small change is under independent review before calls. No result is asserted under either Candidate 04 hash.
@@ -191,6 +222,29 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 - 2026-12-07T20:38:30Z: Canonical latest-results address advances from Candidate 02's retained `summary-1796675478318.json` to Candidate 03's `summary-1796675841873.json`. This changes the index pointer only; earlier evidence is preserved.
 
 ## Analysis Notes
+
+### Command 5: Completed Candidate 05 diagnostic
+
+- Status: Executed.
+- Timestamp: 2026-12-07T20:48:14.876Z to 2026-12-07T20:48:48.816Z.
+- Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`.
+- Environment: Same Node runtime, main-checkout `.env` credential source, frozen Qwen settings, four workers.
+- Exit status: 0.
+- Output or log: `output/prompt-only-refinement-20261207/candidate-05-diagnostic/run.log`; session `execution-1796676528816.json`; summary `summary-1796676529191.json`.
+
+```bash
+rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/refine.cjs run output/prompt-only-refinement-20261207/candidate-05-diagnostic --num_workers 4 > output/prompt-only-refinement-20261207/candidate-05-diagnostic/run.log 2>&1'
+```
+
+### Candidate 05 preregistration: 2026-12-07
+
+- Authorization and status: Main agent authorized another diagnostic candidate; independent audit pending before calls. No Candidate 05 output is asserted.
+- Source: Base commit `90b33d2ae45bc5856db7f25ab5243426424df226`; prompt-file SHA256 `3a75763017747ba06da5f204fa331a3b1af1401ca60e91c0cb61cac5a277ec1d`.
+- Changed factor: Prompt literal rewritten into shorter rules with six general contrastive teaching examples from different scenarios and no evaluation IDs. Contrasts distinguish intended action sufficient for a narrow action target versus incomplete compound targets; learner-owned earlier observation versus tutor evidence; actual target scope versus extra tutor questions; an explained mechanism plus unsafe intent versus contradiction of the target; and conjunctive versus alternative tasks. Numbered semantic event priority is retained.
+- Explanation change: Factual explanation allowance becomes 150 words, down from Candidate 04's 180; provider settings, handler and output contract remain unchanged.
+- Prediction: Shorter instructions and general contrasts improve consistent target scoping and evidence attribution while retaining complete evidence, reducing false coverage and case-level regressions. H1 and every gate remain unchanged; teaching examples are not evidence of success.
+- Inputs and calls: Same 59 diagnostic target cases across 48 message jobs, 144 expected initial calls, unchanged reused baseline. No unseen holdout exposure.
+- Outcome: Not produced; append freeze, audit, command and result evidence when available.
 
 ### Command 4: Completed Candidate 04 diagnostic
 

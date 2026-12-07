@@ -24,6 +24,16 @@
     {"check": "Overfitting", "result": "pass", "evidence": "No case IDs, reference labels, target-specific answers or named diagnostic scenarios were added. Each change expresses a general requirement, attribution or contract rule."}
   ],
   "inspected_artifacts": ["Current learningAnalysisPrompt.ts", "Prompt-only normalization against HEAD", "audit-candidate03.json", "Previously inspected candidate03 raw failures and adopted TA01-TA04/T02 requirements"],
+  "post_diagnostic_spot_review": {
+    "summary_reported_by_runner": "output/prompt-only-refinement-20261207/candidate-04-diagnostic/summary-1796676192159.json",
+    "raw_cases_independently_read": ["focused_F06", "E08"],
+    "findings": [
+      "F06 explicitly marks observation missing, then credits the tutor-established premise or action-implied recognition and emits full understanding. Listing requirements alone did not prevent unsupported attribution/inference.",
+      "E08 two members import tutor-requested economic reasoning as an extra requirement, while one correctly recognizes the configured price judgment as complete. The majority remains partial.",
+      "A requested N04 filename was absent in this diagnostic directory; no direct raw-evidence claim is made for that case."
+    ],
+    "verdict": "Observed failures remain despite the static integrity clearance."
+  },
   "required_changes": [],
   "empirical_boundaries": [
     "Keep contextual short replies and specific partial-action evidence in regression coverage; a vague-promise rule must not suppress an actual demonstrated component.",
