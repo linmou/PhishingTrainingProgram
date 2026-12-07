@@ -1,0 +1,30 @@
+{
+  "intent": "Independently review candidate06 against the adopted semantic requirements before sampled execution.",
+  "auditor": "/root/mixed_audit",
+  "date": "2026-12-07",
+  "candidate_source_sha256": "ba6fc84fda1171b05955157f31fa2e08e43e8a4f3bc58054fc11a138ad47b899",
+  "candidate_prompt_literal_sha256": "9f03638b35e77d8921733f462d10047bbdb997e7b3acc6eb6295f76d2d9bfe3d",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "inspected_artifacts": [
+    "tutor-system/src/services/learningAnalysisPrompt.ts and diff against candidate05 HEAD",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md TA01-TA04",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-coverage/README.md",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/README.md",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/audit-candidate05.json"
+  ],
+  "verdict": "clear",
+  "verdict_scope": "Prompt integrity and requirement grounding permit the predeclared sampled experiment. This is not empirical validation or release acceptance.",
+  "checks": [
+    {"check": "Changed-factor isolation", "result": "pass", "evidence": "The diff changes only TRANSFER_ANALYSIS_SYSTEM_PROMPT. Output schema, examples array, handler and provider settings are not changed by this candidate."},
+    {"check": "Scope and attribution", "result": "pass", "evidence": "Explicit focus_student_id matching implements TA01 learner ownership. Tutor questions and type labels do not add tasks to area_text; contextual answers and the learner's own earlier evidence still count."},
+    {"check": "Complete and partial evidence", "result": "pass", "evidence": "Public-access versus private-sharing, publisher/date and version-comparison examples distinguish missing components from evidence that actually performs a check. They preserve semantic equivalence while requiring all target tasks, as TA01/TA02 require."},
+    {"check": "Transfer", "result": "pass", "evidence": "Reasoned application in a materially different situation has priority over same-situation repair, including from needs_review, consistent with TA03/TA04."},
+    {"check": "Overfitting shortcuts", "result": "pass", "evidence": "Examples are analogies in different domains with positive and negative contrasts. No benchmark IDs, answer lookup, name-based exception or lexical scoring rule appears. The changes address observed semantic failure classes rather than individual-case identifiers."}
+  ],
+  "findings": [
+    {"id": "C06-MONITOR-01", "severity": "monitor", "status": "nonblocking", "concern": "Requiring message/user_id citations adds output demand under the unchanged 150-word overall explanation instruction, especially for full inventories.", "resolution": "Keep the limit unchanged for the controlled candidate; report malformed or truncated outputs and inspect evidence-mapping failures separately from semantic accuracy."},
+    {"id": "C06-MONITOR-02", "severity": "monitor", "status": "nonblocking", "concern": "Although the new examples are legitimate general teaching examples, they were motivated by exposed difficult cases; source inspection cannot establish generalization.", "resolution": "Use the fixed normal sample alongside the hard sample and evaluate the frozen selected prompt once on untouched holdouts. Report both partitions and all regressions."}
+  ],
+  "limits": "Auditor did not author this prompt, inspect private replacement holdouts, or make model calls. The user's sampled-evaluation and plateau instruction supersedes the earlier zero-case-regression selection rule; historical verdicts remain preserved. No measured generalization claim is made here."
+}

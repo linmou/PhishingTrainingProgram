@@ -4,6 +4,8 @@ Intent: retain each prompt candidate's evidence and reject case-level regression
 
 Updated: 2026-12-07. Initial evidence commit: `f4e6dd2ce7572e9bedcf6d4d24234522cbea958a`.
 
+Superseded on 2026-12-07 at source `cf136d40290f560810bb1e5fa3ff704d7da62dd7`: the user replaced the zero-case-regression objective below with a fixed normal/hard sample and plateau stopping rule. See the [bounded mixed-sample plan](../2026-12-07-mixed/README.md). Historical results and decisions below remain unchanged.
+
 The user requested continued refinement with no regression. The baseline remains the immutable production-prompt results from the [first comparison](../2026-12-07-coverage/README.md). A candidate must satisfy the existing semantic gates and introduce **zero baseline-correct to candidate-incorrect cases** on event, resulting state or assessment-route metrics.
 
 Candidate 02 is rejected at the diagnostic stage. Its changed factor was the classifier system-prompt literal: scope actual requirements first, combine only the assessed learner's evidence, match each distinct task, then select the event. Handler, target data, output schema and provider configuration remained fixed. The diagnostic includes all previous regressions and false/missed-covered cases plus their controlled-pair siblings, complete inventory groups and sequence predecessors: 59 target decisions in 48 message jobs. Each job invokes the actual three-member handler once, giving 144 provider calls.

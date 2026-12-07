@@ -11,13 +11,13 @@ const promptPath='src/services/learningAnalysisPrompt.ts';
 const read=file=>JSON.parse(fs.readFileSync(file,'utf8'));
 const save=(file,value)=>{fs.mkdirSync(path.dirname(file),{recursive:true});fs.writeFileSync(file,JSON.stringify(value,null,2)+'\n',{flag:'wx'});};
 const sha=value=>crypto.createHash('sha256').update(typeof value==='string'?value:JSON.stringify(value)).digest('hex');
-const oldSummary=()=>read(path.join(oldDir,'summary-1796674494931.json'));
+const oldSummary=(directory=oldDir)=>read(path.join(directory,directory===oldDir?'summary-1796674494931.json':'summary-reference.json'));
 
 function diagnosticIds(summary){return summary.rows.candidate.filter(c=>c.scored!==false&&(c.false_covered||c.missed_covered||summary.rows.baseline.some(b=>b.case_id===c.case_id&&['event_correct','state_correct','route_correct'].some(k=>b[k]&&!c[k])))).map(c=>c.case_id);}
-function freeze(dir,mode,expectedPromptHash,holdoutFile){
+function freeze(dir,mode,expectedPromptHash,holdoutFile,referenceDirectory=oldDir){
   if(!['diagnostic','full'].includes(mode))throw Error('Use diagnostic or full');
   if(fs.existsSync(path.join(dir,'frozen.json')))throw Error('Existing freeze: use run to resume');
-  const old=read(path.join(oldDir,'frozen.json')),summary=oldSummary();
+  const old=read(path.join(referenceDirectory,'frozen.json')),summary=oldSummary(referenceDirectory);
   const prompt=fs.readFileSync(path.join(root,'tutor-system',promptPath),'utf8');
   if(!expectedPromptHash||sha(prompt)!==expectedPromptHash)throw Error('Explicit main-agent prompt hash mismatch');
   const candidate=structuredClone(old.snapshots.baseline);
@@ -25,7 +25,7 @@ function freeze(dir,mode,expectedPromptHash,holdoutFile){
   const baselineTarget=loadProduction(old.snapshots.baseline),candidateTarget=loadProduction(candidate);
   const baselineModule=old.snapshots.baseline.files.find(f=>f.name===promptPath).content;
   if(baselineModule.replace(baselineTarget.evaluationPrompt,'__PROMPT__')!==prompt.replace(candidateTarget.evaluationPrompt,'__PROMPT__'))throw Error('Runtime module differs outside prompt literal');
-  const selected=new Set(mode==='diagnostic'?diagnosticIds(summary):old.cases.map(c=>c.id));
+  const selected=new Set(mode==='diagnostic'?(old.diagnostic_case_ids||diagnosticIds(summary)):old.cases.map(c=>c.id));
   const selectedPairs=new Set(old.cases.filter(c=>selected.has(c.id)).map(c=>c.pair_id).filter(Boolean));
   for(const c of old.cases)if(selectedPairs.has(c.pair_id))selected.add(c.id);
   let jobs=old.jobs.filter(j=>j.case_ids.some(id=>selected.has(id)));
@@ -40,13 +40,13 @@ function freeze(dir,mode,expectedPromptHash,holdoutFile){
     if(!fresh?.length)throw Error('Empty independent holdout');
     for(const fixture of fresh){if(cases.some(c=>c.id===fixture.id))throw Error('Holdout ID collision');const c={...prior.synthetic(fixture,'refinement_holdout'),category:'refinement_holdout',sequence_id:null,declared_sequence_id:fixture.sequence_id};cases.push(c);jobs.push({id:c.id,case_ids:[c.id],input:c.input,fresh:true});freshIds.push(c.id);}
   }
-  const frozen={run_id:path.basename(dir),created_at:new Date().toISOString(),mode,source_commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),prompt_file_sha256:expectedPromptHash,runner_sha256:sha(fs.readFileSync(__filename,'utf8')),harness_sha256:sha(fs.readFileSync(path.join(__dirname,'../2026-12-07-coverage/compare.cjs'),'utf8')),reference:{directory:oldDir,frozen_sha256:sha(old),summary_sha256:sha(summary)},settings:old.settings,thresholds:old.thresholds,original_case_ids:old.original_case_ids,selected_diagnostic_ids:mode==='diagnostic'?[...selected]:[],fresh_holdout_ids:freshIds,holdout_sha256:holdoutFile?sha(fs.readFileSync(holdoutFile,'utf8')):null,snapshots:{baseline:old.snapshots.baseline,candidate},cases,jobs,initial_provider_calls:jobs.length*3+freshIds.length*3,acceptance:'All original gates and zero baseline-correct to candidate-incorrect changes per case for event/state/route. Diagnostic is not acceptance.',baseline_policy:'Retain every old baseline result without resampling; fresh holdouts receive both baseline and candidate.'};
+  const frozen={run_id:path.basename(dir),created_at:new Date().toISOString(),mode,source_commit:execFileSync('git',['rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),prompt_file_sha256:expectedPromptHash,runner_sha256:sha(fs.readFileSync(__filename,'utf8')),harness_sha256:sha(fs.readFileSync(path.join(__dirname,'../2026-12-07-coverage/compare.cjs'),'utf8')),reference:{directory:referenceDirectory,frozen_sha256:sha(old),summary_sha256:sha(summary),label_revision:old.label_revision||'original'},settings:old.settings,thresholds:old.thresholds,original_case_ids:old.original_case_ids,selected_diagnostic_ids:mode==='diagnostic'?[...selected]:[],fresh_holdout_ids:freshIds,holdout_sha256:holdoutFile?sha(fs.readFileSync(holdoutFile,'utf8')):null,snapshots:{baseline:old.snapshots.baseline,candidate},cases,jobs,initial_provider_calls:jobs.length*3+freshIds.length*3,acceptance:'All original gates and zero baseline-correct to candidate-incorrect changes per case for event/state/route. Diagnostic is not acceptance.',baseline_policy:'Retain every old baseline result without resampling; fresh holdouts receive both baseline and candidate.'};
   save(path.join(dir,'frozen.json'),frozen);console.log(JSON.stringify({frozen:path.join(dir,'frozen.json'),cases:cases.length,jobs:jobs.length,calls:frozen.initial_provider_calls,hash:sha(frozen)}));return frozen;
 }
 
 function validate(frozen){
   if(sha(fs.readFileSync(__filename,'utf8'))!==frozen.runner_sha256||sha(fs.readFileSync(path.join(__dirname,'../2026-12-07-coverage/compare.cjs'),'utf8'))!==frozen.harness_sha256)throw Error('Harness drift');
-  if(sha(read(path.join(oldDir,'frozen.json')))!==frozen.reference.frozen_sha256||sha(oldSummary())!==frozen.reference.summary_sha256)throw Error('Baseline drift');
+  if(sha(read(path.join(frozen.reference.directory,'frozen.json')))!==frozen.reference.frozen_sha256||sha(oldSummary(frozen.reference.directory))!==frozen.reference.summary_sha256)throw Error('Baseline drift');
   for(const snap of Object.values(frozen.snapshots))for(const file of snap.files)if(sha(file.content)!==file.sha256)throw Error('Snapshot checksum mismatch');
   return Object.fromEntries(Object.entries(frozen.snapshots).map(([arm,snap])=>[arm,loadProduction(snap)]));
 }
@@ -73,7 +73,7 @@ async function run(dir,numWorkers){
 }
 
 function report(dir){
-  const frozen=read(path.join(dir,'frozen.json')),targets=validate(frozen);const old=oldSummary();
+  const frozen=read(path.join(dir,'frozen.json')),targets=validate(frozen);const old=oldSummary(frozen.reference.directory);
   const files=fs.readdirSync(path.join(dir,'generations')).filter(f=>f.endsWith('.json')),records=files.map(f=>read(path.join(dir,'generations',f)));
   const expectedRecords=new Set(frozen.jobs.flatMap(j=>[`candidate--${j.id}`,...(j.fresh?[`baseline--${j.id}`]:[])]));
   const observedRecords=new Set();
@@ -101,4 +101,4 @@ function report(dir){
 }
 
 module.exports={diagnosticIds,freeze,validate,run,report};
-if(require.main===module){const [command,output,...args]=process.argv.slice(2);const option=(key,fallback)=>args.includes(key)?args[args.indexOf(key)+1]:fallback;const dir=path.resolve(root,output);Promise.resolve().then(()=>command==='freeze'?freeze(dir,option('--mode','diagnostic'),option('--prompt-sha256',null),option('--holdouts',null)):command==='run'?run(dir,Number(option('--num_workers','4'))):command==='report'?report(dir):Promise.reject(Error('Use freeze|run|report OUTPUT'))).catch(error=>{console.error(error.stack);process.exitCode=1;});}
+if(require.main===module){const [command,output,...args]=process.argv.slice(2);const option=(key,fallback)=>args.includes(key)?args[args.indexOf(key)+1]:fallback;const dir=path.resolve(root,output);Promise.resolve().then(()=>command==='freeze'?freeze(dir,option('--mode','diagnostic'),option('--prompt-sha256',null),option('--holdouts',null),path.resolve(root,option('--reference',oldDir))):command==='run'?run(dir,Number(option('--num_workers','4'))):command==='report'?report(dir):Promise.reject(Error('Use freeze|run|report OUTPUT'))).catch(error=>{console.error(error.stack);process.exitCode=1;});}
