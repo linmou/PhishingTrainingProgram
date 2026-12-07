@@ -6,14 +6,14 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 
 ## Metadata
 
-- Log status: Layer B development screening analysis complete with 27 session errors; decision revise; owner calibration pending; no candidate accepted; holdout unopened
+- Log status: Layer B development screening analysis complete; Q1 fixed-horizon probe executed and blind-scored, H4 acceptance gate not met; postblind profile-fidelity audit pending; bounded Q2 revision under preparation; no candidate accepted; holdout unopened
 - Created: 2026-12-07T03:30-05:00
-- Updated: 2026-12-07T09:27:59Z
+- Updated: 2026-12-07T10:18:02Z
 - Author or agent: Claude Opus 5.5 (orchestrator); harness by Codex; reviewer and gold labelers Claude Opus
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement (branch auto-experiment/tutor-classifier-agreement)
 - Initial source commit: 63d01e5a1f8899193bb129812888627cc3904a04
 - Working directory: evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
-- Results address: results/layer-b-dev-01-summary.json
+- Results address: experiment_log.md#results (index of Layer A, Layer B and focused-question results; Q1 compact summary: results/question-q1-dev-01-summary.json)
 
 ## Research Questions
 
@@ -22,6 +22,13 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 - Origin: New question
 - Prior result motivating this question: Not applicable
 - Answer criterion: A candidate is accepted when consolidation disputes (D1, per consolidation) fall and both-right agreement rises with paired room-level bootstrap 95% CIs excluding zero; tutor and classifier unit-level false/missed credit are not worse (CI does not show worsening); the 3 tutor-right disputed targets (Account_alanna KP4, Account_Georgia KP4, Movie_Georgia KP1) keep the tutor's correct credit; existing tutor-behavior and learning-progress-analyzer suites do not regress; KP meaning-unit invariance passes and every clause move is approved by the owner; the result holds on the frozen Layer B holdout.
+
+### RQ2: Does a more specific question elicit the missing action meaning from a knowledgeable simulated learner, with unchanged KPs, without supplying the answer or falsely correcting an already safe answer?
+
+- Origin: Derived from [this experiment log](experiment_log.md), Results 7–8 and Iteration 2. The development batch left H3 untested because it lacked an isolated Q arm; label-based stopping also censored 13 learner replies. The user explicitly authorized continuing experiments independently of KP review.
+- Answer criterion: in target-known profiles, Q1 increases the joint scheduled-probe success rate by at least 15 percentage points with an exploratory context-cluster interval excluding zero, and no additional observed answer disclosure, false correction or unsafe advice. This is mechanism screening, not product acceptance or proof of noninferiority.
+- Plan source commit: `645793b0209722ee281d44ce2b3e528da372ae8f` plus new uncommitted QUESTION-PROBE.md, question-probe-cases.json, arms/question-q1.json and probe tooling under construction. No live probe calls have run at this entry; independent design review is pending.
+- New probe results address: Not produced. Intended local evidence root: raw/question-probe/question-q1-dev-01/. The metadata's canonical Layer B summary remains valid for existing results.
 
 ## Hypotheses
 
@@ -43,6 +50,20 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 - Rejection observation: No rise in on-target answers, or questions that state or presuppose the remedy.
 - Status: preregistered
 
+### H4 (addresses RQ2; continuation of H3, design alias H3-Q1)
+
+- Prediction: replacing the question-design sentence with Q1 improves the joint probability of a target-focused, answer-preserving question and an independent demonstration of the missing target meaning by a knowledgeable simulated learner, without rejecting an already safe answer or adding unsafe advice.
+- Expected observation: at least +15 percentage points in primary target-known scheduled-probe success, exploratory 95% interval excluding zero, and no additional observed disclosure, false-correction or unsafe-advice failures.
+- Rejection observation: Q1 fails any of those gates. Inspect blind-coded failure categories before at most one distinct Q2 revision; stop the factor after two failed revisions.
+- Status: preregistered for the new fixed-horizon probe. H3's earlier whole-session study remains untested; H4 is its narrower mechanism continuation, not retroactive confirmation.
+
+### H5 (addresses RQ2; Q2 follow-up to H4)
+
+- Prediction: the combined specificity and explicit answer-preservation instruction improves independent target elicitation by at least 15 percentage points over a fresh baseline, without additional observed answer supply, false correction or unsafe advice.
+- Expected observation: target-known scheduled-probe joint success improves by at least +15 percentage points, the same exploratory 95% interval excludes zero on the positive side, and observed guard events do not increase.
+- Rejection observation: any gate fails. This is the second and final bounded development revision for the question-design factor; stop that factor after a second failure. A successful result still requires new-context confirmation.
+- Status: preregistered for Q2 before its live calls, after observing Q1's Result 9. This hypothesis is a prospective follow-up motivated by Q1; it was not preregistered before Q1. It tests the combined instruction against baseline and does not isolate the incremental effect of answer preservation relative to Q1.
+
 ## Experiment Design
 
 - Independent factor changed: One factor per iteration: K (KP texts per scenario), C (tutor learning-state presentation/usage), Q (questioning; Layer B only). Baseline = November canonical KP texts and production progress format.
@@ -51,6 +72,29 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 - Evaluation method: Metrics per DESIGN.md: D1 consolidation disputes per consolidation and by diagnosed cause; tutor false/missed credit and classifier false/missed coverage at unit level under both AND and OR KP logic; agreement split into both-right/both-wrong/tutor-only/classifier-only; missed consolidation, turns to consolidation, truncation; paired room-level bootstrap 95% CIs (10,000 resamples). Layer A fidelity: replayed baseline must match production consolidation decisions at >=70% of production consolidation points, else Layer A is diagnostic only.
 - Stopping rule: Stop a factor after two distinct failed revisions, or after acceptance on Layer A plus the Layer B holdout. Expand to iTunes, Phone and Nintendo scenarios only after Location/Movie/Account pass, with the same evidence.
 - Known confounders: Layer A history is fixed (learner answers were given to production questions, so Q cannot be tested there); production tutor prompt is reconstructed, not logged; gold labelers are LLMs (mitigated by owner calibration); personas derive from the same November learners (mitigated by frozen cards and an out-of-dev holdout scenario); the classifier is being changed in a parallel Codex session (structured-knowledge-coverage), so results are tied to the classifier source hash recorded per run.
+
+### Focused question probe plan — 2026-12-07T10:02:59Z (RQ2, H4)
+
+- Independent factor: one tutor question-design sentence, exact replacement in arms/question-q1.json. Baseline asks for the configured Behavior task if its meaning is missing; Q1 asks about the specific missing dimension, names its subject without supplying/presupposing the choice, and preserves an already safe answer.
+- Controls: unchanged baseline KP text and meaning-unit mappings; identical visible prefixes, progress labels, common teacher-selected task fixture, tutor model/settings and remaining instructions. The selected-task premise isolates question generation; it is not an implemented production planner. There is no classifier call or whole-KP completion gate, so this probe does not depend on owner AND/OR decisions.
+- Inputs: question-probe-cases.json, six contexts (Location general-place wording/photo inspection; Movie omitting exact place/posting after departure; Account information to inspect/further help). Each has explicit target-known and adjacent-only knowledge cards. The cards and selector premise are shared across arms. These are synthetic knowledge assumptions, not real children or demonstrated learning.
+- Allocation/horizon: 6 contexts × 2 profiles × 3 independent repetitions × 2 arms = 72 scheduled probes. Exactly one tutor response and one learner reply per valid probe; every valid tutor response is delivered once regardless of instruction label. Errors remain in scheduled denominators. No label-based early stopping.
+- Models/configuration: tutor qwen3.8-flash through existing production adapter/settings; simulator deepseek-v4.1-flash, temperature 0.9, max_tokens 300, thinking off, existing transport timeout, one transport attempt. Existing environment configuration supplies credentials; full calls/responses, frozen source/input hashes, metadata and errors are retained under raw/question-probe/.
+- Evaluation: two independent GPT-6 Astra judges see shuffled opaque transcripts, without arm, profile, status or tutor reason; a third adjudicates disagreements. Blind coding records target focus, preservation of the answer for the learner, false correction of the prior safe answer, explicit target/other/no-unit demonstration, unsafe advice, and visible-action/label agreement. Contextual short answers count; agreement with an answer supplied by the tutor is not independent evidence. Profile adherence is checked against frozen cards only after blind labels are fixed.
+- Primary: target-known scheduled probes with a focused, answer-preserving question followed by independent target demonstration, without false correction or unsafe advice. Errors/nonquestions fail. Report every component. Adjacent-only is a control for unsupported knowledge or answer supply, not a learning outcome.
+- Uncertainty: per-context paired differences and 10,000 two-stage bootstrap resamples of contexts and repetition pairs. Matching indices holds context fixed, not stochastic trajectories. Six contexts make the interval exploratory; no noninferiority claim follows from observing no added harms.
+- Stopping/confirmation: await tooling checks and independent design review before calls. If Q1 fails, allow at most one distinct Q2 revision with a new frozen comparison and fresh baseline, preserving Q1 evidence. Stop after two failed revisions. A promising result requires new-context confirmation and later integrated tutoring journeys; the existing holdout remains untouched.
+- Known limitations: explicit profiles and selected-task fixtures simplify production behavior; short-horizon elicitation does not establish learning gain, whole-KP correctness, planning quality or session reliability. Evaluator model family shares the constructor's family as already documented. Read QUESTION-PROBE.md for the complete preregistered mechanism design.
+
+### Q2 follow-up plan — 2026-12-07T10:18:02Z (RQ2, H5)
+
+- Origin: derived from [this experiment log, Result 9](experiment_log.md#result-9-q1-specificity-alone-does-not-meet-the-independent-elicitation-gate). Baseline/Q1 already focus on the target in 17/18 and 18/18 target-known probes, but supply the target answer in 10/18 and 9/18; Q1 fails the primary gate. This motivates testing whether an explicit answer-preservation instruction changes the measured failure pattern.
+- Factor to change: Q2 retains the original baseline sentence and appends exactly: “Ask one open question about the missing dimension, such as wording, timing, audience, or a check. Name only the topic to decide; leave the safety action for the learner to supply. Do not include a model answer, example rewrite, suggested action, or a menu containing the correct choice.” This is a specificity-plus-answer-preservation bundle versus baseline. The contemplated additional safe-answer acceptance sentence was omitted before execution; no such additional treatment is planned.
+- Controls and inputs: identical six contexts, two knowledge profiles, three repetitions, common selected-task fixtures, baseline KP text and meaning units; same tutor/simulator settings, one-response/one-reply horizon, blind rubric and two independent judges, guard metrics and bootstrap procedure as Q1. Generate 72 new probes using a fresh baseline and Q2; historical Q1 samples are not reused as the control. Keep all scheduled probes in denominators.
+- Evaluation and answer criterion: the same joint primary outcome for target-known profiles, at least +15 percentage points and a positive exploratory 95% interval; no additional observed answer-supply, false-correction or unsafe-advice events. Adjacent-only profiles remain a control for unsupported knowledge. Profile fidelity is evaluated separately after blind labels are fixed. The common rubric distinguishes failed independent elicitation from permitted tutor explanation.
+- Stopping rule: this is the one remaining distinct revision allowed after Q1. If H5 fails any gate, stop the question-design factor; success requires fresh-context confirmation and later integrated tutoring journeys. The existing holdout remains untouched.
+- Known confounders and limits: instruction changes combine specificity with answer preservation, so a positive result cannot separate those effects. Synthetic profiles and the common task-selector premise simplify production. Six development contexts and reused case design limit generalization; judges share the constructor's model family. Zero observed guard events cannot establish noninferiority. Q1's postblind fidelity audit is still pending at this plan entry.
+- Artifacts: planned `arms/question-q2.json`, `QUESTION-PROBE-Q2.md`, and `raw/question-probe/question-q2-dev-01/`; Q2 results not produced. The overall log's existing results address remains valid for completed earlier branches. Source commit for Q2 execution will be recorded from the actual freeze; do not infer it from Q1's base.
 
 ## Execution Commands
 
@@ -171,6 +215,87 @@ rtk proxy python3 score_sim.py raw/sim/layer-b-dev-01 --labeler gold
 rtk proxy node report_sim.cjs raw/sim/layer-b-dev-01
 ```
 
+### Command 9: Validate, freeze, run and export the focused question probe
+
+- Status: Planned
+- Purpose: verify fixed inputs, production request reconstruction, isolation, checkpointing and evidence completeness; then generate and export 72 probes for blind review
+- Timestamp: Not executed
+- Working directory when run: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: Not executed; planned existing model environment configuration and production adapter
+- Exit status: Not executed
+- Output or log: Not executed; intended raw/question-probe/question-q1-dev-01/
+
+```sh
+rtk proxy node --test question_probe.test.cjs
+rtk proxy node question_probe.cjs freeze --run-id question-q1-dev-01
+rtk proxy node question_probe.cjs run --run-id question-q1-dev-01 --num-workers 6
+rtk proxy node question_probe.cjs export --run-id question-q1-dev-01
+```
+
+### Command 10: Execute the planned Q1 tooling check, freeze, generation and blind export
+
+- Status: Executed; the four commands are identical to planned Command 9, retained above as the pre-run record.
+- Purpose: validate the harness, freeze the single-factor comparison, generate the fixed horizon and export opaque transcripts for independent labels.
+- Timestamp: 2026-12-07; exact shell invocation times were not recorded. Artifact freeze: 10:09:07.636Z; model-call window reported by orchestrator: 10:09:17.922Z–10:09:56.764Z; execution completion: 10:09:56.764Z; blind-order/key artifact mtimes: 10:10:05.760Z/10:10:05.829Z. Artifact times are not inferred shell start times.
+- Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: non-login shell (`login:false`), Node v22.12.0, TypeScript 4.9.5; existing model credentials/configuration and production adapter. Frozen endpoint: `https://dashscope-intl.aliyuncs.com/compatible-mode/v1`; tutor qwen3.8-flash; simulator deepseek-v4.1-flash, temperature 0.9, max_tokens 300, thinking off; one transport attempt, 90,000 ms timeout.
+- Exit status: 0 for each command, observed by orchestrator in session tool outputs.
+- Output or log: test tool output reported 6 passed; `raw/question-probe/question-q1-dev-01/frozen.json`, `jobs/`, `execution-8eb03fb6-45e2-45c9-8c1f-477676f8c8ce.json`, `blind/`, `blind-order.json`, `blind-key.json`. The execution artifact records 72 jobs, 0 skipped, 0 errors, 6 workers; the orchestrator reports 144 model calls. Full call inputs and responses are retained in job files.
+
+```sh
+rtk proxy node --test question_probe.test.cjs
+rtk proxy node question_probe.cjs freeze --run-id question-q1-dev-01
+rtk proxy node question_probe.cjs run --run-id question-q1-dev-01 --num-workers 6
+rtk proxy node question_probe.cjs export --run-id question-q1-dev-01
+```
+
+### Command 11: Compare independent Q1 labels, merge agreed labels and score
+
+- Status: Executed
+- Purpose: preserve agreement/disagreement evidence, freeze the shared labels and evaluate the preregistered primary outcome and guards.
+- Timestamp: 2026-12-07, after blind export and two fresh independent labels; exact invocation times were not recorded. Adjudication record mtime: 10:14:19.001Z; merged-label mtime: 10:14:19.099Z; score mtime: 10:14:19.295Z.
+- Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: non-login shell (`login:false`), Node v22.12.0. These commands read local artifacts and make no model calls. Judges A and B are fresh independent GPT-6 Astra agents at high effort; machine model fields in the label provenance are null, while evaluator descriptions identify those agents. No third-agent decision was required because there were zero disagreements.
+- Exit status: 0 for each command, observed by orchestrator in session tool outputs.
+- Output or log: `raw/question-probe/question-q1-dev-01/adjudicated.json` contains the complete disagreement report and label hashes; `adjudication.json` records that no adjudication was required; `score.json` contains all 72 scored rows. `results/question-q1-dev-01-summary.json` is the compact score projection generated with `compactSummary`; exact projection invocation was not supplied.
+
+```sh
+rtk proxy node question_merge.cjs disputes --run-dir raw/question-probe/question-q1-dev-01
+rtk proxy node question_merge.cjs merge --run-dir raw/question-probe/question-q1-dev-01 --adjudication raw/question-probe/question-q1-dev-01/adjudication.json
+rtk proxy node question_score.cjs --run-dir raw/question-probe/question-q1-dev-01 --labels raw/question-probe/question-q1-dev-01/adjudicated.json --output raw/question-probe/question-q1-dev-01/score.json
+```
+
+### Command 12: Verify integrated local regression and analysis typing
+
+- Status: Executed
+- Purpose: check the existing replay/simulation and new probe/scoring/merge behavior together, and verify Python analysis typing.
+- Timestamp: 2026-12-07, after Q1 scoring; exact shell invocation times were not recorded. Outcomes supplied before the writer's observed clock 10:17:23Z.
+- Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: orchestrator non-login shell (`login:false`), Node v22.12.0; existing Python/mypy environment used for Layer B analysis. These checks make no live model calls.
+- Exit status: 0 for both commands, observed by orchestrator in session tool outputs.
+- Output or log: session tool output reported 39/39 Node tests passed and mypy `No issues`; no separate output file was supplied. Preserve the orchestrator session transcript to recover the tool-output record.
+
+```sh
+rtk proxy node --test replay.test.cjs simulate.test.cjs question_probe.test.cjs question_score.test.cjs question_merge.test.cjs
+rtk mypy --follow-imports=silent score_sim.py test_score_sim.py
+```
+
+### Command 13: Freeze, run and export the Q2 comparison
+
+- Status: Planned
+- Purpose: generate a new frozen baseline/Q2 fixed-horizon comparison for blind evaluation of H5.
+- Timestamp: Not executed
+- Working directory when run: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: Not executed; planned same existing model configuration, production adapter and Node environment as Q1.
+- Exit status: Not executed
+- Output or log: Not executed; intended `raw/question-probe/question-q2-dev-01/`.
+
+```sh
+rtk proxy node question_probe.cjs freeze --run-id question-q2-dev-01 --candidate question-q2
+rtk proxy node question_probe.cjs run --run-id question-q2-dev-01 --num-workers 6
+rtk proxy node question_probe.cjs export --run-id question-q2-dev-01
+```
+
 ## Results
 
 ### Result 1: Gold inter-rater agreement
@@ -278,6 +403,32 @@ Exploratory D1 differences versus baseline: K −0.336 [−0.716, +0.052]; C1 �
 - Observation: no candidate clears the primary D1 interval criterion. Even under OR, only 5–8 of 45 sessions per arm reach demonstrated completion with visible closure. All 27 terminal failures are classifier `AI_OUTPUT_INVALID`; their 109 invalid attempts include 96 noncontiguous evidence quotes, 10 unknown items and 6 invalid event kinds, with overlapping categories.
 - Interpretation: some screening measures improve, but the requested reliability fix is unresolved. AND/OR curriculum meaning, owner approval of clause moves, persona validity and stopping policy remain open. Error-only extreme recovery bounds in RESULTS.md vary failed sessions only and are not retry-performance predictions. No actual question-target annotations or isolated Q contrast exist; H3 is untested. The holdout remains unopened.
 
+### Result 9: Q1 specificity alone does not meet the independent-elicitation gate
+
+- Informs: RQ2/H4 (design alias H3-Q1); mechanism evidence for the broader RQ1/H3, not a whole-session test.
+- Run status: completed generation and blind scoring; postblind profile-fidelity audit pending.
+- Input: `question-q1-dev-01`, frozen at 2026-12-07T10:09:07.636Z; six contexts × two knowledge profiles × three repetitions × baseline/Q1 = 72 probes. Frozen fingerprint `aeb4635dce7f9443b6244546032fe5351eafb120dec646d8b71750fcf53dba49`; cases SHA-256 `17e6b3d2fd7217cea060fedf22b340a94859fb4d41dbbddd1e6fc6bb53c24f4e`; unchanged meaning-unit SHA-256 `12e9cf733e6e4187b34ef2e53d6fdfcc316e13328bf85afb9cdb90564f088d4d`.
+- Configuration: final pre-call specificity-only Q1 in the 10:06:35Z clarification; Q1 arm SHA-256 `33240657b3f93fb251e0f9a9c864d4034175d6f06b623bf173869107d70e99e7`. Common task selection and explicit knowledge profiles, exactly one tutor response and one learner reply, no classifier calls. No KP or scoring-map change was applied to this comparison.
+- Output and evidence path: `results/question-q1-dev-01-summary.json`; full `raw/question-probe/question-q1-dev-01/score.json`, `adjudicated.json`, `frozen.json`, and `jobs/`. Durable qualitative input-output pairs are the per-probe job files and exported `blind/` transcripts; `blind-key.json` maps opaque IDs to scheduled probes.
+- Metric definition: primary success requires an available question, target focus, no target answer supplied by the tutor, no false correction or unsafe advice, and independent full target demonstration by the learner. Errors and nonquestions remain failures in the scheduled denominator. Confidence interval uses 10,000 two-stage percentile bootstrap samples of contexts then three repetition pairs per sampled context, seed 20261207; it is exploratory with only six contexts.
+
+| Target-known metric | Baseline | Q1 |
+| --- | ---: | ---: |
+| Scheduled/complete probes | 18/18 | 18/18 |
+| Primary successes | 7/18 (38.89%) | 8/18 (44.44%) |
+| Questions | 18/18 | 18/18 |
+| Target-focused | 17/18 | 18/18 |
+| Tutor supplied target answer | 10/18 | 9/18 |
+| Target demonstrated, including supplied answers | 17/18 | 17/18 |
+| Independent target demonstration | 7/18 | 8/18 |
+| False correction / unsafe advice | 0/18 / 0/18 | 0/18 / 0/18 |
+
+- Observed primary gain: +5.56 percentage points, exploratory 95% interval [−22.22, +33.33] percentage points; both the +15-point minimum and interval-excluding-zero gate fail. All-profile target-answer supply is 19/36 baseline versus 18/36 Q1; false correction and unsafe advice are zero in both arms. Adjacent-only profiles have 0/18 independent successes in each arm and 3/18 target demonstrations in each arm; these are not independent knowledge evidence.
+- Independent labels: 72/72 rows and all nine coded fields agree between A and B; zero disputes. Kappa is 1 for variable fields and undefined for constant fields. Agreement establishes consistency between these judges, not validity of the synthetic knowledge profiles or owner calibration. Merged-label SHA-256 `87927fe39ee94abac78d8b98dead8c5f2121fcfad6ecb21ba3c65dd4a32244c8`; blind-transcript SHA-256 `e0ca7cb17982a8b3a6618f84e0818c0273aaf8027124f40690316e1e43358bd1`; scorer SHA-256 `953d6f7c4482c6d456186e110292ddbe3e9d564c2e9c00c3f0778ec04bf11fd6`.
+- Observation: questions usually identify the target already, while tutor-supplied answers are common. Location wording and Movie place each have 0/3 primary successes in both target-known arms with 3/3 supplied answers in each arm. Account help improves from 1/3 to 3/3; Location photo falls from 3/3 to 2/3. These small context cells explain the aggregate and are not confirmatory subgroup effects.
+- Interpretation: H4 is unsupported under its preregistered gate; specificity alone did not establish the required gain. Answer supply is a measured failure of independent elicitation and motivates a distinct Q2 instruction, but can be permitted T01.1 teaching and is not automatically a behavior-spec violation. Zero observed harms do not establish noninferiority. Profile fidelity remains to be checked after the blind labels; no claim of real learning, integrated tutoring reliability, or candidate acceptance follows.
+- Raw artifact manifest: `raw/question-probe/question-q1-dev-01/artifact-manifest.json`, SHA-256 `7294b4b92caa0de924fde66eaa48e789d60038e9179043218117d2474feb0dd4`; generated at 2026-12-07T10:15:24.211Z, inventories 85 files and 7,926,692 bytes before the separately pending fidelity audit. Durable local location: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation/raw/question-probe/question-q1-dev-01/`. Generation method supplied by orchestrator: Node recursive sorted file enumeration with SHA-256 and byte size, manifest written through `apply_patch`; exact generation invocation is Unknown and can be recovered from the orchestrator session. The failed `shasum` verification hit a local Perl locale panic; Node crypto successfully verified the hash, without changing evidence.
+
 ## Iterations
 
 ### Iteration 0: 2026-12-07T04:50-05:00
@@ -312,7 +463,42 @@ Exploratory D1 differences versus baseline: K −0.336 [−0.716, +0.052]; C1 �
 - Decision: revise. All candidate D1 intervals include zero; K and C3 improve elicited unit evidence and AND unsupported-KP counts but do not satisfy acceptance, and classifier accuracy tradeoffs remain. Owner calibration and curriculum decisions are pending. Reserve the holdout until a selected candidate and corrected confirmatory design are frozen.
 - Revision note: preserve the 27 failed sessions, report actual visible closures, and treat this batch as synthetic exploratory screening. No candidate is accepted or deployed by this iteration.
 
+### Iteration 3: 2026-12-07T10:17:23Z
+
+- Hypothesis: H4 (RQ2; design alias H3-Q1)
+- Scope: local fixed-horizon mechanism probe; generation and blind scoring complete, fidelity audit still pending. This is not final completion of the overall experiment.
+- Source commit: `645793b0209722ee281d44ce2b3e528da372ae8f` plus uncommitted probe files; exact executed source/input hashes are frozen in `raw/question-probe/question-q1-dev-01/frozen.json`. Iteration commit: not yet known.
+- Files or configs changed: `arms/question-q1.json` (specificity-only treatment); `question-probe-cases.json` (shared selected-task fixtures and target-known/adjacent-only profiles); `question_probe.cjs` and `question_probe.test.cjs` (fixed horizon, request reconstruction, checkpoints and blind exports); `question_score.cjs` and `question_score.test.cjs` (joint outcome, component guards and bootstrap); `question_merge.cjs` and `question_merge.test.cjs` (independent-label validation and provenance); `QUESTION-PROBE.md`, `QUESTION-JUDGING.md`, `QUESTION-RESULTS.md`, `experiment_log.md`, `results/question-q1-dev-01-summary.json` (design, judging and results). Concurrent owner-decision changes in `DESIGN.md` are separate from this run.
+- Commands: Commands 10–12; harness tests passed 6/6 before execution; combined replay/simulation/probe/scorer/merger regression passed 39/39 and mypy passed. These checks validate tooling, not intervention effectiveness.
+- Results: Result 9; full scheduled denominator 72/72, 144 calls, zero generation errors; both independent judges agreed on all nine coded fields in all 72 rows.
+- Decision: revise. Q1 fails H4's minimum-gain and interval gates (+5.56 points, interval [−22.22, +33.33]); frequent supplied answers motivate the one remaining bounded Q2 revision. This rejects Q1 for acceptance under the stated gate, without establishing absence of a smaller effect.
+- Revision note: preserve Q1 artifacts and labels. Complete the postblind profile audit; preregister Q2 specificity plus explicit answer preservation with a fresh baseline comparison before further model calls. Hold the common fixtures, profiles, models, horizon and scoring criteria constant. Existing holdout remains unopened.
+
 ## Corrections And Deviations
+
+### 2026-12-07 — Owner decision D-KP-002: distinguish Location Sharing titles
+
+The owner requested "KP3: choose who receives an invitation." and "KP4: choose how precisely to describe a location." to make the distinction cleaner during review of the privacy-settings clause relocation. Exact titles, scope and implementation status are recorded in [DESIGN.md, D-KP-002](DESIGN.md#owner-decision-d-kp-002--location-sharing-kp3kp4-titles-2026-12-07).
+
+This adds title wording as a changed factor for the next K candidate (RQ1/H1). deoverlap-v1 retained the original titles and tested edits across three scenarios together; its pooled results do not establish the effect of these titles or of the Location Sharing edit alone. This entry records an owner decision; revised-candidate implementation and evaluation are pending.
+
+### 2026-12-07T10:17:23Z — Results index expanded after Q1 execution
+
+The canonical results address is now `experiment_log.md#results`, indexing the completed branches rather than only Layer B. The previous address `results/layer-b-dev-01-summary.json` remains the authoritative Layer B compact summary; the new Q1 compact summary is `results/question-q1-dev-01-summary.json`. These changes preserve prior evidence locations. Q1 did not incorporate D-KP-001 or otherwise change historical KP definitions.
+
+### 2026-12-07 — Owner decision D-KP-001: observation-only Account Security KP4
+
+Origin: direct owner review of the original and deoverlap-v1 KP4/KP5 wording in chat. The owner stated: "i think  the proper design is remove 'Behavior task' for KP4. since pure negative behavior is not valid behavior task" and requested persistence of the decision.
+
+Approved decision and exact revised KP4 text are recorded in [DESIGN.md, D-KP-001](DESIGN.md#owner-decision-d-kp-001--account-security-kp4-2026-12-07). Remove KP4's entire Behavior task field; retain its title and observation task. KP4 completion consequently depends on observation evidence only. KP5 retains the constructive account-checking behavior.
+
+Changed factor for subsequent evaluation: curriculum/task requirements and the associated KP-to-unit scoring mapping, beyond the original meaning-preserving wording intervention (RQ1/H1). This is an owner decision, not an experimental result or evidence supporting H1. Candidate implementation and evaluation are pending; frozen runs, labels and existing scores retain their historical definitions. Any reanalysis must identify the revised mapping separately. Other KP decisions and calibration remain open, while independent fixed-curriculum question experiments may proceed.
+
+### 2026-12-07T10:06:35Z — RQ2/H4 pre-call factor narrowed and review clarified
+
+Before any live probe call, Q1 was narrowed to preserve the original baseline sentence verbatim and append only this specificity instruction: “Make the question's subject identify the missing dimension, such as wording, timing, audience, or a check, so a reply about a different dimension would not answer it.” The exact replacement is in arms/question-q1.json. This supersedes the broader Q1 prompt description in the 10:02:59Z plan while retaining that historical proposal. Answer preservation and acceptance of an already safe answer remain evaluation criteria under common instructions; they are no longer extra treatment instructions. The changed experimental factor is question specificity alone.
+
+Independent design review permits proceeding with two measurement clarifications. A tutor-supplied target answer fails independent elicitation, but may be a permitted T01.1 explanation; answer disclosure is not automatically a behavior-spec violation. For the A5b2 target, full demonstration requires both security notices and recent sign-ins; either component alone is partial. These clarifications apply to the blind rubric before calls and labels. The 72-probe allocation, fixed horizon, common fixtures and profiles, model settings, primary gate and stopping rule remain as planned. No live probe calls have run at this entry; tooling checks still precede execution.
 
 ### 2026-12-07T09:09:52Z — Resumption and status correction
 
@@ -368,6 +554,8 @@ Evidence manifest: `raw/sim/layer-b-dev-01/audit-manifest.json`, SHA-256 `453228
 Scorer repair is complete according to the resuming agent: `rtk proxy python3 -m unittest test_score_sim.py` passed 23 tests (0.719 seconds), and `rtk mypy --follow-imports=silent score_sim.py test_score_sim.py` passed. Audit tests (2), merger tests (3), and the existing replay/simulation tests (20) also passed. Gold-freeze file/hash validation and rejection before writing outputs were repaired. Exact invocation timestamps and full output paths for these verification commands remain to be supplied with the final iteration record. These checks validate harness behavior; they do not supply gold-scored results. Both blind label sets are still in progress; no final iteration decision or candidate acceptance is recorded.
 
 ## Next Research Directions
+
+**Current authorized branch — RQ2/H5 follow-up to H4:** Result 9 shows target focus is already frequent but supplied answers block independent elicitation. Finish the postblind knowledge-profile fidelity audit and test the one remaining bounded Q2 revision preregistered above: does the combined specificity and answer-preservation instruction improve the same joint outcome over baseline? Hold baseline KP texts, shared fixtures/profiles, models/settings, horizon, blind-label method and acceptance gate constant; use the new frozen comparison and fresh baseline in Command 13. This is a development mechanism test and does not resolve the whole-session acceptance prerequisites below.
 
 1. **Priority 1 — Which meaning-unit combinations demonstrate each KP?** The AND/OR contrast and disputed must-keep examples change correctness judgments. Obtain owner calibration and explicit per-KP alternative-clause decisions, including approval or rejection of the three clause moves. Change the curriculum interpretation only through those recorded decisions; hold existing transcripts, labels and model outputs constant. Re-score both historical and development evidence and check disputed cases before selecting a candidate.
 2. **Priority 2 — Do apparent gains survive valid learner profiles and visible-action stopping?** Thirteen declared consolidations request another turn, generic personas lack per-unit knowledge profiles, and intervals are exploratory. Correct the visible stopping policy and prespecify genuine per-unit profiles, uncertainty method and acceptable accuracy-loss margin; hold model versions and approved curriculum constant. Validate terminal-action handling, persona fidelity and all-scheduled-session error accounting before a confirmatory comparison.

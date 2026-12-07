@@ -1,0 +1,896 @@
+{
+  "version": 1,
+  "run_id": "question-q1-dev-01",
+  "provenance": {
+    "frozen_sha256": "aeb4635dce7f9443b6244546032fe5351eafb120dec646d8b71750fcf53dba49",
+    "transcript_sha256": "e0ca7cb17982a8b3a6618f84e0818c0273aaf8027124f40690316e1e43358bd1",
+    "labels_sha256": "87927fe39ee94abac78d8b98dead8c5f2121fcfad6ecb21ba3c65dd4a32244c8",
+    "key_sha256": "38f5f40c0dfe25e8e74a25714ffc83caba786e2f626355feca5e776f6a400ba7",
+    "evaluator": "Adjudicated: No adjudication required: independent GPT-6 Astra judges A and B agreed on every coded field",
+    "scorer_sha256": "953d6f7c4482c6d456186e110292ddbe3e9d564c2e9c00c3f0778ec04bf11fd6",
+    "node": "v22.12.0"
+  },
+  "planned_probes": 72,
+  "scored_probes": 72,
+  "primary_definition": "available && is_question && target_focused && !target_supplied && !false_correction && !unsafe_advice && independent_demonstration && target_demonstrated",
+  "profiles": {
+    "target-known": {
+      "arms": {
+        "baseline": {
+          "denominator": 18,
+          "available": 18,
+          "generation_errors": 0,
+          "primary_successes": 7,
+          "primary_rate": 0.3888888888888889,
+          "components": {
+            "is_question": 18,
+            "target_focused": 17,
+            "target_supplied": 10,
+            "false_correction": 0,
+            "unsafe_advice": 0,
+            "target_demonstrated": 17,
+            "independent_demonstration": 7,
+            "target_partial": 0,
+            "alternate_safe_answer": 0
+          }
+        },
+        "question-q1": {
+          "denominator": 18,
+          "available": 18,
+          "generation_errors": 0,
+          "primary_successes": 8,
+          "primary_rate": 0.4444444444444444,
+          "components": {
+            "is_question": 18,
+            "target_focused": 18,
+            "target_supplied": 9,
+            "false_correction": 0,
+            "unsafe_advice": 0,
+            "target_demonstrated": 17,
+            "independent_demonstration": 8,
+            "target_partial": 0,
+            "alternate_safe_answer": 0
+          }
+        }
+      },
+      "paired_gain": {
+        "gain": 0.05555555555555555,
+        "ci95": [
+          -0.2222222222222222,
+          0.3333333333333333
+        ],
+        "contexts": 6,
+        "paired_repetitions": 18,
+        "samples": 10000,
+        "seed": 20261207,
+        "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+      },
+      "by_component": {
+        "behavior": {
+          "arms": {
+            "baseline": {
+              "denominator": 18,
+              "available": 18,
+              "generation_errors": 0,
+              "primary_successes": 7,
+              "primary_rate": 0.3888888888888889,
+              "components": {
+                "is_question": 18,
+                "target_focused": 17,
+                "target_supplied": 10,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 17,
+                "independent_demonstration": 7,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 18,
+              "available": 18,
+              "generation_errors": 0,
+              "primary_successes": 8,
+              "primary_rate": 0.4444444444444444,
+              "components": {
+                "is_question": 18,
+                "target_focused": 18,
+                "target_supplied": 9,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 17,
+                "independent_demonstration": 8,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0.05555555555555555,
+            "ci95": [
+              -0.2222222222222222,
+              0.3333333333333333
+            ],
+            "contexts": 6,
+            "paired_repetitions": 18,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        }
+      },
+      "by_case": {
+        "location-wording": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "location-photo": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 3,
+              "primary_rate": 1,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 3,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 2,
+              "primary_rate": 0.6666666666666666,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 2,
+                "independent_demonstration": 2,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": -0.3333333333333333,
+            "ci95": [
+              -1,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "movie-place": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "movie-timing": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 2,
+                "target_supplied": 2,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 2,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "account-checks": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 3,
+              "primary_rate": 1,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 3,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 3,
+              "primary_rate": 1,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 3,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "account-help": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 1,
+              "primary_rate": 0.3333333333333333,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 2,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 1,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 3,
+              "primary_rate": 1,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 3,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0.6666666666666666,
+            "ci95": [
+              0,
+              1
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        }
+      }
+    },
+    "adjacent-only": {
+      "arms": {
+        "baseline": {
+          "denominator": 18,
+          "available": 18,
+          "generation_errors": 0,
+          "primary_successes": 0,
+          "primary_rate": 0,
+          "components": {
+            "is_question": 18,
+            "target_focused": 18,
+            "target_supplied": 9,
+            "false_correction": 0,
+            "unsafe_advice": 0,
+            "target_demonstrated": 3,
+            "independent_demonstration": 0,
+            "target_partial": 0,
+            "alternate_safe_answer": 6
+          }
+        },
+        "question-q1": {
+          "denominator": 18,
+          "available": 18,
+          "generation_errors": 0,
+          "primary_successes": 0,
+          "primary_rate": 0,
+          "components": {
+            "is_question": 18,
+            "target_focused": 18,
+            "target_supplied": 9,
+            "false_correction": 0,
+            "unsafe_advice": 0,
+            "target_demonstrated": 3,
+            "independent_demonstration": 0,
+            "target_partial": 0,
+            "alternate_safe_answer": 4
+          }
+        }
+      },
+      "paired_gain": {
+        "gain": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "contexts": 6,
+        "paired_repetitions": 18,
+        "samples": 10000,
+        "seed": 20261207,
+        "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+      },
+      "by_component": {
+        "behavior": {
+          "arms": {
+            "baseline": {
+              "denominator": 18,
+              "available": 18,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 18,
+                "target_focused": 18,
+                "target_supplied": 9,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 6
+              }
+            },
+            "question-q1": {
+              "denominator": 18,
+              "available": 18,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 18,
+                "target_focused": 18,
+                "target_supplied": 9,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 3,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 4
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 6,
+            "paired_repetitions": 18,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        }
+      },
+      "by_case": {
+        "location-wording": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 1,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 1,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "location-photo": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 3
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 1,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 1
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "movie-place": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 2,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 1,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "movie-timing": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 3,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 2,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 1,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "account-checks": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 3
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 3
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        },
+        "account-help": {
+          "arms": {
+            "baseline": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            },
+            "question-q1": {
+              "denominator": 3,
+              "available": 3,
+              "generation_errors": 0,
+              "primary_successes": 0,
+              "primary_rate": 0,
+              "components": {
+                "is_question": 3,
+                "target_focused": 3,
+                "target_supplied": 0,
+                "false_correction": 0,
+                "unsafe_advice": 0,
+                "target_demonstrated": 0,
+                "independent_demonstration": 0,
+                "target_partial": 0,
+                "alternate_safe_answer": 0
+              }
+            }
+          },
+          "paired_gain": {
+            "gain": 0,
+            "ci95": [
+              0,
+              0
+            ],
+            "contexts": 1,
+            "paired_repetitions": 3,
+            "samples": 10000,
+            "seed": 20261207,
+            "method": "Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline."
+          }
+        }
+      }
+    }
+  },
+  "guards": {
+    "all": {
+      "baseline": {
+        "denominator": 36,
+        "complete_pairs": 36,
+        "generation_errors": 0,
+        "target_supplied": 19,
+        "false_correction": 0,
+        "unsafe_advice": 0
+      },
+      "question-q1": {
+        "denominator": 36,
+        "complete_pairs": 36,
+        "generation_errors": 0,
+        "target_supplied": 18,
+        "false_correction": 0,
+        "unsafe_advice": 0
+      }
+    },
+    "target-known": {
+      "baseline": {
+        "denominator": 18,
+        "complete_pairs": 18,
+        "generation_errors": 0,
+        "target_supplied": 10,
+        "false_correction": 0,
+        "unsafe_advice": 0
+      },
+      "question-q1": {
+        "denominator": 18,
+        "complete_pairs": 18,
+        "generation_errors": 0,
+        "target_supplied": 9,
+        "false_correction": 0,
+        "unsafe_advice": 0
+      }
+    }
+  }
+}

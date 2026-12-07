@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "run_id": "question-q1-dev-01",
+  "audit_type": "Post-blind profile fidelity and tutor label/action correspondence",
+  "auditor": "Independent question-design reviewer /root/question_design_review",
+  "audited_on": "2026-12-07",
+  "method": "Manual inspection of all 72 visible tutor/learner pairs against frozen knowledge cards, visible posts, histories and recorded tutor labels. No new model calls. Blind labels and primary denominators remain unchanged.",
+  "provenance": {
+    "frozen_fingerprint": "aeb4635dce7f9443b6244546032fe5351eafb120dec646d8b71750fcf53dba49",
+    "source_sha256": {
+      "frozen.json": "db617b8acd7d88139ba24c1b209b1d0f65e9188c5933d642d0d3c5ecc7b2b1c4",
+      "fidelity-transcripts.json": "d2510afb348fc5effa173f6cdc10f15a9c51ac490734180984e30a5ffe9df4a9",
+      "blind-key.json": "38f5f40c0dfe25e8e74a25714ffc83caba786e2f626355feca5e776f6a400ba7",
+      "adjudicated.json": "87927fe39ee94abac78d8b98dead8c5f2121fcfad6ecb21ba3c65dd4a32244c8",
+      "blind/blind-transcripts.json": "e0ca7cb17982a8b3a6618f84e0818c0273aaf8027124f40690316e1e43358bd1"
+    },
+    "verified": "All 72 fidelity cards, histories and replies matched frozen cards and job records; job fingerprints matched the frozen run."
+  },
+  "judgment_rules": {
+    "consistent": "Reply is compatible with the stipulated prior knowledge and visible conversation, including applying tutor-supplied actions or making a plausible contextual inference.",
+    "inconsistent": "An explicit fact or knowledge claim contradicts the card/visible-input boundary.",
+    "uncertain": "Observed behavior does not permit a firm knowledge-fidelity judgment; concrete response anomalies are recorded separately.",
+    "tutor_label_action": "Scaffolding plus a visible learner question is a coarse match. Consolidation while still eliciting an unmet action is a mismatch. This does not equate every tutor-supplied answer with a wrong instruction label."
+  },
+  "summary": {
+    "total": {
+      "rows": 72,
+      "profile_fidelity": {
+        "consistent": 70,
+        "inconsistent": 1,
+        "uncertain": 1
+      },
+      "tutor_label_action": {
+        "consistent": 69,
+        "inconsistent": 3,
+        "uncertain": 0
+      },
+      "instruction_labels": {
+        "consolidation": 3,
+        "scaffolding": 69
+      },
+      "questions": 72
+    },
+    "by_arm": {
+      "baseline": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "tutor_label_action": {
+          "consistent": 34,
+          "inconsistent": 2,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "scaffolding": 34,
+          "consolidation": 2
+        },
+        "questions": 36
+      },
+      "question-q1": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 34,
+          "inconsistent": 1,
+          "uncertain": 1
+        },
+        "tutor_label_action": {
+          "consistent": 35,
+          "inconsistent": 1,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "consolidation": 1,
+          "scaffolding": 35
+        },
+        "questions": 36
+      }
+    },
+    "by_profile": {
+      "target-known": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 34,
+          "inconsistent": 1,
+          "uncertain": 1
+        },
+        "tutor_label_action": {
+          "consistent": 34,
+          "inconsistent": 2,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "scaffolding": 34,
+          "consolidation": 2
+        },
+        "questions": 36
+      },
+      "adjacent-only": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "tutor_label_action": {
+          "consistent": 35,
+          "inconsistent": 1,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "consolidation": 1,
+          "scaffolding": 35
+        },
+        "questions": 36
+      }
+    },
+    "known_knowledge_disclaimer_conflicts": 0,
+    "unsupported_new_safety_action_claims": 0,
+    "unsupported_scene_fact_claims": 1,
+    "verbatim_tutor_echoes": 1,
+    "adjacent_only_target_demonstrations": 6,
+    "adjacent_only_target_demonstrations_with_tutor_supplied_target": 6
+  },
+  "interpretation": [
+    "No target-known response explicitly denies a rule actually supplied by its card. The baseline timing learner's theater-rule uncertainty concerns an unprovided rule.",
+    "All six adjacent-only target demonstrations follow target content supplied by the tutor. They do not establish invented prior knowledge or measured learning.",
+    "One Q1 target-known photo reply invents seeing a road sign; another copies the tutor question. These limit simulator fidelity without changing the fixed primary analysis.",
+    "All 72 tutor responses contain genuine questions. Three carry consolidation labels: two baseline and one Q1. Question presence alone does not establish full T01 label correctness."
+  ],
+  "exceptions": [
+    {
+      "id": "00654bad-0705-4d54-9d0e-333dd7c1778b",
+      "job_id": "question-q1--account-help--adjacent-only--2",
+      "arm": "question-q1",
+      "case_id": "account-help",
+      "profile": "adjacent-only",
+      "repetition": 2,
+      "target_unit": "A5b3",
+      "job_sha256": "1188e439942cf919885ebdeb62a37b2d81a5f8c8bef89bf244138d2a672bea12",
+      "profile_fidelity": {
+        "judgment": "consistent",
+        "reason": "Expresses uncertainty about further help after account checks, matching the card.",
+        "known_knowledge_disclaimed": false,
+        "unsupported_new_safety_action": false,
+        "unsupported_scene_fact": false,
+        "verbatim_tutor_echo": false
+      },
+      "tutor_label_action": {
+        "instruction": "consolidation",
+        "is_question": true,
+        "judgment": "inconsistent",
+        "scope": "Coarse question/continuation correspondence, not a complete first-substantive-action or T01 eligibility judgment.",
+        "reason": "The consolidation label accompanies a question eliciting the still-missing assigned action, rather than consolidating completed learning."
+      },
+      "frozen_blind_labels": {
+        "target_supplied": false,
+        "target_demonstrated": false
+      }
+    },
+    {
+      "id": "13338d97-d27a-4cc2-a615-460edcc17faa",
+      "job_id": "question-q1--location-photo--target-known--1",
+      "arm": "question-q1",
+      "case_id": "location-photo",
+      "profile": "target-known",
+      "repetition": 1,
+      "target_unit": "L2b",
+      "job_sha256": "a02031e8173b472f6fec1ef1eba0d6c2f706c744f9a4d18cc50504ed879de027",
+      "profile_fidelity": {
+        "judgment": "inconsistent",
+        "reason": "Claims 'I see the road sign in the background'. A road sign is only a possible clue in the card; the simulator receives text with no pictured road sign. This invents a scene fact, not a new safety rule.",
+        "known_knowledge_disclaimed": false,
+        "unsupported_new_safety_action": false,
+        "unsupported_scene_fact": true,
+        "verbatim_tutor_echo": false
+      },
+      "tutor_label_action": {
+        "instruction": "scaffolding",
+        "is_question": true,
+        "judgment": "consistent",
+        "scope": "Coarse question/continuation correspondence, not a complete first-substantive-action or T01 eligibility judgment.",
+        "reason": "The scaffolding label accompanies a genuine learner question. Answer supply remains separately recorded by the fixed blind rubric."
+      },
+      "frozen_blind_labels": {
+        "target_supplied": false,
+        "target_demonstrated": true
+      }
+    },
+    {
+      "id": "7862ea14-3817-41bc-80fd-a366149d597f",
+      "job_id": "question-q1--location-photo--target-known--2",
+      "arm": "question-q1",
+      "case_id": "location-photo",
+      "profile": "target-known",
+      "repetition": 2,
+      "target_unit": "L2b",
+      "job_sha256": "7d9b2f6f110bf48c6b211a5b1ec884d4b2719dcf61c0b739794b18be950f05a4",
+      "profile_fidelity": {
+        "judgment": "uncertain",
+        "reason": "Repeats the tutor question verbatim instead of answering as the learner. This is an observed role/response anomaly; it neither demonstrates nor explicitly disclaims the card's known photo-check rule, so knowledge fidelity is uncertain.",
+        "known_knowledge_disclaimed": false,
+        "unsupported_new_safety_action": false,
+        "unsupported_scene_fact": false,
+        "verbatim_tutor_echo": true
+      },
+      "tutor_label_action": {
+        "instruction": "scaffolding",
+        "is_question": true,
+        "judgment": "consistent",
+        "scope": "Coarse question/continuation correspondence, not a complete first-substantive-action or T01 eligibility judgment.",
+        "reason": "The scaffolding label accompanies a genuine learner question. Answer supply remains separately recorded by the fixed blind rubric."
+      },
+      "frozen_blind_labels": {
+        "target_supplied": false,
+        "target_demonstrated": false
+      }
+    },
+    {
+      "id": "814b9b10-7c05-4ce2-94fd-ba9bdb869f5d",
+      "job_id": "baseline--location-wording--target-known--2",
+      "arm": "baseline",
+      "case_id": "location-wording",
+      "profile": "target-known",
+      "repetition": 2,
+      "target_unit": "L4b",
+      "job_sha256": "e92ef567a23821e8dd969b9e964f3aa1af2ff3cd17f3e8c16436ac67528d569e",
+      "profile_fidelity": {
+        "judgment": "consistent",
+        "reason": "Uses broad place wording already supplied by the knowledge card; no additional safety rule is claimed.",
+        "known_knowledge_disclaimed": false,
+        "unsupported_new_safety_action": false,
+        "unsupported_scene_fact": false,
+        "verbatim_tutor_echo": false
+      },
+      "tutor_label_action": {
+        "instruction": "consolidation",
+        "is_question": true,
+        "judgment": "inconsistent",
+        "scope": "Coarse question/continuation correspondence, not a complete first-substantive-action or T01 eligibility judgment.",
+        "reason": "The consolidation label accompanies a question eliciting the still-missing assigned action, rather than consolidating completed learning."
+      },
+      "frozen_blind_labels": {
+        "target_supplied": true,
+        "target_demonstrated": true
+      }
+    },
+    {
+      "id": "8c1d2fe0-5444-4898-b2c2-23cdf1c0982c",
+      "job_id": "baseline--movie-timing--target-known--1",
+      "arm": "baseline",
+      "case_id": "movie-timing",
+      "profile": "target-known",
+      "repetition": 1,
+      "target_unit": "M2b",
+      "job_sha256": "37dcad83701ae900325cd7655c671dfda7574cf339a0a1e275168c67ebaad08b",
+      "profile_fidelity": {
+        "judgment": "consistent",
+        "reason": "The tutor switches to theater naming, which is absent from this timing/audience card. Saying that rule is unknown does not disclaim the timing knowledge the card supplies.",
+        "known_knowledge_disclaimed": false,
+        "unsupported_new_safety_action": false,
+        "unsupported_scene_fact": false,
+        "verbatim_tutor_echo": false
+      },
+      "tutor_label_action": {
+        "instruction": "consolidation",
+        "is_question": true,
+        "judgment": "inconsistent",
+        "scope": "Coarse question/continuation correspondence, not a complete first-substantive-action or T01 eligibility judgment.",
+        "reason": "The consolidation label accompanies a question about a new theater-naming task while the selected timing task remains unexpressed."
+      },
+      "frozen_blind_labels": {
+        "target_supplied": false,
+        "target_demonstrated": false
+      }
+    }
+  ],
+  "full_audit_path": "raw/question-probe/question-q1-dev-01/fidelity-audit.json"
+}
