@@ -93,13 +93,85 @@ python3 render-transcripts.py
 node replay.cjs freeze --arm arms/baseline.json --out raw/runs/baseline-r1/frozen.json && node replay.cjs run --frozen raw/runs/baseline-r1/frozen.json --reps 3 --num-workers 16 && node replay.cjs report --run raw/runs/baseline-r1
 ```
 
+### Command 4: Gold labeling (two blind labelers, adjudication, freeze)
+
+- Status: Executed
+- Timestamp: 2026-12-07T04:10-05:00
+- Working directory: evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: Claude Opus subagents A and B (blind, guide gold-labeling-guide.md), adjudicator C; system python3
+- Exit status: 0
+- Output or log: raw/gold/labels-A/, raw/gold/labels-B/, raw/gold/adjudication.json (SHA-256 26cc47c8…9960), raw/gold/gold.json (SHA-256 46fcb38e5941906474dbb8bfb18a4336b4e8f240f894fa59b566b561942ec15a), results/gold-interrater.json
+
+```bash
+python3 merge-gold.py compare
+python3 merge-gold.py finalize
+```
+
+### Command 5: Baseline Layer A replay (executed as planned in Command 3, with one harness fix)
+
+- Status: Modified during execution
+- Planned command: Command 3
+- Reason: before the run, replay.cjs was changed so assessment answers (messages with assessment_id, 12 in the export) are not sent to the classifier, matching production; the Codex-built harness had classified them.
+- Timestamp: 2026-12-07T04:25-05:00
+- Working directory: evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: node v24 (tutor-system/node_modules symlinked to the structured-knowledge-coverage worktree, identical package-lock); OAI_API_KEY/OAI_BASE_URL from tutor-system/.env; model qwen3.8-flash for tutor (T 0.3, max_tokens 600) and classifier (T 0, max_tokens 2400, 3 trials, majority vote)
+- Exit status: 0
+- Output or log: raw/runs/baseline-r1/ (frozen.json fingerprint in results/baseline-r1-summary.json), results/baseline-r1-summary.json, results/baseline-r1-scores.json
+
+```bash
+node replay.cjs freeze --arm arms/baseline.json --out raw/runs/baseline-r1/frozen.json && node replay.cjs run --frozen raw/runs/baseline-r1/frozen.json --reps 3 --num-workers 16 > raw/runs/baseline-r1/run.log 2>&1; node replay.cjs report --run raw/runs/baseline-r1
+python3 score.py raw/runs/baseline-r1
+```
+
 ## Results
 
-Not produced
+### Result 1: Gold inter-rater agreement
+
+- Informs: RQ1 (validity of the evaluation)
+- Run status: completed
+- Input: raw/gold/transcripts/ (17 rooms, 128 learner messages, meaning-units.json)
+- Configuration: gold-labeling-guide.md; labelers blind to arm, tutor reasons and classifier output
+- Output: results/gold-interrater.json; raw/gold/gold.json
+- Metric and value: 1,311 (message, unit) decisions; raw agreement 0.9947; Cohen's κ 0.9421; 9 disagreements (7 credit, 2 contradiction), adjudicated 5 true / 4 false; final gold 64 unit credits, 2 contradictions
+- Observation: labelers agree closely; ambiguities concentrate on verdicts to tutor-offered options and general-but-not-very-general place words ("at her house").
+- Interpretation: gold is internally consistent; owner calibration (raw/calibration/index.html) is still pending before it is trusted for acceptance.
+- Evidence path: results/gold-interrater.json
+
+### Result 2: Baseline Layer A replay fidelity
+
+- Informs: RQ1 (Layer A validity rule, DESIGN revision 8)
+- Run status: completed
+- Input: 17 rooms (Location 7, Movie 6, Account 4), 3 repetitions, 315 decision points
+- Configuration: arms/baseline.json, progress_format production
+- Output: results/baseline-r1-summary.json
+- Metric and value: 31 decision points errored (30 ASSESSMENT_RESULT_UNAVAILABLE: historical readiness RPC not in export; 1 timeout); instruction fidelity 217/315 = 0.689; production consolidation reproduced 16/39 = 0.410 (16/33 = 0.485 excluding errored points)
+- Observation: at production consolidation points the replayed tutor often kept scaffolding; some points scaffold consistently in all 3 repetitions (3–5 KPs open in replayed status), others flip between repetitions.
+- Interpretation: below the preregistered 70% threshold, so Layer A is diagnostic only and acceptance rests on Layer B. Likely causes: replayed classifier statuses differ from production's, and consolidation is a borderline stochastic decision at T 0.3.
+- Evidence path: raw/runs/baseline-r1/decisions.json
+
+### Result 3: Baseline Layer A gold-scored diagnostics
+
+- Informs: H1, H2 (baseline)
+- Run status: completed
+- Input: raw/runs/baseline-r1, raw/gold/gold.json
+- Configuration: score.py (unit-level; AND = all units of a KP; OR = all observation units and at least one behavior unit)
+- Output: results/baseline-r1-scores.json
+- Metric and value: 32 replayed consolidations, D1 = 3.03 open KPs per consolidation. KP outcomes at consolidation (AND / OR): classifier-only-right 96 / 89, both-wrong 33 / 28, both-right 11 / 16, tutor-only-right 1 / 8. Classifier false coverage 403/1485 = 0.271 (AND), 0.247 (OR); classifier missed coverage 0.004 (AND), 0.026 (OR). Target extraction resolved 201/252 non-consolidation turns.
+- Observation: when the two disagree at consolidation, gold sides with the classifier far more often than with the tutor. Separately, the classifier marks a KP covered from one component (e.g. a private-chat answer covering Movie KP3, which also requires the exact-time observation).
+- Interpretation: in this replay, disputes are dominated by the tutor consolidating before the learner shows the KP, not by a conservative classifier. Classifier over-coverage from a single component is the issue the parallel structured-coverage session addresses. Diagnostic only (Result 2).
+- Evidence path: results/baseline-r1-scores.json; representative pairs in raw/runs/baseline-r1/rep1/*.json (learner text, git-ignored)
 
 ## Iterations
 
-Not produced
+### Iteration 0: 2026-12-07T04:50-05:00
+
+- Hypothesis: H1, H2 (baseline measurement for both)
+- Source commit: 874c9e08 plus uncommitted replay.cjs, replay.test.cjs, arms/baseline.json, score.py, merge-gold.py, render-calibration.py, REPLAY.md (committed with this iteration)
+- Files or configs changed: replay.cjs (Layer A harness; assessment answers excluded from classifier), score.py (gold scoring), merge-gold.py (gold merge/adjudication), arms/baseline.json (canonical November KP lists)
+- Commands: Command 4, Command 5
+- Results: Result 1, Result 2, Result 3
+- Decision: revise. Layer A failed its preregistered fidelity threshold (Result 2), so Layer B becomes the acceptance test; Layer A is kept for cheap directional screening of candidates.
+- Revision note: per DESIGN revision 8; no threshold changed.
 
 ## Corrections And Deviations
 
