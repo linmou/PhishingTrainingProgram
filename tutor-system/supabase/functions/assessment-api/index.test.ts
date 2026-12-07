@@ -1655,7 +1655,8 @@ Deno.test('disabled assessments deny private review but retain keyless history r
   }));
   const privateResponse = await handler(request('read_review', { room_id: 'room-1', assessment_id: 'assessment-1' }));
   assertEquals((await privateResponse.json()).error.code, 'ASSESSMENT_FEATURE_DISABLED');
-  const safeResponse = await handler(request('read_history_readiness', { room_id: 'room-1', assessment_id: 'assessment-1' }));
+  const safeResponse = await handler(request('read_history_readiness', { room_id: 'room-1', assessment_id: 'assessment-1',
+    request_id: 'transfer-legacy-browser-fallback' }));
   const payload = await safeResponse.json();
   assertEquals(payload.data, { history_readiness: { ready: true, result_message_ids: ['result-1'],
     pending_answer_message_ids: [], unavailable_assessment_ids: [], handled_answer_message_ids: ['answer-1'] } });

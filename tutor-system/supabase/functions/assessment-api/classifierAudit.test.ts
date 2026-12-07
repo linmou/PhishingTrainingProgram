@@ -8,6 +8,27 @@ function equal(actual: unknown, expected: unknown): void {
   }
 }
 
+for (const requestId of ['not-a-uuid', '', '00000000-0000-4000-8000-00000000000g',
+  '00000000-0000-4000-8000-000000000001 trailing', null, 42]) {
+  Deno.test(`invalid request identity ${JSON.stringify(requestId)} is rejected before provider or persistence`, async () => {
+    let calls = 0;
+    const unexpected = () => { calls += 1; throw new Error('Request must be rejected before dependencies'); };
+    const handler = createAssessmentApiHandler({
+      featureEnabled: unexpected, resolveAnswer: unexpected, verifier: { verify: unexpected },
+      env: unexpected, fetch: unexpected, rpc: unexpected,
+    });
+    for (const operation of ['analyze_message', 'prepare_turn', 'analyze_message', 'prepare_turn']) {
+      const response = await handler(new Request('https://local.invalid/assessment-api', {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-practice-contract': 'cyberbullying-v2' },
+        body: JSON.stringify({ operation, room_id: 'room-1', message_id: 'message-1', request_id: requestId }),
+      }));
+      equal(response.status, 400);
+      equal((await response.json()).error.code, 'INVALID_REQUEST');
+    }
+    equal(calls, 0);
+  });
+}
+
 for (const practiceType of ['phishing', 'cyberbullying']) {
   for (const failure of ['none', 'http', 'http-text', 'malformed', 'primitive', 'body-read', 'network', 'truncated', 'audit']) {
     Deno.test(`${practiceType} classifier audit preserves request/response and handles ${failure}`, async () => {

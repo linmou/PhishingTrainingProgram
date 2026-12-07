@@ -621,6 +621,10 @@ export function createAssessmentApiHandler(deps: AssessmentApiDependencies) {
     if (!OPERATIONS.has(body.operation) || typeof body.request_id !== 'string' || !body.request_id) {
       return fail('INVALID_REQUEST');
     }
+    if ((body.operation === 'analyze_message' || body.operation === 'prepare_turn') &&
+        !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.request_id)) {
+      return fail('INVALID_REQUEST');
+    }
     if (!deps.verifier) return fail('AUTHORIZATION_NOT_CONFIGURED');
     let principal: VerifiedPrincipal;
     try {
