@@ -2,7 +2,7 @@
 
 Intent: record the TEMPORARY consolidation auto-cover display patch as revised with a minimum-dialogue condition, its caveats, how to revert it, and the release evidence.
 
-Date: 2026-12-07. Baseline commit: `2390533b` (first patch: PR #133, [release record](documentation_update_record_v2026_12_07_consolidation_auto_cover.md)).
+Date: 2026-12-07. Release commit: `ef1fe1a2` (PR #135; first patch: PR #133, [release record](documentation_update_record_v2026_12_07_consolidation_auto_cover.md)).
 
 ## Status: TEMPORARY display patch
 
@@ -40,7 +40,7 @@ Issue #130's migration `20261207072203_structured_learning_fields.sql` replaces 
 
 ## Artifacts
 
-- SQL: `supabase/migrations/20261207130000_consolidation_cover_min_dialogue.sql`, SHA-256 `b789ffdc21cec09063eb75c00cf0de9a831e0f70fcc97c511591e5a1c54ea5a7`. Aborts with `BASELINE_DRIFT` unless `send_reviewed_tutor_response` md5 is `8523743a515940639e127391cd05577b` and `apply_learning_event_v1` md5 is `be7a3e9d6d6d80772ff3c4fcb341f580`.
+- SQL: `supabase/archived_migrations/20261207130000_consolidation_cover_min_dialogue.sql`, SHA-256 `b789ffdc21cec09063eb75c00cf0de9a831e0f70fcc97c511591e5a1c54ea5a7`. Aborts with `BASELINE_DRIFT` unless `send_reviewed_tutor_response` md5 is `8523743a515940639e127391cd05577b` and `apply_learning_event_v1` md5 is `be7a3e9d6d6d80772ff3c4fcb341f580`.
 - Resulting `send_reviewed_tutor_response` md5: `0c4031465421a30733fae8ca0ec3854e`.
 - Test: `supabase/tests/consolidation_auto_cover.sql` (rollback-only; explicit message timestamps).
 
@@ -51,6 +51,19 @@ Issue #130's migration `20261207072203_structured_learning_fields.sql` replaces 
 - Green: `NOTICE: consolidation_auto_cover: all assertions passed`; owner `postgres`, ACL unchanged, SECURITY DEFINER, `search_path=public, private` (`v2-green.log`).
 - Reapplying the migration fails with `BASELINE_DRIFT` (`v2-drift.log`).
 
-## Staging and Production
+## Staging `ciubrzggdqesgvfkpolj`: verified
 
-Pending; recorded after release.
+- Lease acquired for candidate `1dfc481d` (PR #135), released after checks. Precheck parity equal to baseline.
+- Exact SQL applied via Management API at 2026-12-07T12:59:51Z. RPC md5 `0c4031465421a30733fae8ca0ec3854e`; owner, ACL, SECURITY DEFINER and search_path unchanged.
+- Rolled-back test: no error (this channel surfaces assertion failures, confirmed by the first release's control). Fixture users remaining: 0.
+
+## Production `zgbufaxooqxeabewktzd`: verified
+
+- Integrated release commit `ef1fe1a2`; SQL byte-identical to the staged candidate. Lease acquired and released. Precheck parity equal to baseline.
+- Exact SQL applied via Management API at 2026-12-07T13:00:20Z. Catalog identical to staging.
+- Rolled-back test: no error. Fixture users remaining: 0.
+- Evidence: `output/staging-release-min-dialogue-1dfc481d/` and `output/production-release-min-dialogue-ef1fe1a2/` in the release worktree (untracked).
+
+## Status
+
+Production verified. SQL archived unchanged at `supabase/archived_migrations/20261207130000_consolidation_cover_min_dialogue.sql`. Open items: issue #130 dependency and the caveats above.
