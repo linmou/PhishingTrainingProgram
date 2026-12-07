@@ -1,0 +1,23 @@
+{
+  "intent": "Audit saved-output advisory review plumbing without changing the judge's behavior rubric or existing failed gates.",
+  "reviewer": "/root/coverage_schema_review",
+  "verdict": "approved_for_parent_authorized_advisory_review",
+  "runner_sha256": "414cce1ed9b3448d6b071ce44775314d3752ca45fffb3dd6fa3c4399f2dc21a7",
+  "scope": "146 exact unique requests joined to 312 field reviews from 156 preserved target generations. No target reruns, no inferred whole-point reducer result, no release authorization.",
+  "checks": [
+    "Existing request builder and parser are unchanged; common worker extraction preserves raw requests/responses, schema and quote validation, explicit settings, no retries and request hash checks.",
+    "Resume additionally verifies manifest hash. Saved input identity, generation content hashes and source manifest hash are checked before requests.",
+    "Actual prepared model inputs contain only learning_fields, field, current_message, dialogue_history, status, and proposed_assessment. Gold, source variants, identifiers and join metadata remain outside request input. The blind whitelist is applied again before execution.",
+    "Identity joins retain every source generation and repetition even when exact inputs share a single result. Missing responses remain missing, duplicate input/response identities are rejected by join logic, and baseline null proposals remain not_applicable.",
+    "Summary labels itself advisory and retains strict calibration/classifier gate failures. It counts field reviews without pretending to apply complete prior-proof/lifecycle coverage transitions."
+  ],
+  "verification": "Verified exact runner hash; inspected actual prepared input keys and 146/312 counts; deterministic tests rerun: 7 passed, 0 failed.",
+  "findings": [],
+  "limitations": [
+    "The judge has failed strict calibration and cannot be treated as an authoritative ground-truth replacement.",
+    "Repeated joined rows are not independent judge observations; report unique requests as well as joined counts.",
+    "Baseline and candidate proposal-support counts are asymmetric by design and cannot be directly compared.",
+    "Full request semantics and proposal anchoring limitations from prior audits remain.",
+    "No provider calls were made by reviewer."
+  ]
+}

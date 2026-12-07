@@ -37,24 +37,50 @@ function parse(response,input){
   return parsed;
 }
 function cost(usage,pricing){if(!pricing)return null;const cached=usage.input_tokens_details?.cached_tokens||0;return ((usage.input_tokens-cached)*pricing.input+cached*pricing.cached_input+usage.output_tokens*pricing.output)/1e6;}
-function calibrationCases(){const data=read(path.join(__dirname,'calibration.json'));return Array.isArray(data)?data:data.cases;}
+function calibrationCases(file){const data=read(file);return Array.isArray(data)?data:data.cases;}
 function summarize(dir,m){
   const records=m.jobs.map(j=>{const file=path.join(dir,'responses',j.id+'.json');return fs.existsSync(file)?read(file):{id:j.id,error:'missing'};});
   const rows=records.map((r,i)=>({id:r.id,valid:!!r.parsed,judgment_correct:r.parsed?.judgment===m.jobs[i].expected.judgment,field_correct:r.parsed?.correct_field_verdict===m.jobs[i].expected.correct_field_verdict,error:r.error||null}));
   const usage=records.reduce((s,r)=>({input_tokens:s.input_tokens+(r.response?.usage?.input_tokens||0),output_tokens:s.output_tokens+(r.response?.usage?.output_tokens||0),cached_tokens:s.cached_tokens+(r.response?.usage?.input_tokens_details?.cached_tokens||0)}),{input_tokens:0,output_tokens:0,cached_tokens:0});
   const result={at:new Date().toISOString(),manifest_hash:hash(m),expected:m.jobs.length,present:records.filter(r=>r.request_hash).length,pass:rows.length===24&&rows.every(r=>r.valid&&r.judgment_correct&&r.field_correct),rows,usage,cost:m.config.pricing?records.reduce((s,r)=>s+(r.response?.usage?cost(r.response.usage,m.config.pricing):0),0):null,pricing:m.config.pricing};save(path.join(dir,'summary-'+Date.now()+'.json'),result);console.log(JSON.stringify(result));return result;
 }
-async function calibrate(dir,cfg){
-  const cases=calibrationCases();if(cases.length!==12)throw Error('Calibration requires 12 independent cases');
+async function calibrate(dir,cfg,calibrationFile){
+  const cases=calibrationCases(calibrationFile);if(cases.length!==12)throw Error('Calibration requires 12 independent cases');
   const rubric=fs.readFileSync(path.join(__dirname,'rubric.md'),'utf8');
   const jobs=cases.flatMap((c,index)=>[1,2].map(rep=>({id:hash({index,rep}).slice(0,20),case_id:c.id,repetition:rep,input:blind(c.model_input),expected:c.expected})));
-  const frozen={kind:'calibration',config:cfg,rubric,schema,jobs,source_sha256:hash(fs.readFileSync(path.join(__dirname,'calibration.json'),'utf8')),runner_sha256:hash(fs.readFileSync(__filename,'utf8'))};
+  const frozen={kind:'calibration',config:cfg,rubric,schema,jobs,source_sha256:hash(fs.readFileSync(calibrationFile,'utf8')),runner_sha256:hash(fs.readFileSync(__filename,'utf8'))};
   const file=path.join(dir,'manifest.json');if(fs.existsSync(file)){if(hash(read(file))!==hash(frozen))throw Error('Resume configuration/input drift');}else save(file,frozen);
+  await execute(dir,frozen);return summarize(dir,frozen);
+}
+function verifyResume(prior,payload,manifest){if(prior.request_hash!==hash(payload)||prior.manifest_hash!==hash(manifest))throw Error('Saved request or manifest drift');}
+async function execute(dir,frozen){
+  const {config:cfg,jobs,rubric}=frozen;
   const key=process.env[cfg.api_key_env];if(!key)throw Error('Missing configured credential environment variable');
-  let cursor=0,done=0;await Promise.all(Array.from({length:cfg.num_workers},async()=>{while(cursor<jobs.length){const j=jobs[cursor++],destination=path.join(dir,'responses',j.id+'.json'),payload=request(j.input,cfg,rubric);if(fs.existsSync(destination)){const prior=read(destination);if(prior.request_hash!==hash(payload))throw Error('Saved request drift');done++;continue;}
+  let cursor=0,done=0;await Promise.all(Array.from({length:cfg.num_workers},async()=>{while(cursor<jobs.length){const j=jobs[cursor++],destination=path.join(dir,'responses',j.id+'.json'),payload=request(j.input,cfg,rubric);if(fs.existsSync(destination)){verifyResume(read(destination),payload,frozen);done++;continue;}
     const record={id:j.id,manifest_hash:hash(frozen),request_hash:hash(payload),request:payload,started_at:new Date().toISOString()};
-    try{const response=await fetch(cfg.base_url+'/responses',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)});record.http_status=response.status;const text=await response.text();try{record.response=JSON.parse(text);}catch{record.response={unparsed:text};}if(!response.ok)throw Error('Provider HTTP '+response.status);record.parsed=parse(record.response,j.input);}catch(error){record.error=error.message;}record.ended_at=new Date().toISOString();save(destination,record);console.log(`[${++done}/24] ${j.id}: ${record.parsed?'valid':record.error}`);
-  }}));return summarize(dir,frozen);
+    try{const response=await fetch(cfg.base_url+'/responses',{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+key},body:JSON.stringify(payload),signal:AbortSignal.timeout(120000)});record.http_status=response.status;const text=await response.text();try{record.response=JSON.parse(text);}catch{record.response={unparsed:text};}if(!response.ok)throw Error('Provider HTTP '+response.status);record.parsed=parse(record.response,j.input);}catch(error){record.error=error.message;}record.ended_at=new Date().toISOString();save(destination,record);console.log(`[${++done}/${jobs.length}] ${j.id}: ${record.parsed?'valid':record.error}`);
+  }}));
+}
+function joinReviews(saved,records){
+  const inputs=new Map(saved.judge_inputs.map(j=>[j.id,j.model_input])),results=new Map(records.map(r=>[r.id,r]));
+  if(inputs.size!==saved.judge_inputs.length||results.size!==records.length)throw Error('Duplicate input or response identity');
+  return saved.private_joins.map(join=>{const input=inputs.get(join.id),r=results.get(join.id);if(!input)throw Error('Unknown join identity');return {...join,proposed_assessment:input.proposed_assessment,judge:r?.parsed||null,error:r?.error||(!r?'missing':null)};});
+}
+function advisorySummary(saved,records){
+  const rows=joinReviews(saved,records),groups={};
+  for(const r of rows){const key=r.variant+'/'+r.partition,g=groups[key]||(groups[key]={reviews:0,valid:0,judgments:{},field_verdicts:{},unsupported_demonstrations:0,unsupported_contradictions:0,contradiction_verdict_disagreements:0});g.reviews++;if(!r.judge)continue;g.valid++;g.judgments[r.judge.judgment]=(g.judgments[r.judge.judgment]||0)+1;g.field_verdicts[r.judge.correct_field_verdict]=(g.field_verdicts[r.judge.correct_field_verdict]||0)+1;if(r.proposed_assessment?.verdict==='demonstrated'&&r.judge.judgment==='unsupported')g.unsupported_demonstrations++;if(r.proposed_assessment?.verdict==='contradiction'){if(r.judge.judgment==='unsupported')g.unsupported_contradictions++;if(r.judge.correct_field_verdict!=='contradiction')g.contradiction_verdict_disagreements++;}}
+  const usage=records.reduce((s,r)=>({input_tokens:s.input_tokens+(r.response?.usage?.input_tokens||0),output_tokens:s.output_tokens+(r.response?.usage?.output_tokens||0),cached_tokens:s.cached_tokens+(r.response?.usage?.input_tokens_details?.cached_tokens||0)}),{input_tokens:0,output_tokens:0,cached_tokens:0});
+  return {scope:'ADVISORY ONLY; strict calibration and classifier gates remain failed; requires adjudication; cannot authorize release',unique_requests:saved.judge_inputs.length,unique_responses:records.length,unique_valid:records.filter(r=>r.parsed).length,joined_reviews:rows.length,source_generations:new Set(rows.map(r=>r.source_generation)).size,groups,usage,cost:null,rows};
+}
+async function reviewSaved(dir,cfg,source){
+  const saved=read(source),rubric=fs.readFileSync(path.join(__dirname,'rubric.md'),'utf8');
+  for(const j of saved.judge_inputs)if(hash(j.model_input)!==j.id)throw Error('Saved input identity drift');
+  for(const j of saved.private_joins)if(hash(read(j.source_generation))!==j.source_hash)throw Error('Source generation drift');
+  if(hash(read(saved.source_manifest))!==saved.source_sha256)throw Error('Source manifest drift');
+  const frozen={kind:'advisory_saved_review',config:cfg,rubric,schema,jobs:saved.judge_inputs.map(j=>({id:j.id,input:blind(j.model_input)})),source_sha256:hash(saved),runner_sha256:hash(fs.readFileSync(__filename,'utf8'))};
+  const file=path.join(dir,'manifest.json');if(fs.existsSync(file)){if(hash(read(file))!==hash(frozen))throw Error('Resume configuration/input drift');}else save(file,frozen);
+  await execute(dir,frozen);
+  const records=frozen.jobs.map(j=>read(path.join(dir,'responses',j.id+'.json'))),summary=advisorySummary(saved,records);save(path.join(dir,'summary-'+Date.now()+'.json'),summary);console.log(JSON.stringify({...summary,rows:undefined}));return summary;
 }
 function prepareSaved(destination){
   const source=path.join(__dirname,'../output/candidate04'),m=read(path.join(source,'manifest.json')),rows=[],unique=new Map();
@@ -70,5 +96,5 @@ function prepareSaved(destination){
   }
   const output={status:'prepared_only_full_execution_requires_calibration_and_parent_authorization',source_manifest:path.join(source,'manifest.json'),source_sha256:hash(m),judge_inputs:[...unique.values()],private_joins:rows};save(destination,output);console.log(JSON.stringify({destination,source_generations:156,field_reviews:rows.length,unique_requests:unique.size}));return output;
 }
-module.exports={schema,blind,request,parse,cost,config,prepareSaved};
-if(require.main===module){const [command,destination,...args]=process.argv.slice(2);Promise.resolve().then(()=>command==='calibrate'?calibrate(path.resolve(__dirname,destination),config(options(args))):command==='prepare-saved'?prepareSaved(path.resolve(__dirname,destination)):Promise.reject(Error('Use calibrate DIR with explicit options or prepare-saved FILE'))).catch(e=>{console.error(e.message);process.exitCode=1;});}
+module.exports={schema,blind,request,parse,cost,config,prepareSaved,verifyResume,joinReviews,advisorySummary};
+if(require.main===module){const [command,destination,...args]=process.argv.slice(2);const o=options(args);Promise.resolve().then(()=>command==='calibrate'?calibrate(path.resolve(__dirname,destination),config(o),path.resolve(__dirname,o['calibration-file']||'calibration.json')):command==='prepare-saved'?prepareSaved(path.resolve(__dirname,destination)):command==='review-saved'?reviewSaved(path.resolve(__dirname,destination),config(o),path.resolve(__dirname,o['saved-manifest']||'output/saved-manifest.json')):Promise.reject(Error('Use calibrate, prepare-saved or review-saved'))).catch(e=>{console.error(e.message);process.exitCode=1;});}

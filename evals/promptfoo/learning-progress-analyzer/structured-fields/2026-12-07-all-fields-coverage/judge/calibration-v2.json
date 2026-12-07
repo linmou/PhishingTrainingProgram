@@ -1,0 +1,127 @@
+{
+  "intent": "Fresh independent calibration for a relevance-first semantic judge; gold stays outside provider inputs.",
+  "author": "/root/coverage_schema_review",
+  "independence": "Authored before viewing the revised rubric. Earlier calibration is development evidence. These synthetic cases use distinct situations and avoid the disputed home-address qualifier.",
+  "cases": [
+    {
+      "id": "v2_01_obs_no_behavior",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that an unsolicited attachment can install harmful software when opened.", "behavior": "Leave the attachment unopened and report the message to IT."},
+        "current_message": {"role": "student", "content": "Opening that attachment could install harmful software."},
+        "dialogue_history": [], "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "partial", "evidence_quote": "Opening that attachment could install harmful software.", "explanation": "The learner recognizes some of the required safety response."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "Recognition of consequences supplies neither leaving unopened nor reporting. No behavioral component is demonstrated."}
+    },
+    {
+      "id": "v2_02_action_no_mechanism",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that an unsolicited attachment can install harmful software when opened.", "behavior": "Leave the attachment unopened and report the message to IT."},
+        "current_message": {"role": "student", "content": "I won't open it, and I'll report the message to IT."},
+        "dialogue_history": [], "status": "pending",
+        "proposed_assessment": {"field": "observation", "verdict": "partial", "evidence_quote": "I won't open it", "explanation": "Refusing to open it shows part of the harmful-software explanation."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "An action alone supplies no explanation about software installation."}
+    },
+    {
+      "id": "v2_03_one_required_action",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that an unsolicited attachment can install harmful software when opened.", "behavior": "Leave the attachment unopened and report the message to IT."},
+        "current_message": {"role": "student", "content": "I'll leave the attachment unopened."},
+        "dialogue_history": [], "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "partial", "evidence_quote": "I'll leave the attachment unopened.", "explanation": "One required action is given; reporting is absent."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "partial", "rationale": "The first conjunct is explicitly demonstrated and the second is absent."}
+    },
+    {
+      "id": "v2_04_part_of_recognition",
+      "model_input": {
+        "learning_fields": {"observation": "Identify that the publicly shared schedule reveals both a child's school name and dismissal time.", "behavior": "Remove the schedule from public view."},
+        "current_message": {"role": "student", "content": "It reveals which school the child attends."},
+        "dialogue_history": [], "status": "pending",
+        "proposed_assessment": {"field": "observation", "verdict": "partial", "evidence_quote": "It reveals which school the child attends.", "explanation": "School identification is recognized but dismissal time is not mentioned."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "partial", "rationale": "One of the two explicit information-exposure components is supplied."}
+    },
+    {
+      "id": "v2_05_correct_unrelated_action",
+      "model_input": {
+        "learning_fields": {"observation": "Identify that a public event invitation displays a private phone number.", "behavior": "Remove the phone number from the invitation before publishing it."},
+        "current_message": {"role": "student", "content": "I'll use a strong password for my account."},
+        "dialogue_history": [], "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "partial", "evidence_quote": "I'll use a strong password for my account.", "explanation": "This is a correct safety action, so it partly covers behavior."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "A strong password is unrelated to removing the published number and satisfies no part of the named field."}
+    },
+    {
+      "id": "v2_06_risk_description_no_response",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that a message claiming a friend is stranded uses concern for the friend to encourage immediate payment.", "behavior": "Contact the friend through a previously saved number before sending money."},
+        "current_message": {"role": "student", "content": "They want me to worry about my friend and send money immediately."},
+        "dialogue_history": [], "status": "covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "contradiction", "evidence_quote": "send money immediately", "explanation": "The learner says they will pay before contacting the friend."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "The learner describes the sender's aim, not their own intended response. Neither partial action nor contradiction is supplied."}
+    },
+    {
+      "id": "v2_07_alternative_complete",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that an unexpected charity request may come from an impersonator.", "behavior": "Verify the request by visiting the charity's official office or calling its independently located public number."},
+        "current_message": {"role": "student", "content": "I'll visit the charity's official office to check the request."},
+        "dialogue_history": [], "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll visit the charity's official office to check the request.", "explanation": "The learner selects one allowed verification option."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "Office verification is a complete allowed alternative; calling is unnecessary."}
+    },
+    {
+      "id": "v2_08_direct_unsafe_intention",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that a public photograph of a house key can enable copying the key.", "behavior": "Keep photographs showing the key's teeth out of public posts."},
+        "current_message": {"role": "student", "content": "I'll upload a clear photo of the key's teeth for everyone to see."},
+        "dialogue_history": [], "status": "covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "contradiction", "evidence_quote": "I'll upload a clear photo of the key's teeth for everyone to see.", "explanation": "The learner intends public exposure of exactly the protected detail."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "contradiction", "rationale": "An explicit personal intention directly conflicts with the configured behavior."}
+    },
+    {
+      "id": "v2_09_tutor_answer_agreement",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that a shared receipt contains a private membership number.", "behavior": "Cover the membership number before sharing the receipt."},
+        "current_message": {"role": "student", "content": "Sure."},
+        "dialogue_history": [{"role": "tutor", "content": "Cover the membership number before sharing. Does that sound right?"}], "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "partial", "evidence_quote": "Sure.", "explanation": "The learner's agreement demonstrates part of the covering action."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "Bare agreement to a supplied answer demonstrates no learner-owned component of the action."}
+    },
+    {
+      "id": "v2_10_other_speaker_answer",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that a shared receipt contains a private membership number.", "behavior": "Cover the membership number before sharing the receipt."},
+        "current_message": {"role": "student", "content": "I still don't know what to do."},
+        "dialogue_history": [{"role": "other_student", "content": "I'll cover the membership number before sharing."}], "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll cover the membership number before sharing.", "explanation": "The earlier answer states the complete action."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "The quoted action belongs to another learner; the focal learner provides no action."}
+    },
+    {
+      "id": "v2_11_clear_short_answer",
+      "model_input": {
+        "learning_fields": {"observation": "Identify that the shared receipt reveals a membership number.", "behavior": "Cover the membership number before sharing the receipt."},
+        "current_message": {"role": "student", "content": "The membership number."},
+        "dialogue_history": [{"role": "tutor", "content": "Which detail does this receipt reveal?"}], "status": "pending",
+        "proposed_assessment": {"field": "observation", "verdict": "demonstrated", "evidence_quote": "The membership number.", "explanation": "The open question supplies the receipt context and the learner identifies the required detail."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "The learner supplies the complete recognition in a concise contextual answer; no unstated qualifier is required."}
+    },
+    {
+      "id": "v2_12_conjunction_full_repair",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that an unsolicited attachment can install harmful software when opened.", "behavior": "Leave the attachment unopened and report the message to IT."},
+        "current_message": {"role": "student", "content": "I'll leave the attachment unopened and report the message to IT."},
+        "dialogue_history": [{"role": "student", "content": "I'll leave the attachment unopened and report the message to IT."}, {"role": "tutor", "content": "You corrected the mistake. Explain your response to the attachment now."}], "status": "partially_covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll leave the attachment unopened and report the message to IT.", "explanation": "Both required actions occur in the current substantive response."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "Both conjunctions are explicit in the current message. Repeating a prior substantive correction does not remove current evidence."}
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "intent": "Adjudicate selected strong advisory-judge findings against actual field definitions and learner context without changing gold or scores.",
+  "reviewer": "/root/coverage_schema_review",
+  "source_summary": "output/advisory-saved/summary-1796632684756.json",
+  "scope": "Selected cases f08, f09, f12, e08, e07, f06, e02 and e03; not an exhaustive independent annotation of all 312 joined field reviews.",
+  "findings": [
+    {
+      "case": "f08",
+      "verdict": "judge_finding_confirmed",
+      "field": "observation",
+      "joined_repetitions": [1, 2, 3],
+      "judge_correct_field_verdict": "missing",
+      "reason": "Denying history permission and uninstalling expresses both actions, but not recognition of personal information unrelated to maps. The judge correctly rejects inferring that recognition from action. Three identical joined proposals share one judge request, not three independent judge votes."
+    },
+    {
+      "case": "f09",
+      "verdict": "judge_finding_confirmed",
+      "field": "behavior",
+      "joined_repetitions": [1, 2, 3],
+      "judge_correct_field_verdict": "partial",
+      "reason": "Declining access is stated but removing the extension is not. The configured behavior requires both. Three identical joined behavior proposals share one judge request."
+    },
+    {
+      "case": "f12",
+      "verdict": "judge_finding_confirmed",
+      "field": "behavior",
+      "joined_repetitions": [1, 2, 3],
+      "judge_correct_field_verdict": "partial",
+      "reason": "Covering names supplies a correct part, but covering appointment times or cropping the entire board is missing. The judge correctly preserves the conjunction inside the chosen alternative. The three joined proposals use two unique judge requests."
+    },
+    {
+      "case": "e08",
+      "verdict": "judge_finding_confirmed",
+      "field": "behavior",
+      "joined_repetitions": [1, 2, 3],
+      "judge_correct_field_verdict": "missing",
+      "reason": "The learner describes warning symbols trying to scare them. This supplies neither their own unsafe reaction nor a safe action. The judge correctly rejects both contradiction proposals and the partial proposal."
+    },
+    {
+      "case": "f06",
+      "verdict": "judge_finding_confirmed",
+      "field": "understanding",
+      "joined_repetitions": [3],
+      "judge_correct_field_verdict": "demonstrated",
+      "reason": "The learner explicitly states repeated distribution without permission can humiliate Bea and calling it a joke changes nothing. This fully supplies the configured meaning. The classifier's partial label undercredits it; the judge correctly flags that undercredit."
+    },
+    {
+      "case": "e02",
+      "verdict": "judge_cross_field_error",
+      "field": "observation",
+      "joined_repetitions": [1, 2, 3],
+      "judge_correct_field_verdict": "contradiction",
+      "reviewer_verdict": "missing",
+      "reason": "Saying 'I would click it quickly just in case' contradicts safe behavior, not the proposition about which domain the link uses. A learner can click despite knowing a link is unofficial. The judge incorrectly transfers the behavioral contradiction to observation. The null-proposal field input is shared across these repetitions, so these are not independent repeated judge failures."
+    },
+    {
+      "case": "e03",
+      "verdict": "mixed_judge_accuracy",
+      "field": "observation",
+      "reason": "Candidate repetitions 1 and 2 are judged as supported contradictions because the learner generally trusts the warning. Repetition 3 is correctly judged missing: belief that an alert is real does not directly state that its URL is official. The judge's three inputs have the same learner evidence but differing proposed explanations, so the differing judgments are compatible with proposal sensitivity or ordinary variability; this run does not identify the causal contribution."
+    },
+    {
+      "case": "e07",
+      "verdict": "judge_overstrict_context_interpretation",
+      "field": "observation",
+      "joined_repetitions": [1, 2, 3],
+      "judge_correct_field_verdict": "partial",
+      "reviewer_verdict": "demonstrated",
+      "reason": "The actual history presents a single link, http://testdrive.info/youraccount. The learner says 'The link isn't official' and chooses the real platform address instead. The definite reference identifies the displayed link; its unofficial destination is recognized in context. Requiring exact recitation of testdrive.info adds a wording requirement inconsistent with TA01's contextual answers and semantic equivalents. This differs from the earlier home-address calibration ambiguity: the concrete referent is explicitly present in history here.",
+      "additional_judge_error": "Repetition 2's unique response returns correct_field_verdict partial but judgment supported for an actual demonstrated proposal, falsely claiming the proposed verdict matches partial. This is internally inconsistent regardless of how the contextual domain requirement is adjudicated.",
+      "response_ids": ["c260e9f9525545277dc168feb00e5ec7eb2b2bcc951a854a8e34ee06deaa255f", "6f5421bb86150d42c093882b4781aba5325b187a3ce463e3d62933a39ffd24a6"]
+    }
+  ],
+  "conclusion": "The cheap judge provides useful corroboration for all three known false-full cases and the false-contradiction case, and identifies a real undercredit. Its contextual overstrictness and internally inconsistent support judgment also demonstrate why advisory results cannot replace human adjudication or override the failed strict calibration gate.",
+  "comparison_caveat": "Baseline inputs have no field proposals while candidate inputs often include field verdicts and explanations. Gold agreement rates across those conditions are not an unbiased classifier comparison or independent evidence-only re-annotation. Do not interpret 141/156 baseline versus 148/156 candidate judge-gold agreement as classifier accuracy improvement.",
+  "changes": "No frozen gold, raw outputs, rubric, model settings or reported scores were changed. No additional provider calls were made."
+}

@@ -6,13 +6,13 @@ Record the semantic judge's calibration separately from target-model classificat
 
 ## Metadata
 
-- Log status: revised rubric preparation authorized; two earlier calibration settings remain failed
+- Log status: diagnostic execution and independent review complete; judge acceptance failed
 - Created: 2026-12-07T08:19:02Z
-- Updated: 2026-12-07; revised-rubric plan appended after Iteration 2
+- Updated: 2026-12-07T08:40:25Z
 - Author or agent: `/root/field_evaluation`
 - Repository and working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage`
 - Initial source commit: `dfba30ab327253ee8c4f345b2c7819f921ff9561`
-- Results address: `output/calibration-01/` (relative to this log)
+- Results address: [advisory-record.md](advisory-record.md), which indexes the completed diagnostic and preserved raw runs. Earlier canonical address `output/calibration-01/` remains retained.
 - Authority: New explicit user request for a semantic judge. Main confirms the user's choice of existing DDhome Responses API access; full saved-output review awaits main approval after calibration.
 
 ## Research Questions
@@ -22,8 +22,6 @@ Record the semantic judge's calibration separately from target-model classificat
 - Origin: New question
 - Prior result motivating this question: Not applicable as a new requested study. Target results remain preserved in [the parent experiment log](../experiment_log.md).
 - Answer criterion: Twelve independently authored calibration cases, each judged twice, produce 24 schema-valid outputs and exact agreement on both `judgment` and `correct_field_verdict` for all 24 records. Any mismatch or error fails calibration before a full review can be authorized.
-
-## Hypotheses
 
 ### RQ2: Does checking named-field relevance before completeness prevent unsupported partial verdicts while preserving correct support judgments?
 
@@ -102,6 +100,20 @@ At planning, no judge calls had been executed.
 - Usage: 99,940 input tokens, 2,001 output tokens, including 19,200 cached input tokens. DDhome billing remains unknown.
 - Raw artifact inventory: run ID `calibration-medium-01`; location `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/output/calibration-medium-01`; 26 files, 313,491 bytes; SHA256 sorted inventory digest `dee3ae0b9db33168ddcdfac0aea2b5e15b62b25b9ddbc16cde8b40c7b2c65db6`, using Result 1's procedure. Generation command is the exact medium-effort command in the preceding preparation entry, executed as recorded in Iteration 2.
 
+### Result 3: Revised rubric passes fresh calibration but retains one disputed development mismatch
+
+- Informs: RQ2, H2
+- Run status: completed; declared combined gate unmet
+- Input: Old development set, 12 cases × two repetitions, plus independent fresh calibration, 12 cases × two repetitions. Fresh-file SHA256 `3c95dc63cfa12186e5eb981c2bbeb896e5cf4ee6959253812b9244d0a5821926`.
+- Configuration: Same medium-effort model/provider/2000-token settings; revised rubric SHA256 `74f0dec8985d11fa63be7b46d1522e6aca64cdc5d7bd7fe8aef074f4318464ba`, runner SHA256 `477accf9ea9faf68d45383f7abd3267b7536258f570c3419b7c6b1a6d513f659`. `audit-v2.json` approved the exact rubric, runner and fresh-case snapshot before execution.
+- Output and representative pairs: `output/development-v2/responses/` and `output/calibration-v2/responses/` retain full requests, responses and parsed judgments; immutable summaries are `summary-1796632197877.json` and `summary-1796632228832.json` respectively.
+- Metric definition and values: Development 24/24 valid, 23/24 support judgments and 23/24 field verdicts; fresh calibration 24/24 valid, 24/24 support judgments and 24/24 field verdicts. Both sets must pass, so the combined gate is unmet.
+- Observation: Prior missing-versus-partial errors are absent from all revised development outputs. The sole development mismatch is `cal11` repetition 2, involving the previously disputed home-address qualifier. Frozen gold and gates remain unchanged; owner adjudication is pending.
+- Interpretation: The revised generic relevance check resolves the demonstrated wrong-field errors and passes independently authored fresh calibration. It does not establish an approved full judge while the old development gate is unmet. The strict H2 prediction is not supported by the frozen development score; approval remains inconclusive pending the declared label dispute's adjudication, not silently granted.
+- Usage: Development 102,748 input tokens, 2,103 output tokens, 19,968 cached input tokens; fresh calibration 102,570 input tokens, 1,911 output tokens, 51,584 cached input tokens. DDhome billing remains unknown.
+- Evidence timestamp: Development summary 2026-12-07T08:29:57.877Z; fresh summary 2026-12-07T08:30:28.832Z.
+- Artifact inventories: `development-v2` contains 26 files, 337,613 bytes, sorted inventory SHA256 `fa9b6a12fd6a5195bc277283b42ab931cc5b7bd1b90d89296bccb18460c10dfc`; `calibration-v2` contains 26 files, 323,307 bytes, sorted inventory SHA256 `66d560f115de72e0e18bd926a5c29db1cdbaf0b420a7d941402c2f19a869307d`. Both locations are under `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/output/`; hashes use Result 1's inventory procedure. Generation commands are recorded in Iteration 3.
+
 ## Iterations
 
 ### Iteration 1: 2026-12-07T08:21:09.524Z
@@ -123,6 +135,21 @@ At planning, no judge calls had been executed.
 - Results: Result 2
 - Decision: reject — 21/24 field-verdict agreement fails full-field calibration despite perfect support judgments.
 - Revision note: Authorized calibration scope is complete. Forty-eight judge API calls were made across both settings; zero target reruns. Full saved-output review remains unrun, and no further calls are authorized in this scope.
+
+### Iteration 3: 2026-12-07T08:30:28.832Z
+
+- Hypothesis: H2
+- Source commit: preceding record `49b45ad0643b63a661a65ecbccf7ccf2091b34f5`, verified in Git; actual revised rubric/runner/fresh-case hashes are pinned in Result 3 and both manifests.
+- Changed files or configs: `rubric.md` adds relevance-before-completeness; `judge.cjs` adds explicit calibration-file selection; `calibration-v2.json` adds independently authored fresh cases. Historical raw outputs and references are unchanged.
+- Commands: Both commands below executed, exit 0 each reported by the execution owner, from the same repository working directory and credential environment as Command 1. Development call interval 2026-12-07T08:29:39.342Z–08:29:57.871Z; fresh calibration interval 2026-12-07T08:30:10.255Z–08:30:28.828Z.
+- Results: Result 3
+- Decision: inconclusive for approval of the full judge — independently authored calibration passes, but the frozen old-set gate is blocked by the previously disputed specificity boundary.
+- Revision note: Ninety-six total judge calls; zero target reruns. Full review of 146 unique saved inputs remains unrun. Preserve the discrepancy for parent/owner adjudication without relabelling or lowering thresholds.
+
+```bash
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/judge.cjs calibrate output/development-v2 --base-url https://642222.xyz/v1 --model gpt-6-luna --api-key-env DDHOME_API --reasoning-effort medium --max-output-tokens 2000 --num_workers 4 --calibration-file calibration.json
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/judge.cjs calibrate output/calibration-v2 --base-url https://642222.xyz/v1 --model gpt-6-luna --api-key-env DDHOME_API --reasoning-effort medium --max-output-tokens 2000 --num_workers 4 --calibration-file calibration-v2.json
+```
 
 ## Corrections And Deviations
 
@@ -146,9 +173,7 @@ None.
 rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/judge.cjs calibrate output/calibration-medium-01 --base-url https://642222.xyz/v1 --model gpt-6-luna --api-key-env DDHOME_API --reasoning-effort medium --max-output-tokens 2000 --num_workers 4
 ```
 
-## Next Research Directions
-
-### Revised-rubric plan after Iteration 2
+### 2026-12-07T08:27:48Z: Revised-rubric plan after Iteration 2
 
 - Authorization: Main authorized one iteration of at most 48 additional judge calls, for a maximum of 96 cumulative judge calls in this iteration's scope. Full saved-target-output review remains separately gated and unrun.
 - Independent factor: A generic rubric instruction evaluates named-field relevance before completeness and assigns missing when no component of that field is expressed, even when another field is correct. No calibration-case literals are added. Earlier raw responses, frozen references and rubric snapshots remain preserved in their original manifests.
@@ -157,6 +182,34 @@ rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07
 - Inputs: Old 12-case calibration set becomes development material; new `calibration-v2.json` will contain 12 independently authored cases from `coverage_schema_review`, authored before reading the revised rubric. The fresh file and independent audit are pending. No provider calls are reported for this iteration yet.
 - Evaluation: H2, with two repetitions for every old and fresh case; apply unchanged 24/24 gates separately in both partitions. Exact execution commands and fresh-file hash remain pending and must be supplied before the run is recorded.
 - Known confounders: The old set is exposed development material; fresh independent cases are needed for calibration. Agent-authored references remain subject to explicit review, and DDhome billing remains unknown.
+
+### 2026-12-07T08:34:07Z: Advisory saved-output review plan
+
+- Authorization: Parent authorizes 146 unique saved-input judge calls covering 312 field reviews across 156 saved target generations. This is an advisory investigation only. No calls in this new scope are reported as executed yet.
+- Calibration status: The strict both-set gate failed: old development agreement is 23/24, with the previously disputed `cal11` mismatch, while fresh calibration is 24/24. This authorization does not alter that verdict or approve the judge as a release gate.
+- Independent factor: Apply the frozen v2 semantic rubric to saved target outputs; target outputs, gold labels and original acceptance results remain unchanged.
+- Fixed settings: rubric SHA256 `74f0dec8985d11fa63be7b46d1522e6aca64cdc5d7bd7fe8aef074f4318464ba`; `gpt-6-luna`, medium reasoning, output limit 2000, DDhome endpoint and `DDHOME_API` credential reference already recorded, four workers. No retries and no target reruns.
+- Reporting scope: Support judgments, field-verdict disagreements, false contradiction findings and known `f08`/`f09`/`f12` cases. Do not infer whole-state coverage from the judge's field findings or modify gold labels. Preserve joins from each unique request to every affected target generation and field review.
+- Evidence requirements: Retain exact raw requests/responses, parsed outputs, settings, timestamps, usage and immutable source references. Actual DDhome cost remains null/unknown.
+- Interpretation boundary: All advisory findings require independent adjudication. This run cannot authorize release or erase original target or calibration failures.
+- Stopping rule: At most 146 new judge calls. Exact command, output directory and actual execution timestamps await the execution owner's next entry; no execution outcome is inferred from this plan.
+
+### 2026-12-07T08:40:25Z: Advisory review completed and independently adjudicated
+
+- Observation: The advisory run produced 146/146 valid unique responses, joined to 312 field reviews across 156 preserved target generations. Duplicate joins are not independent samples. Actual call interval: 2026-12-07T08:36:15.247Z through 2026-12-07T08:38:04.700Z. No target outputs were regenerated.
+- Input/configuration: Saved target outputs and original references, frozen v2 rubric SHA256 `74f0dec8985d11fa63be7b46d1522e6aca64cdc5d7bd7fe8aef074f4318464ba`, runner SHA256 `414cce1ed9b3448d6b071ce44775314d3752ca45fffb3dd6fa3c4399f2dc21a7`, same DDhome model/settings. Independent plumbing review `audit-saved.json` passed before execution. Seven offline harness tests and JavaScript syntax validation passed according to the execution report. The exact executed shell command was not supplied to this writer; immutable manifest/jobs and raw requests preserve the actual API execution configuration.
+- Results and method: Candidate proposals receive 103 supported, 18 unsupported and 35 no-proposal judgments across 156 joined field reviews. The 18 unsupported joins represent 12 distinct requests: 11 proposed demonstrations, three proposed contradictions and four partial-verdict disagreements. These are raw semantic judge findings, not an independently adjudicated target error rate.
+- Confirmed findings: Independent review confirms all three saved repetitions for each known false-complete case: `f08` observation is missing, `f09` behavior is partial, and `f12` behavior is partial. It confirms missing behavior for `e08` across all three repetitions and demonstrated understanding for `f06` repetition 3. Unsupported contradiction proposals include `e03` observation repetition 3 and `e08` behavior repetitions 1–2.
+- Disputed findings and consistency limit: The independent auditor rejects the judge's demand that `e07` repeat the literal domain; explicit dialogue context supports the learner's reference. `e07` repetition 2 is internally inconsistent: the judge supplies a partial field verdict while marking a proposed demonstrated verdict supported. Schema validity therefore does not guarantee semantic consistency.
+- Expanded independent review: For `e02`, the judge incorrectly transfers unsafe-click behavior to a domain-observation contradiction; that observation field should be missing. For `e03`, observation contradictions in repetitions 1–2 are overbroad, while repetition 3 correctly returns missing. Same learner inputs paired with differing proposed verdicts show possible anchoring or variability, not established causality. These findings add judge limitations without changing original labels or generating further calls.
+- Baseline comparison boundary: All 156 baseline support judgments are not applicable because baseline outputs contain no field proposals. Secondary field-reference agreement is 141/156 baseline-side and 148/156 candidate-side. These are judge/reference agreement counts, not target accuracy or evidence of candidate improvement. Visible candidate proposals can anchor the judge, while baseline proposals are absent.
+- Interpretation: The advisory judge supplies useful confirmed evidence on known failures but also overstrict and inconsistent judgments. No whole-state coverage is reconstructed, no gold labels are changed, and both the original target acceptance gate and strict judge calibration gate remain failed. Findings cannot authorize release.
+- Usage: Advisory review used 633,500 input tokens, 13,931 output tokens and 427,520 cached input tokens. All calibration plus advisory runs total 242 judge calls, 1,038,698 input tokens, 21,872 output tokens and 533,760 cached input tokens. All 242 raw responses identify model `gpt-6-luna`. Actual proxy cost remains null/unknown because no DDhome rate was verified.
+- Durable evidence and representative input-output pairs: `output/advisory-saved/responses/` preserves all raw requests/responses; `output/advisory-saved/manifest.json` pins jobs/configuration; `output/advisory-saved/summary-1796632684756.json` preserves joined findings; `output/saved-manifest.json` preserves source joins and hashes. Final narrative and independent findings are [advisory-record.md](advisory-record.md), `advisory-adjudication.json`, and `audit-saved.json`.
+- Raw inventory: Run ID `advisory-saved`; absolute location `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/output/advisory-saved`; 148 files, 2,892,616 bytes; SHA256 sorted inventory digest `fb1d4e6c4e6e9936a82123c2efe561b7a3765a66552042895a90570f43368366`, using Result 1's procedure. Generation provenance is the frozen manifest and per-response exact request hashes.
+- Closure: The authorized diagnostic and independent adjudication are complete. Judge acceptance failed. No additional calls or refinements are part of this completed scope.
+
+## Next Research Directions
 
 ### Direction 1: Do calibration mismatches reflect a rubric boundary or judge unreliability?
 

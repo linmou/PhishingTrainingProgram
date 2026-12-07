@@ -1,0 +1,26 @@
+{
+  "intent": "Audit the frozen relevance-first judge revision before the final bounded development and fresh calibration comparison.",
+  "reviewer": "/root/coverage_schema_review",
+  "verdict": "approved_for_bounded_development_and_calibration",
+  "scope": "Main-authorized maximum 48 calls: original 12 cases twice as development, fresh 12 cases twice as calibration; same gpt-6-luna model, medium reasoning, 2000 output cap. No full saved-output execution or release approval.",
+  "hashes": {
+    "rubric.md": "74f0dec8985d11fa63be7b46d1522e6aca64cdc5d7bd7fe8aef074f4318464ba",
+    "judge.cjs": "477accf9ea9faf68d45383f7abd3267b7536258f570c3419b7c6b1a6d513f659",
+    "calibration-v2.json": "3c95dc63cfa12186e5eb981c2bbeb896e5cf4ee6959253812b9244d0a5821926"
+  },
+  "independence": "Reviewer authored and froze fresh calibration before reading revised rubric; reviewer did not author rubric or runner. Gold stays outside model input. Original calibration has become development evidence and cannot establish fresh generalization.",
+  "assessment": {
+    "rubric_change": "One generic paragraph requires named-field relevance before completeness. No relevant current field content means missing; a relevant correct part permits partial or demonstrated. Direct contradiction remains separately recognized. The instruction is symmetric and checks rationale consistency. No case IDs, entity strings, exact-answer matches, or lexical shortcuts were added.",
+    "runner_change": "Explicit calibration-file selection is added and the selected file's exact content hash is frozen. Each run still requires 12 cases and two repetitions. Requests retain prior whitelist, schema validation, quote checks, preservation and no-retry behavior. Use distinct run directories for original development and fresh calibration to avoid manifest drift.",
+    "gate": "Both 24-call sets retain the existing exact schema, support-judgment and field-verdict requirements. Disputed old gold stays unchanged and should remain disclosed; no automatic relabeling or best-run selection is justified.",
+    "baseline": "Null/not_applicable proposal handling and independent field classification are unchanged, preserving the audited baseline treatment."
+  },
+  "verification": "All three hashes verified; judge.test.cjs rerun: 5 passed, 0 failed.",
+  "findings": [],
+  "limitations": [
+    "Generic clarification is motivated by observed development errors; passing old cases would be repair evidence, not unseen validation.",
+    "Fresh calibration is only 12 synthetic cases and cannot prove general judge reliability.",
+    "Proposal-visible judgments may be anchored by supplied explanations; prior audit limitations remain.",
+    "No API calls were made by reviewer."
+  ]
+}
