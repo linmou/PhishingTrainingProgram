@@ -3,7 +3,7 @@
 Intent: document the generated TypeScript database contract used by the current Supabase schema.
 
 Updated: 2026-12-07
-Repository baseline commit: `2390533b`
+Repository baseline commit: `ef1fe1a2`
 
 ## Purpose
 Complete TypeScript interface definitions for the PostgreSQL database schema. Provides full type safety for all database operations through Supabase client integration.
