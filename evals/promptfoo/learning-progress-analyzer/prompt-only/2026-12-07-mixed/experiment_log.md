@@ -6,9 +6,9 @@ Record a fixed mixed-sample prompt experiment, its cost limits, evidence, and pl
 
 ## Metadata
 
-- Log status: running; Candidate 06 remains best after Candidate 07, with one consecutive non-improvement.
+- Log status: development plateau reached; Candidate 08 selected, untouched validation pending.
 - Created: 2026-12-07T23:43:39Z.
-- Updated: 2026-12-07T23:49:24Z.
+- Updated: 2026-12-07T23:53:06Z.
 - Author or agent: Codex mixed-refinement runner; experiment-log-writer owns this log.
 - Repository and working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`.
 - Initial source commit: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`.
@@ -92,6 +92,18 @@ rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07
 
 ## Iterations
 
+### Iteration 3: 2026-12-07T23:53:06Z
+
+- Hypothesis: H1; Candidate 08 preregistration and audit correction are preserved below.
+- Source commit: `249201a67303ded8319b75eb232eba554d7e54a6`, with revised output evidence mapping. Prompt-file SHA256 `5a7596212b168e2a61d431e5b4c5d653b475da1f912d53c141e098b2d3c613fe`.
+- Command: modified during execution from the original `candidate-08` suffix to the preregistered reviewed variant: `rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/mixed.cjs run candidate-08-reviewed`. Reason: independent pre-call audit added the qualifier “unendorsed”; original uncalled freeze preserved. Executed 2026-12-07T23:51:58.188Z to 23:52:30.236Z, exit 0, same working directory and environment. Execution record: `candidate-08-reviewed/execution-1796687550236.json` under Results address.
+- Result 3 (H1): complete and all records valid on unchanged fixed inputs and original labels. Hard 23/30, normal 20/20; balanced accuracy 0.883333 versus Candidate 06 at 0.875000. Gain 0.008333 is below the preregistered 0.01 threshold. Hard/normal macro-F1 0.706232493/1.000000; false coverage 1/0; missed coverage 3/0. Metrics and complete input/output evidence: `candidate-08-reviewed/mixed-summary.json` and `generations/`.
+- Observation: Both Candidates 06 and 08 have 43/50 exact events; Candidate 08 trades one difficult correct decision for one normal correct decision. Its numerical balanced score is slightly higher, but the second consecutive subthreshold trial meets the declared plateau rule.
+- Calls: 140 new = 138 initial plus two format repairs; no truncation. Cumulative new calls: 482.
+- Decision: inconclusive for meaningful improvement; end development at measured plateau. Select Candidate 08 under the frozen rule to maximize balanced accuracy; the 0.01 threshold governs resetting the plateau counter, not selecting the numerical best. Earlier shorthand about retaining Candidate 06 was imprecise, not a change to the frozen criterion. No holdout result is claimed yet.
+- Selection tradeoff versus Candidate 06: both 43/50 exact events; hard macro-F1 declines from 0.809954 to 0.706232, normal correct rises from 19 to 20, total false coverage declines from four to one, and total missed coverage rises from two to three. Selection does not mean every metric improved.
+- Artifacts: run `candidate-08-reviewed`, 50 files, 7,136,566 bytes. SHA256 of sorted `{path,bytes,sha256}` inventory JSON: `9681a7e0cb8fde917f99efbd0e650d89a8373ba69af238c0b8d8d0a73db0d39b`. Generation command is above.
+
 ### Iteration 2: 2026-12-07T23:49:24Z
 
 - Hypothesis: H1; Candidate 07 pre-run rationale is preserved in Analysis Notes.
@@ -118,11 +130,13 @@ rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07
 
 ## Corrections And Deviations
 
+- Candidate 08 pre-call audit correction: the independent auditor identified that blanket exclusion of quoted choices could reject an explicitly endorsed choice. The prompt now excludes **unendorsed** quoted choices. Revised prompt-file SHA256: `5a7596212b168e2a61d431e5b4c5d653b475da1f912d53c141e098b2d3c613fe`; final frozen manifest hash: `3be8c054fb9ea6b264b6388341b7212a2a7009eee5b75d2a8c1ed6f0a670e997`. The original `candidate-08` freeze remains preserved and uncalled. Planned command changes to `rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/mixed.cjs run candidate-08-reviewed`, for the new run directory. No outcomes were available when this correction was recorded; revised audit is pending before launch.
 - 2026-12-07T23:43:39Z: An offline selection retaining all 59 difficult targets was superseded before any new candidate calls by the 30-target difficult sample to reduce cost. The superseded preparation is preserved at `output/prompt-only-mixed-20261207/`; active selection is the `-v2` directory.
 - The user's latest direction supersedes the earlier zero-case-regression and mandatory-full-suite research criteria. Prior results and their historical verdicts remain unchanged.
 
 ## Analysis Notes
 
+- 2026-12-07T23:50:36Z: Candidate 07 committed as `249201a67303ded8319b75eb232eba554d7e54a6`. Candidate 08 is preregistered under H1 before outcomes: revert Candidate 07's paragraph and minimally revise existing OUTPUT guidance to map each requirement to an owned learner quote or missing evidence, then select the event. Observation and behavior remain separate; tutor statements and another person's choice cannot supply learner evidence. Schema and 150-word total explanation cap remain fixed. Hypothesis: short explicit evidence extraction mitigates misattribution more effectively than an extra checklist. Prompt-file SHA256 `5f62cdb2eff1c14580d2c60ae6378105d41cd5b5ee2a0dd85d22a53f7aadb568`. Planned command: `rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/mixed.cjs run candidate-08`; same environment and working directory, 138 initial calls, not executed at this entry. Independent audit is pending. This is the last candidate within the 600-initial-call budget: no gain of at least 0.01 over 0.875 means two consecutive non-improvements and plateau; a gain means a budget stop rather than a plateau claim.
 - 2026-12-07T23:47:53Z: Iteration 1 is committed as `7b5e747bf438a6e046ffe801e9ec8c5569e9624a`.
 - Candidate 07 preregistered continuation of H1: the hypothesis is that remaining Candidate 06 errors reflect failure to apply the evidence distinctions when selecting the final event. One paragraph before OUTPUT checks learner ownership of each required component, rejects status itself and tutor statements as evidence, distinguishes unendorsed quotations and related-but-different actions, and checks causal outcomes only when explicitly requested. Recognition/action-only targets acquire no added explanation requirement; complete pending evidence remains eligible for demonstrated understanding.
 - Candidate 07 source commit: `7b5e747bf438a6e046ffe801e9ec8c5569e9624a`, with this prompt change. Prompt-file SHA256: `d390e48f49ca41ae478ef80c78ce219beaa7afad1f1c1042bf8b6cdc8641c7cd`. Frozen manifest at `output/prompt-only-mixed-20261207-v2/candidate-07/frozen.json`, supplied manifest hash `84d613235a03e1318cce440a739121b63d491b76980fbfe4b276f4fcbab0a8e0`.

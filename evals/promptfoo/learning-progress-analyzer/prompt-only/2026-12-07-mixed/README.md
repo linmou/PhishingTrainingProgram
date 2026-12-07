@@ -18,4 +18,4 @@ Commands use `mixed.cjs prepare`, `freeze NAME`, `seal NAME`, `run NAME`, and `s
 
 See [experiment_log.md](experiment_log.md) for hypotheses, exact commands, results and iteration decisions.
 
-Candidate06 improved the balanced development score from candidate05's 81.67% to 87.5% (hard 22/30 → 24/30, normal 18/20 → 19/20). Candidate07's extra final-check paragraph reduced it to 85.83%, so it was rejected; this is the first consecutive non-improvement. Candidate06 remains the current selection pending the remaining trial and final validation.
+Candidate06 improved the balanced development score from candidate05's 81.67% to 87.5% (hard 22/30 → 24/30, normal 18/20 → 19/20). Candidate07's extra final-check paragraph reduced it to 85.83%. Candidate08's explicit evidence mapping scored 88.33% (hard23/30, normal20/20), a 0.83-point gain over candidate06, below the predeclared one-point meaningful-gain threshold. These two successive subthreshold trials establish the stopping-rule plateau. Final winner selection and untouched validation are recorded in the log.
