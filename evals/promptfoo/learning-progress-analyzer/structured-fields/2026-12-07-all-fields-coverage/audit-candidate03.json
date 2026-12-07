@@ -1,0 +1,59 @@
+{
+  "auditor": "/root/coverage_schema_review",
+  "independence": "Authored the structured database reducer and SQL tests, but did not author candidate03 runtime prompt, evaluation harness, development labels or holdouts. This is an independent audit of the prompt refinement against the adopted behavior and product recovery contract.",
+  "verdict": "changes_required",
+  "candidate_hashes": {
+    "learningAnalysisPrompt.ts": "a8e1ef57c8a0ba429a7450e50501d209107f263679a2e04f73ca210d11cfc3ac",
+    "learningFieldCoverage.ts": "ea5aceee8722f58f60a3752981fabf114227b82257bc29aac030d2df86002f56"
+  },
+  "hash_verification": "Candidate03 manifest source and current runtime prompt have the same SHA-256. The field aggregation helper is unchanged from candidate02.",
+  "inspected": [
+    "TA01-TA04 and structured transfer-status response contract",
+    "candidate02 and candidate03 manifest sources only, excluding case arrays",
+    "exact two-paragraph candidate02-to-candidate03 prompt diff",
+    "development e01 and d13 generations, all three candidate02 and candidate03 repetitions",
+    "database recovery contract and passing SQL sequence assertions"
+  ],
+  "findings": [
+    {
+      "id": "C03-R1",
+      "severity": "blocking",
+      "requirement": "TA03 same-situation recovery and structured response contract",
+      "observation": "Candidate03 d13 repetitions 1, 2 and 3 all return events:[] for a new learner message that substantively restates both required meanings after recovery left the point partially_covered. Their explanations still treat verbatim learner repetition as insufficient new reasoning or infer that previously demonstrated fields imply the item is already covered. The current learner message has its own distinct identity and contains the required meanings; the failure is not merely using an old source message again.",
+      "evidence": [
+        "output/candidate03/generations/candidate-d13-1.json",
+        "output/candidate03/generations/candidate-d13-2.json",
+        "output/candidate03/generations/candidate-d13-3.json"
+      ],
+      "downstream_effect": "The deterministic reducer correctly requires a later accepted learner event to advance partial after same-situation repair. An empty event array supplies no such event, so this valid recovery trajectory can remain partial indefinitely under repeated equivalent answers.",
+      "required_resolution": "Resolve the model's repetition/state interpretation on this development recovery case and preserve the distinction from old-message replay and bare acknowledgment. Re-evaluate a frozen candidate under the declared gates; do not waive recovery or reinterpret the observed empty arrays as successful coverage. Any additional candidate budget must be explicitly recorded in the experiment plan."
+    }
+  ],
+  "supported_improvements": [
+    {
+      "requirement": "TA01 and TA02 independent field sufficiency",
+      "observation": "Candidate02 e01 marked the behavior partial in all three outputs because observation was absent. Candidate03 correctly marks behavior demonstrated and omits observation in all three outputs. This supports improved separation for the inspected action-only development input, not universal semantic accuracy.",
+      "evidence": [
+        "output/candidate02/generations/candidate-e01-1.json",
+        "output/candidate02/generations/candidate-e01-2.json",
+        "output/candidate02/generations/candidate-e01-3.json",
+        "output/candidate03/generations/candidate-e01-1.json",
+        "output/candidate03/generations/candidate-e01-2.json",
+        "output/candidate03/generations/candidate-e01-3.json"
+      ]
+    }
+  ],
+  "prompt_design_review": {
+    "independent_fields": "The symmetric no-inference instruction follows TA01/TA02: neither sensible action nor correct observation automatically supplies the other field. The full-field requirement remains separate from per-field sufficiency.",
+    "alternatives": "The unchanged A-or-B versus A-and-B rule preserves configured alternatives without inventing requirements. No exact phrase, scenario identifier or learner name was added to the two changed paragraphs.",
+    "recovery": "The new paragraph correctly states the intended current-message versus novel-wording distinction, but the inspected generations still violate it. A sound instruction is not evidence of model conformance.",
+    "historical_protocol": "The two-paragraph diff is confined to FIELD_ANALYSIS_SYSTEM_PROMPT; the historical whole-point prompt is unchanged.",
+    "shortcut_review": "No expected-label lookup, case-ID condition, phrase-specific exception, or mutation of a reference label was found in the inspected change."
+  },
+  "holdout_exposure": "No holdout input, labels or detailed outputs were opened. Only source snapshots and explicitly named development cases were inspected.",
+  "limitations": [
+    "This audit does not decide the full aggregate benchmark gate or inspect fresh holdout results.",
+    "The database lifecycle tests establish deterministic enforcement for supplied component judgments, not LLM semantic sufficiency.",
+    "A later frozen prompt requires its own audit; this finding and source hash must remain attached to candidate03."
+  ]
+}

@@ -6,9 +6,9 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 
 ## Metadata
 
-- Log status: running — candidates 1 and 2 failed acceptance; candidate 3 comparison in progress
+- Log status: running — three candidates failed acceptance; diagnostic complete and fourth candidate authorized
 - Created: 2026-12-07T07:26:47Z
-- Updated: 2026-12-07T07:45:06Z
+- Updated: 2026-12-07T07:51:19Z
 - Author or agent: `/root/field_evaluation`
 - Repository: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage`
 - Initial source commit: `164fed6ff931340ae98e644d397e4902227b96bd`
@@ -113,6 +113,42 @@ rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07
 rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs run output/candidate02 --num_workers 4
 ```
 
+### Command 7: Freeze candidate 3 with replacement holdouts
+
+- Status: Executed
+- Timestamp: 2026-12-07T07:43:53.891Z
+- Working directory and environment: same as Commands 1–4
+- Exit status: 0 (execution-owner report)
+- Output or log: `output/candidate03/manifest.json`
+
+```bash
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs freeze output/candidate03 --replacement
+```
+
+### Command 8: Reuse exact baseline requests
+
+- Status: Executed
+- Timestamp: between the candidate 3 freeze at 2026-12-07T07:43:53.891Z and run-session start at 2026-12-07T07:43:54.416Z; separate command timestamp not retained in supplied metadata
+- Working directory and environment: same as Commands 1–4
+- Exit status: 0 (execution-owner report)
+- Output or log: 42 records in `output/candidate03/generations/` with `reused_from` and `original_manifest_hash`; original generation times remain 2026-12-07T07:38:11.138Z through 2026-12-07T07:38:30.162Z
+
+```bash
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs reuse-baseline output/candidate03 output/candidate02
+```
+
+### Command 9: Generate remaining candidate 3 comparison records
+
+- Status: Executed
+- Timestamp: session began 2026-12-07T07:43:54.416Z; fresh-generation interval 2026-12-07T07:43:54.444Z through 2026-12-07T07:45:07.317Z
+- Working directory and environment: same as Commands 1–4
+- Exit status: 0 (execution-owner report)
+- Output or log: `output/candidate03/session-1796629434416.json`, `output/candidate03/generations/`, and `output/candidate03/summary-1796629508144.json`
+
+```bash
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs run output/candidate03 --num_workers 4
+```
+
 ## Results
 
 At planning, no results had been produced.
@@ -168,6 +204,28 @@ At planning, no results had been produced.
 - Evidence path: `output/candidate02/summary-1796629195984.json`, timestamp 2026-12-07T07:39:55.983Z.
 - Raw artifact location: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/output/candidate02`; run ID `candidate02`; generation commands 5–6; 189 files, 2,979,315 bytes; SHA256 inventory digest `d38fc5bb52c2c6535157ab6485a009773e2e9d3595c94ec945253aac406978b2`, computed using the same sorted file-record procedure as Result 1. Raw evidence remains locally retained.
 
+### Result 3: Replacement holdouts pass, but recovery still fails
+
+- Informs: RQ1, H1
+- Run status: completed comparison; failed acceptance
+- Input: 26 frozen cases; 156 logical records, comprising 42 hash-verified exact-input/request/settings baseline records reused from candidate 2 and 114 fresh requests. Cumulative API calls through candidate 3 are 489.
+- Configuration: Candidate 3 manifest and Commands 7–9; source snapshot SHA256 `5162484695419f6fceedb473b951e40e301ba684e7ef55d1135a7be017ee6874`; prompt SHA256 `a8e1ef57c8a0ba429a7450e50501d209107f263679a2e04f73ca210d11cfc3ac`.
+- Output and representative pairs: `output/candidate03/generations/` preserves original and reused inputs/responses with provenance; `output/candidate03/summary-1796629508144.json` preserves classification rows and supporting gates.
+- Metric definition: Unchanged whole-point macro-F1 and partition gates.
+
+| Partition | Baseline three-member macro-F1 | Candidate 3 three-member macro-F1 |
+| --- | --- | --- |
+| Overall (26 cases) | 0.8074074074074074 | 0.9585326953748007 |
+| Ecological (12 cases) | 0.8285714285714285 | 1.0 |
+| Development (2 cases) | 1.0 | 0.3333333333333333 |
+| Replacement holdout (12 cases) | 0.7482517482517483 | 1.0 |
+
+- Observation: All 156 records are valid. Ensemble false-covered and pair gates pass, but classification and non-regression fail on the development partition. `d13` emits empty events in all three candidate repetitions. Individual `e10` repetition 3 falsely covers despite zero ensemble false-covered results. The independent `coverage_schema_review` auditor reports `changes_required` for candidate 3.
+- Interpretation: The candidate improves ordinary classification and passes the replacement holdout slice but fails the required recovery behavior; H1 and acceptance remain unsatisfied. An ensemble-only false-coverage result does not establish perfect individual classification.
+- Holdout provenance: replacement author `replacement_holdouts`; frozen SHA256 `48db929df54a53ce9ac5fdea7326a9a959047eb6ee68d67f34b3e51b862e938a`. Earlier holdouts are exposed and retired from unseen coverage; their failed evidence is retained.
+- Evidence path: `output/candidate03/summary-1796629508144.json`, timestamp 2026-12-07T07:45:08.143Z.
+- Raw artifact location: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/output/candidate03`; run ID `candidate03`; generation commands 7–9; 160 files, 2,985,318 bytes at inspection; sorted inventory SHA256 `b9beca535b568586d7d8e73aa70f7318579dad3e6187a6d5fc74038895ac2a3e`, using Result 1's procedure. This inventory also retains later summary `summary-1796629699401.json`; Result 3's primary cited summary remains unchanged.
+
 ## Iterations
 
 ### Iteration 1: 2026-12-07T07:35:16.643Z
@@ -189,6 +247,16 @@ At planning, no results had been produced.
 - Results: Result 2
 - Decision: revise — false whole-point coverage and recovery/development failures prevent acceptance despite 100% validity.
 - Revision note: Old holdouts become exposed after their findings inform refinement; retain them as evidence and use independently authored replacements for candidate 3.
+
+### Iteration 3: 2026-12-07T07:45:08.143Z
+
+- Hypothesis: H1
+- Source commit: `83a168f704350d1d77fbc6db971a119aa2f7fdef` plus frozen candidate source/prompt hashes recorded in Result 3.
+- Files or configs changed: `learningAnalysisPrompt.ts` prompt refinement by `/root/field_evaluation` with main-agent authorization; independent replacement holdouts; exact-request baseline reuse in the experiment harness. The refinement auditor is a separate agent.
+- Commands: Commands 7–9
+- Results: Result 3
+- Decision: revise — recovery classification and non-regression fail; independent audit remains `changes_required`.
+- Revision note: Main authorized a three-call diagnostic that removes only prior `field_evidence` from `d13`, with runtime unchanged. That diagnostic is pending; it is not candidate 4 or a wider budget authorization.
 
 ## Corrections And Deviations
 
@@ -218,6 +286,25 @@ None.
 - Planned comparison: 26 cases — 12 ecological, two development and 12 independently authored replacement holdouts — yield 156 logical records. The prior holdouts are exposed and retired from eligible unseen coverage, while their original evidence is retained. H1 and the acceptance thresholds remain unchanged.
 - Reuse and budget: The execution owner reports 42 baseline development records reused after exact-request verification and 114 fresh calls for candidate 3. Projected cumulative requests are 489, including candidate 1's 15 repairs. This is a projection until the run completes; retries or errors must remain visible.
 - Evidence: `output/candidate03/manifest.json` and `output/candidate03/session-1796629434416.json`. The source snapshots pin changed prompt behavior; no candidate 3 success or acceptance is inferred from the freeze or start.
+
+### 2026-12-07T07:48:20Z: Iteration 2 commit and operational boundary
+
+- Iteration 2 commit: `fe92ffc5daa8f561cd38765c413e3771fe3ed0d6`, supplied by the execution owner and verified as an existing Git commit.
+- Operational observation supplied by the execution owner: The helper UI predicate changed concurrently to require `target_revision`; Edge validator and voter were unchanged and frozen evaluated source remains retained. The scorer now passes the authoritative revision and stamps current proof. This must remain distinct from the candidate 3 prompt experiment rather than silently treating current helper contents as frozen source.
+- Diagnostic status: Main authorized three calls under `output/prior-evidence-ablation`, removing only prior `field_evidence` from `d13`; results pending in this entry. No diagnostic conclusion is recorded.
+- Budget clarification: The three-candidate/500-call checkpoint was an internal caller checkpoint, not a user cap. This record does not authorize a broader run budget; further scope requires explicit main-agent authorization.
+
+### 2026-12-07T07:51:19Z: Prior-evidence diagnostic and candidate 4 preparation
+
+- Observation: The prior-evidence ablation produced three valid outputs, each demonstrating both required fields, compared with three empty-event outputs for unchanged candidate 3 `d13`. The only diagnostic factor removed was prior `field_evidence`; this supports investigating supplied prior proofs as a cause of suppression, without proving broad generalization.
+- Diagnostic command (Executed, exit 0 reported by the execution owner): `rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/diagnose-prior.cjs --num_workers 3`. Working directory and provider/environment are the same as Commands 1–4. Generation interval: 2026-12-07T07:47:44.913Z through 2026-12-07T07:47:48.920Z.
+- Diagnostic results and representative input-output pairs: `output/prior-evidence-ablation/d13-1.json`, `d13-2.json`, and `d13-3.json`, each preserving request, response, parsed result, source-prompt/manifest references and timestamps. Result informs H1 and Direction 1; cumulative API calls are 492.
+- Diagnostic artifact inventory: run ID `prior-evidence-ablation`; absolute location `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/output/prior-evidence-ablation`; three files, 42,988 bytes; SHA256 sorted inventory digest `d9cb95bfa6437f3b4a1acbf6aa9e67601e8c5de00b4261e395ec7be5ba6088a8` using Result 1's procedure; generation command recorded immediately above.
+- Authorization: Main explicitly authorized one further acceptance candidate, candidate 4, and a caller-selected cumulative budget of at most 750 API calls. The former three-candidate/500-call limit was main's internal checkpoint, not a direct user cap. Acceptance thresholds remain unchanged.
+- Candidate 4 changed factors: The request builder omits only `field_evidence` from structured model inputs while retaining server/DB evidence and the legacy baseline path. A minimal prompt clarification states that the server owns saved proofs and the model judges the current message. Frozen prompt SHA256 `5452d3a563601ee7b3671604f223247100ef734c80b0894e37570df359b266f7`; helper SHA256 `5bd3176d138ddd576518410947262f3802a5983f5fc08af3604c0405e04a314b` (identifiers supplied by main).
+- Candidate 4 holdout preparation: 12 independently authored cases at `output/final-holdouts.json`, SHA256 `f409b1c89cc2a06526073ba33d9ae509d5fceb0577513961eae5775d300ef061`; author `final_holdouts` had no prompt or previous-case access. Four cases expect covered and eight expect not covered. These are replacement unseen cases, not reclassified old holdouts.
+- Candidate 4 planned execution: 114 fresh calls plus 42 exact-request baseline development reuses, for a projected cumulative 606 calls. No candidate 4 result or acceptance is recorded in this preparation entry.
+- Measurement correction: The false-covered hard gate applies to individual repetitions as well as ensembles. Candidate 3's `e10` repetition 3 therefore makes this gate fail; immutable corrected summary `output/candidate03/summary-1796629699401.json` preserves the correction. Earlier Result 3 accurately describes the original summary but is superseded on this gate by the corrected report. No model generation or label was changed by this scoring correction.
 
 ## Next Research Directions
 
