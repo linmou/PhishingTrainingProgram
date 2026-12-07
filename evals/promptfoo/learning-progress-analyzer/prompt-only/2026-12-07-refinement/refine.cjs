@@ -73,18 +73,30 @@ async function run(dir,numWorkers){
 }
 
 function report(dir){
-  const frozen=read(path.join(dir,'frozen.json'));validate(frozen);const old=oldSummary();
+  const frozen=read(path.join(dir,'frozen.json')),targets=validate(frozen);const old=oldSummary();
   const files=fs.readdirSync(path.join(dir,'generations')).filter(f=>f.endsWith('.json')),records=files.map(f=>read(path.join(dir,'generations',f)));
+  const expectedRecords=new Set(frozen.jobs.flatMap(j=>[`candidate--${j.id}`,...(j.fresh?[`baseline--${j.id}`]:[])]));
+  const observedRecords=new Set();
   const rows={baseline:old.rows.baseline.filter(r=>frozen.cases.some(c=>c.id===r.case_id)),candidate:[]};
-  for(const record of records)rows[record.arm].push(...record.scores);
+  for(const record of records){
+    const key=`${record.arm}--${record.job_id}`,job=frozen.jobs.find(j=>j.id===record.job_id);
+    if(!expectedRecords.has(key)||observedRecords.has(key)||record.frozen_sha256!==sha(frozen)||sha(record.case_ids)!==sha(job.case_ids))throw Error('Saved record identity mismatch '+key);
+    observedRecords.add(key);
+    const recomputed=job.case_ids.map(id=>prior.scoreCase(frozen.cases.find(c=>c.id===id),record.result,targets[record.arm]));
+    if(sha(recomputed)!==sha(record.scores))throw Error('Saved score mismatch '+key);
+    rows[record.arm].push(...recomputed);
+  }
   for(const arm of ['baseline','candidate'])for(const c of frozen.cases)if(!rows[arm].some(r=>r.case_id===c.id))rows[arm].push({case_id:c.id,category:c.category,suite:c.suite,partition:c.partition,scored:c.scored,classification_applicable:c.classification_applicable!==false,expected:c.expected.kind||'none',actual:'__invalid__',members:['__invalid__','__invalid__','__invalid__'],first_two:'__invalid__',valid:false,event_correct:false,state_correct:false,route_correct:false,missing:true});
   const regressions=[],improvements=[];
   for(const c of rows.candidate.filter(r=>r.scored!==false)){const b=rows.baseline.find(r=>r.case_id===c.case_id),failed=['event_correct','state_correct','route_correct'].filter(k=>b[k]&&!c[k]);if(failed.length)regressions.push({case_id:c.case_id,metrics:failed,expected:c.expected,baseline:b.actual,candidate:c.actual});if(!b.event_correct&&c.event_correct)improvements.push(c.case_id);}
   const groups={};for(const arm of ['baseline','candidate']){const scored=rows[arm].filter(r=>r.scored!==false);groups[arm]={overall:prior.aggregate(scored),original_regression:prior.aggregate(scored.filter(r=>frozen.original_case_ids.includes(r.case_id)))};for(const field of ['category','suite','partition'])for(const value of new Set(scored.map(r=>r[field])))groups[arm][`${field}:${value}`]=prior.aggregate(scored.filter(r=>r[field]===value));}
   const pairs=[...new Set(frozen.cases.map(c=>c.pair_id).filter(Boolean))].map(id=>{const cases=frozen.cases.filter(c=>c.pair_id===id);return {id,applicable:cases.length===2,pass:cases.length===2&&cases.every(c=>{const r=rows.candidate.find(r=>r.case_id===c.id);return r.valid&&r.event_correct&&r.state_correct&&r.route_correct;})};});
   const gates=Object.entries(groups.candidate).map(([name,g])=>{const b=groups.baseline[name];return {name,valid:g.valid===g.count&&g.member_errors===0,zero_false_covered:g.false_covered===0,behavior:['event_correct','state_correct','route_correct'].every(k=>g[k]/g.count>=(name.includes('sequence_replay')?1:.8)),majority:g.views.production_majority.count===0||g.views.production_majority.macro_f1>.9,individual:['member_1','member_2','member_3','pooled'].every(v=>!g.views[v].count||g.views[v].macro_f1>=.7),none_recall:['member_1','member_2','member_3','pooled','production_majority'].every(v=>{const none=g.views[v].classes.find(c=>c.label==='none');return !none.support||none.recall>=.9;}),aggregate_nonregression:['event_correct','state_correct','route_correct','valid'].every(k=>g[k]>=b[k])&&(!g.views.production_majority.count||g.views.production_majority.macro_f1>=b.views.production_majority.macro_f1)};});
-  const complete=records.length===frozen.jobs.length+frozen.fresh_holdout_ids.length;
-  const summary={run_id:frozen.run_id,mode:frozen.mode,frozen_sha256:sha(frozen),complete,actual_calls:records.reduce((n,r)=>n+r.result.calls.length,0),rows,groups,case_level_regressions:regressions,event_improvements:improvements,pairs,gates,accepted:frozen.mode==='full'&&complete&&regressions.length===0&&pairs.every(p=>p.pass)&&gates.every(g=>Object.entries(g).filter(([k])=>k!=='name').every(([,v])=>v))};
+  const missingRecords=[...expectedRecords].filter(key=>!observedRecords.has(key));
+  const complete=missingRecords.length===0;
+  const invalidRecords=records.filter(r=>r.result.http_status!==200||!r.result.applied||prior.members(r.result,targets[r.arm]).length!==3||prior.members(r.result,targets[r.arm]).some(m=>!m.valid)).map(r=>`${r.arm}--${r.job_id}`);
+  const allRecordValidity=complete&&invalidRecords.length===0;
+  const summary={run_id:frozen.run_id,mode:frozen.mode,frozen_sha256:sha(frozen),complete,all_record_validity:allRecordValidity,missing_records:missingRecords,invalid_records:invalidRecords,actual_calls:records.reduce((n,r)=>n+r.result.calls.length,0),rows,groups,case_level_regressions:regressions,event_improvements:improvements,pairs,gates,accepted:frozen.mode==='full'&&allRecordValidity&&regressions.length===0&&pairs.every(p=>p.pass)&&gates.every(g=>Object.entries(g).filter(([k])=>k!=='name').every(([,v])=>v))};
   save(path.join(dir,`summary-${Date.now()}.json`),summary);console.log(JSON.stringify({run_id:summary.run_id,complete,calls:summary.actual_calls,accepted:summary.accepted,regressions,improvements:improvements.length,candidate:{count:groups.candidate.overall.count,event_correct:groups.candidate.overall.event_correct,false_covered:groups.candidate.overall.false_covered,missed_covered:groups.candidate.overall.missed_covered}},null,2));return summary;
 }
 

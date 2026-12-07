@@ -6,14 +6,14 @@ Record authorized prompt refinement, case-level regression checks, and complete 
 
 ## Metadata
 
-- Log status: running (Candidate 02 diagnostic complete and rejected; next candidate pending)
+- Log status: running (Candidates 02 and 03 diagnostics rejected; next candidate pending)
 - Created: 2026-12-07T20:27:55Z
-- Updated: 2026-12-07T20:32:50Z
+- Updated: 2026-12-07T20:38:30Z
 - Author or agent: Codex experiment runner; experiment-log-writer maintains this log.
 - Repository: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`
 - Initial source commit: `f4e6dd2ce7572e9bedcf6d4d24234522cbea958a`
 - Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`
-- Results address: `output/prompt-only-refinement-20261207/candidate-02-diagnostic/summary-1796675478318.json`
+- Results address: `output/prompt-only-refinement-20261207/candidate-03-diagnostic/summary-1796675841873.json` (latest candidate; earlier result addresses retained below)
 - Experiment directory: `evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/`
 - Raw evidence location: `output/prompt-only-refinement-20261207/candidate-02-diagnostic/`, relative to the working directory above.
 
@@ -69,6 +69,34 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/refine.cjs run output/prompt-only-refinement-20261207/candidate-02-diagnostic --num_workers 4 > output/prompt-only-refinement-20261207/candidate-02-diagnostic/run.log 2>&1'
 ```
 
+### Command 2: Verify corrected refinement adapter
+
+- Status: Executed.
+- Timestamp: Output file last modified at 2026-12-07T20:35:29.531Z; exact launch timestamp not retained.
+- Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`.
+- Environment: Local Node offline tests; no API calls.
+- Exit status: 0.
+- Output or log: `output/prompt-only-refinement-20261207/refine-test.log`.
+
+```bash
+rtk proxy sh -c 'node --test evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/refine.test.cjs > output/prompt-only-refinement-20261207/refine-test.log 2>&1'
+```
+
+Observed result: 4/4 tests pass. Cases verify unchanged-evidence reproduction, missing-record denominators, rejection of silently altered saved scores, and invalid descriptive rows blocking validity. Test output includes intentionally altered fixtures; those diagnostic counts are not a new classifier run.
+
+### Command 3: Candidate 03 diagnostic
+
+- Status: Executed.
+- Timestamp: 2026-12-07T20:36:42.618Z to 2026-12-07T20:37:21.397Z.
+- Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`.
+- Environment: Node 25.9; same main-checkout `.env` credential source and frozen Qwen endpoint/settings; four workers.
+- Exit status: 0 (runner completion; one target outcome is invalid).
+- Output or log: `output/prompt-only-refinement-20261207/candidate-03-diagnostic/run.log`; session `execution-1796675841397.json`; summary `summary-1796675841873.json`.
+
+```bash
+rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/refine.cjs run output/prompt-only-refinement-20261207/candidate-03-diagnostic --num_workers 4 > output/prompt-only-refinement-20261207/candidate-03-diagnostic/run.log 2>&1'
+```
+
 ## Results
 
 ### Result 1: Candidate 02 diagnostic fails H1
@@ -86,6 +114,22 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 - Evidence path: `output/prompt-only-refinement-20261207/candidate-02-diagnostic/generations/`; 48 files, 3,851,034 bytes. Collection SHA256 `a848b3fde06574c298c1d7f171096121c38eb1970c49d5ecf63475ffaabffebe`, calculated over `JSON.stringify` of filename-sorted `{path,size,sha256}` records. Run identifier: `candidate-02-diagnostic`; generation command: Command 1. Local location resolves against the working directory above.
 - Limits: This is an intentionally selected difficult diagnostic subset and cannot estimate full-set or population accuracy. The exact candidate outputs remain preserved for later audit.
 
+### Result 2: Candidate 03 improves diagnostic event count but fails acceptance
+
+- Informs: RQ1/H1.
+- Run status: completed diagnostic with one invalid target; full validation not run.
+- Input: Same 59-target, 48-job diagnostic; unchanged retained baseline. No unseen holdout calls.
+- Configuration: Source commit `0c7f68cdc65f0073b3fff720fedc09b1ede9e22c` plus frozen Candidate 03 prompt; creation time `2026-12-07T20:36:01.424Z`; frozen manifest object SHA256 `fdade9052fe3aa01429e80b32d4359788911a763e042b083e966653c17d60bce`, exact-file-byte SHA256 `3d682288ebc36922825b7cfcbdf6bb623dcddc599631318a8c5604dba793b679`.
+- Output: `output/prompt-only-refinement-20261207/candidate-03-diagnostic/summary-1796675841873.json`, exact-file SHA256 `4d54405cb16267d310050490933cc343a520114640b64c36dccd6cea24dd4963`.
+- Metric and value: 146 provider calls = 144 initial + two format repairs. 58/59 target outcomes valid. Correct events baseline → candidate: 37/59 → 39/59; states 37/59 → 40/59; routes 55/59 → 54/59. False covered: 8 → 7; missed covered: 12 → 9.
+- Case-level regressions: `E08`, `af86353_N03`, `inventory_REAL-9-KP1`, and `propagated_S05` (route-only). Event improvements: `af86353_NH08`, `af86353_NH16`, `focused_F07`, `inventory_REAL-8-KP3`, and `propagated_S04`.
+- Observed invalid output: `focused_F14` returns `AI_OUTPUT_TRUNCATED`, with provider finish reason `length` at the unchanged 2400-token limit. This is not format-repair exhaustion. Its visible explanation oscillates before truncation.
+- Observation: More exact events pass and fewer answers are falsely covered than baseline on the diagnostic subset, but seven false-covered cases, four introduced case-level regressions, and invalid output remain.
+- Interpretation: Reject Candidate 03 under H1. Aggregate improvement cannot replace zero case-level regression, zero false coverage and complete validity. The increased explanation allowance coincides with one truncation; this run does not isolate that allowance's causal effect.
+- Representative pairs: `candidate-03-diagnostic/generations/candidate--focused_F03.json` and `candidate--focused_F06.json` omit the observation when listing requirements; `candidate--FH06.json` misattributes the other learner; `candidate--E08.json` imports an extra tutor question as a requirement; `candidate--R06.json` invents implied behavior; `candidate--focused_F14.json` preserves the oscillating/truncated explanation. All files retain exact inputs and outputs.
+- Evidence path: `output/prompt-only-refinement-20261207/candidate-03-diagnostic/generations/`; 48 files, 4,397,583 bytes. Collection SHA256 `368bf996ba98b947a22d04e21ae5068951da769b27766f3fb7825a20e2813d9b`, using the filename-sorted `{path,size,sha256}` JSON method above. Run identifier: `candidate-03-diagnostic`; generation command: Command 3.
+- Limits: Diagnostic selection is exposed, difficult material; no claim of full-set improvement or independent generalization follows.
+
 ## Iterations
 
 ### Iteration 1: 2026-12-07T20:32:50Z
@@ -99,12 +143,34 @@ rtk proxy sh -c 'node evals/promptfoo/learning-progress-analyzer/prompt-only/202
 - Decision reason: Nine false-covered outcomes and seven case-level regression cases violate H1. No replacement holdouts were exposed through calls for this rejected diagnostic.
 - Revision note: Main agent intends to refine Candidate 03 after preserving Candidate 02 in a commit. The runner does not modify classifier prompt semantics.
 
+### Iteration 2: 2026-12-07T20:38:30Z
+
+- Hypothesis: H1, addressing RQ1.
+- Source commit: `0c7f68cdc65f0073b3fff720fedc09b1ede9e22c` with the frozen main-agent Candidate 03 prompt change.
+- Files or configs changed: Classifier prompt literal (requirement/quote/source mapping, explanation cap 45→250, attribution/conjunction/partial evidence instructions); `refine.cjs` and tests (all-record validity and raw-score recomputation); audit and result artifacts; this log. Provider settings remain fixed.
+- Commands: Commands 2 and 3.
+- Results: Result 2 and the four passing adapter tests.
+- Decision: reject.
+- Decision reason: Seven false-covered outcomes, four case-level regressions and one invalid target violate H1 despite improved aggregate diagnostic counts.
+- Revision note: Preserve this candidate and full evidence before any main-agent-authorized Candidate 04 refinement. No new holdout calls were made.
+
 ## Corrections And Deviations
 
 - 2026-12-07T20:31:27Z: A pre-audit Candidate 02 freeze was superseded and retained before any API calls. The final diagnostic selection expands 32 original failure/regression IDs with their controlled-pair siblings, sequence predecessors and complete inventories, producing 59 target cases across 48 message jobs. This preserves meaningful pair, sequence and inventory evaluation. Expected initial candidate calls: 144. The matching baseline is reused unchanged.
 - 2026-12-07T20:32:50Z: A subsequent adapter audit requested all-row validity checking and recomputation of saved scores. The runner will apply these measurement checks to future candidate freezes; Candidate 02's original frozen runner and outputs remain retained. This correction changes adapter validation, not the classifier prompt.
+- 2026-12-07T20:38:30Z: Canonical latest-results address advances from Candidate 02's retained `summary-1796675478318.json` to Candidate 03's `summary-1796675841873.json`. This changes the index pointer only; earlier evidence is preserved.
 
 ## Analysis Notes
+
+### Candidate 03 preregistration: 2026-12-07T20:35:57Z
+
+- Authorization: Main agent authorized the next prompt candidate under the user's iterative refinement request. The main agent subsequently confirmed independent audit clear for exact prompt hash `7cf3e8bdf03cb2fe5018698daa160ef2bb41b7bd5c85783f8f3e0085e0d220d6` before calls; no Candidate 03 API result is asserted.
+- Source: `0c7f68cdc65f0073b3fff720fedc09b1ede9e22c`, preserving Candidate 02. Candidate 03 prompt-file SHA256: `7cf3e8bdf03cb2fe5018698daa160ef2bb41b7bd5c85783f8f3e0085e0d220d6`; only the prompt literal changes.
+- Proposed mechanism: Require an explanation mapping each required task to the learner's quote and source, or mark it missing, before selecting the event. Explicitly separate conjunctive actions; attribute evidence by user ID rather than role; evaluate contradiction relative to the target; retain `initial_signal` for sufficient partial evidence; questions alone are not demonstrations.
+- Additional changed factor within the prompt: Explanation word cap increases from 45 to 250. The provider's 2400-token output cap remains unchanged. Longer requested explanations could affect output length and completion validity; inspect those outcomes alongside semantic correctness.
+- Prediction: This requirement-by-requirement evidence mapping reduces false coverage and case-level regressions while retaining legitimate partial and complete evidence. H1 and all existing gates remain unchanged; any false coverage or baseline-correct regression rejects this candidate.
+- Inputs: Same 59-target, 48-message diagnostic, including pair siblings and sequence predecessors. All Candidate 02 regressions are included. Expected initial calls: 144. No new independent holdouts are exposed.
+- Adapter correction: Future freezes validate every supporting record's arm/job identity and validity, and recompute saved scores from raw results. Command 2 verifies these measurement changes. The runner changes no prompt semantics.
 
 - 2026-12-07T20:27:55Z: The user authorized iterative refinement after the previous candidate failed. This plan strengthens non-regression to individual baseline-correct outcomes while preserving prior gates. The prior experiment and its raw evidence remain unchanged.
 - 2026-12-07T20:31:27Z: Candidate 02 prompt-file SHA256: `ee430233cbd53a48d585744a5a028e4c4fc88c3c0ebac0bf7467f6a7b9d20c9f`. The main agent's proposed mechanism is to determine actual required tasks first (single tasks remain sufficient; examples are not mandatory; no invented explanation requirement), then attribute and combine the learner's evidence, match distinct tasks, and select the event; concrete new-context transfer remains allowed. This is a pre-result rationale, not an observed effect. The prompt is an uncommitted main-agent change atop source commit `f4e6dd2ce7572e9bedcf6d4d24234522cbea958a`.
