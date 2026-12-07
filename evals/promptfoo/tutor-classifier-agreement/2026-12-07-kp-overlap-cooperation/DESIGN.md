@@ -115,3 +115,9 @@ These override the sections above where they conflict.
 - Layer A is development only; the Layer B holdout runs once at the end.
 - Frozen run snapshots (prompts, inputs, settings, source hashes); any drift fails the run.
 - Spec compliance: existing behavior suites must not regress.
+
+## Evaluator change approved on 2026-12-07
+
+The owner approved GPT-6 Astra for independent review and blind labeling after a fresh Claude Opus 5.5 request returned `429 usage_limit_reached`. Layer B uses two fresh, independent GPT-6 Astra labelers at high effort, with disagreements assigned to a third fresh adjudicator. Each labeler receives only the fixed guide and blind transcripts. The original Layer A Opus gold remains a separate evaluator cohort; comparisons across layers therefore also change evaluator.
+
+The tutor remains qwen3.8-flash and the learner simulator remains deepseek-v4.1-flash. The labeler family is still distinct from both. GPT-6 Astra also constructs the scorer, so a fresh reviewer provides context independence but not model-family independence from construction. Owner calibration and the AND/OR curriculum decision remain open before acceptance. No result may treat the evaluator change as evidence for a candidate effect.

@@ -1,0 +1,25 @@
+{
+  "run_id": "layer-b-dev-01",
+  "frozen_sha256": "c5489449d2cfde8d0d30f3c54553cb41bc12193343759681ab9a0e07c80ebe83",
+  "labeler_model": "gpt-6-astra",
+  "rooms": 180,
+  "learner_messages": 906,
+  "demonstration": {
+    "decisions": 9396,
+    "positive_A": 1034,
+    "positive_B": 1046,
+    "agreement": 0.9910600255427842,
+    "cohen_kappa": 0.9545892443462095
+  },
+  "contradiction": {
+    "decisions": 9396,
+    "positive_A": 3,
+    "positive_B": 3,
+    "agreement": 1,
+    "cohen_kappa": 1
+  },
+  "disagreements": 84,
+  "disputed_transcripts": 62,
+  "labels_manifest_sha256": "9e97318ef1a428a1fe89e8fc7f85afeba3c4b16e39e9d343172fc440ee738c77",
+  "acceptance": "provisional; owner calibration pending"
+}

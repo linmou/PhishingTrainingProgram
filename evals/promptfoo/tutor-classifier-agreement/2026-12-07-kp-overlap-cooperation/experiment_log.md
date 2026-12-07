@@ -6,14 +6,14 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 
 ## Metadata
 
-- Log status: planned
+- Log status: Layer B development screening analysis complete with 27 session errors; decision revise; owner calibration pending; no candidate accepted; holdout unopened
 - Created: 2026-12-07T03:30-05:00
-- Updated: 2026-12-07T03:30-05:00
+- Updated: 2026-12-07T09:27:59Z
 - Author or agent: Claude Opus 5.5 (orchestrator); harness by Codex; reviewer and gold labelers Claude Opus
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement (branch auto-experiment/tutor-classifier-agreement)
 - Initial source commit: 63d01e5a1f8899193bb129812888627cc3904a04
 - Working directory: evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
-- Results address: Not produced
+- Results address: results/layer-b-dev-01-summary.json
 
 ## Research Questions
 
@@ -141,6 +141,36 @@ python3 score.py raw/runs/<arm>-r1 --against raw/runs/baseline-r1
 python3 paired.py raw/runs/baseline-r1 raw/runs/<paired-arm>-r1
 ```
 
+### Command 7: Compare and freeze independently adjudicated Layer B labels
+
+- Status: Executed
+- Timestamp: exact invocation times Unknown; recover from the resumption transcript. Gold-freeze artifact completion mtime: 2026-12-07T09:26:16.889Z (not a command start time).
+- Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: parent analysis commands used a non-login shell (`login:false`), verified Node v22.12.0 at `/Users/admin/.nvm/versions/node/v22.12.0/bin/node`. The audit also validates the runtime against frozen.runtime.node and passed. The writer's login shell resolves v25.9.0; that separate PATH is not the analysis execution environment. No model call is made by these merge commands; supplied labels are two independent GPT-6 Astra high-effort agents plus an independent Astra adjudicator.
+- Exit status: 0 for each command, reported by resuming agent
+- Output or log: results/layer-b-dev-01-interrater.json; raw/sim/layer-b-dev-01/gold-freeze.json; raw/sim/layer-b-dev-01/adjudication.json; raw/sim/layer-b-dev-01/labels-gold/
+
+```bash
+rtk proxy node merge_sim_gold.cjs compare raw/sim/layer-b-dev-01
+rtk proxy node merge_sim_gold.cjs finalize raw/sim/layer-b-dev-01
+```
+
+### Command 8: Score A, B and adjudicated gold; generate the screening report
+
+- Status: Executed
+- Timestamp: exact invocation times Unknown; recover from resumption transcript. Observed artifact completion mtimes on 2026-12-07: A score 09:20:12.075Z; B score 09:21:47.781Z; gold score 09:26:28.881Z; report summary 09:27:27.781Z. These are not inferred command start times. A/B scoring preceded final adjudication; gold scoring followed Command 7's finalize step.
+- Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: parent non-login shell, Node v22.12.0 and Python 3.15.0, both verified by parent; Python version also verified by writer. Inputs are frozen local simulation artifacts and labels; scoring does not call a model.
+- Exit status: 0 for each command, reported by resuming agent
+- Output or log: results/layer-b-dev-01-sim-scores-{A,B,gold}.json; results/layer-b-dev-01-summary.json; RESULTS.md. Summary `inputs` records each score path and SHA-256.
+
+```bash
+rtk proxy python3 score_sim.py raw/sim/layer-b-dev-01 --labeler A
+rtk proxy python3 score_sim.py raw/sim/layer-b-dev-01 --labeler B
+rtk proxy python3 score_sim.py raw/sim/layer-b-dev-01 --labeler gold
+rtk proxy node report_sim.cjs raw/sim/layer-b-dev-01
+```
+
 ## Results
 
 ### Result 1: Gold inter-rater agreement
@@ -215,6 +245,39 @@ python3 paired.py raw/runs/baseline-r1 raw/runs/<paired-arm>-r1
 - Interpretation: the must-keep list is itself a calibration question for the owner; until owner calibration, both readings are reported.
 - Evidence path: raw/gold/gold.json, raw/gold/transcripts/d4abc70e-94e1-49f3-b6b1-52801126d5cf.md
 
+### Result 7: Layer B provisional independent gold and visible terminal actions
+
+- Informs: RQ1, H1, H2 (evaluation validity); H3 remains untested
+- Run status: completed analysis of a development batch with 27 failed sessions; provisional pending owner calibration
+- Input: frozen `layer-b-dev-01`, fingerprint `c5489449d2cfde8d0d30f3c54553cb41bc12193343759681ab9a0e07c80ebe83`; 180 transcripts and 906 learner messages per labeler
+- Configuration: two fresh independent Astra high-effort labelers, third independent Astra adjudicator; separate blind visible-action review of all 180 transcripts
+- Output: results/layer-b-dev-01-interrater.json; results/layer-b-dev-01-audit.json; raw/sim/layer-b-dev-01/labels-gold/; raw/sim/layer-b-dev-01/gold-freeze.json; raw/sim/layer-b-dev-01/adjudication.json
+- Metric definition and value: demonstration agreement 0.991060, Cohen's κ 0.954589 over 9,396 message-unit decisions; contradiction agreement 1.0, κ 1.0. All 84 disagreements across 62 transcripts adjudicated (45 true, 39 false). Of 152 declared consolidations, 13 still requested a learner turn: baseline 4/37, K 3/41, C1 2/36, C3 4/38.
+- Observation: independent labelers agree closely, but the harness stopped before replies to those 13 visible questions; those replies are absent, not inferred.
+- Interpretation: internally consistent provisional gold does not replace owner calibration. Label-based stopping is a measured limitation. Model-family independence is qualified by the approved evaluator deviation above.
+- Evidence path and durable input-output pairs: summary `inputs` and `raw_manifest`; raw/sim/layer-b-dev-01/ holds session dialogues, labels and rulings. Gold-freeze SHA-256 `a442c918c15071bb9f8c268c272ff07f55ce9fa762b7f26bfbc674418de58f38`; adjudication SHA-256 `83b1c89345d921f9e0076b2f4fbeccf668ef61744bc7cf007fc3ce242ab03a58`.
+
+### Result 8: Layer B gold-scored screening and accuracy tradeoffs
+
+- Informs: H1, H2, RQ1
+- Run status: development screening analysis complete; no candidate accepted
+- Input: Result 7 provisional gold and all 180 frozen sessions, including 27 classifier errors
+- Configuration: AND requires all mapped meaning units; OR requires all observation units and at least one behavior unit. Exploratory 10,000 matched resamples within scenario/persona blocks; repetitions match independently generated histories. A/B sensitivity outputs retained alongside gold.
+- Output and evidence path: results/layer-b-dev-01-summary.json; RESULTS.md; full score paths/hashes in summary `inputs`; model input-output pairs under raw/sim/layer-b-dev-01/
+- Metric definition and observed values:
+
+| Arm | D1 open KPs / declared consolidation | Demonstrated unit fraction, all sessions | Unsupported KPs / declared consolidation, AND / OR | Complete with visible closure, AND / OR |
+| --- | ---: | ---: | ---: | ---: |
+| baseline | 1.189 | 0.486 | 3.351 / 2.405 | 0/45 / 5/45 |
+| deoverlap-v1 | 0.854 | 0.585 | 2.902 / 2.073 | 0/45 / 8/45 |
+| coop-c1 | 1.000 | 0.572 | 3.056 / 1.944 | 0/45 / 5/45 |
+| coop-c3 | 0.974 | 0.600 | 2.947 / 1.921 | 0/45 / 5/45 |
+
+Exploratory D1 differences versus baseline: K −0.336 [−0.716, +0.052]; C1 −0.189 [−0.597, +0.209]; C3 −0.216 [−0.622, +0.189]. Every interval includes zero. K and C3 show lower unsupported KP counts under AND: K −0.449 [−0.796, −0.104], C3 −0.404 [−0.763, −0.052]. Demonstrated-unit fractions rise in all three candidates, but are observed evidence, not learning gains. Accuracy guards show tradeoffs: K classifier missed coverage under AND rises by 0.0135 [0.0017, 0.0262]; C1 and C3 missed coverage under OR rise by 0.0310 [0.0061, 0.0559] and 0.0300 [0.0099, 0.0502]. These are KP outcomes derived from unit labels, not independent direct unit-level classifier claims.
+
+- Observation: no candidate clears the primary D1 interval criterion. Even under OR, only 5–8 of 45 sessions per arm reach demonstrated completion with visible closure. All 27 terminal failures are classifier `AI_OUTPUT_INVALID`; their 109 invalid attempts include 96 noncontiguous evidence quotes, 10 unknown items and 6 invalid event kinds, with overlapping categories.
+- Interpretation: some screening measures improve, but the requested reliability fix is unresolved. AND/OR curriculum meaning, owner approval of clause moves, persona validity and stopping policy remain open. Error-only extreme recovery bounds in RESULTS.md vary failed sessions only and are not retry-performance predictions. No actual question-target annotations or isolated Q contrast exist; H3 is untested. The holdout remains unopened.
+
 ## Iterations
 
 ### Iteration 0: 2026-12-07T04:50-05:00
@@ -237,14 +300,75 @@ python3 paired.py raw/runs/baseline-r1 raw/runs/<paired-arm>-r1
 - Decision: inconclusive for H1 (Layer A cannot test questioning; no measurable judgment effect); reject C1 and C2 as tutor-judgment fixes on Layer A (no effect beyond tutor noise on identical inputs); C3 likewise no effect on Layer A.
 - Revision note: move to Layer B (closed-loop simulation, no contaminated history) for K, C1 and C3; independent-run Layer A comparisons are replaced by paired tutor-only comparisons when only the tutor changes.
 
+### Iteration 2: 2026-12-07T09:27:59Z
+
+- Hypothesis: H1, H2; H3 untested
+- Scope: resumed analysis of historical Layer B development batch, not a new simulation or completion of the overall research objective
+- Source commit: `1d15ab1842f38b1b035bc807436ef0c820238ec2` plus uncommitted files below for resumed analysis. Historical simulation generation is identified by its frozen source hashes, not this resumption HEAD. Iteration commit: not yet known.
+- Files or configs changed: audit_sim.cjs and its test (execution/failure audit and evidence manifest); score_sim.py and test_score_sim.py (gold integrity, measurement and error accounting); merge_sim_gold.cjs and its test (independent labels, adjudication and validated freeze); report_sim.cjs (compact summary and RESULTS.md); DESIGN.md, REVIEW.md, SIMULATION.md, RESULTS.md, .gitignore and experiment_log.md (evaluator deviation, limits, reproduction and evidence policy). Compact audit/interrater/summary artifacts are tracked; bulk per-session scores and raw dialogue evidence remain local and ignored.
+- Commands: Commands 7–8; audit and offline-verification observations in the dated analysis entries
+- Results: Results 7–8; authoritative aggregate results/layer-b-dev-01-summary.json
+- Verification: 48 tests passed (20 replay/simulation, 23 scorer, 2 audit, 3 merger); `rtk mypy --follow-imports=silent score_sim.py test_score_sim.py` passed. Independent review confirmed the gold-integrity fixes resolved. This validates analysis tooling, not an accepted intervention.
+- Decision: revise. All candidate D1 intervals include zero; K and C3 improve elicited unit evidence and AND unsupported-KP counts but do not satisfy acceptance, and classifier accuracy tradeoffs remain. Owner calibration and curriculum decisions are pending. Reserve the holdout until a selected candidate and corrected confirmatory design are frozen.
+- Revision note: preserve the 27 failed sessions, report actual visible closures, and treat this batch as synthetic exploratory screening. No candidate is accepted or deployed by this iteration.
+
 ## Corrections And Deviations
 
-- None
+### 2026-12-07T09:09:52Z — Resumption and status correction
+
+Codex resumed from the read-only historical Claude snapshot `c1a2f625-659c-4007-a405-ec93544e1254.jsonl`. Current checkout HEAD at resumption is `1d15ab1842f38b1b035bc807436ef0c820238ec2`; this is not asserted to be the historical simulation's source revision. Historical metadata, commands, timestamps and results above are retained as recorded. This entry's timestamp is the writer's observed UTC clock, not an inferred historical execution time.
+
+The former metadata values `Log status: planned` and `Results address: Not produced` were stale after execution. The canonical address is now `raw/sim/layer-b-dev-01/`; a consolidated results index will be recorded when supplied. Earlier Layer A evidence remains at the paths listed in Results 1–6.
+
+The historical command wrapper reported exit status 0, but `raw/sim/layer-b-dev-01/run.log` ends with 180 jobs and 27 errors. A zero wrapper status does not establish a successful full batch. The batch exhausted its scheduled sessions with partial failures, as detailed below.
+
+### 2026-12-07T09:09:52Z — Approved evaluator change, recorded before Layer B metric interpretation
+
+A fresh `claude -p --model claude-opus-5-5 --effort medium` call still returned `429 usage_limit_reached`. The user explicitly approved: “Use GPT-6 Astra; record the change.” Layer A gold remains the original Opus gold. For Layer B, two fresh, independent GPT-6 Astra agents A and B, each at high effort, will perform blind labeling; a third independent Astra adjudicator will resolve later disagreements. Independent review also uses Astra under this approval.
+
+Changed factor: evaluator/reviewer model and effort, from the intended Claude Opus evaluator to GPT-6 Astra at high effort. The frozen tutor/classifier model (qwen), simulator model (deepseek), inputs and simulation outputs remain the same. Astra is a distinct model family from the tutor and simulator, but shares the constructor's model family, weakening reviewer/constructor independence. This deviation must accompany subsequent Layer B metric interpretation. Owner calibration is pending and no candidate is accepted.
+
+### 2026-12-07T09:18:52Z — Independent review bounds earlier interpretation
+
+Independent review is preserved in `REVIEW.md`. Result 5's historical interpretation that adding information or a rule “does not change” the tutor's judgment, and Iteration 1's corresponding no-effect/rejection wording, are bounded to **no detectable effect in these diagnostic runs**. Layer A's failed fidelity gate prevents those runs from establishing absence of an effect. Historical statements remain above to preserve provenance; this correction governs interpretation.
+
+The review also identified limits on the pending Layer B analysis. Generic persona cards lack the promised per-unit knowledge profiles, so these sessions are a synthetic stress test, not evidence of real learner knowledge or learning. There is no Q arm: H3 is untested, despite its appearance in the initial execution-inventory heading. Stopping at a declared consolidation may censor a visible next question; blind terminal-action coding is underway. Layer B confidence intervals will be exploratory, matching scenario/persona/repetition cells across independently generated histories, not pairing identical inputs. No noninferiority margin was specified, so an interval that fails to detect worsening cannot establish noninferiority. None of these limitations is resolved by the approved evaluator substitution.
+
+### 2026-12-07T09:27:59Z — Final screening index and expanded evidence manifest
+
+Canonical results address changed from `raw/sim/layer-b-dev-01/` to `results/layer-b-dev-01-summary.json`, which indexes the compact audit, interrater and A/B/gold scores with hashes. The earlier raw directory remains the evidence location at `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation/raw/sim/layer-b-dev-01`.
+
+The audit regenerated by `rtk proxy node audit_sim.cjs raw/sim/layer-b-dev-01` (reported exit 0) at artifact timestamp `2026-12-07T09:21:23.038Z` includes terminal-action annotations. Its manifest SHA-256 is now `2a2c2d0408537a4cce39d9c4d39a6f3a5c05ce77d7797246841abe8badba5cc0`, 365 files, 306,596,364 bytes. This supersedes the earlier 364-file manifest `4532286d715ba3dac90b41667b18d38af788597e90b697f9d69c2f56459c802a` preserved above; the frozen simulation fingerprint is unchanged.
 
 ## Analysis Notes
 
-- None
+### 2026-12-07T09:09:52Z — Layer B development execution inventory (RQ1, H1–H3)
+
+Observed batch identity: `layer-b-dev-01`; frozen fingerprint `c5489449d2cfde8d0d30f3c54553cb41bc12193343759681ab9a0e07c80ebe83`. Evidence: `raw/sim/layer-b-dev-01/frozen.json`, `raw/sim/layer-b-dev-01/execution-812b04dd-3773-4b9c-936a-fd4f99619850.json`, `raw/sim/layer-b-dev-01/run.log`, and the session JSON files under that run directory, which preserve model input-output pairs.
+
+All 180 scheduled sessions reached a recorded terminal outcome: 152 consolidation, 1 truncation, and 27 classifier `AI_OUTPUT_INVALID` errors. Each arm had 45 scheduled sessions:
+
+| Arm | Consolidation | Classifier error | Truncation |
+| --- | ---: | ---: | ---: |
+| baseline | 37 | 8 | 0 |
+| deoverlap-v1 | 41 | 4 | 0 |
+| coop-c1 | 36 | 9 | 0 |
+| coop-c3 | 38 | 6 | 1 |
+
+These are terminal-outcome counts, not gold-scored effectiveness or correctness estimates. Error counts differ across arms; comparisons limited to successful sessions would condition on unequal completion. No Layer B gold scores are available at this entry, and scorer repair is ongoing. These observations do not support acceptance or rejection of H1–H3.
+
+The resuming agent reports `rtk proxy node simulate.cjs export-transcripts --run-id layer-b-dev-01` exited 0 and exported 180 blind transcripts, and `rtk proxy node --test replay.test.cjs simulate.test.cjs` exited 0 with 20/20 offline tests passing. Exact execution timestamps and full command environment records were not supplied; recover them from the resumption execution evidence before adding formal command/iteration records. These checks establish transcript export and existing offline-suite status, not gold correctness or a successful simulation batch.
+
+### 2026-12-07T09:18:52Z — Audited evidence and scorer readiness
+
+The authoritative execution aggregate is `results/layer-b-dev-01-audit.json`, audited at `2026-12-07T09:18:18.162Z`. It records simulation start `2026-12-07T08:55:10.372Z`, completion `2026-12-07T09:03:29.027Z`, and verification of all 180 scheduled session files. These are artifact-recorded times, distinct from historical narrative timestamps. The resuming agent reports the exact audit command `rtk proxy node audit_sim.cjs raw/sim/layer-b-dev-01` exited 0 from this experiment directory. Its environment details and exact shell invocation time are not supplied; the audit artifact provides its own generation time.
+
+Evidence manifest: `raw/sim/layer-b-dev-01/audit-manifest.json`, SHA-256 `4532286d715ba3dac90b41667b18d38af788597e90b697f9d69c2f56459c802a`, 364 files, 306,553,980 bytes. The manifest is unchanged. Its local run directory and run ID are `raw/sim/layer-b-dev-01/` and `layer-b-dev-01`; generation command is the audit command above. This manifest indexes the preserved frozen inputs and session input-output evidence without copying bulk artifacts into the log.
+
+Scorer repair is complete according to the resuming agent: `rtk proxy python3 -m unittest test_score_sim.py` passed 23 tests (0.719 seconds), and `rtk mypy --follow-imports=silent score_sim.py test_score_sim.py` passed. Audit tests (2), merger tests (3), and the existing replay/simulation tests (20) also passed. Gold-freeze file/hash validation and rejection before writing outputs were repaired. Exact invocation timestamps and full output paths for these verification commands remain to be supplied with the final iteration record. These checks validate harness behavior; they do not supply gold-scored results. Both blind label sets are still in progress; no final iteration decision or candidate acceptance is recorded.
 
 ## Next Research Directions
 
-Not supplied
+1. **Priority 1 — Which meaning-unit combinations demonstrate each KP?** The AND/OR contrast and disputed must-keep examples change correctness judgments. Obtain owner calibration and explicit per-KP alternative-clause decisions, including approval or rejection of the three clause moves. Change the curriculum interpretation only through those recorded decisions; hold existing transcripts, labels and model outputs constant. Re-score both historical and development evidence and check disputed cases before selecting a candidate.
+2. **Priority 2 — Do apparent gains survive valid learner profiles and visible-action stopping?** Thirteen declared consolidations request another turn, generic personas lack per-unit knowledge profiles, and intervals are exploratory. Correct the visible stopping policy and prespecify genuine per-unit profiles, uncertainty method and acceptable accuracy-loss margin; hold model versions and approved curriculum constant. Validate terminal-action handling, persona fidelity and all-scheduled-session error accounting before a confirmatory comparison.
+3. **Priority 3 — Can a selected K or isolated Q change improve correctness reliably on held-out sessions?** K shows promising secondary evidence but misses the primary D1 criterion, and Q/H3 has never been isolated. Only after priorities 1–2, freeze the selected factor and its controls, then evaluate D1, both-right agreement, false/missed credit, visible closure, failed sessions and behavior-spec checks under the prespecified statistics. Open the reserved holdout only for that selected candidate; do not reuse this development batch as confirmation.
