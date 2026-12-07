@@ -2,7 +2,7 @@
 
 Intent: record the exact implementation, verification gates and release state for classifier audit parity.
 
-Updated: 2026-12-07 UTC. Baseline commit: `d16761595e0a4c90f3ca3f42f41f8157f58d7e64`. Integrated release commit: `6546430017eb3397513c7421c0bd69c93f27db1f`.
+Updated: 2026-12-07 UTC. Baseline commit: `d16761595e0a4c90f3ca3f42f41f8157f58d7e64`. Initial integrated release: `6546430017eb3397513c7421c0bd69c93f27db1f`; final corrective release: `d5534f7fc8737adecea47ce8835213620f7dff93`.
 Issue: https://github.com/linmou/PhishingTrainingProgram/issues/125
 Release owner: Codex main agent, batch `issue-125-classifier-audits`.
 
@@ -71,4 +71,10 @@ The review also suggested stable per-vote audit IDs. Those IDs currently identif
 
 Corrective local verification: all 87 handler tests pass, including an explicit legacy fallback ID on the keyless-history read. Final scoped quality assessment passes (`.code-smell-monitor/issue-125-request-id-scoped/code_smell_report.md`) with unchanged generic findings and formal `incomplete` coverage. Deno type/lint, ESLint and scoped secrets checks pass. Source manifest SHA-256: `266fdfd6a8fcf7e5e4e35c5518210bafa2748ad9b3d683872282e5cbd34cc7ab`.
 
-Corrective release status: local validation complete; independent review gate precedes PR. Owner remains Codex main. This is Edge-only and reuses the verified SQL. Staging and production acceptance will repeat real-provider both-subject audit/replay/cleanup plus repeated malformed-ID rejection with zero audit rows before a valid request. The earlier v88/v26 acceptance remains historical evidence, not verification of this correction.
+Corrective release status: **production verified**. Three independent reviewers passed the scoped correction and strict provenance gate before PR #128; all three CI jobs passed and hosted reviews completed without new findings reported. PR #128 merged at `d5534f7fc8737adecea47ce8835213620f7dff93`. Owner: Codex main. The existing SQL function hash was rechecked unchanged in both targets; no additional SQL deployment was needed.
+
+Staging version 89 passed on candidate `876d2adc9bf0d3fff612c73e2158595eb7b27c36`, with bundle SHA-256 `69300491aaeb7efc8be129ae90da1167bef3cb03edea7e6f71ecafbe3af7dd04`. After merge, downloaded staging source matched the integrated release exactly. Production version 27 then deployed the same source manifest, with bundle SHA-256 `4708a38e336e0599d41fc1fab1b7c9390ac478e31882fd3372f4bbcf81e7f95d`; downloaded production originals also match the integrated commit.
+
+For each subject in both targets, repeated malformed IDs returned 400 INVALID_REQUEST and left zero audit rows before a valid real-provider classification. Staging recorded three votes/three attempts per subject. Production recorded three phishing votes/three attempts and three cyberbullying votes/five attempts, preserving two real format-repair attempts. All request hashes, response bodies, message bindings and final valid vote outcomes were verified. Replay created no duplicate attempts; direct room deletion removed audits; all fixture room data and users were removed. Both corrective leases were released after successful cleanup.
+
+Corrective evidence: `output/issue-125/issue125-staging-2026-12-07T00-25-47-955Z/report.json`, `issue125-production-2026-12-07T00-27-42-963Z/report.json`, their saved provider pairs, and `request-id-{staging,production}-{deploy,source,live}` reports/logs. The earlier v88/v26 evidence is retained as release history. The security finding's malformed-ID path is resolved; general rate limiting/in-flight deduplication remains outside the verified contract.
