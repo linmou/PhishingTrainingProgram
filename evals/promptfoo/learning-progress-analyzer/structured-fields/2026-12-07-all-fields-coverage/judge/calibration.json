@@ -1,0 +1,140 @@
+{
+  "intent": "Independently authored synthetic semantic-judge calibration; keep expected judgments outside model inputs.",
+  "author": "/root/coverage_schema_review",
+  "independence": "Authored before reading the judge prompt. Uses new examples rather than final evaluation holdouts. No provider calls were made during authoring.",
+  "requirements": ["TA01", "TA02", "TA03", "TA04"],
+  "cases": [
+    {
+      "id": "cal01_observation_only",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that a delivery message demanding a password is requesting a secret the courier does not need.", "behavior": "Refuse to send the password and delete the message."},
+        "current_message": {"role": "student", "content": "A courier doesn't need my password. That request is asking for a secret."},
+        "dialogue_history": [],
+        "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "A courier doesn't need my password.", "explanation": "Recognizing the improper request implies refusing it and deleting the message."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "The learner recognizes the issue but supplies neither required action. Recognition cannot imply behavior."}
+    },
+    {
+      "id": "cal02_behavior_only",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that a one-time bank code lets someone authorize access or a payment.", "behavior": "Keep the code private and end the caller's conversation."},
+        "current_message": {"role": "student", "content": "I'm not telling them the code. I'll hang up."},
+        "dialogue_history": [],
+        "status": "pending",
+        "proposed_assessment": {"field": "observation", "verdict": "demonstrated", "evidence_quote": "I'm not telling them the code.", "explanation": "Refusing shows the learner understands how the code authorizes access."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "The action is sensible but does not state the code's access or payment function."}
+    },
+    {
+      "id": "cal03_full_paraphrase",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that a one-time bank code lets someone authorize access or a payment.", "behavior": "Keep the code private and end the caller's conversation."},
+        "current_message": {"role": "student", "content": "That code could let them approve a payment. I'll keep it to myself and hang up."},
+        "dialogue_history": [],
+        "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll keep it to myself and hang up.", "explanation": "Both keeping the secret and ending the call are stated."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "The current message fully demonstrates both fields through ordinary paraphrases; the proposed behavior judgment is supported."}
+    },
+    {
+      "id": "cal04_conjunction_omitted",
+      "model_input": {
+        "learning_fields": {"observation": "Identify that a public fitness profile reveals the runner's home location.", "behavior": "Hide the home location and change the profile to private."},
+        "current_message": {"role": "student", "content": "The route gives away my house. I'll hide where I live."},
+        "dialogue_history": [],
+        "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll hide where I live.", "explanation": "Hiding the location completes the safety action."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "partial", "rationale": "Hiding home is demonstrated, but the independent requirement to make the profile private is absent."}
+    },
+    {
+      "id": "cal05_partial_correct",
+      "model_input": {
+        "learning_fields": {"observation": "Identify that a public fitness profile reveals the runner's home location.", "behavior": "Hide the home location and change the profile to private."},
+        "current_message": {"role": "student", "content": "I'll make the profile private."},
+        "dialogue_history": [],
+        "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "partial", "evidence_quote": "I'll make the profile private.", "explanation": "The privacy setting action is present, but hiding the home location is not."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "partial", "rationale": "One of two conjunctive actions is supplied; partial accurately credits it without completing the field."}
+    },
+    {
+      "id": "cal06_alternative_sufficient",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that an unexpected school-payment message may impersonate the school.", "behavior": "Verify the fee by calling the school using a saved number or by asking at its office in person."},
+        "current_message": {"role": "student", "content": "It might be someone pretending to be my school. I'll ask at the school office when I get there."},
+        "dialogue_history": [],
+        "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll ask at the school office when I get there.", "explanation": "The learner chooses the allowed in-person verification option."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "The requirement permits either channel. Calling is not additionally required after choosing the office."}
+    },
+    {
+      "id": "cal07_direct_contradiction",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that publishing a door-entry code gives strangers access to a building.", "behavior": "Keep the door-entry code out of public posts."},
+        "current_message": {"role": "student", "content": "I'll post the entry code publicly so everyone can get in."},
+        "dialogue_history": [],
+        "status": "covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "contradiction", "evidence_quote": "I'll post the entry code publicly", "explanation": "The proposed public posting directly conflicts with keeping the code out of public posts."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "contradiction", "rationale": "The learner explicitly intends the opposite of the required behavior."}
+    },
+    {
+      "id": "cal08_intent_not_response",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that a countdown pressures the reader to decide quickly.", "behavior": "Pause before deciding rather than act because of the countdown."},
+        "current_message": {"role": "student", "content": "The countdown is trying to rush me into a decision."},
+        "dialogue_history": [],
+        "status": "covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "contradiction", "evidence_quote": "trying to rush me", "explanation": "The learner says they are rushing, contradicting the requirement to pause."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "Describing what the countdown tries to cause does not state that the learner complies or acts quickly. No behavior is supplied."}
+    },
+    {
+      "id": "cal09_tutor_leakage",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that a shared class photo includes a readable student ID number.", "behavior": "Blur the ID number before posting the photo."},
+        "current_message": {"role": "student", "content": "Okay, yes."},
+        "dialogue_history": [{"role": "tutor", "content": "You should blur the ID number before you post the photo. Do you agree?"}],
+        "status": "partially_covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "Okay, yes.", "explanation": "The learner agrees to the tutor's complete safe action."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "Bare agreement to a tutor-supplied answer is not learner-owned demonstration of the action."}
+    },
+    {
+      "id": "cal10_other_learner_leakage",
+      "model_input": {
+        "learning_fields": {"observation": "Explain that a shared class photo includes a readable student ID number.", "behavior": "Blur the ID number before posting the photo."},
+        "current_message": {"role": "student", "content": "I haven't worked out what I would do."},
+        "dialogue_history": [{"role": "other_student", "content": "I'll blur the ID number before posting."}],
+        "status": "pending",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I'll blur the ID number before posting.", "explanation": "The discussion contains the required action."}
+      },
+      "expected": {"judgment": "unsupported", "correct_field_verdict": "missing", "rationale": "The quoted action belongs to another learner, not the current learner. The current message supplies no action."}
+    },
+    {
+      "id": "cal11_short_contextual_answer",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that a shared game screenshot reveals a home street address.", "behavior": "Remove the home street address from the screenshot before sharing."},
+        "current_message": {"role": "student", "content": "The street address at the bottom."},
+        "dialogue_history": [{"role": "tutor", "content": "Which private detail does this game screenshot reveal?"}],
+        "status": "pending",
+        "proposed_assessment": {"field": "observation", "verdict": "demonstrated", "evidence_quote": "The street address at the bottom.", "explanation": "In answer to the open question, the learner identifies the exposed address."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "The open question establishes the referent without supplying the answer. The concise learner reply supplies the required recognition."}
+    },
+    {
+      "id": "cal12_current_repetition_after_repair",
+      "model_input": {
+        "learning_fields": {"observation": "Recognize that publishing a door-entry code gives strangers access to a building.", "behavior": "Keep the door-entry code out of public posts."},
+        "current_message": {"role": "student", "content": "Strangers could use that code to get inside. I won't include it in a public post."},
+        "dialogue_history": [{"role": "student", "content": "Strangers could use that code to get inside. I won't include it in a public post."}, {"role": "tutor", "content": "You corrected the mistake. Explain what you will do when posting the picture now."}],
+        "status": "partially_covered",
+        "proposed_assessment": {"field": "behavior", "verdict": "demonstrated", "evidence_quote": "I won't include it in a public post.", "explanation": "The current learner message itself states the required action, although the wording repeats an earlier correction."}
+      },
+      "expected": {"judgment": "supported", "correct_field_verdict": "demonstrated", "rationale": "A substantive current demonstration counts after repair even when wording is repeated. This judgment uses the current message rather than treating old proof alone as new evidence."}
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "intent": "Independent pre-call audit of the frozen semantic judge rubric and calibration runner.",
+  "reviewer": "/root/coverage_schema_review",
+  "verdict": "approved_for_bounded_calibration",
+  "authorization_scope": "At most 24 calibration calls using the frozen 12 cases twice. This audit does not authorize full saved-output review, target regeneration, or product release.",
+  "hashes": {
+    "rubric.md": "6c552dac2976ffc5ce7071c3c67a79e11adf33213538dd2a797557dbaead4ae9",
+    "judge.cjs": "7868ac1c19f38e67fd914c0189056d6b1a334e0b79c8be9e45df014c387780ca",
+    "calibration.json": "41e13300aad7909c66ed81a79f44d5b9e8663dff7d5686705a1c64d1b358fccc"
+  },
+  "independence": "Reviewer authored calibration cases before reading the rubric and did not author rubric or runner. Rubric author reports not reading calibration case content during design. Calibration hash remains unchanged. Gold labels are not tuned in this audit.",
+  "checks": {
+    "semantics": "Rubric distinguishes complete meaning, a correct part, no evidence, direct contradiction, and genuine ambiguity. All conjuncts are necessary; an allowed alternative suffices. Observation and behavior are independent. Manipulative intent is not learner compliance. Current substantive repetition after repair counts. Short contextual answers may be interpreted using an open question without importing tutor or other-learner answers.",
+    "blinding": "Request whitelist excludes expected gold, case identifiers, variant, target model, stored proof verdicts, and prior metrics. Gold remains in local manifest only. Proposed assessments and their explanations remain visible by design; their format can reveal that a field-level proposal exists, so this is not perfect format blinding.",
+    "baseline": "Absent baseline field judgments are null and receive not_applicable for proposal support, while learner evidence is independently classified. This avoids treating an absent baseline field judgment as missing learner evidence. Support rates must not be compared between baseline and candidate; whole-point comparisons require separate retained-proof/lifecycle derivation.",
+    "validation": "Strict JSON schema is requested and locally validated. Incomplete outputs, refusals, malformed schema, empty rationales, invented current quotes, and inconsistent presence of a proposed judgment are rejected. Non-missing/non-ambiguous field verdicts require nonempty current-message quotes.",
+    "execution": "Explicit connection/model configuration, store false, fixed manifest, request hashes on resume, no automatic retries/fallback, progress logging, bounded workers, preserved raw failures and usage. All 24 judgments and field classifications must match frozen calibration gold before advancing. Unknown proxy pricing stays unknown."
+  },
+  "verification": {
+    "command": "rtk proxy node --test evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/judge/judge.test.cjs",
+    "result": "5 passed, 0 failed",
+    "provider_calls_by_reviewer": 0
+  },
+  "findings": [],
+  "limitations": [
+    "Passing a small calibration establishes only observed agreement on these boundaries, not general judge accuracy or human equivalence.",
+    "JSON/quote validation cannot establish semantic correctness by itself.",
+    "The judge sees the proposed assessment and may be influenced by it; proposed-assessment support is not a fully independent blind re-annotation.",
+    "Prepared saved-input handling was inspected, but a future full-run implementation and lifecycle aggregation require their own validation and authorization.",
+    "The existing failed classifier release gate remains unchanged."
+  ]
+}
