@@ -74,7 +74,9 @@ async function freeze(options) {
   const inputFile = path.join(r.EXP, 'raw/sim/layer-b-dev-01/frozen.json');
   const casesFile = path.join(r.EXP, 'question-probe-cases.json'), unitsFile = path.join(r.EXP, 'meaning-units.json');
   const input = read(inputFile), cases = read(casesFile).cases, units = read(unitsFile);
-  const arms = ['baseline', 'question-q1'].map(id => ({ id, arm: read(path.join(r.EXP, 'arms', id + '.json')) }));
+  const candidate = options.candidate ?? 'question-q1';
+  if (!['question-q1', 'question-q2'].includes(candidate)) throw new Error('candidate must be question-q1 or question-q2');
+  const arms = ['baseline', candidate].map(id => ({ id, arm: read(path.join(r.EXP, 'arms', id + '.json')) }));
   const comparable = arm => { const copy = clone(arm); delete copy.id; delete copy.tutor_prompt_edits; return copy; };
   if (r.sha(comparable(arms[0].arm)) !== r.sha(comparable(arms[1].arm)) || arms[0].arm.tutor_prompt_edits?.length
     || arms[1].arm.tutor_prompt_edits?.length !== 1 || arms[1].arm.tutor_prompt_edits[0].length !== 2
@@ -89,7 +91,8 @@ async function freeze(options) {
     arm.settings = r.mirroredSettings(arm.arm);
     arm.rooms = await Promise.all(scenarios.map(s => r.reconstructRoom(s.source, arm.arm)));
   }
-  const paths = [inputFile, casesFile, unitsFile, ...['QUESTION-PROBE.md', 'QUESTION-JUDGING.md'].map(name => path.join(r.EXP, name)), ...arms.map(a => path.join(r.EXP, 'arms', a.id + '.json'))];
+  const docs = ['QUESTION-PROBE.md', 'QUESTION-JUDGING.md', ...(candidate === 'question-q2' ? ['QUESTION-PROBE-Q2.md'] : [])];
+  const paths = [inputFile, casesFile, unitsFile, ...docs.map(name => path.join(r.EXP, name)), ...arms.map(a => path.join(r.EXP, 'arms', a.id + '.json'))];
   const frozen = { version: 1, run_id: options['run-id'], frozen_at: now(), cases, meaning_units: units, scenarios, arms,
     analysis: { planned_probes: 72, scope: 'Question-design mechanism test with a shared teacher-selected target; not an end-to-end product evaluation.',
       changed_factor: 'One tutor prompt sentence replacement', classifier_calls: 0, stopping_rule: 'One tutor generation and one learner reply, including consolidation and question-free outputs.' },
@@ -155,6 +158,7 @@ function matches(result, frozen, job) {
 }
 async function run(options, invoke = call, log = logProgress) {
   const dir = runDir(options), frozen = read(path.join(dir, 'frozen.json')); validateFrozen(frozen);
+  if (options.candidate && options.candidate !== frozen.arms[1].id) throw new Error('Frozen candidate drift');
   if (invoke === call && r.endpoint() !== frozen.settings.endpoint) throw new Error('Frozen endpoint drift');
   const workers = workersFor(options), jobs = jobsFor(frozen); let cursor = 0, done = 0, skipped = 0, errors = 0;
   await Promise.all(Array.from({ length: Math.min(workers, jobs.length) }, async () => {
@@ -208,7 +212,7 @@ async function main() {
   if (!actions[command]) throw new Error('Use freeze, run, or export');
   for (let i = 0; i < args.length; i += 2) {
     const key = args[i].replace(/^--/, '');
-    if (!args[i].startsWith('--') || !['run-id', 'num-workers'].includes(key) || !args[i + 1] || args[i + 1].startsWith('--') || key in options) throw new Error('Expected supported --name value');
+    if (!args[i].startsWith('--') || !['run-id', 'num-workers', ...(command === 'export' ? [] : ['candidate'])].includes(key) || !args[i + 1] || args[i + 1].startsWith('--') || key in options) throw new Error('Expected supported --name value');
     options[key] = args[i + 1];
   }
   const result = await actions[command](options);

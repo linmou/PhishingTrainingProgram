@@ -9,12 +9,12 @@ const path = require('node:path');
 const s = require('./question_score.cjs');
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const write = (file, value) => { fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, JSON.stringify(value)); };
-function fixture(error = false) {
+function fixture(error = false, candidate = 'question-q1') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'question-score-'));
   const cases = Array.from({ length: 6 }, (_, i) => ({ id: 'case' + i, scenario: 'scenario', target_unit: 'unit' + i,
     target_component: i % 2 ? 'behavior' : 'observation', history: [{ role: 'student', content: 'Anchor ' + i }],
     profiles: [{ id: 'target-known', known_units: ['unit' + i] }, { id: 'adjacent-only', known_units: [] }] }));
-  const arms = [{ id: 'baseline' }, { id: 'question-q1' }];
+  const arms = [{ id: 'baseline' }, { id: candidate }];
   const jobs = arms.flatMap(a => cases.flatMap(c => c.profiles.flatMap(p => [1, 2, 3].map(rep => ({
     id: `${a.id}--${c.id}--${p.id}--${rep}`, arm: a.id, case: c.id, profile: p.id, rep })))));
   const frozen = { run_id: 'synthetic-test', cases, arms, selection: { reps: 3 }, jobs,
@@ -24,7 +24,7 @@ function fixture(error = false) {
   const key = [], transcripts = [], labels = [];
   jobs.forEach((j, index) => {
     const c = cases.find(c => c.id === j.case), p = c.profiles.find(p => p.id === j.profile), id = 'opaque' + index;
-    const failed = error && j.arm === 'question-q1' && j.case === 'case0' && j.profile === 'target-known' && j.rep === 1;
+    const failed = error && j.arm === candidate && j.case === 'case0' && j.profile === 'target-known' && j.rep === 1;
     const result = { completed: true, frozen_sha256: frozen.fingerprint, job_id: j.id, arm: j.arm, case_id: j.case,
       profile_id: j.profile, repetition: j.rep, question: 'Question?', ...(failed ? {} : { answer: 'Reply.' }), error: failed ? { phase: 'simulator', message: 'error' } : null };
     write(path.join(dir, 'jobs', j.id + '.json'), result);
@@ -32,7 +32,7 @@ function fixture(error = false) {
       target_unit: c.target_unit, known_units: p.known_units, error: result.error });
     transcripts.push({ id, post: 'scenario\nVisible post.\nComments:\nCommenter: Visible comment.', availability: failed ? 'generation_error' : 'complete', tutor_question: result.question,
       learner_reply: result.answer ?? null, history: c.history, target_meaning: 'Meaning ' + c.id, target_component: c.target_component });
-    const success = j.arm === 'question-q1' && !failed;
+    const success = j.arm === candidate && !failed;
     labels.push({ id, ...Object.fromEntries(s.FIELDS.map(f => [f, false])), is_question: !failed, target_focused: !failed,
       target_demonstrated: success, independent_demonstration: success, reason: failed ? 'Learner unavailable.' : 'Fabricated test evidence.' });
   });
@@ -62,6 +62,18 @@ test('missing, extra, duplicate and unknown labels cannot change the denominator
     const f = fixture(), labels = read(f.labelsFile); mutate(labels.labels); write(f.labelsFile, labels);
     assert.throws(() => s.score(f.dir, f.labelsFile), /72 distinct|cohort mismatch/);
   }
+});
+test('Q2 scoring derives the candidate consistently across arms, guard counts and paired intervals', () => {
+  const f = fixture(true, 'question-q2'), result = s.score(f.dir, f.labelsFile);
+  assert.equal(result.scored_probes, 72);
+  const profile = result.profiles['target-known'];
+  assert.deepEqual(Object.keys(profile.arms), ['baseline', 'question-q2']);
+  assert.equal(profile.arms['question-q2'].primary_successes, 17);
+  assert.equal(profile.paired_gain.gain, 17 / 18);
+  assert.equal(profile.by_case.case0.arms['question-q2'].generation_errors, 1);
+  assert.equal(result.guards.all['question-q2'].denominator, 36);
+  const q1 = fixture(true), prior = s.score(q1.dir, q1.labelsFile);
+  assert.deepEqual(profile.paired_gain, prior.profiles['target-known'].paired_gain);
 });
 test('transcript hashes, missing exports, key fingerprints and job completeness are required', () => {
   for (const kind of ['hash', 'missing', 'key', 'job', 'transcript', 'frozen']) {

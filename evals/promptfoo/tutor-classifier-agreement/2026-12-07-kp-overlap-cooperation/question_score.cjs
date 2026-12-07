@@ -24,7 +24,7 @@ function loadEvidence(runDir, labelsFile) {
   const frozen = read(path.join(runDir, 'frozen.json')), copy = structuredClone(frozen); delete copy.fingerprint;
   if (sha(copy) !== frozen.fingerprint) throw new Error('Frozen fingerprint mismatch');
   if (frozen.cases.length !== 6 || frozen.arms.length !== 2 || frozen.selection.reps !== 3
-    || frozen.arms.map(a => a.id).join(',') !== 'baseline,question-q1') throw new Error('Unexpected frozen design');
+    || frozen.arms[0].id !== 'baseline' || !['question-q1', 'question-q2'].includes(frozen.arms[1].id)) throw new Error('Unexpected frozen design');
   const expected = frozen.arms.flatMap(arm => frozen.cases.flatMap(c => c.profiles.flatMap(p =>
     [1, 2, 3].map(rep => ({ id: `${arm.id}--${c.id}--${p.id}--${rep}`, arm: arm.id, case: c.id, profile: p.id, rep })))));
   if (expected.length !== 72 || new Set(expected.map(j => j.id)).size !== 72 || sha(expected) !== sha(frozen.jobs)) throw new Error('Frozen cohort mismatch');
@@ -73,11 +73,17 @@ function summarize(rows) {
     primary_successes: rows.filter(r => r.primary).length, primary_rate: rows.length ? rows.filter(r => r.primary).length / rows.length : null,
     components: Object.fromEntries(FIELDS.map(f => [f, rows.filter(r => r[f]).length])) };
 }
+function candidateFor(rows) {
+  const candidates = [...new Set(rows.filter(r => r.arm !== 'baseline').map(r => r.arm))];
+  if (candidates.length !== 1 || !['question-q1', 'question-q2'].includes(candidates[0])) throw new Error('Expected one question candidate');
+  return candidates[0];
+}
 function bootstrap(rows, seed = SEED, samples = SAMPLES) {
+  const candidate = candidateFor(rows);
   const cases = [...new Set(rows.map(r => r.case_id))].sort();
   const pairs = cases.map(id => [1, 2, 3].map(rep => {
     const pair = rows.filter(r => r.case_id === id && r.repetition === rep);
-    const a = pair.find(r => r.arm === 'baseline'), b = pair.find(r => r.arm === 'question-q1');
+    const a = pair.find(r => r.arm === 'baseline'), b = pair.find(r => r.arm === candidate);
     if (pair.length !== 2 || !a || !b) throw new Error('Incomplete arm pair');
     return Number(b.primary) - Number(a.primary);
   }));
@@ -98,7 +104,7 @@ function bootstrap(rows, seed = SEED, samples = SAMPLES) {
     method: 'Percentile bootstrap: resample contexts, then three repetition pairs per sampled context; candidate minus baseline.' };
 }
 function summarizeGroup(rows) {
-  return { arms: Object.fromEntries(['baseline', 'question-q1'].map(a => [a, summarize(rows.filter(r => r.arm === a))])), paired_gain: bootstrap(rows) };
+  return { arms: Object.fromEntries(['baseline', candidateFor(rows)].map(a => [a, summarize(rows.filter(r => r.arm === a))])), paired_gain: bootstrap(rows) };
 }
 function score(runDir, labelsFile) {
   const { frozen, rows, adjudication, provenance } = loadEvidence(runDir, labelsFile);
@@ -108,7 +114,7 @@ function score(runDir, labelsFile) {
       by_component: Object.fromEntries([...new Set(selected.map(r => r.component))].map(c => [c, summarizeGroup(selected.filter(r => r.component === c))])),
       by_case: Object.fromEntries(frozen.cases.map(c => [c.id, summarizeGroup(selected.filter(r => r.case_id === c.id))])) }];
   }));
-  const guards = Object.fromEntries(['all', 'target-known'].map(scope => [scope, Object.fromEntries(['baseline', 'question-q1'].map(arm => {
+  const guards = Object.fromEntries(['all', 'target-known'].map(scope => [scope, Object.fromEntries(frozen.arms.map(a => a.id).map(arm => {
     const selected = rows.filter(r => r.arm === arm && (scope === 'all' || r.profile === scope));
     return [arm, { denominator: selected.length, complete_pairs: selected.filter(r => r.available).length,
       generation_errors: selected.filter(r => !r.available).length, ...Object.fromEntries(GUARDS.map(g => [g, selected.filter(r => r.available && r[g]).length])) }];

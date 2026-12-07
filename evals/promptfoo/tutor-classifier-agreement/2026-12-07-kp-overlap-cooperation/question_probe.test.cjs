@@ -42,6 +42,23 @@ test('freeze has the exact paired cohort, refuses replacement, and catches corru
   const cohort = structuredClone(frozen); cohort.jobs.pop(); delete cohort.fingerprint; cohort.fingerprint = r.sha(cohort);
   assert.throws(() => q.validateFrozen(cohort), /cohort drift/);
 });
+test('Q2 freezes a fresh 72-job baseline pair plus its design and rejects candidate drift', async () => {
+  const options = { 'run-id': 'test-question-q2-' + crypto.randomUUID(), candidate: 'question-q2' };
+  const frozen = await q.freeze(options); q.validateFrozen(frozen);
+  assert.deepEqual(frozen.selection.arms, ['baseline', 'question-q2']);
+  assert.equal(frozen.jobs.length, 72);
+  assert.equal(frozen.jobs.filter(j => j.arm === 'baseline').length, 36);
+  assert.ok(frozen.sources.some(s => s.path.endsWith('/QUESTION-PROBE-Q2.md')));
+  assert.ok(frozen.sources.some(s => s.path.endsWith('/QUESTION-PROBE.md')));
+  assert.ok(frozen.sources.some(s => s.path.endsWith('/QUESTION-JUDGING.md')));
+  await assert.rejects(q.run({ ...options, candidate: 'question-q1' }, fakeCall().invoke, quiet), /candidate drift/);
+  const jobs = q.jobsFor(frozen), a = fakeCall(), b = fakeCall();
+  await q.probe(frozen, jobs[0], a.invoke);
+  await q.probe(frozen, jobs.find(j => j.arm.id === 'question-q2'), b.invoke);
+  const [before, after] = frozen.arms[1].arm.tutor_prompt_edits[0];
+  assert.deepEqual(a.seen[0].messages.map((m, i) => i === 0 ? { ...m, content: m.content.replace(before, after) } : m), b.seen[0].messages);
+  await assert.rejects(q.freeze({ 'run-id': 'test-invalid-' + crypto.randomUUID(), candidate: 'other' }), /candidate must/);
+});
 test('production tutor sees full post, anchor, baseline KPs and shared target; only one prompt span differs', async () => {
   const { frozen, jobs } = await fixture(), baseline = jobs[0];
   const candidate = jobs.find(j => j.arm.id !== baseline.arm.id && j.case.id === baseline.case.id && j.profile.id === baseline.profile.id && j.rep === baseline.rep);

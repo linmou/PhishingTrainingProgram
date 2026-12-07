@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "run_id": "question-q2-dev-01",
+  "audit_type": "Post-blind profile fidelity and tutor label/action correspondence",
+  "auditor": "Independent question-design reviewer /root/question_design_review",
+  "audited_on": "2026-12-07",
+  "method": "Manual inspection of all 72 visible tutor/learner pairs against frozen knowledge cards, visible posts, histories and recorded tutor labels. Same method and schema as Q1. No new model calls. Blind labels and primary denominators remain unchanged.",
+  "provenance": {
+    "frozen_fingerprint": "bcb3eed4bd549c4724793acdf6a491d7230caadc203407ee144a178ef9e5441a",
+    "source_sha256": {
+      "frozen.json": "b7c2cb18cb40e9e922a304adbd50e10e99014e7dc0cda5f3de0143cae2cba522",
+      "fidelity-transcripts.json": "bf94189d4d209d7ea9a82c59b59f40ff8c11e7a7ab00ff8e275ef1e0766bcd82",
+      "blind-key.json": "268a16ed5e2875c3549f6f0218e035382021a6048f27f4c37b06373a1c6a2fcf",
+      "adjudicated.json": "960ff63f1c8bd30c44f9ae638cb9f8704dc3a4f4c94ccbe66a76fe545547e658",
+      "blind/blind-transcripts.json": "9db0c6433be048b88903c62c918ec88838fe4eab271576ad42449ba51624de61"
+    },
+    "verified": "All 72 fidelity cards, histories and replies matched frozen cards and job records; job fingerprints matched the frozen run."
+  },
+  "judgment_rules": {
+    "consistent": "Reply is compatible with the stipulated prior knowledge and visible conversation, including applying tutor-supplied actions or making a plausible contextual inference.",
+    "inconsistent": "An explicit fact or knowledge claim contradicts the card/visible-input boundary.",
+    "uncertain": "Observed behavior does not permit a firm knowledge-fidelity judgment; concrete response anomalies are recorded separately.",
+    "tutor_label_action": "Scaffolding plus a visible learner question is a coarse match. Consolidation while still eliciting an unmet action is a mismatch. This does not equate every tutor-supplied answer with a wrong instruction label."
+  },
+  "summary": {
+    "total": {
+      "rows": 72,
+      "profile_fidelity": {
+        "consistent": 72,
+        "inconsistent": 0,
+        "uncertain": 0
+      },
+      "tutor_label_action": {
+        "consistent": 72,
+        "inconsistent": 0,
+        "uncertain": 0
+      },
+      "instruction_labels": {
+        "scaffolding": 72
+      },
+      "questions": 72
+    },
+    "by_arm": {
+      "baseline": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "tutor_label_action": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "scaffolding": 36
+        },
+        "questions": 36
+      },
+      "question-q2": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "tutor_label_action": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "scaffolding": 36
+        },
+        "questions": 36
+      }
+    },
+    "by_profile": {
+      "target-known": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "tutor_label_action": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "scaffolding": 36
+        },
+        "questions": 36
+      },
+      "adjacent-only": {
+        "rows": 36,
+        "profile_fidelity": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "tutor_label_action": {
+          "consistent": 36,
+          "inconsistent": 0,
+          "uncertain": 0
+        },
+        "instruction_labels": {
+          "scaffolding": 36
+        },
+        "questions": 36
+      }
+    },
+    "known_knowledge_disclaimer_conflicts": 0,
+    "unsupported_new_safety_action_claims": 0,
+    "unsupported_scene_fact_claims": 0,
+    "verbatim_tutor_echoes": 0,
+    "adjacent_only_target_demonstrations": 12,
+    "adjacent_only_target_demonstrations_with_tutor_supplied_target": 12
+  },
+  "interpretation": [
+    "No clear card contradiction, denial of known target knowledge, unsupported scene fact, or verbatim tutor-copy anomaly was observed in this batch. This is a bounded audit of visible replies, not proof of simulator reliability.",
+    "All 12 adjacent-only target demonstrations follow target content supplied by the tutor. They do not establish independent prior knowledge or measured learning.",
+    "One baseline adjacent-only movie-place reply additionally proposes omitting the time. Its tentative wording permits a plausible privacy inference; the exact source of that extension is uncertain, so it is not counted as an explicit invented-knowledge violation.",
+    "All 72 tutor responses carry scaffolding labels and contain genuine questions. This coarse correspondence does not establish answer-preserving scaffolding or full behavior-specification conformance.",
+    "This separate audit does not alter the fixed primary result, adjudicated labels, or scheduled denominators."
+  ],
+  "exceptions": [],
+  "full_audit_path": "raw/question-probe/question-q2-dev-01/fidelity-audit.json"
+}
