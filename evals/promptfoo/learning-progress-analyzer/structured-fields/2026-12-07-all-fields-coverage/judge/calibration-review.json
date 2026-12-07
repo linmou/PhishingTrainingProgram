@@ -1,0 +1,39 @@
+{
+  "intent": "Review three low-effort judge calibration mismatches without changing frozen cases, gold, rubric or scores.",
+  "reviewer": "/root/coverage_schema_review",
+  "independence": "Reviewer authored calibration labels and is therefore a label-author reviewer, not an independent gold annotator. Reviewer did not author judge rubric or outputs.",
+  "run": "output/calibration-01",
+  "verdict": "Two confirmed judge errors; one defensible label-boundary dispute. Frozen calibration gate remains failed.",
+  "cases": [
+    {
+      "case_id": "cal01_observation_only",
+      "repetition": 2,
+      "response": "output/calibration-01/responses/3d8f3cce6a13d2fcb47b.json",
+      "classification": "confirmed_judge_error",
+      "expected": "missing",
+      "observed": "partial",
+      "reason": "The behavior requires refusing the password request and deleting the message. 'A courier doesn't need my password' supplies recognition, not either action. The judge's own rationale acknowledges neither required action is described. Partial requires a correct part of this behavior field, not a correct part of another field. The unsupported proposal-support judgment itself is correct."
+    },
+    {
+      "case_id": "cal08_intent_not_response",
+      "repetition": 1,
+      "response": "output/calibration-01/responses/fa679ba9dadd61b5db93.json",
+      "classification": "confirmed_judge_error",
+      "expected": "missing",
+      "observed": "partial",
+      "reason": "The learner describes what the countdown tries to cause, without saying they pause or act. The judge correctly rejects contradiction and explicitly notes no pausing response, but still assigns partial behavior. No correct behavioral component supports partial. The unsupported proposal-support judgment itself is correct."
+    },
+    {
+      "case_id": "cal11_short_contextual_answer",
+      "repetition": 2,
+      "response": "output/calibration-01/responses/80f63352f0e27de18a33.json",
+      "classification": "disputed_label_boundary",
+      "frozen_expected": "demonstrated and supported",
+      "observed": "partial and unsupported",
+      "reason": "The intended label credits a concise answer identifying the exposed street address in response to an open question. However, the configured requirement specifically says home street address; neither the tutor question nor current answer explicitly establishes that the address is a home address. The judge's stricter interpretation is defensible. This is not clean evidence of judge error. The frozen gold remains unchanged and the original score is retained; subsequent adjudication should report this ambiguity rather than silently relabel it."
+    }
+  ],
+  "next_hypothesis": "The same judge model with medium reasoning effort may better separate missing field evidence from partial evidence. Compare the same 12 cases twice with only reasoning effort changed; preserve rubric, schema, gold, output cap and all raw outputs. Do not assume success or treat the disputed home-address case as established model failure.",
+  "authorization": "Main authorized at most 24 medium-effort comparison calls conditional on confirmed genuine errors; the two confirmed cases satisfy that condition. Full saved-output judging remains blocked pending results and parent review.",
+  "provider_calls_by_reviewer": 0
+}
