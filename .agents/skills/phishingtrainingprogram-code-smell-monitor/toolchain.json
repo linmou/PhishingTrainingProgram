@@ -1,0 +1,433 @@
+{
+  "catalog_version": "1.0.0",
+  "schema": "csm-toolchain/1",
+  "tools": [
+    {
+      "areas": [
+        "data_access"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/ast-grep-firestore/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/ast-grep-firestore/positive"
+        ]
+      },
+      "id": "ast-grep-firestore",
+      "install": {
+        "bin": "ast-grep",
+        "method": "npm",
+        "package": "@ast-grep/cli",
+        "version": "0.51.3"
+      },
+      "maturity": "starter",
+      "misses": "Syntactic match on query-shaped receivers; reads hidden behind helper functions are missed.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "sarif",
+      "rules": "catalog/rules/ast-grep-firestore",
+      "run": [
+        "{bin}",
+        "scan",
+        "--config",
+        "{rules}/sgconfig.yml",
+        "--format",
+        "sarif",
+        "{scope_paths}"
+      ],
+      "title": "ast-grep starter rules for Firestore reads"
+    },
+    {
+      "areas": [
+        "data_access"
+      ],
+      "id": "data-access-descriptors",
+      "install": {
+        "method": "bundled",
+        "script": "data_access.cjs"
+      },
+      "maturity": "stable",
+      "misses": "Only calls described by a query-API descriptor; runtime query counts are not measured.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "data_access.cjs with the child's query-API descriptors"
+    },
+    {
+      "areas": [
+        "static_safety"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/deno-check/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/deno-check/positive"
+        ]
+      },
+      "id": "deno-check",
+      "install": {
+        "bin": "deno",
+        "method": "npm",
+        "package": "deno",
+        "version": "2.9.6"
+      },
+      "maturity": "stable",
+      "misses": "Remote imports must be downloadable; unresolved modules make the result partial.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "deno_check_text",
+      "run": [
+        "{bin}",
+        "check",
+        "--no-lock",
+        "{scope_paths}"
+      ],
+      "timeout": 600,
+      "title": "deno check (type checking)"
+    },
+    {
+      "areas": [
+        "coupling"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/deno-cycles/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/deno-cycles/positive"
+        ]
+      },
+      "id": "deno-cycles",
+      "install": {
+        "bin": "deno",
+        "method": "npm",
+        "package": "deno",
+        "version": "2.9.6"
+      },
+      "maturity": "stable",
+      "misses": "Only import cycles among local modules; dynamic import() with computed specifiers and over-connected (but acyclic) modules are not reported. Remote imports must be downloadable.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "deno_info_json",
+      "run": [
+        "{bin}",
+        "info",
+        "--json",
+        "--no-lock",
+        "{file}"
+      ],
+      "timeout": 300,
+      "title": "Import cycles from the deno info module graph"
+    },
+    {
+      "areas": [
+        "static_safety",
+        "dead_code"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/deno-lint/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/deno-lint/positive"
+        ]
+      },
+      "id": "deno-lint",
+      "install": {
+        "bin": "deno",
+        "method": "npm",
+        "package": "deno",
+        "version": "2.9.6"
+      },
+      "maturity": "stable",
+      "misses": "Deno's recommended rule set only; dead exports across files are not detected.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "deno_lint_json",
+      "run": [
+        "{bin}",
+        "lint",
+        "--json",
+        "{scope_paths}"
+      ],
+      "title": "deno lint"
+    },
+    {
+      "areas": [
+        "security"
+      ],
+      "id": "gitleaks",
+      "install": {
+        "method": "builtin",
+        "provision": {
+          "bin": "gitleaks",
+          "method": "go",
+          "package": "github.com/zricethezav/gitleaks/v8",
+          "version": "v8.30.1"
+        },
+        "suite": "any"
+      },
+      "maturity": "stable",
+      "misses": "Scans the whole repository working tree, not only the scope.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "Gitleaks (runner secret scan)"
+    },
+    {
+      "areas": [
+        "behavioral_redundancy"
+      ],
+      "id": "js-behavioral-redundancy",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Call graph stops at unresolved imports; reports partial coverage there.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "behavioral_redundancy.cjs (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "dependency_health"
+      ],
+      "id": "js-depcheck",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Dynamic requires and config-only dependencies.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "depcheck and package audit (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "complexity",
+        "dead_code",
+        "static_safety"
+      ],
+      "id": "js-eslint",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Uses the package's own ESLint configuration; rules it does not enable are not checked.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "ESLint (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "duplication"
+      ],
+      "id": "js-jscpd",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Token-level clones only; renamed or restructured copies are missed.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "jscpd (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "dead_code",
+        "dependency_health"
+      ],
+      "id": "js-knip",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Entry points Knip cannot infer are reported as unused.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "Knip (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "coupling"
+      ],
+      "id": "js-madge",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Import cycles only; fan-in and layer rules need --architecture.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "madge --circular (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "static_safety"
+      ],
+      "id": "js-tsc",
+      "install": {
+        "method": "builtin",
+        "suite": "javascript"
+      },
+      "maturity": "stable",
+      "misses": "Only files the package tsconfig includes.",
+      "mode": "static",
+      "origin": "catalog",
+      "title": "tsc --noEmit (runner JS/TS suite)"
+    },
+    {
+      "areas": [
+        "duplication"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/jscpd/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/jscpd/positive"
+        ]
+      },
+      "id": "jscpd",
+      "install": {
+        "bin": "jscpd",
+        "method": "npm",
+        "package": "jscpd",
+        "version": "5.4.3"
+      },
+      "maturity": "stable",
+      "misses": "Token-level clones only; renamed or restructured copies are missed.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "jscpd_json",
+      "run": [
+        "{bin}",
+        "--silent",
+        "--reporters",
+        "json",
+        "--output",
+        "{work}",
+        "--min-lines",
+        "5",
+        "--min-tokens",
+        "50",
+        "{scope_paths}"
+      ],
+      "title": "jscpd copy-paste detection"
+    },
+    {
+      "areas": [
+        "complexity"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/lizard/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/lizard/positive"
+        ]
+      },
+      "id": "lizard",
+      "install": {
+        "bin": "lizard",
+        "method": "pip",
+        "package": "lizard",
+        "version": "1.26.1"
+      },
+      "maturity": "stable",
+      "misses": "Function-level metrics only; no data-flow or file-level design signals.",
+      "mode": "static",
+      "options": {
+        "max_ccn": 15,
+        "max_length": 100,
+        "max_params": 6
+      },
+      "origin": "catalog",
+      "output": "lizard_csv",
+      "run": [
+        "{bin}",
+        "--csv",
+        "{scope_paths}"
+      ],
+      "title": "Lizard cyclomatic complexity and function size"
+    },
+    {
+      "areas": [
+        "complexity"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/sql-complexity/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/sql-complexity/positive"
+        ]
+      },
+      "id": "sql-complexity",
+      "install": {
+        "method": "bundled",
+        "script": "sql_complexity.py"
+      },
+      "maturity": "stable",
+      "misses": "Only dollar-quoted CREATE FUNCTION/PROCEDURE and DO bodies; old single-quoted bodies, dynamic SQL in EXECUTE strings and view or policy expressions are not measured.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "csm",
+      "run": [
+        "{python}",
+        "{scripts}/sql_complexity.py",
+        "--repo",
+        "{repo}",
+        "--scope-file",
+        "{scope_file}",
+        "--out",
+        "{out}",
+        "--max-ccn",
+        "15",
+        "--max-length",
+        "100",
+        "--max-nesting",
+        "5"
+      ],
+      "title": "Complexity of SQL and PL/pgSQL routine bodies"
+    },
+    {
+      "areas": [
+        "static_safety"
+      ],
+      "fixtures": {
+        "negative": [
+          "catalog/fixtures/squawk/negative"
+        ],
+        "positive": [
+          "catalog/fixtures/squawk/positive"
+        ]
+      },
+      "id": "squawk",
+      "install": {
+        "bin": "squawk",
+        "method": "npm",
+        "package": "squawk-cli",
+        "version": "2.75.0"
+      },
+      "maturity": "stable",
+      "misses": "Migration safety (locks, rewrites, unsafe types); does not judge query cost or PL/pgSQL logic.",
+      "mode": "static",
+      "origin": "catalog",
+      "output": "squawk_json",
+      "run": [
+        "{bin}",
+        "--reporter",
+        "json",
+        "{scope_paths}"
+      ],
+      "title": "Squawk PostgreSQL migration linter"
+    }
+  ]
+}

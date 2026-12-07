@@ -17,8 +17,203 @@
         "{manifest_dir}/tutor-system.query-apis.json"
       ],
       "id": "data-access",
+      "parts": [
+        "supabase-edge-functions",
+        "react"
+      ],
       "shared": true
+    },
+    {
+      "catalog": "deno-check",
+      "categories": [
+        "static_safety"
+      ],
+      "command": [
+        "{bin}",
+        "check",
+        "--no-lock",
+        "{scope_paths}"
+      ],
+      "format": "deno_check_text",
+      "id": "deno-check",
+      "parts": [
+        "supabase-edge-functions"
+      ],
+      "timeout": 600,
+      "tool": {
+        "bin": "deno",
+        "id": "deno-check",
+        "method": "npm",
+        "version": "2.9.6"
+      }
+    },
+    {
+      "catalog": "deno-lint",
+      "categories": [
+        "static_safety",
+        "dead_code"
+      ],
+      "command": [
+        "{bin}",
+        "lint",
+        "--json",
+        "{scope_paths}"
+      ],
+      "format": "deno_lint_json",
+      "id": "deno-lint",
+      "parts": [
+        "supabase-edge-functions"
+      ],
+      "tool": {
+        "bin": "deno",
+        "id": "deno-lint",
+        "method": "npm",
+        "version": "2.9.6"
+      }
+    },
+    {
+      "catalog": "jscpd",
+      "categories": [
+        "duplication"
+      ],
+      "command": [
+        "{bin}",
+        "--silent",
+        "--reporters",
+        "json",
+        "--output",
+        "{work}",
+        "--min-lines",
+        "5",
+        "--min-tokens",
+        "50",
+        "{scope_paths}"
+      ],
+      "format": "jscpd_json",
+      "id": "jscpd",
+      "parts": [
+        "postgres-sql"
+      ],
+      "tool": {
+        "bin": "jscpd",
+        "id": "jscpd",
+        "method": "npm",
+        "version": "5.4.3"
+      }
+    },
+    {
+      "catalog": "lizard",
+      "categories": [
+        "complexity"
+      ],
+      "command": [
+        "{bin}",
+        "--csv",
+        "{scope_paths}"
+      ],
+      "format": "lizard_csv",
+      "id": "lizard",
+      "options": {
+        "max_ccn": 15,
+        "max_length": 100,
+        "max_params": 6
+      },
+      "parts": [
+        "supabase-edge-functions"
+      ],
+      "tool": {
+        "bin": "lizard",
+        "id": "lizard",
+        "method": "pip",
+        "version": "1.26.1"
+      }
+    },
+    {
+      "catalog": "squawk",
+      "categories": [
+        "static_safety"
+      ],
+      "command": [
+        "{bin}",
+        "--reporter",
+        "json",
+        "{scope_paths}"
+      ],
+      "format": "squawk_json",
+      "id": "squawk",
+      "parts": [
+        "postgres-sql"
+      ],
+      "tool": {
+        "bin": "squawk",
+        "id": "squawk",
+        "method": "npm",
+        "version": "2.75.0"
+      }
+    },
+    {
+      "catalog": "deno-cycles",
+      "categories": [
+        "coupling"
+      ],
+      "command": [
+        "{bin}",
+        "info",
+        "--json",
+        "--no-lock",
+        "{file}"
+      ],
+      "format": "deno_info_json",
+      "id": "deno-cycles",
+      "parts": [
+        "supabase-edge-functions"
+      ],
+      "timeout": 300,
+      "tool": {
+        "bin": "deno",
+        "id": "deno-cycles",
+        "method": "npm",
+        "version": "2.9.6"
+      }
+    },
+    {
+      "catalog": "sql-complexity",
+      "categories": [
+        "complexity"
+      ],
+      "command": [
+        "{python}",
+        "{scripts}/sql_complexity.py",
+        "--repo",
+        "{repo}",
+        "--scope-file",
+        "{scope_file}",
+        "--out",
+        "{out}",
+        "--max-ccn",
+        "15",
+        "--max-length",
+        "100",
+        "--max-nesting",
+        "5"
+      ],
+      "format": "csm",
+      "id": "sql-complexity",
+      "parts": [
+        "postgres-sql"
+      ],
+      "tool": {
+        "bin": null,
+        "id": "sql-complexity",
+        "method": "bundled",
+        "version": null
+      }
     }
+  ],
+  "parts_order": [
+    "supabase-edge-functions",
+    "postgres-sql",
+    "react"
   ],
   "schema": "csm-detectors/1"
 }

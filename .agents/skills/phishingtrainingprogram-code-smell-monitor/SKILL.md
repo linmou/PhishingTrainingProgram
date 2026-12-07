@@ -26,7 +26,7 @@ Every review runs this sequence with this skill's own files; it needs no other s
 <!-- csm:begin managed=toolkit -->
 ## Toolkit
 
-This skill is self-contained. `.agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/` holds its analyzers and `.agents/skills/phishingtrainingprogram-code-smell-monitor/references/` its interpretation guides, copied from `code-smell-monitor` contract `1.1.0`; `provenance.json` records their hashes. Put project-specific logic in `detectors/`, not in the copies. Run everything from the repository root.
+This skill is self-contained. `.agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/` holds its analyzers and `.agents/skills/phishingtrainingprogram-code-smell-monitor/references/` its interpretation guides, copied from `code-smell-monitor` contract `1.2.0`; `provenance.json` records their hashes. Put project-specific logic in `detectors/`, not in the copies. Run everything from the repository root.
 
 Freshness (exit 0 fresh, 1 stale):
 
@@ -34,7 +34,7 @@ Freshness (exit 0 fresh, 1 stale):
 python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/monitor_freshness.py --repo . --child .agents/skills/phishingtrainingprogram-code-smell-monitor
 ```
 
-Requirements: Python 3.10+; Node.js with `typescript` resolvable from the package for the JS/TS adapters; the repository's own analyzers where commands use them. Missing tools are reported as unavailable coverage.
+Requirements: Python 3.10+; Node.js with `typescript` resolvable from the package for the JS/TS adapters; the catalog tools in *Toolchain and coverage*, installed into this skill's `.tools/` folder; the repository's own or SARIF analyzers where commands use them. Missing tools are reported as unavailable coverage.
 
 Result rules (status: first match wins):
 
@@ -61,7 +61,8 @@ Run from the repository root. Keep a command's flags unchanged when comparing ru
 | `tutor-system` | pages | page-load entrypoints (StudentView, TutorView, RoomPagePost, ObserverView) | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo tutor-system --scope src/pages --install never --local-detectors .agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system.json --out .code-smell-monitor/tutor-system-pages --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
 | `tutor-system` | components | React UI components | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo tutor-system --scope src/components --install never --local-detectors .agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system.json --out .code-smell-monitor/tutor-system-components --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
 | `tutor-system` | edge-functions | Deno Edge Functions behind the trusted gateway (assessment-api, ai-api) | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo tutor-system --scope supabase/functions --install never --local-detectors .agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system.json --out .code-smell-monitor/tutor-system-edge-functions --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
-| `tutor-system/functions` | cloud-functions | Firebase Cloud Functions | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo tutor-system/functions --scope src --install never --out .code-smell-monitor/tutor-system-functions-cloud-functions --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
+| `tutor-system` | database | PostgreSQL migration artifacts: schema, RLS policies and RPCs | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo tutor-system --scope supabase/archived_migrations supabase/migration-components --install never --local-detectors .agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system.json --out .code-smell-monitor/tutor-system-database --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
+| `tutor-system/functions` | cloud-functions | Firebase Cloud Functions | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo tutor-system/functions --scope src --install never --local-detectors .agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system-functions.json --out .code-smell-monitor/tutor-system-functions-cloud-functions --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
 | `evals/web` | eval-web | evaluation web harness | `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/code_smell_monitor.py --repo evals/web --scope src --install never --out .code-smell-monitor/evals-web-eval-web --child-skill .agents/skills/phishingtrainingprogram-code-smell-monitor` |
 
 Setup and existing checks:
@@ -72,6 +73,63 @@ Setup and existing checks:
 - `tutor-system/functions`: existing check `npm run build`
 - `evals/web`: existing check `npm test`
 <!-- csm:end managed=packages -->
+
+<!-- csm:begin managed=toolchain -->
+## Toolchain and coverage
+
+Each package is split into parts: frameworks from the detector catalog, or plain languages. Every part and review area has a selected tool or a recorded gap (`gap`, see *Coverage gaps*); `n/a` areas do not apply to that kind of part, and `not applicable` cells were judged empty for this repository. A tool runs only on the scope files of the parts it was selected for.
+
+| package | part | files | complexity | duplication | dead_code | static_safety | security | dependency_health | coupling | data_access | behavioral_redundancy |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| `tutor-system` | supabase-edge-functions (supabase-js) | 3 | lizard | js-jscpd | deno-lint | deno-check, deno-lint | gitleaks | gap | deno-cycles | data-access-descriptors | js-behavioral-redundancy |
+| `tutor-system` | postgres-sql | 90 | sql-complexity | jscpd | n/a | squawk | gitleaks | n/a | n/a | awaiting decision | n/a |
+| `tutor-system` | react (supabase-js) | 156 | js-eslint | js-jscpd | js-eslint, js-knip | js-eslint, js-tsc | gitleaks | js-depcheck, js-knip | js-madge | data-access-descriptors | js-behavioral-redundancy |
+| `tutor-system/functions` | firebase-functions (firestore) | 2 | js-eslint | js-jscpd | js-eslint, js-knip | js-eslint, js-tsc | gitleaks | js-depcheck, js-knip | js-madge | ast-grep-firestore | js-behavioral-redundancy |
+| `evals/web` | javascript | 3 | js-eslint | js-jscpd | js-eslint | js-eslint | gitleaks | js-depcheck | js-madge | not applicable | js-behavioral-redundancy |
+
+Selected tools:
+
+| tool | maturity | source | areas | packages | misses |
+|---|---|---|---|---|---|
+| `gitleaks` | stable | runner any suite; provision go `github.com/zricethezav/gitleaks/v8@v8.30.1` | security | `evals/web`, `tutor-system`, `tutor-system/functions` | Scans the whole repository working tree, not only the scope. |
+| `js-behavioral-redundancy` | stable | runner javascript suite | behavioral_redundancy | `evals/web`, `tutor-system`, `tutor-system/functions` | Call graph stops at unresolved imports; reports partial coverage there. |
+| `js-depcheck` | stable | runner javascript suite | dependency_health | `evals/web`, `tutor-system`, `tutor-system/functions` | Dynamic requires and config-only dependencies. |
+| `js-eslint` | stable | runner javascript suite | complexity, dead_code, static_safety | `evals/web`, `tutor-system`, `tutor-system/functions` | Uses the package's own ESLint configuration; rules it does not enable are not checked. |
+| `js-jscpd` | stable | runner javascript suite | duplication | `evals/web`, `tutor-system`, `tutor-system/functions` | Token-level clones only; renamed or restructured copies are missed. |
+| `js-knip` | stable | runner javascript suite | dead_code, dependency_health | `tutor-system`, `tutor-system/functions` | Entry points Knip cannot infer are reported as unused. |
+| `js-madge` | stable | runner javascript suite | coupling | `evals/web`, `tutor-system`, `tutor-system/functions` | Import cycles only; fan-in and layer rules need --architecture. |
+| `js-tsc` | stable | runner javascript suite | static_safety | `tutor-system`, `tutor-system/functions` | Only files the package tsconfig includes. |
+| `data-access-descriptors` | stable | bundled | data_access | `tutor-system` | Only calls described by a query-API descriptor; runtime query counts are not measured. |
+| `sql-complexity` | stable | bundled | complexity | `tutor-system` | Only dollar-quoted CREATE FUNCTION/PROCEDURE and DO bodies; old single-quoted bodies, dynamic SQL in EXECUTE strings and view or policy expressions are not measured. |
+| `deno-check` | stable | npm `deno@2.9.6` | static_safety | `tutor-system` | Remote imports must be downloadable; unresolved modules make the result partial. |
+| `deno-cycles` | stable | npm `deno@2.9.6` | coupling | `tutor-system` | Only import cycles among local modules; dynamic import() with computed specifiers and over-connected (but acyclic) modules are not reported. Remote imports must be downloadable. |
+| `deno-lint` | stable | npm `deno@2.9.6` | static_safety, dead_code | `tutor-system` | Deno's recommended rule set only; dead exports across files are not detected. |
+| `jscpd` | stable | npm `jscpd@5.4.3` | duplication | `tutor-system` | Token-level clones only; renamed or restructured copies are missed. |
+| `lizard` | stable | pip `lizard@1.26.1` | complexity | `tutor-system` | Function-level metrics only; no data-flow or file-level design signals. |
+| `squawk` | stable | npm `squawk-cli@2.75.0` | static_safety | `tutor-system` | Migration safety (locks, rewrites, unsafe types); does not judge query cost or PL/pgSQL logic. |
+| `ast-grep-firestore` | starter | npm `@ast-grep/cli@0.51.3` | data_access | `tutor-system/functions` | Syntactic match on query-shaped receivers; reads hidden behind helper functions are missed. |
+
+`experimental` and `starter` tools report advisory findings only. Install and verify the managed tools once per checkout (nothing is added to the repository's own dependencies; `.tools/` is ignored by git):
+
+```bash
+python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/toolchain.py install
+python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/toolchain.py status
+```
+
+A tool that is not installed is `unavailable` and one whose fixtures have not passed is `unverified`; neither counts as coverage.
+
+### Decisions for a human
+
+These checks need access the agent must not grant itself (a live database, or edits to test configuration). Reviews never run them, and the matching coverage cells read *awaiting decision* until a person decides. Agents: show each question to the user verbatim; do not answer it, and never ask for or store a credential.
+
+**`postgres-live-query-review` for `tutor-system` (postgres-sql)**
+
+- Question: May reviews connect to a live Postgres database to read query statistics and EXPLAIN plans for the SQL in this part?
+- Reads: pg_stat_statements (slowest and most frequent statements, including query text), pg_stat_user_tables (sequential vs index scans) and plain EXPLAIN plans (statements are planned, not executed). No table rows are selected.
+- Risks: Needs credentials for a real database; query text in statistics can contain literal values; load is small but not zero. Prefer a local or branch database over production.
+- If declined: data_access for this part stays a coverage gap; static SQL tools do not measure query cost.
+- To approve, set `decision: approved` and `decided_by`, `decided_on`, `target`, `connection_env` on this `runtime_checks` entry of the spec (`connection_env` is the *name* of an environment variable holding the connection string, never the string itself), then re-render. To decline, set `decision: declined`, `decided_by`, `decided_on` and `reason`.
+<!-- csm:end managed=toolchain -->
 
 <!-- csm:begin managed=analyzers -->
 ## Analyzer configuration
@@ -150,17 +208,24 @@ Carry every entry touching the reviewed scope into the report.
 
 | area | reason |
 |---|---|
+| dependency_health (tutor-system / supabase-edge-functions) | Edge Functions import pinned esm.sh URLs; no catalog tool audits them. |
 | javascript outside package roots | 154 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them. |
 | typescript outside package roots | 2 files in tests belong to no package manifest. |
 | python | plan/ and tutor-system/src/services/test_aiService.py are outside the selected stacks. |
 | architecture graph | dependency-cruiser is not a project dependency; architecture is off. Enable it only where the tool is installed. |
-| edge-functions resolution | Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling; expect partial coverage there. |
+| edge-functions resolution | Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs); deno lint and deno check cover these files instead. |
 | ai-api invocations | supabase.functions.invoke('ai-api') calls in aiService.ts are not described as a query API; AI request volume is out of scope. |
 
 Unknowns:
 
 - No trace, query log or query plan is checked in; every data-access finding stays static_risk. The message-feedback benchmark counts client requests against a simulated network, not database cost.
 - The live schema is authoritative over migrations (AGENTS.md); table sizes and indexes are unknown to static review.
+
+Not applicable (the area has nothing to review in that part; report it as not applicable, not as a gap):
+
+| package | part | area | reason |
+|---|---|---|---|
+| evals/web | javascript | data_access | The eval web harness (evals/web/src) has no database or query-API client to analyse. |
 <!-- csm:end managed=coverage -->
 
 <!-- csm:begin manual=manual-rules -->
@@ -184,7 +249,7 @@ Accepted findings that reviews report as `excepted`, not as new issues. Refresh 
 <!-- csm:begin managed=provenance -->
 ## Provenance
 
-Generated by `code-smell-monitor child_skill.py` (csm-child/1) from `code-smell-monitor` contract `1.1.0`. `provenance.json` holds the spec, input fingerprints, block hashes and copied-file hashes that the freshness check compares.
+Generated by `code-smell-monitor child_skill.py` (csm-child/1) from `code-smell-monitor` contract `1.2.0`. `provenance.json` holds the spec, input fingerprints, block hashes and copied-file hashes that the freshness check compares.
 
 Fingerprinted inputs (16): `AGENTS.md`, `_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md`, `evals/web/package.json`, `tutor-system/AGENTS.md`, `tutor-system/deno.json`, `tutor-system/docs/RoomContext.md`, `tutor-system/docs/message-feedback-loading.md`, `tutor-system/docs/scalability-engineering-roadmap.md`, `tutor-system/functions/package.json`, `tutor-system/functions/tsconfig.json`, `tutor-system/package-lock.json`, `tutor-system/package.json`, `tutor-system/src/services/supabase.ts`, `tutor-system/src/services/transferAssessmentService.ts`, `tutor-system/src/types/assessmentApi.ts`, `tutor-system/tsconfig.json`
 <!-- csm:end managed=provenance -->

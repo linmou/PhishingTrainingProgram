@@ -1,0 +1,36 @@
+{
+  "detectors": [
+    {
+      "advisory": true,
+      "catalog": "ast-grep-firestore",
+      "categories": [
+        "data_access"
+      ],
+      "command": [
+        "{bin}",
+        "scan",
+        "--config",
+        "{rules}/sgconfig.yml",
+        "--format",
+        "sarif",
+        "{scope_paths}"
+      ],
+      "format": "sarif",
+      "id": "ast-grep-firestore",
+      "parts": [
+        "firebase-functions"
+      ],
+      "rules": "catalog/rules/ast-grep-firestore",
+      "tool": {
+        "bin": "ast-grep",
+        "id": "ast-grep-firestore",
+        "method": "npm",
+        "version": "0.51.3"
+      }
+    }
+  ],
+  "parts_order": [
+    "firebase-functions"
+  ],
+  "schema": "csm-detectors/1"
+}

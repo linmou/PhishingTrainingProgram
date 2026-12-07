@@ -2,36 +2,62 @@
   "blocks": {
     "analyzers": "38d446548f816735ae2af2d42373cdf227096f8a4cbedf2e79263329f372deb6",
     "constraints": "817436ec05d28408f5cd8504154d3a1b08968119a70d4e356be86502552c6bcf",
-    "coverage": "f95ae76cc039655520a58ad8f69abe51535318f2c6730f9118f8b769092d2c2b",
+    "coverage": "756039ee531f38f23d36f9b1dce355eab215536dd6d863812ab81b75ea1cb32a",
     "data-access": "a6975fdf3a2516fbe0bfe1e6921248a736ba164873611ea5f0bf9e5d4e9e7274",
     "detectors": "9e16806230ddb4febb7c334f237beddcc85864c73dd953aac644552c3c4a3af3",
-    "packages": "9045b6cd028e3be4ceb57bc3d151afd9740d03428a9c98107366bd30561a35cf",
-    "provenance": "938a555046f80c49d7aee386734003b03a31cba8d5588ce54b1451f200b7de82",
+    "packages": "91643edf624db3dc177d56127be637c863ee8716f08c055409fd49d657e8e6da",
+    "provenance": "40588fb0c3a2b25ab313626e120b2b0f585f6a42e8fa628093fe676466afc3ac",
     "rules": "624b92e8a4704f7cc37cb68019666a9e98f204238401203c18f5c71efb3e2776",
-    "toolkit": "d99bb1249500cdd07e7346d5cc4531b71a298e5236725a6ca816e5937a14b80c",
+    "toolchain": "343b278adcb9c82ebab9f23b50d31dd197514a667f07e8512607152c744edc3f",
+    "toolkit": "d8d4be01c8b19435d8230d3409e9410c35293c56c4348856d34ea5b404a759db",
     "workflow": "87a221124ad8f3dffe0504b1a7b54a7b758058619451e94e888cad84e8b2ffe6"
   },
   "copied": {
-    "contract": "1.1.0",
+    "contract": "1.2.0",
     "files": {
+      "catalog/catalog.json": "7700857f16b9049a65ed217bd00273b5cb2c8c281b6c9d3697e53742e5963f2e",
+      "catalog/fixtures/ast-grep-firestore/negative/sync.ts": "3aaa805d12b1c8da4376451217776caca3f62498a7b4eda604da658ecc1bae27",
+      "catalog/fixtures/ast-grep-firestore/positive/sync.ts": "9b6fa3404b0c0fb4d5faea43e66e66bf030fa1d0a7cc704305d1392419515de1",
+      "catalog/fixtures/deno-check/negative/handler.ts": "89474adf4f216d7347116347758178cca0648c2c1a73aed24c704d6def11c208",
+      "catalog/fixtures/deno-check/positive/handler.ts": "6a22af7fa3cffac76cb7b205e8f627993850178126fa161f3e565fa40e4bf9ce",
+      "catalog/fixtures/deno-cycles/negative/handler.ts": "19bdba168d5464833c185bf7f191af5542bcb7d0ce29d06fe715f0346de9fdea",
+      "catalog/fixtures/deno-cycles/negative/util.ts": "1715e977d977c22aaf9cdba14ae5a98486001b94db2d816316f4e8b294c178b8",
+      "catalog/fixtures/deno-cycles/positive/a.ts": "bd593a6aa15db43bcd72606f23d80386b7cd14b9730ec459bfd3cf0fdee29117",
+      "catalog/fixtures/deno-cycles/positive/b.ts": "1b9331b20e3dd08129e8390607e3ec1868b36550f23fd299892c8b5853c08c17",
+      "catalog/fixtures/deno-lint/negative/handler.ts": "83b5dd6ecc4f0f827125690cfe2c5d80ab39d74178e0b130fe51026d4a824777",
+      "catalog/fixtures/deno-lint/positive/handler.ts": "9b25774beb0f735dd7021ac441345215c8062251ebf748cf17d45e68ea5b807e",
+      "catalog/fixtures/jscpd/negative/rooms.sql": "464789230fa04120239f1c2b6eb6efcdad45db2ed02cdfd90744f9c1b644466e",
+      "catalog/fixtures/jscpd/negative/users.sql": "43b1441eab353a763fa33308134517c93e739d56b53923e447f0452e20cba9bb",
+      "catalog/fixtures/jscpd/positive/report_a.sql": "8411378f64b74525ca278bdfa8d26dc8c2474aced83bbaf5a1bdf39c15274b8b",
+      "catalog/fixtures/jscpd/positive/report_b.sql": "8411378f64b74525ca278bdfa8d26dc8c2474aced83bbaf5a1bdf39c15274b8b",
+      "catalog/fixtures/lizard/negative/sum.ts": "db968d738bd14d2311ab53d2916d72888314e76246bf80d3840d40ab92d86b22",
+      "catalog/fixtures/lizard/positive/route.ts": "740baba1753e2cc1dda9caf049ac45e32c2dc378232f03ff9d1bfed06d301357",
+      "catalog/fixtures/sql-complexity/negative/migration.sql": "754e15aa6db817e8f185f01ffa7677e7d68eac77de36095b5f10c5d361d3eaf2",
+      "catalog/fixtures/sql-complexity/positive/migration.sql": "f0d9adcf82cc0217db48373d44d0ec29d993c298f2cb0dc748bea7844208d700",
+      "catalog/fixtures/squawk/negative/20260102_report.sql": "9695f18c525be78df4ee18df57e663c7a9a13f9859e5765db55617e7f78ded93",
+      "catalog/fixtures/squawk/positive/20260101_add_age.sql": "65cda61f8489ffff45dd6ec4340048a275ef823615e15f40ddde617c2dbdcae3",
+      "catalog/rules/ast-grep-firestore/rules/firestore.yml": "5ef048446e3fb9ed2ea74a3f02426ea93d9bd142a6ac82b3717b46434235cc1b",
+      "catalog/rules/ast-grep-firestore/sgconfig.yml": "329f05cc3da607f4a42fc716fe10c70a97a0f45836356b7c56943f9071175085",
       "references/agent-interpretation.md": "9a2a2dbea4d96a65cfb0a2487be68c4f6ba337d823638fe519608127d6cefe9f",
       "references/architecture-analysis.md": "1b25e0b74f43de2b00719eb485d74f37785280a5ef8ba2dd74dd757ee3aabd98",
-      "references/data-access-review.md": "c0371efabfe3b3660367e4e74c03db01b4017d94cec6389bbca4d7f3b293aaf9",
+      "references/data-access-review.md": "36256f7aa98e7a73f3f3c83d9615e86a8a9a1dec1f9d1556eed8383f93c7c5e3",
       "references/focused-review.md": "8053e0b7d6a6c543ce537104d9e6283e44bcfe0c22432a7db5b052fe7d214505",
       "references/redundancy-review.md": "9c933bb8ea3a27d1c9e1a689cdb794e442c92e350839e3fca5094fcd0a38b6bf",
-      "references/review-workflow.md": "fd1617e196ee8ba38fdb9d3f534bfdcb5871a9f016db46253fbc33a701490562",
-      "references/tool_matrix.md": "13de1be2179f1823c6ae907379d538e7bf5425672d5c7f398ff649f8aafce1cf",
+      "references/review-workflow.md": "ce60b8cf36b6de996955fdf7179b04af5f65eead5caf7cdc89a85c4ea1c763cf",
+      "references/tool_matrix.md": "e3a6a51667ca518cca0a14c1d442c857dcb8aa22eb728ca494cb07ea7d57e28d",
       "scripts/architecture_graph.py": "4961fe0d93cfa35ad11c9d5519395fd479eb3209ed9ba4e3c9dbd58eb38e48bc",
       "scripts/behavioral_redundancy.cjs": "5e2340142615cf09ceb2bc4ec6b5e574a92eadafcd4caee5c95b64ea3f164691",
-      "scripts/code_smell_monitor.py": "835c66daa40d0f4085452d54f5a2e7dc647a65f49c4eda5e4b220b06601f8cf3",
+      "scripts/code_smell_monitor.py": "f7ef32e7887057287d7206f7e4a7773e8535cee20be0a71c70250809fa4dbee2",
       "scripts/compact_redundancy.py": "3dbd8a7d95652199b3d58b8f4add0fb3836072325a9cec5e5dc6cf4ec24b4b4b",
       "scripts/data_access.cjs": "49f4ce5afed30ac4a6d27f52c5bb82cca052cd728d2b671a3437994273cad02b",
       "scripts/focused_redundancy.py": "84c38fc0916a454ad3315796088317b597d11f55c7b376f8708bd24acab6e500",
-      "scripts/local_detectors.py": "f096e86d3dcb62e30739fc443127e43d03fea37b2b43598bf8ab4bdcaa593de9",
-      "scripts/monitor_freshness.py": "d277538c88a94b5a2e8fd8d2b2b9be5a77c00ddac329b4a0a78380b144ce501b",
-      "scripts/python_architecture.py": "7501923e4a169fcb1a0d7aa877b3f7bf70880435c80b20157553d0124c36f446",
+      "scripts/frameworks.py": "1dfdda16fec1c67047df89590a4a3f932dd85d7e5f02a9474f96f6341bb9287c",
+      "scripts/local_detectors.py": "ed775f83af1127db0f6d72dc22f3a87e26ca94b9fcdff06b909241eb0167e8e7",
+      "scripts/monitor_freshness.py": "0211c6c7e7426d22a15ab6a09bcb59073070f0a2321e14d33863063be39ebc8a",
       "scripts/requirement_interpretation.py": "13043341a8334f29fe7b6f37f541bc7fe85136b72e425260a9c8b4df284e4c36",
-      "scripts/source_inventory.cjs": "5e2f172cfd8b1bc46323b2d7ba5bc85487fa12c0498098e212522d64c039a852"
+      "scripts/source_inventory.cjs": "5e2f172cfd8b1bc46323b2d7ba5bc85487fa12c0498098e212522d64c039a852",
+      "scripts/sql_complexity.py": "72aa464e40935d0174e30b80970fe1c2b1776d32ab28d5e5e6c3107f9cf589e5",
+      "scripts/toolchain.py": "1eda052bf5dcd0b8a7e52899c67a087060dd4d4ac9406b2f73f9939a4b22893a"
     },
     "from": "code-smell-monitor"
   },
@@ -50,6 +76,19 @@
       "tutor-system",
       "tutor-system/functions"
     ],
+    "parts": {
+      "evals/web": [
+        "javascript[]"
+      ],
+      "tutor-system": [
+        "postgres-sql[]",
+        "react[supabase-js]",
+        "supabase-edge-functions[supabase-js]"
+      ],
+      "tutor-system/functions": [
+        "firebase-functions[firestore]"
+      ]
+    },
     "stacks": {
       "evals/web": [
         "javascript"
@@ -88,8 +127,10 @@
   },
   "generated": [
     ".gitignore",
+    "detectors/tutor-system-functions.json",
     "detectors/tutor-system.json",
-    "detectors/tutor-system.query-apis.json"
+    "detectors/tutor-system.query-apis.json",
+    "toolchain.json"
   ],
   "generator": "code-smell-monitor child_skill.py",
   "inputs": {
@@ -400,6 +441,19 @@
     "detectors": [],
     "gaps": [
       {
+        "area": "dependency_health",
+        "package": "tutor-system",
+        "part": "supabase-edge-functions",
+        "reason": "Edge Functions import pinned esm.sh URLs; no catalog tool audits them."
+      },
+      {
+        "area": "data_access",
+        "not_applicable": true,
+        "package": "evals/web",
+        "part": "javascript",
+        "reason": "The eval web harness (evals/web/src) has no database or query-API client to analyse."
+      },
+      {
         "area": "javascript outside package roots",
         "reason": "154 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them."
       },
@@ -417,13 +471,14 @@
       },
       {
         "area": "edge-functions resolution",
-        "reason": "Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling; expect partial coverage there."
+        "reason": "Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs); deno lint and deno check cover these files instead."
       },
       {
         "area": "ai-api invocations",
         "reason": "supabase.functions.invoke('ai-api') calls in aiService.ts are not described as a query API; AI request volume is out of scope."
       }
     ],
+    "local_tools": [],
     "packages": [
       {
         "architecture": false,
@@ -469,6 +524,14 @@
               "tutor-system/supabase/functions"
             ],
             "purpose": "Deno Edge Functions behind the trusted gateway (assessment-api, ai-api)"
+          },
+          {
+            "name": "database",
+            "paths": [
+              "tutor-system/supabase/archived_migrations",
+              "tutor-system/supabase/migration-components"
+            ],
+            "purpose": "PostgreSQL migration artifacts: schema, RLS policies and RPCs"
           }
         ],
         "stacks": [
@@ -586,8 +649,242 @@
         "selection": "enabled"
       }
     ],
+    "runtime_checks": [
+      {
+        "decision": "pending",
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "tool": "postgres-live-query-review"
+      }
+    ],
     "schema": "csm-child/1",
     "skills_dir": ".agents/skills",
+    "toolchain": [
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "gitleaks"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-behavioral-redundancy"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-depcheck"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-eslint"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-jscpd"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-madge"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "Edge Functions run on Deno; the React tsconfig does not include supabase/functions.",
+        "tool": "deno-check"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "Deno's own linter understands URL and npm: imports in the Edge Functions.",
+        "tool": "deno-lint"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql",
+          "react",
+          "supabase-edge-functions"
+        ],
+        "tool": "gitleaks"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react",
+          "supabase-edge-functions"
+        ],
+        "tool": "js-behavioral-redundancy"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-depcheck"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-eslint"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react",
+          "supabase-edge-functions"
+        ],
+        "tool": "js-jscpd"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-knip"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-madge"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-tsc"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "reason": "Clone detection across migration components and archived migrations.",
+        "tool": "jscpd"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "ESLint's CRA config is not applied to Deno code; lizard measures Edge Function complexity.",
+        "tool": "lizard"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "reason": "Migration safety (locks, required columns) for the deployable SQL artifacts.",
+        "tool": "squawk"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "reason": "firebase-admin is a dependency; starter rules flag unbounded or per-item Firestore reads.",
+        "tool": "ast-grep-firestore"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "gitleaks"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-behavioral-redundancy"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-depcheck"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-eslint"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-jscpd"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-knip"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-madge"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-tsc"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "madge cannot resolve Deno URL and npm: imports; deno info gives the real module graph.",
+        "tool": "deno-cycles"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "reason": "PL/pgSQL functions in the migrations hold most server-side business rules (for example send_reviewed_tutor_response_v4).",
+        "tool": "sql-complexity"
+      }
+    ],
     "unknowns": [
       "No trace, query log or query plan is checked in; every data-access finding stays static_risk. The message-feedback benchmark counts client requests against a simulated network, not database cost.",
       "The live schema is authoritative over migrations (AGENTS.md); table sizes and indexes are unknown to static review."
