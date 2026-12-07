@@ -13,6 +13,8 @@ Evidence and continuation clarification, approved by the requesting user on 2026
 
 ## Scope
 
+Knowledge-point content is governed by the shared [KP construction principles](../../../_bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-principles.md), recorded by owner direction on 2026-12-07. Those principles apply to human-authored and AI-generated targets. This specification owns tutoring and evidence interpretation against configured targets; it does not own their authoring format. KP-P4 excludes teaching order from KP construction, while responsive instructional sequencing remains a separate behavior responsibility. Alignment of existing targets and component-specific rules with revised content is separate pending work.
+
 User or learning outcome: The tutor should develop learner understanding and online-safety judgment, not merely deliver answers or obtain compliance. Ordinary teaching supports learner reasoning; imminent unsafe action requires protective instruction; participation management addresses deliberate obstruction. Accuracy, dignity, identity honesty, and truthful supervision apply in every mode.
 
 The inventory contains 11 top-level behavior requirements and one shared constraint (T08). T01 has one subrequirement, T02 has two, and T09 has six lifecycle subrequirements. Response-format validity and general model justification are supporting contract responsibilities, outside the domain-behavior inventory. Each ID appears once below. The constitutional-grounding column owns the requirement-to-principle interpretation; P denotes a principle, H a hard constraint, and R a conditional priority rule.

@@ -20,6 +20,8 @@ This PRD states the system contracts of the deployed tutor platform: what the sy
 
 Companion documents cited, not restated:
 
+- [Knowledge-point construction principles](../constitution-content/knowledge-point-principles.md) — universal content principles for human-authored and AI-generated KPs. Scenario formats and AI generation requirements derive from this shared source; it does not replace the missing learning-target-generation behavior specification in §7.
+
 - `tutor-system/docs/ai-behaviors/constitution.md` — the tutoring constitution (phishing only).
 - `tutor-system/docs/ai-behaviors/tutor-behavior-specification.md` — tutor behavior requirements T01–T09.6 and G01–G03.
 - `tutor-system/docs/ai-behaviors/tutor-response-contract.md` and `transfer-status-response-contract.md` — AI output and learning-event contracts.

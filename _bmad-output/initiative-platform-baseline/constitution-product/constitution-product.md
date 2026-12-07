@@ -13,14 +13,15 @@ Updated: 2026-11-02. Repository baseline commit: `20658b3`. Status: final — th
 
 ## Scope and layering
 
-This constitution is the root. It states what the platform values and which value wins when they conflict. It does not state how a value is realized. Two branches realize it:
+This constitution is the root. It states what the platform values and which value wins when they conflict. It does not state how a value is realized. System, content and AI behavior branches realize it:
 
 | Branch | Documents | Verified by | Cites this constitution as |
 | --- | --- | --- | --- |
 | System contracts | `prd-tutor-platform/prd-tutor-platform.md` (FRs, NFRs) | code tests: unit, integration, database and browser | `Grounding: P2, C1` on each FR and NFR |
+| Learning content | [Knowledge-point construction principles](../constitution-content/knowledge-point-principles.md), then scenario inventories and authoring specifications | content review; evaluations for AI-generated content | Parent principle IDs on each content principle |
 | AI behavior | AI behavior constitutions (for example `tutor-system/docs/ai-behaviors/constitution.md`) and their behavior specifications | evaluations: rubrics, gold labels, human review | `Parent: P1` on each child principle |
 
-The two branches meet only at boundary FRs in the PRD: for each AI job, the PRD states its inputs, output shape, audience, gates and failure handling, and points to the behavior specification that governs the quality of its content.
+System contracts and AI behavior meet at boundary FRs in the PRD: for each AI job, the PRD states its inputs, output shape, audience, gates and failure handling, and points to the behavior specification that governs its output. Content principles govern knowledge points regardless of their author; AI generation specifications reference them rather than duplicating them. This content branch was recorded by owner direction on 2026-12-07; product principles and priority rules are unchanged.
 
 Layering rules:
 
