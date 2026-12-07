@@ -25,6 +25,8 @@ evals/public-dist/
 tmp/browser_demo_runs/
 tutor-system/.codex/
 evals/promptfoo/evalLastWritten
+# Tutor/classifier agreement experiments: production learner data and model generations stay local.
+evals/promptfoo/tutor-classifier-agreement/**/raw/
 
 # Environment variables
 .env

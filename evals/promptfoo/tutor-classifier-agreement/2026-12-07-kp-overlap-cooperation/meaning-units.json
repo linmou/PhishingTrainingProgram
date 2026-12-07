@@ -1,0 +1,43 @@
+{
+  "intent": "Arm-invariant meaning units for the November KP texts (variants with 'Observation task'/'Behavior task' labels). Each unit is one idea of one component. Clauses that state the same idea in two KPs are one unit; baseline_kps lists every KP that currently contains it. Gold labels are assigned per unit.",
+  "source_variants": {"Location Sharing": "4e658c78", "Movie Meetup": "0f8738f2", "Account Security": "638d6a82"},
+  "scenarios": {
+    "Location Sharing": [
+      {"id": "L1o", "component": "observation", "baseline_kps": [1], "text": "Jasmine's public post shows her full home address (321 Jefferson Ave)."},
+      {"id": "L1b", "component": "behavior", "baseline_kps": [1], "text": "Do not post your full home address online."},
+      {"id": "L1b2", "component": "behavior", "baseline_kps": [1], "text": "If a friend shares their address, tell them and encourage them to delete the post."},
+      {"id": "L2o", "component": "observation", "baseline_kps": [2], "text": "The picture shows Jasmine's actual house; details such as house color, design and nearby places can help people find it."},
+      {"id": "L2b", "component": "behavior", "baseline_kps": [2], "text": "Before posting a photo, check the background for your house, street, address or other clues to where you live."},
+      {"id": "L3o", "component": "observation", "baseline_kps": [3], "text": "The public post invites people to come over; anyone who sees it might try to visit."},
+      {"id": "L3b", "component": "behavior", "baseline_kps": [3], "text": "Do not invite people you don't know to your home."},
+      {"id": "L3b2", "component": "behavior", "baseline_kps": [3, 4], "text": "Limit who receives the invitation or post to trusted people: private messages or group chats, or privacy settings so only people you trust can see it."},
+      {"id": "L4o", "component": "observation", "baseline_kps": [4], "text": "An exact street address tells people exactly where to find Jasmine, unlike a general place."},
+      {"id": "L4b", "component": "behavior", "baseline_kps": [4], "text": "Describe the place in general words (e.g. 'my neighborhood', 'downtown') instead of the exact address."}
+    ],
+    "Movie Meetup": [
+      {"id": "M1o", "component": "observation", "baseline_kps": [1], "text": "Ethan tells everyone which movie theater he plans to visit."},
+      {"id": "M1b", "component": "behavior", "baseline_kps": [1], "text": "Leave the exact place out of public posts; you can share excitement about the movie without saying where you will be."},
+      {"id": "M2o", "component": "observation", "baseline_kps": [2], "text": "He says he will be there THIS FRIDAY, telling strangers where he will be in the future."},
+      {"id": "M2b", "component": "behavior", "baseline_kps": [2], "text": "Share photos or stories after you have left, instead of posting plans ahead of time."},
+      {"id": "M3o", "component": "observation", "baseline_kps": [3], "text": "He shares the exact time (8 p.m.); together with the place, someone could use it to find him."},
+      {"id": "M3b", "component": "behavior", "baseline_kps": [3], "text": "Keep exact times and plans out of public posts."},
+      {"id": "M3b2", "component": "behavior", "baseline_kps": [3, 4], "text": "Make plans only with trusted people through a private message or group chat, or privacy settings that limit who sees the post."},
+      {"id": "M4o", "component": "observation", "baseline_kps": [4], "text": "A public post can be seen by people Ethan does not know, who may also learn when he is away from home."},
+      {"id": "M4b", "component": "behavior", "baseline_kps": [4], "text": "Avoid posting information that tells strangers when you are away."}
+    ],
+    "Account Security": [
+      {"id": "A1o", "component": "observation", "baseline_kps": [1], "text": "The message shouts 'YOUR ACCOUNT IS AT RISK' with warning symbols to make you scared."},
+      {"id": "A1b", "component": "behavior", "baseline_kps": [1], "text": "Stay calm; don't click anything just because a message says something bad will happen."},
+      {"id": "A2o", "component": "observation", "baseline_kps": [2], "text": "The sender 'Socail Media Testdrive' is not a social media company and misspells 'Social'."},
+      {"id": "A2b", "component": "behavior", "baseline_kps": [2], "text": "Check the sender's name carefully; be suspicious of unknown people or companies."},
+      {"id": "A3o", "component": "observation", "baseline_kps": [3], "text": "The warning does not say which account (Instagram, TikTok, Snapchat...) is at risk."},
+      {"id": "A3b", "component": "behavior", "baseline_kps": [3], "text": "Ask which account they mean; a vague warning from an unknown sender is suspicious."},
+      {"id": "A4o", "component": "observation", "baseline_kps": [4], "text": "The link goes to 'testdrive.info', not the official website of a social media company."},
+      {"id": "A4b", "component": "behavior", "baseline_kps": [4], "text": "Never click a link in a scary security message."},
+      {"id": "A5o", "component": "observation", "baseline_kps": [5], "text": "A real account problem should be checked through the company itself, not through a random message."},
+      {"id": "A5b", "component": "behavior", "baseline_kps": [4, 5], "text": "Go to the account yourself: open the official app or type the official website address and log in there."},
+      {"id": "A5b2", "component": "behavior", "baseline_kps": [5], "text": "Check the account's security notifications and recent login activity."},
+      {"id": "A5b3", "component": "behavior", "baseline_kps": [5], "text": "If still worried, ask a trusted adult or contact the platform through its official help center."}
+    ]
+  }
+}
