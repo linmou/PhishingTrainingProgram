@@ -2,8 +2,8 @@
 
 Intent: document the generated TypeScript database contract used by the current Supabase schema.
 
-Updated: 2026-09-28
-Repository baseline commit: `b93e7d9`
+Updated: 2026-12-07
+Repository baseline commit: `3b83c72a`
 
 ## Purpose
 Complete TypeScript interface definitions for the PostgreSQL database schema. Provides full type safety for all database operations through Supabase client integration.
@@ -103,6 +103,8 @@ Null message mode is presented as ordinary tutoring. Room participation remains 
 
 ### Guard Mode Persistence and Atomic Send
 Migration `supabase/migrations/023_guard_mode.sql` adds the room and message mode fields, extends (or recreates) `ai_suggestion_feedback` with raw/final mode metadata, and defines `send_reviewed_tutor_response`. The RPC inserts the reviewed tutor message and feedback and updates the room mode in one transaction. The same migration adds database triggers that reject checklist progression mutations, deletions, and direct completion-field changes while `rooms.active_response_mode = 'guard'`; ordinary corrective chat remains available.
+
+Since 2026-12-07 (`archived_migrations/20261207000000_consolidation_auto_cover.sql`), a non-Guard reviewed turn with AI instruction `consolidation` also covers every open target of the replied-to learner through `apply_learning_event_v1`; those events use dedupe keys prefixed `consolidation_auto_cover:`. See [the release record](doc_update_record/documentation_update_record_v2026_12_07_consolidation_auto_cover.md).
 
 Migration `supabase/migrations/046_refactor_message_representation.sql` adds `multiagent` to `tutor_turn_mode`, removes the legacy AI-generation column and index, and recreates the affected reviewed-send RPCs against the new message shape. Existing tagged tutoring rows are not backfilled or decoded as Multi-agent messages.
 
