@@ -6,9 +6,9 @@ Record a fixed mixed-sample prompt experiment, its cost limits, evidence, and pl
 
 ## Metadata
 
-- Log status: running; Candidate 06 improves the mixed development score.
+- Log status: running; Candidate 06 remains best after Candidate 07, with one consecutive non-improvement.
 - Created: 2026-12-07T23:43:39Z.
-- Updated: 2026-12-07T23:46:11Z.
+- Updated: 2026-12-07T23:49:24Z.
 - Author or agent: Codex mixed-refinement runner; experiment-log-writer owns this log.
 - Repository and working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`.
 - Initial source commit: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`.
@@ -92,6 +92,18 @@ rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07
 
 ## Iterations
 
+### Iteration 2: 2026-12-07T23:49:24Z
+
+- Hypothesis: H1; Candidate 07 pre-run rationale is preserved in Analysis Notes.
+- Source commit: `7b5e747bf438a6e046ffe801e9ec8c5569e9624a`, with the single pre-OUTPUT paragraph described below. Prompt SHA256: `d390e48f49ca41ae478ef80c78ce219beaa7afad1f1c1042bf8b6cdc8641c7cd`.
+- Command executed as planned: `rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/mixed.cjs run candidate-07`; 2026-12-07T23:48:14.077Z to 23:48:46.535Z; exit 0. Same working directory, environment, model settings, and 46 jobs as Iteration 1. Execution evidence is in `candidate-07/execution-1796687326535.json` under Results address.
+- Result 2 (informs H1): complete and all final records valid. Fixed inputs and original labels unchanged. Hard 23/30, normal 19/20; balanced accuracy 0.858333 versus best Candidate 06 at 0.875000. Hard/normal macro-F1 0.780357/0.953846; false coverage 2/1; missed coverage 4/0. Full metrics and input/output pairs: `candidate-07/mixed-summary.json` and `candidate-07/generations/`.
+- Observation: The quoted-choice error `af86353_NH03` is corrected, but `E05` and `propagated_S05` regress. Under original labels, inventory KP3 is now missed while KP4 is correct, the reverse of Candidate 06. These outcomes do not change the primary labels.
+- Calls: 144 new = 138 initial plus six bounded format repairs on `S03` and `propagated_S03`. All finish reasons were stop; no token truncation was reported. Cumulative new calls: 342.
+- Decision: reject Candidate 07 as the winner; retain Candidate 06. Its lower balanced score produces the first consecutive non-improvement.
+- Artifacts: run ID `candidate-07`, 50 files and 7,425,267 bytes under `output/prompt-only-mixed-20261207-v2/candidate-07/`. SHA256 of the sorted `{path,bytes,sha256}` inventory JSON: `2bd0a8419bee9bf2a72aae223feef0925e93a738eeef24d9d00cc3b313f05457`. Generation command is the executed command above.
+- Next hypothesis, not yet executed: Candidate 08 will remove the ineffective added paragraph and tighten the existing output evidence mapping instead. Explicit requirement-to-owned-quote-or-missing mapping may apply the evidence rules more reliably than redundant broad reminders. Other factors remain fixed.
+
 ### Iteration 1: 2026-12-07T23:46:11Z
 
 - Hypothesis: H1.
@@ -111,7 +123,10 @@ rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07
 
 ## Analysis Notes
 
-None before new execution.
+- 2026-12-07T23:47:53Z: Iteration 1 is committed as `7b5e747bf438a6e046ffe801e9ec8c5569e9624a`.
+- Candidate 07 preregistered continuation of H1: the hypothesis is that remaining Candidate 06 errors reflect failure to apply the evidence distinctions when selecting the final event. One paragraph before OUTPUT checks learner ownership of each required component, rejects status itself and tutor statements as evidence, distinguishes unendorsed quotations and related-but-different actions, and checks causal outcomes only when explicitly requested. Recognition/action-only targets acquire no added explanation requirement; complete pending evidence remains eligible for demonstrated understanding.
+- Candidate 07 source commit: `7b5e747bf438a6e046ffe801e9ec8c5569e9624a`, with this prompt change. Prompt-file SHA256: `d390e48f49ca41ae478ef80c78ce219beaa7afad1f1c1042bf8b6cdc8641c7cd`. Frozen manifest at `output/prompt-only-mixed-20261207-v2/candidate-07/frozen.json`, supplied manifest hash `84d613235a03e1318cce440a739121b63d491b76980fbfe4b276f4fcbab0a8e0`.
+- Candidate 07 planned command: `rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/mixed.cjs run candidate-07`. Same working directory, environment, inputs, labels, and settings; 138 initial calls. Timestamp, exit status, and output: Not executed. Launch follows independent audit; no Candidate 07 outcomes were available when this hypothesis was recorded.
 
 ## Next Research Directions
 

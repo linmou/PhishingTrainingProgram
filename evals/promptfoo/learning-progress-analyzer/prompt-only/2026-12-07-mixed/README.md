@@ -17,3 +17,5 @@ Normal and hard event accuracy, macro-F1, false coverage and missed coverage are
 Commands use `mixed.cjs prepare`, `freeze NAME`, `seal NAME`, `run NAME`, and `summary NAME`; candidate05 freeze takes `--c05`, then `reuse candidate-05` before sealing. Tests: `node --test evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/mixed.test.cjs`.
 
 See [experiment_log.md](experiment_log.md) for hypotheses, exact commands, results and iteration decisions.
+
+Candidate06 improved the balanced development score from candidate05's 81.67% to 87.5% (hard 22/30 → 24/30, normal 18/20 → 19/20). Candidate07's extra final-check paragraph reduced it to 85.83%, so it was rejected; this is the first consecutive non-improvement. Candidate06 remains the current selection pending the remaining trial and final validation.
