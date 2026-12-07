@@ -28,6 +28,26 @@
     "Candidate02 diagnostic raw outputs for focused_F03, focused_F06, focused_F07, focused_F14, FH06, E07, N06 and E11",
     "audit-candidate02.json"
   ],
+  "diagnostic_evidence_review": {
+    "directory": "output/prompt-only-refinement-20261207/candidate-03-diagnostic/generations",
+    "observed_failures": [
+      {"case_id": "focused_F03", "observation": "Two members list only the two behavior actions as the item's requirements, omitting the configured observation. The third invents observation from intended avoidance."},
+      {"case_id": "focused_F06", "observation": "All three explanations list only the behavior actions and omit the configured observation requirement."},
+      {"case_id": "E08", "observation": "Explanations import the tutor's request for company/business-mechanism reasoning into the narrower configured implausible-price target."},
+      {"case_id": "FH06", "observation": "All three explanations attribute another user's history-1 statement to the focus learner."},
+      {"case_id": "af86353_NH03", "observation": "The current learner explicitly reports Mara's choice; outputs remove the attribution and credit the quoted choice as the learner's own commitment."},
+      {"case_id": "D08", "observation": "Outputs recognize independent app verification and fraud reasoning in the new parcel-fee situation but choose repair because status is needs_review, bypassing materially different transfer priority."},
+      {"case_id": "R06", "observation": "Outputs acknowledge the configured explanation is complete, then invent an implied action requirement and classify unsafe intent as contradiction of that invented requirement."},
+      {"case_id": "focused_F14", "observation": "Two valid outputs eventually combine prior action and current observation. One response expands into repetitive deliberation over current evidence_quote versus historical evidence, ends with finish_reason length, and the actual handler returns HTTP502."}
+    ],
+    "advice": [
+      "Configured area_text owns task scope, while tutor context still resolves referents and concise replies without adding obligations.",
+      "A reported quotation alone is not personal learner evidence; explicit learner endorsement, critique or explanation of another person's action can still demonstrate meaning.",
+      "The current evidence_quote anchors the newly contributed evidence; the full completeness basis may include earlier learner evidence without requiring all support inside that quote.",
+      "Assess materially different transfer before selecting same-situation repair merely from needs_review."
+    ],
+    "limits": "Selected exposed diagnostics only. S05 was not present as a fixed-state diagnostic job in the inspected directory; no finding is asserted for it here. No unseen holdouts were inspected."
+  },
   "required_changes": [],
   "empirical_checks_to_retain": [
     "Full-inventory validity/token limits after increasing explanation length.",
