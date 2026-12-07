@@ -29,7 +29,7 @@ function makeCase(c,target,history,partition,provenance){
   const prior={};for(const [field,verdict] of Object.entries(c.prior_fields||{})){
     const previous=h.find(m=>m.user_role==='student');
     if(!previous&&c.status!=='covered')throw new Error('Prior evidence missing history');
-    prior[field]={verdict,evidence_quote:previous?.content||'Previously demonstrated evidence',source_message_id:previous?.id||'previous-proof',explanation:'Prior accepted learner evidence'};
+    prior[field]={verdict,evidence_quote:previous?.content||'Previously demonstrated evidence',source_message_id:previous?.id||'previous-proof',target_revision:1,explanation:'Prior accepted learner evidence'};
   }
   const area_text=title+'\n'+Object.entries(fields).map(([field,text])=>(field==='observation'?'Observation task':field==='understanding'?'What to understand':'Behavior task')+': '+text).join('\n');
   const status=c.status||(Object.keys(prior).length?'partially_covered':'pending');
@@ -50,11 +50,12 @@ function freeze(dir,holdouts){
     const history=c.history||dialogue.slice(0,-1).map(m=>({role:m.role,content:m.message}));
     return makeCase({...c,message:c.message||dialogue.at(-1).message},target,history,c.partition||'ecological',{source_file:'tutor-system/src/services/demoRoomTemplates.ts',source_case_id:c.source_case_id,source_hash:hash(fs.readFileSync(path.join(root,'tutor-system/src/services/demoRoomTemplates.ts'),'utf8')),derivative:!!c.message,changed_field:c.history?'synthetic recovery history/state':c.message?'focal learner response only':'none',holdout_eligible:false});
   });
-  if(holdouts){const h=read(path.join(__dirname,'output/private-holdouts.json'));cases.push(...h.cases.filter(c=>!h.excluded_pending_review.some(x=>x.id===c.id)).map(c=>makeCase(c,h.targets[c.target],c.history||[],'holdout',{author:h.author,source_hash:hash(h),holdout_eligible:true,exposure:'candidate frozen before validation'})));}
+  const holdoutFile=holdouts==='final'?'final-holdouts.json':holdouts==='replacement'?'replacement-holdouts.json':'private-holdouts.json';
+  if(holdouts){const h=read(path.join(__dirname,'output',holdoutFile));cases.push(...h.cases.filter(c=>!h.excluded_pending_review.some(x=>x.id===c.id)).map(c=>makeCase(c,h.targets[c.target],c.history||[],'holdout',{author:h.author,source_hash:hash(h),holdout_eligible:true,exposure:'candidate frozen before validation'})));}
   const baseline={'learningAnalysisPrompt.ts':execFileSync('rtk',['git','show','164fed6f:tutor-system/src/services/learningAnalysisPrompt.ts'],{cwd:root,encoding:'utf8'})};
   const candidate=Object.fromEntries(sourceFiles.map(f=>[f,fs.readFileSync(path.join(root,'tutor-system/src/services',f),'utf8')]));
   const artifacts=['constitution.md','tutor-behavior-specification.md','transfer-status-response-contract.md'].map(f=>({path:'tutor-system/docs/ai-behaviors/'+f,content:fs.readFileSync(path.join(root,'tutor-system/docs/ai-behaviors',f),'utf8')}));
-  const manifest={id:path.basename(dir),at:new Date().toISOString(),git_revision:execFileSync('rtk',['git','rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),cases,pairs:[...labels.pairs,...(holdouts?read(path.join(__dirname,'output/private-holdouts.json')).pairs:[])],sources:{baseline,candidate},source_hashes:{baseline:hash(baseline),candidate:hash(candidate)},artifacts,settings:{model:'qwen3.5-flash',temperature:0,max_tokens:2400,enable_thinking:false,response_format:{type:'json_object'}},repetitions:3,expected_calls:cases.length*6,runner_hash:hash(fs.readFileSync(__filename,'utf8')),label_review:'Agent authored applying explicit user policy; no separate human per-case adjudication',thresholds:{individual:.70,ensemble:.90,validity:1,false_covered:0}};
+  const manifest={id:path.basename(dir),at:new Date().toISOString(),git_revision:execFileSync('rtk',['git','rev-parse','HEAD'],{cwd:root,encoding:'utf8'}).trim(),cases,pairs:[...labels.pairs,...(holdouts?read(path.join(__dirname,'output',holdoutFile)).pairs:[])],sources:{baseline,candidate},source_hashes:{baseline:hash(baseline),candidate:hash(candidate)},artifacts,settings:{model:'qwen3.5-flash',temperature:0,max_tokens:2400,enable_thinking:false,response_format:{type:'json_object'}},repetitions:3,expected_calls:cases.length*6,runner_hash:hash(fs.readFileSync(__filename,'utf8')),label_review:'Agent authored applying explicit user policy; no separate human per-case adjudication',thresholds:{individual:.70,ensemble:.90,validity:1,false_covered:0}};
   save(path.join(dir,'manifest.json'),manifest);console.log(JSON.stringify({dir,cases:cases.length,calls:manifest.expected_calls,source_hashes:manifest.source_hashes}));return manifest;
 }
 function validate(parsed,input,variant,modules){
@@ -68,8 +69,8 @@ function covered(c,events,variant,modules){
   if(!events.length&&c.input.items[0].status!=='covered')return false;
   if(c.input.items[0].status==='needs_review'&&!events.some(e=>e.kind==='spontaneous_transfer'))return false;
   const evidence=structuredClone(c.input.items[0].field_evidence);
-  for(const event of events)for(const assessment of event.field_assessments)evidence[assessment.field]={...assessment,source_message_id:event.evidence_message_id};
-  return modules.fields.hasCompleteFieldEvidence(c.input.items[0].learning_fields,evidence);
+  for(const event of events)for(const assessment of event.field_assessments)evidence[assessment.field]={...assessment,source_message_id:event.evidence_message_id,target_revision:event.target_revision};
+  return modules.fields.hasCompleteFieldEvidence(c.input.items[0].learning_fields,evidence,c.input.items[0].learning_fields_version);
 }
 function majority(values){const count=new Map();for(const v of values)count.set(v,(count.get(v)||0)+1);return [...count].find(([v,n])=>v!=='invalid'&&n>values.length/2)?.[0]??'abstain';}
 function stats(pairs,labels=['false','true']){
@@ -109,7 +110,7 @@ function report(dir){
   }
   const errors=all.filter(g=>!g.valid).map(g=>({id:g.case_id,variant:g.variant,rep:g.rep,error:g.error}));
   const candidateRows=rows.filter(r=>r.variant==='candidate'&&r.view!=='ensemble_2');
-  const falseCovered=candidateRows.filter(r=>r.view==='ensemble_3').flatMap(r=>r.pairs.filter(p=>p.expected==='false'&&p.predicted==='true').map(p=>({partition:r.partition,...p})));
+  const falseCovered=candidateRows.filter(r=>r.partition==='overall'&&r.view!=='pooled').flatMap(r=>r.pairs.filter(p=>p.expected==='false'&&p.predicted==='true').map(p=>({partition:r.partition,view:r.view,...p})));
   const pairFailures=m.pairs.flatMap(p=>p.members.filter(id=>{const r=rows.find(r=>r.variant==='candidate'&&r.partition==='overall'&&r.view==='ensemble_3').pairs.find(x=>x.id===id);return !r||r.expected!==r.predicted;}).map(id=>({pair:p.id,id})));
   const gates={complete:all.length===m.expected_calls,validity:errors.length===0,classification:candidateRows.every(r=>r.macro_f1!==null&&(r.view==='ensemble_3'?r.macro_f1>.90:r.macro_f1>=.70)),false_covered:falseCovered.length===0,pairs:pairFailures.length===0,nonregression:candidateRows.every(r=>r.macro_f1>=rows.find(b=>b.variant==='baseline'&&b.partition===r.partition&&b.view===r.view).macro_f1)};
   const result={at:new Date().toISOString(),manifest_hash:hash(m),records:all.length,expected:m.expected_calls,gates,benchmark_pass:Object.values(gates).every(Boolean),errors,falseCovered,pairFailures,rows,fieldRows,usage:all.reduce((s,g)=>s+(g.response?.usage?.total_tokens||0),0)};
@@ -118,7 +119,7 @@ function report(dir){
 async function run(dir,numWorkers){
   if(!Number.isInteger(numWorkers)||numWorkers<1||numWorkers>4)throw new Error('num_workers must be 1-4');
   const m=read(path.join(dir,'manifest.json'));if(m.runner_hash!==hash(fs.readFileSync(__filename,'utf8')))throw new Error('Runner drift');
-  if(m.expected_calls>500)throw new Error('Call budget exceeded');
+  if(m.expected_calls>750)throw new Error('Caller-revised call budget exceeded');
   const dotenv=require(path.join(root,'tutor-system/node_modules/dotenv'));
   const env=dotenv.parse(fs.readFileSync('/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram/tutor-system/.env'));
   if(!env.OAI_API_KEY)throw new Error('Missing provider credential');
@@ -138,5 +139,14 @@ async function run(dir,numWorkers){
     record.ended_at=new Date().toISOString();save(file,record);done++;console.log(`[${done}/${jobs.length}] ${variant} ${c.id} r${rep} ${record.valid?'valid':record.error}`);
   }}));return report(dir);
 }
-module.exports={stats,majority,validate,covered,makeCase,loadSources,freeze,run,report};
-if(require.main===module){const [command,folder,...args]=process.argv.slice(2);const dir=path.resolve(__dirname,folder||'output/run-01');Promise.resolve().then(()=>command==='freeze'?freeze(dir,args.includes('--holdouts')):command==='run'?run(dir,Number(args[args.indexOf('--num_workers')+1]||4)):command==='report'?report(dir):Promise.reject(new Error('Use freeze|run|report DIRECTORY [--holdouts] [--num_workers 4]'))).catch(e=>{console.error(e.stack);process.exitCode=1;});}
+function reuseBaseline(from,dir){
+  const m=read(path.join(dir,'manifest.json')),old=read(path.join(from,'manifest.json')),mod=loadSources(m.sources.baseline);
+  if(hash(m.sources.baseline)!==hash(old.sources.baseline)||hash(m.settings)!==hash(old.settings))throw new Error('Baseline settings or prompt differ');
+  let count=0;for(const c of m.cases.filter(c=>c.partition!=='holdout'))for(const rep of [1,2,3]){
+    const source=path.join(from,'generations',`baseline-${c.id}-${rep}.json`),g=read(source),request={...m.settings,messages:mod.prompt.buildCombinedLearningAnalysisMessages(c.baseline)};
+    if(hash(request)!==hash(g.request)||hash(c.baseline)!==hash(g.input))throw new Error('Baseline input or request differs '+c.id);
+    save(path.join(dir,'generations',path.basename(source)),{...g,manifest_hash:hash(m),reused_from:source,original_manifest_hash:g.manifest_hash});count++;
+  }console.log(JSON.stringify({reused:count,exact_request_identity:true}));
+}
+module.exports={stats,majority,validate,covered,makeCase,loadSources,freeze,run,report,reuseBaseline};
+if(require.main===module){const [command,folder,...args]=process.argv.slice(2);const dir=path.resolve(__dirname,folder||'output/run-01');Promise.resolve().then(()=>command==='freeze'?freeze(dir,args.includes('--final-holdouts')?'final':args.includes('--replacement')?'replacement':args.includes('--holdouts')):command==='reuse-baseline'?reuseBaseline(path.resolve(__dirname,args[0]),dir):command==='run'?run(dir,Number(args[args.indexOf('--num_workers')+1]||4)):command==='report'?report(dir):Promise.reject(new Error('Use freeze|run|report|reuse-baseline DIRECTORY [--holdouts|--replacement|--final-holdouts] [--num_workers 4]'))).catch(e=>{console.error(e.stack);process.exitCode=1;});}

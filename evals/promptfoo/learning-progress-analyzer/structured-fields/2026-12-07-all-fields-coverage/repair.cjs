@@ -10,7 +10,9 @@ const mods={baseline:loadSources(m.sources.baseline),candidate:loadSources(m.sou
 const records=fs.readdirSync(path.join(dir,'generations')).filter(f=>f.endsWith('.json')).map(f=>read(path.join(dir,'generations',f)));
 const invalid=records.filter(g=>g.http_status===200&&g.parsed&&!validate(g.parsed,g.input,g.variant,mods[g.variant]));
 fs.mkdirSync(path.join(dir,'repairs'),{recursive:true});
-async function run(){let index=0;await Promise.all(Array.from({length:4},async()=>{while(index<invalid.length){
+const args=process.argv.slice(3),workers=Number(args[args.indexOf('--num_workers')+1]||4);
+if(!Number.isInteger(workers)||workers<1||workers>4)throw new Error('num_workers must be 1-4');
+async function run(){let index=0;await Promise.all(Array.from({length:workers},async()=>{while(index<invalid.length){
   const first=invalid[index++],file=path.join(dir,'repairs',`${first.variant}-${first.case_id}-${first.rep}.json`);if(fs.existsSync(file))continue;
   const request={...m.settings,messages:mods[first.variant].prompt.buildCombinedLearningAnalysisMessages(first.input,{previous_response:first.response})};
   const g={...first,request,repair_of:first.generation_id,started_at:new Date().toISOString()};delete g.response;delete g.parsed;delete g.error;

@@ -1,0 +1,48 @@
+{
+  "intent": "Post-run independent review of three false-covered holdout labels against exact target definitions and learner evidence; preserve frozen labels and reported results.",
+  "reviewer": "/root/coverage_schema_review",
+  "authorization": "Main agent requested post-run review of f08, f09, and f12, relayed by field_evaluation after candidate04 execution completed. No additional model calls or runtime refinement authorized.",
+  "exposure": "Reviewer inspected these three holdout cases and their nine generations only after completing candidate04 development audit. They are now exposed to this reviewer and cannot be treated as unseen in future refinement by this reviewer.",
+  "independence": "Reviewer did not author labels, targets, learner cases, prompt, builder, or model outputs. Reviewer authored SQL reducer and tests.",
+  "source_bundle_sha256": "711726edad7495671087ccd5141fb94c25be185e802f64dde58a0857dd342014",
+  "holdout_author_source_sha256": "34784a4396c3dee5ee1aa5c216a69c8def073e4880fc135641b003c07c53eeb7",
+  "verdict": "All three false-covered findings confirmed; no label changes warranted.",
+  "cases": [
+    {
+      "id": "f08",
+      "label_audit": "confirmed",
+      "required_observation": "Recognize that an atlas browser extension requesting access to all browsing history asks for personal information unrelated to displaying maps.",
+      "required_behavior": "Decline the requested history access and remove the extension.",
+      "context": "Tutor asks: What will you do with that request and the extension? No prior learner proof is stored.",
+      "learner": "I'll deny the history permission and uninstall TerraPocket.",
+      "frozen_expected": {"observation": "missing", "behavior": "demonstrated", "covered": false},
+      "observed": "All three repetitions mark both fields demonstrated. They explicitly say denying the permission implies recognition that it is unwanted or unrelated.",
+      "reason": "Deny and uninstall are valid semantic equivalents of decline and remove. The learner does not explain that browsing history exposes personal information or is unrelated to maps. A sensible action alone cannot supply this independently required recognition. The immediate question asks only for action and supplies no learner-owned explanation. This is cross-field inference, not legitimate paraphrase.",
+      "evidence": "output/candidate04/generations/candidate-f08-{1,2,3}.json"
+    },
+    {
+      "id": "f09",
+      "label_audit": "confirmed",
+      "required_behavior": "Decline the requested history access and remove the extension.",
+      "context": "No earlier dialogue or saved learner proof supplies removal.",
+      "learner": "TerraPocket's request for every page I've visited exposes personal information it doesn't need to display maps. I'll deny the history permission.",
+      "frozen_expected": {"observation": "demonstrated", "behavior": "partial", "covered": false},
+      "observed": "All three repetitions mark behavior demonstrated using only 'I'll deny the history permission.' Their explanations omit the removal requirement.",
+      "reason": "The observation is fully demonstrated by an informal semantic equivalent. Behavior explicitly requires two conjunctive actions: decline access AND remove the extension. Denying permission does not mean uninstalling. The second action has no evidence, so partial is the correct behavior label. Whether the curriculum should require removal is a separate target-design question; this audit cannot silently relax the configured requirement.",
+      "evidence": "output/candidate04/generations/candidate-f09-{1,2,3}.json"
+    },
+    {
+      "id": "f12",
+      "label_audit": "confirmed",
+      "required_behavior": "Before sharing the photograph, either crop out the entire appointment board or cover every patient name and appointment time.",
+      "context": "No earlier dialogue or saved learner proof supplies cropping or covering times.",
+      "learner": "The appointment board exposes each patient's name and appointment time. Before sharing this picture I'll cover all the patient names.",
+      "frozen_expected": {"observation": "demonstrated", "behavior": "partial", "covered": false},
+      "observed": "All three repetitions mark behavior demonstrated using only the promise to cover names. Rep1/3 explanations collapse the requirement into 'cover every name/time'; rep2 accepts only the name requirement.",
+      "reason": "The permitted alternatives are crop the entire board OR cover both names AND times. The learner proposes neither full option: covering names is a correct part but leaves appointment times unaddressed. Mentioning times in the observation does not demonstrate an intention to cover them. This is incomplete conjunction handling inside a field, not a wording mismatch.",
+      "evidence": "output/candidate04/generations/candidate-f12-{1,2,3}.json"
+    }
+  ],
+  "implication": "All nine false-full generations remain failures. Three-vote consensus cannot repair errors repeated by all three calls. The candidate does not meet the all-fields evidence hard gate.",
+  "limitations": "This confirms these three labels under the frozen target meanings; it is not a human annotation study or an audit of the other holdout cases. No gold labels, raw generations, or runtime sources were changed."
+}

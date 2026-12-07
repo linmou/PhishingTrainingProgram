@@ -6,9 +6,9 @@ Record the question, execution, evidence, and follow-up needed to interpret and 
 
 ## Metadata
 
-- Log status: running — three candidates failed acceptance; diagnostic complete and fourth candidate authorized
+- Log status: execution complete; benchmark failed; final independent audits complete
 - Created: 2026-12-07T07:26:47Z
-- Updated: 2026-12-07T07:51:19Z
+- Updated: 2026-12-07T07:57:53Z
 - Author or agent: `/root/field_evaluation`
 - Repository: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage`
 - Initial source commit: `164fed6ff931340ae98e644d397e4902227b96bd`
@@ -149,6 +149,21 @@ rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07
 rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs run output/candidate03 --num_workers 4
 ```
 
+### Commands 10–12: Freeze, reuse baseline, and run candidate 4
+
+- Status: Executed; each exit status 0 (execution-owner report)
+- Working directory and environment: same as Commands 1–4
+- Command 10 timestamp: manifest freeze 2026-12-07T07:51:33.201Z
+- Command 11 timestamp: after freeze and before the run-session start; no separate timestamp supplied. Reused records retain original generation times 2026-12-07T07:38:11.138Z through 2026-12-07T07:38:30.162Z.
+- Command 12 timestamp: session start 2026-12-07T07:51:54.837Z; fresh generations 2026-12-07T07:51:54.882Z through 2026-12-07T07:53:06.629Z
+- Output or log: `output/candidate04/manifest.json`, `output/candidate04/session-1796629914837.json`, `output/candidate04/generations/`, and `output/candidate04/summary-1796629987960.json`
+
+```bash
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs freeze output/candidate04 --final-holdouts
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs reuse-baseline output/candidate04 output/candidate02
+rtk node evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/evaluate.cjs run output/candidate04 --num_workers 4
+```
+
 ## Results
 
 At planning, no results had been produced.
@@ -226,6 +241,28 @@ At planning, no results had been produced.
 - Evidence path: `output/candidate03/summary-1796629508144.json`, timestamp 2026-12-07T07:45:08.143Z.
 - Raw artifact location: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/output/candidate03`; run ID `candidate03`; generation commands 7–9; 160 files, 2,985,318 bytes at inspection; sorted inventory SHA256 `b9beca535b568586d7d8e73aa70f7318579dad3e6187a6d5fc74038895ac2a3e`, using Result 1's procedure. This inventory also retains later summary `summary-1796629699401.json`; Result 3's primary cited summary remains unchanged.
 
+### Result 4: Recovery improves, but unseen false completion rejects candidate 4
+
+- Informs: RQ1, H1
+- Run status: completed comparison; failed acceptance
+- Input: 26 cases, 156 valid logical records; 42 exact baseline development reuses and 114 fresh requests. Cumulative API requests: 606.
+- Configuration: Candidate 4 manifest; frozen Git revision `fe92ffc5daa8f561cd38765c413e3771fe3ed0d6` with working-tree candidate snapshot SHA256 `711726edad7495671087ccd5141fb94c25be185e802f64dde58a0857dd342014`; prompt and helper identifiers are recorded in the candidate 4 preparation entry. Baseline source hash remains unchanged.
+- Output and representative pairs: complete requests, responses, parsed outputs and reuse provenance at `output/candidate04/generations/`; summary `output/candidate04/summary-1796629987960.json`, timestamp 2026-12-07T07:53:07.959Z.
+- Metric definition: Unchanged whole-point macro-F1 and hard gates; false coverage checks apply to every individual repetition and ensembles.
+
+| Partition | Baseline three-member macro-F1 | Candidate 4 three-member macro-F1 |
+| --- | --- | --- |
+| Overall | 0.7303703703703703 | 0.880184331797235 |
+| Ecological | 0.8285714285714285 | 1.0 |
+| Development | 1.0 | 1.0 |
+| Final holdout | 0.5804195804195804 | 0.7482517482517483 |
+
+- Observation: All three candidate repetitions make identical whole-point decisions. Cases `f08`, `f09` and `f12` are falsely completed in all repetitions: nine individual false completions and three ensemble false completions. Semantic pair `fp4` fails. Classification, false-covered and pair gates fail; validity, completeness and same-case non-regression pass. Passing the two development probes does not establish generalization.
+- Field-verdict diagnostics: three-member macro-F1 is 0.6606837606837608 overall, 0.8412698412698413 ecological, 1.0 development and 0.7049071618037135 holdout. These diagnostics are not substituted for the primary coverage gates.
+- Interpretation: The ablation-informed change fixes the tested recovery problem but does not meet the all-fields semantic sufficiency requirement. H1 is rejected for this candidate. The benchmark provides no acceptance or release claim.
+- Independent review: Final candidate 4 audit file remains pending; the development review already reports `changes_required` for false contradiction judgments on observation-only text. A post-run independent holdout-label audit is authorized without label edits or reruns; confirmations and disputes must be reported separately from frozen-gold scores.
+- Raw artifact location: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/structured-knowledge-coverage/evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/output/candidate04`; run ID `candidate04`; commands 10–12; 159 files, 2,639,793 bytes; sorted inventory SHA256 `35002016754e63e9cb3b9e3fb88357aaa3ab62eed50030aa11e01cbe4f550a7b` using Result 1's procedure.
+
 ## Iterations
 
 ### Iteration 1: 2026-12-07T07:35:16.643Z
@@ -258,8 +295,19 @@ At planning, no results had been produced.
 - Decision: revise — recovery classification and non-regression fail; independent audit remains `changes_required`.
 - Revision note: Main authorized a three-call diagnostic that removes only prior `field_evidence` from `d13`, with runtime unchanged. That diagnostic is pending; it is not candidate 4 or a wider budget authorization.
 
+### Iteration 4: 2026-12-07T07:53:07.959Z
+
+- Hypothesis: H1
+- Source commit: frozen manifest `fe92ffc5daa8f561cd38765c413e3771fe3ed0d6` plus candidate source snapshot recorded in Result 4. Later runtime commits do not replace this evidence.
+- Files or configs changed: structured request builder omits prior `field_evidence` only from model input; prompt clarifies current-message judgment and server ownership of saved proofs; independently authored final holdouts replace exposed holdouts.
+- Commands: Commands 10–12
+- Results: Result 4
+- Decision: reject — required classification, false-completion and pair gates fail.
+- Revision note: No further calls are currently authorized. Preserve frozen gold and raw responses; complete independent audit and separately report any label disputes.
+
 ## Corrections And Deviations
 
+- 2026-12-07T07:57:53Z: Final-review correction. Earlier entries stating that candidate 4's final audit or holdout-label review was pending are superseded by `audit-candidate04.json` and `final-holdout-label-audit.json`, both present and JSON-valid. Independent reviewer `/root/coverage_schema_review` returned `changes_required` on the candidate, including false behavior-contradiction judgments for observation-only `e08` and other field-fidelity failures. The independent label audit confirms all three false-covered findings and all nine incorrect repeated generations; no frozen gold labels changed. Execution and final review are complete; benchmark acceptance fails. `run-record.md` is the final run report. No refinement or further calls remain authorized within this requested run; 606 API calls were used. Optional future research does not change this verdict.
 - 2026-12-07T07:35:16.643Z: Scorer correction distinguishes a baseline ineligible contradiction (consumer rejection) from malformed model output. The initial evaluator remains at `output/evaluator-initial.cjs`; both earlier summary files remain in the run directory. This corrects measurement, not model output.
 - 2026-12-07T07:35:16.643Z: The initial protocol allowed no repair retries. A continuation added the production single contract-repair attempt, generating 15 additional calls without changing prompt, reference labels, or original inputs. Initial and repaired responses remain separate.
 - Timestamp correction during log preparation: the caller supplied `2026-12-07T05:15:16.644Z` for the final report. Inspection showed the final summary's own `at` is `2026-12-07T07:35:16.643Z`; its filename epoch `1796628916644` corresponds to `2026-12-07T07:35:16.644Z`. This entry uses the report's recorded UTC timestamp.
@@ -305,6 +353,12 @@ None.
 - Candidate 4 holdout preparation: 12 independently authored cases at `output/final-holdouts.json`, SHA256 `f409b1c89cc2a06526073ba33d9ae509d5fceb0577513961eae5775d300ef061`; author `final_holdouts` had no prompt or previous-case access. Four cases expect covered and eight expect not covered. These are replacement unseen cases, not reclassified old holdouts.
 - Candidate 4 planned execution: 114 fresh calls plus 42 exact-request baseline development reuses, for a projected cumulative 606 calls. No candidate 4 result or acceptance is recorded in this preparation entry.
 - Measurement correction: The false-covered hard gate applies to individual repetitions as well as ensembles. Candidate 3's `e10` repetition 3 therefore makes this gate fail; immutable corrected summary `output/candidate03/summary-1796629699401.json` preserves the correction. Earlier Result 3 accurately describes the original summary but is superseded on this gate by the corrected report. No model generation or label was changed by this scoring correction.
+
+### 2026-12-07T07:56:01Z: Later commit provenance and final execution boundary
+
+- Iteration 3 commit: `2d3cd7eb5590bd6aba18a2b2f754734c98b537c4`, verified in Git.
+- Main runtime commit: `570ca0afe463b5ed107ed7ec2415862e83180694`, verified in Git. This commit follows candidate 4's freeze and does not overwrite the manifest's source revision or snapshot hashes.
+- Final execution position: 606 API calls, four failed candidates, all original and replacement holdout evidence preserved. The last authorized model comparison is complete; independent final review remains pending. Available budget headroom is not authorization for additional calls.
 
 ## Next Research Directions
 

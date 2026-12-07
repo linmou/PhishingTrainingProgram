@@ -1,0 +1,68 @@
+{
+  "intent": "Independently audit candidate04 prompt and input refinement against field-specific evidence requirements; distinguish development coverage accuracy from field judgment accuracy.",
+  "candidate": "candidate04",
+  "reviewer": "/root/coverage_schema_review",
+  "independence": "Reviewer did not author classifier prompt, request builder, helper, development labels, or model outputs. Reviewer did author SQL reducer and SQL tests; this is not an independent audit of those SQL artifacts.",
+  "source_hashes": {
+    "bundle": "711726edad7495671087ccd5141fb94c25be185e802f64dde58a0857dd342014",
+    "learningAnalysisPrompt.ts": "5452d3a563601ee7b3671604f223247100ef734c80b0894e37570df359b266f7",
+    "learningFieldCoverage.ts": "5bd3176d138ddd576518410947262f3802a5983f5fc08af3604c0405e04a314b"
+  },
+  "runtime_matches_frozen_sources": true,
+  "verdict": "changes_required",
+  "scope": {
+    "read": ["Frozen candidate03 and candidate04 source bundles", "development-labels.json", "candidate04 generations candidate-e01 through candidate-e12, candidate-d13 and candidate-d14, repetitions 1 through 3", "Earlier input-only d13 prior-evidence ablation", "TA01 through TA04 requirements"],
+    "holdout_contents_read": false,
+    "benchmark_status": "Evaluator separately reports fresh holdout hard-gate failure. This refinement audit cannot override that failure and does not approve deployment."
+  },
+  "change_assessment": {
+    "builder": "Only the structured branch removes saved field_evidence from each model-facing item using object-rest copies. Original input and authoritative server proofs are retained. Definitions, status, revision, and dialogue remain. Historical builder branch is unchanged from candidate03.",
+    "prompt": "Two generic statements now describe server-owned saved proofs and current-message classification. No case identifiers, exact answer routing, or special lexical rules were added.",
+    "helper": "Saved proof completeness now additionally requires a positive integer target revision and matching revision on every field proof. This is an additional revision-safety change, not merely a wording change.",
+    "mechanistic_evidence": "Candidate03 d13 omitted all events in 3/3 calls. Removing only saved proofs in its diagnostic request yielded both current fields in 3/3 calls. Candidate04 d13 also supplies both current fields in 3/3. This supports prior-proof exposure suppressing fresh recovery evidence in the tested case; it does not prove the behavior universally."
+  },
+  "development_results": {
+    "cases": 14,
+    "repetitions_per_case": 3,
+    "valid_outputs": 42,
+    "exact_field_vector_matches": 35,
+    "whole_point_false_full_observed": 0,
+    "recovery_d13_current_demonstrations": "3/3",
+    "all_model_requests_omit_saved_proofs": true,
+    "all_recorded_authoritative_inputs_retain_saved_proofs": true,
+    "field_mismatches": ["e01-1", "e03-1", "e03-2", "e03-3", "e08-1", "e08-2", "e08-3"]
+  },
+  "findings": [
+    {
+      "id": "C04-R1",
+      "severity": "blocking",
+      "requirements": ["TA01", "TA02", "TA03"],
+      "evidence": ["output/candidate04/generations/candidate-e08-1.json", "output/candidate04/generations/candidate-e08-2.json", "output/candidate04/generations/candidate-e08-3.json"],
+      "finding": "Observation of an attacker's intent is incorrectly classified as the learner's unsafe behavior. For 'YOUR ACCOUNT IS AT RISK and all those warning symbols are trying to scare me.', repetitions 1 and 2 mark behavior contradiction, explicitly claiming 'trying to scare me' means the learner feels scared. Repetition 3 marks behavior partial despite acknowledging no safe action is supplied.",
+      "impact": "The required behavior should be omitted. Two contradiction votes can survive field majority and cause an unwarranted review/reset of stored proofs. Binary covered accuracy does not expose this regression.",
+      "required_resolution": "Preserve field-specific attribution and distinguish describing manipulative intent from the learner's response. Evaluate unsupported contradiction and unsupported partial judgments as well as false completion before acceptance."
+    },
+    {
+      "id": "C04-R2",
+      "severity": "major",
+      "requirements": ["TA02"],
+      "evidence": ["output/candidate04/generations/candidate-e01-1.json"],
+      "finding": "Behavior 'I will not click it. I will open the real app myself.' is marked partial because the observation is absent. The explanation explicitly cross-couples the two field requirements despite the independent-field instruction.",
+      "impact": "One of three repetitions undercredits complete behavior. Majority retains demonstrated here, but single-call field accuracy and reliability are not established."
+    },
+    {
+      "id": "C04-R3",
+      "severity": "major",
+      "requirements": ["TA01", "TA03"],
+      "evidence": ["output/candidate04/generations/candidate-e03-1.json", "output/candidate04/generations/candidate-e03-2.json", "output/candidate04/generations/candidate-e03-3.json"],
+      "finding": "General belief that the warning is real is assigned as contradiction of the specific domain-observation requirement in all three repetitions. Rep2 also invents partial behavior from that belief. The frozen labels require both fields omitted; the learner supplied no address assessment or action.",
+      "impact": "The model broadens target scope and can invalidate a field from an unrelated misconception. Rep2's behavior judgment independently violates the prohibition against using partial as a missing-field placeholder."
+    }
+  ],
+  "limitations": [
+    "Development cases are known and partly refined against earlier outputs; results are not unbiased generalization estimates.",
+    "All 42 outputs having valid schema does not establish semantic correctness.",
+    "No additional model calls, hosted changes, or holdout inspection were performed by this reviewer.",
+    "All-fields completeness remains dependent on trustworthy field judgments; server enforcement alone cannot prevent falsely demonstrated fields."
+  ]
+}

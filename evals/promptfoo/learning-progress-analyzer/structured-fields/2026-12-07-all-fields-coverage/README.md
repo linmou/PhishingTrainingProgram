@@ -4,6 +4,8 @@ Intent: compare complete-point classification under the legacy flat target and e
 
 Updated: 2026-12-07. Baseline: `164fed6f`.
 
+Final outcome: **benchmark acceptance failed** after four candidates and 606 provider calls. The [executed run record](run-record.md) reports classification, field diagnostics, independent audits, failure examples and scope limits. The final independent label audit confirmed all three false-complete holdouts; no labels or thresholds were changed to obtain a pass.
+
 Caller-selected parent: `evals/promptfoo/learning-progress-analyzer/structured-fields`, following the existing analyzer harness. This dated directory is the auto-exp experiment root. Runtime edits belong to the main agent. Independent holdout author: `/root/field_evaluation`; contents were frozen before any prompt or development dialogue was read. Initial SHA256: `d5a19b0d5b1d33b7ffd55150ee88d48a8da6db1512372cd4d96fa800c40ab8e1`.
 
 ## Frozen comparison policy
@@ -25,6 +27,10 @@ Pre-run author review excluded one generic-care case because partial-versus-miss
 Scope covers TA01 attribution, TA02 missing/partial/complete separate fields and accumulated evidence, TA03 contradiction, TA04 different-situation transfer, alternatives versus conjunctive requirements, and both observation/behavior and understanding/behavior schemas. Existing legacy case files remain unchanged and not applicable to new field metrics unless explicitly derived as separate cases. Historical result files retain their original labels, settings and verdicts.
 
 ## Evidence
+
+The original 500-call/three-candidate stopping rule was a caller-selected checkpoint, not a direct user limit. After candidate03 failed the recovery probe, a controlled three-call diagnostic removed only saved `field_evidence` from the model input: all three then reported both current fields, compared with three abstentions with saved proofs. The caller explicitly authorized one further acceptance candidate and revised the total budget to 750, keeping every acceptance threshold unchanged. Candidate04 omits saved proofs only from structured model requests; the server still stores and combines them. Its prompt truthfully assigns saved proofs to the server and current-message classification to the model. A new independent 12-case holdout set replaces prior exposed sets. Forty-two baseline development records are reused only after exact source, settings, input, and request equality checks. Candidate04 requires 114 fresh calls, for 606 total including the diagnostic, before any format repair.
+
+The zero false-complete check includes each individual repetition and the production three-member ensemble. Candidate03 had one individual ecological false-complete output despite zero ensemble false-complete decisions; both are reported. The scorer change makes this existing hard rule explicit rather than hiding individual errors behind aggregation.
 
 Candidate01 is diagnostic: its request included redundant top-level event eligibility and an overly broad covered-item kind list. Candidate02 fixes packaging to the actual Edge builder, freezes a fresh baseline and candidate, and adds two synthetic recovery probes. Both sides receive the same new inputs and production settings. Candidate02 has 31 cases and 186 initial calls: 12 ecological, 17 eligible holdout, and 2 synthetic development recovery cases. The additional partition has the same classification gates. Both initial outputs and the configured one format-only repair are retained; no semantic retry is permitted.
 
