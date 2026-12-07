@@ -200,7 +200,7 @@ async function cyberbullyingOperation(deps: AiApiDependencies, request: Request,
   for (let ordinal = 1; ordinal <= 2; ordinal += 1) {
     const call = ordinal === 1 ? prepared : {
       ...prepared,
-      messages: [...prepared.messages, { role: 'system' as const, content: 'Return a complete JSON object with student_role, response_in_role and final_response, using the categories and selected character specified above.' }],
+      messages: [...prepared.messages, { role: 'system' as const, content: 'Return a complete JSON object with student_role, talking_to, response_in_role and final_response, using the categories and selected character specified above. Unless the tutor selected a character, response_in_role must equal talking_to when talking_to is not everyone.' }],
     };
     try {
       // Repeat the length check for the repair request; every attempt retains the full history.
@@ -220,9 +220,10 @@ async function cyberbullyingOperation(deps: AiApiDependencies, request: Request,
   return {
     room_id: body.room_id, parent_message_id: context.parent_message_id,
     raw_character: parsed.character, raw_response: parsed.response, raw_guard_mode: context.guard_mode,
-    reason: parsed.reason,
+    reason: parsed.reason, talking_to: parsed.talkingTo,
     context_messages: Array.isArray(context.dialogue) ? context.dialogue.map(message => JSON.stringify(message)) : [],
-    generation_provenance: provenance(),
+    // Provenance is persisted with the reviewed reply, so talking_to survives without a schema change.
+    generation_provenance: { ...provenance(), talking_to: parsed.talkingTo },
   };
 }
 
