@@ -102,7 +102,22 @@ function mirroredSettings(arm) {
     tutor: { model: arm.tutor_model, ...tutor.TUTOR_GENERATION_SETTINGS, response_format: tutor.TUTOR_DECISION_RESPONSE_FORMAT, format_attempts: tutor.MAX_TUTOR_DECISION_ATTEMPTS },
     transport: { transport_attempts: 1, timeout_ms: 90000 } });
 }
-const progressFormats = { production: items => '\n\nCURRENT LEARNING PROGRESS\n' + items.map(i => `- ${i.area_text}: ${i.status}`).join('\n') };
+const kpTitle = text => String(text).split('\n')[0].replace(/\s*\((Easiest|Harder|Most advanced)\)\s*$/, '').trim();
+const progressFormats = {
+  production: items => '\n\nCURRENT LEARNING PROGRESS\n' + items.map(i => `- ${i.area_text}: ${i.status}`).join('\n'),
+  // C1: each point by title with the analyzer's latest learner quote and note; open points say no evidence is recorded.
+  evidence_v1: (items, evidence = {}) => '\n\nCURRENT LEARNING PROGRESS (from this learner\'s own messages)\n' + items.map(i => {
+    const e = evidence[i.id];
+    return `- ${kpTitle(i.area_text)}: ${i.status}` + (e ? ` — learner said: "${e.quote}"; analyzer note: ${e.note}` : ' — no learner evidence recorded');
+  }).join('\n'),
+};
+function applyPromptEdits(text, edits = []) {
+  for (const [old, replacement] of edits) {
+    if (text.split(old).length !== 2) throw new Error('Tutor prompt edit does not match exactly once: ' + old.slice(0, 80));
+    text = text.replace(old, replacement);
+  }
+  return text;
+}
 const timeOrder = (a, b) => (a.created_at || '').localeCompare(b.created_at || '') || a.id.localeCompare(b.id);
 // Postgres jsonb object order is length, then byte order; preserve it inside classifier JSON evidence.
 const jsonb = object => Object.fromEntries(Object.entries(object).sort(([a], [b]) => Buffer.byteLength(a) - Buffer.byteLength(b) || Buffer.compare(Buffer.from(a), Buffer.from(b))));
@@ -267,12 +282,13 @@ async function classify(edge, scope, settings, transport, call) {
   const envelope = await response.json();
   return { calls, audits, applied, http_status: response.status, envelope, error: response.status === 200 && applied ? null : envelope.error?.code || 'ANALYSIS_INCOMPLETE' };
 }
-async function tutor(room, input, items, frozen, call) {
-  const calls = [], settings = frozen.settings.tutor;
+async function tutor(room, input, items, frozen, call, evidence = {}) {
+  const calls = [], settings = frozen.settings.tutor, edits = frozen.arm.tutor_prompt_edits || [];
   const production = declarations(AI, ['parseTutorActionDecision', 'isTutorDecisionFormatError', 'appendTutorDecisionRepairInstruction',
     'MAX_TUTOR_DECISION_ATTEMPTS', 'TUTOR_GENERATION_SETTINGS', 'TUTOR_DECISION_RESPONSE_FORMAT', 'TUTOR_DECISION_REPAIR_INSTRUCTION', 'TutorSuggestionService'], {
     ...eco, parseTutorDecision,
     invokeAiApi: async body => {
+      if (edits.length) body = { ...body, messages: body.messages.map((m, i) => i === 0 ? { ...m, content: applyPromptEdits(m.content, edits) } : m) };
       const request = { model: settings.model, ...body };
       const result = await call(body.messages, 'target', runnerSettings(settings, frozen.settings.transport));
       calls.push({ request, result });
@@ -281,7 +297,7 @@ async function tutor(room, input, items, frozen, call) {
     },
   });
   const result = await production.TutorSuggestionService.generateSuggestion(input.context_messages, {
-    system_prompt: room.system_prompt + progressFormats[frozen.arm.progress_format](items), prompt_config: room.prompt_config,
+    system_prompt: room.system_prompt + progressFormats[frozen.arm.progress_format](items, evidence), prompt_config: room.prompt_config,
   }, { focusStudentMessage: input.student_message, scenarioContext: input.scenario_context, priorMode: input.prior_guard_mode });
   return { calls, parsed: result.success ? parseTutorDecision(calls.at(-1).result.text) : null, error: result.success ? null : result.error };
 }
@@ -289,23 +305,41 @@ async function replayRoom(frozen, room, rep, call, log) {
   const started_at = new Date().toISOString();
   const edge = loadProduction(frozen.edge_snapshot);
   const states = clone(room.initial_items), learners = [], errors = clone(room.errors), uncertain = new Set();
+  // Latest applied evidence per item, kept outside the items so the classifier input is unchanged.
+  const evidence = {};
   const decisions = room.errors.map(error => ({ decision_id: error.decision_id, parent_message_id: error.parent_message_id,
     production: error.production, learner_text: null, items: [], status_valid: false, calls: [], parsed: null, error: error.code }));
   for (const [index, step] of room.steps.entries()) {
     const items = states[step.student_id], before = clone(items);
+    // arm.classifier_from: reuse a previous run's classifier trajectory so tutor-only arms are paired on identical inputs.
+    const reused = frozen.arm.classifier_from
+      ? read(rawPath(path.join(frozen.arm.classifier_from, `rep${rep}`, `${room.room_id}.json`))).learners.find(l => l.message_id === step.message_id)
+      : null;
+    if (frozen.arm.classifier_from && !reused) throw new Error('classifier_from has no learner step ' + step.message_id);
+    if (reused) {
+      items.splice(0, items.length, ...clone(reused.after));
+      for (const event of reused.classification?.applied?.events || []) {
+        const b = reused.before.find(i => i.id === event.item_id), a = reused.after.find(i => i.id === event.item_id);
+        if (b && a && b.status !== a.status) evidence[event.item_id] = { quote: event.evidence_quote, note: event.explanation };
+      }
+    }
     // Production analyzes ordinary learner messages only; assessment answers go through the assessment path.
-    const classification = step.assessment_answer ? { skipped: 'assessment_answer', applied: { events: [] } }
+    const classification = reused ? { reused_from: frozen.arm.classifier_from, ...reused.classification }
+      : step.assessment_answer ? { skipped: 'assessment_answer', applied: { events: [] } }
       : await classify(edge, { ...step.classifier_scope, items }, frozen.settings.classifier, frozen.settings.transport, call);
     if (classification.error) { uncertain.add(step.student_id); errors.push({ message_id: step.message_id, code: classification.error }); }
-    else for (const event of classification.applied.events) {
+    else if (!reused) for (const event of classification.applied.events) {
       const item = items.find(i => i.id === event.item_id);
       const transition = edge.applyLearningEvent(item, event.kind);
-      if (transition.disposition === 'apply') Object.assign(item, transition.next);
+      if (transition.disposition === 'apply') {
+        Object.assign(item, transition.next);
+        evidence[item.id] = { quote: event.evidence_quote, note: event.explanation };
+      }
     }
     learners.push({ message_id: step.message_id, student_id: step.student_id, before, after: clone(items), classification });
     for (const decision of step.decisions) {
       const generated = step.tutor_context_error ? { calls: [], parsed: null, error: step.tutor_context_error }
-        : await tutor(room, step.tutor_input, items, frozen, call);
+        : await tutor(room, step.tutor_input, items, frozen, call, evidence);
       if (generated.error) errors.push({ decision_id: decision.id, code: 'TUTOR_ERROR' });
       decisions.push({ decision_id: decision.id, parent_message_id: step.message_id, learner_text: step.classifier_scope.message.content,
         production: decision, items: clone(items), status_valid: !uncertain.has(step.student_id), ...generated });
@@ -394,5 +428,5 @@ async function main() {
   console.log(JSON.stringify(command === 'freeze' ? { frozen: options.out, fingerprint: result.fingerprint, rooms: result.rooms.length } : result));
 }
 module.exports = { freeze, run, report, reconstructRoom, tutorInput, classify, tutor, replayRoom, mirroredSettings, runnerSettings,
-  canonicalItems, classifierScope, progressFormats, metrics, goldAt, sha, edgeSnapshot, declarations, EXP, ROOT };
+  canonicalItems, classifierScope, progressFormats, metrics, goldAt, sha, edgeSnapshot, declarations, sourceManifest, endpoint, EXP, ROOT };
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

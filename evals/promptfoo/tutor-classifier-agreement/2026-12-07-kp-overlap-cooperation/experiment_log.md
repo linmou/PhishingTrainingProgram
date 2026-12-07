@@ -123,6 +123,24 @@ node replay.cjs freeze --arm arms/baseline.json --out raw/runs/baseline-r1/froze
 python3 score.py raw/runs/baseline-r1
 ```
 
+### Command 6: Layer A screening of K and C arms, A/A noise run, tutor-only paired runs
+
+- Status: Executed
+- Timestamp: 2026-12-07T05:10-05:00 to 2026-12-07T06:40-05:00
+- Working directory: evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation
+- Environment: as Command 5; replay.cjs extended with arm switches progress_format evidence_v1, tutor_prompt_edits (exact single match or fail) and classifier_from (reuse a run's classifier trajectory); 9/9 replay tests pass
+- Exit status: 0
+- Output or log: raw/runs/{deoverlap-v1,coop-c1,coop-c2,baseline-r2,paired-baseline,paired-c1,paired-c2,paired-c3}-r1|r2/, results/*-vs-baseline-r1-scores.json, results/paired-*-vs-baseline-r1-AND.json
+
+```bash
+python3 derive-arm.py   # arms/deoverlap-v1.json
+for a in deoverlap-v1 coop-c1 coop-c2; do node replay.cjs freeze --arm arms/$a.json --out raw/runs/$a-r1/frozen.json && node replay.cjs run --frozen raw/runs/$a-r1/frozen.json --reps 3 --num-workers 10; done
+node replay.cjs freeze --arm arms/baseline.json --out raw/runs/baseline-r2/frozen.json && node replay.cjs run --frozen raw/runs/baseline-r2/frozen.json --reps 3 --num-workers 16
+for a in paired-baseline paired-c1 paired-c2 paired-c3; do node replay.cjs freeze --arm arms/$a.json --out raw/runs/$a-r1/frozen.json && node replay.cjs run --frozen raw/runs/$a-r1/frozen.json --reps 3 --num-workers 10; done
+python3 score.py raw/runs/<arm>-r1 --against raw/runs/baseline-r1
+python3 paired.py raw/runs/baseline-r1 raw/runs/<paired-arm>-r1
+```
+
 ## Results
 
 ### Result 1: Gold inter-rater agreement
@@ -161,6 +179,42 @@ python3 score.py raw/runs/baseline-r1
 - Interpretation: in this replay, disputes are dominated by the tutor consolidating before the learner shows the KP, not by a conservative classifier. Classifier over-coverage from a single component is the issue the parallel structured-coverage session addresses. Diagnostic only (Result 2).
 - Evidence path: results/baseline-r1-scores.json; representative pairs in raw/runs/baseline-r1/rep1/*.json (learner text, git-ignored)
 
+### Result 4: Layer A screening, independent runs (K, C1, C2) and A/A noise
+
+- Informs: H1, H2 (diagnostic only)
+- Run status: completed
+- Input: same 17 rooms, 3 repetitions per arm
+- Configuration: arms/deoverlap-v1.json (K), arms/coop-c1.json (evidence_v1 progress format), arms/coop-c2.json (C1 + one consolidation evidence sentence), arms/baseline.json re-run as baseline-r2
+- Output: results/{deoverlap-v1,coop-c1,coop-c2,baseline-r2}-r1|r2-vs-baseline-r1-scores.json
+- Metric and value (diff vs baseline-r1, room-bootstrap 95% CI): D1 per consolidation K −0.01 [−0.56, +0.76], C1 −0.37 [−1.03, +0.15], C2 −0.47 [−1.11, +0.14], A/A −0.23 [−0.94, +0.54]; both-right per consolidation (AND) K −0.01, C1 +0.23 [−0.04, +0.63], C2 +0.28 [+0.02, +0.63], A/A +0.12 [−0.20, +0.47]; classifier false coverage (AND) C2 −0.034 [−0.071, −0.003] although the classifier input is identical across these arms
+- Observation: candidate effects are about twice the A/A drift; a classifier metric that cannot differ by design shows a CI excluding zero.
+- Interpretation: independent runs differ mainly through the classifier's own trajectory; room-bootstrap CIs over pooled repetitions understate run-to-run variance. Independent-run Layer A comparisons are not evidence for C.
+- Evidence path: results/
+
+### Result 5: Layer A tutor-only paired runs (identical classifier trajectory from baseline-r1)
+
+- Informs: H2
+- Run status: completed
+- Input: 284 decision points paired one-to-one with baseline-r1 (same statuses, evidence, history)
+- Configuration: arms/paired-{baseline,c1,c2,c3}.json with classifier_from raw/runs/baseline-r1; C3 adds one T02.1-grounded sentence (recognizing a risk, or a different safe action, does not show this point's Behavior task)
+- Output: results/paired-*-vs-baseline-r1-AND.json
+- Metric and value (consolidation decisions vs baseline-r1's 32; premature KP count vs 129; flips consolidate→continue / continue→consolidate): tutor-noise control −1 [−8, +6], premature −4, flips 11/10; C1 −2 [−15, +10], premature −19 [−73, +27], flips 13/11; C2 +5 [−7, +17], premature +12, flips 11/16; C3 +4 [−8, +16], premature +13, flips 11/15. Gold-complete consolidations: 0 in every arm (gold never shows all units of all KPs at any decision point).
+- Observation: on identical inputs, no presentation or single-sentence prompt change moves the tutor's consolidation decisions beyond its own sampling noise. Consolidation reasons show "Behavior task … implicitly covered by this recognition", "Since the core detection skills are shown, I will consolidate", and label/act mismatches (consolidation label while the reason announces the next task): 7/32 baseline-r1 consolidation responses still ask a question (production: 1/22).
+- Interpretation: the tutor already over-credits against an explicit existing rule; adding information or one more rule does not change qwen3.8-flash's wrap-up judgment on these fixed histories. Fixed production histories also contain the human tutor's own praise and coverage claims, which push the replayed tutor toward consolidation; this is a Layer A limitation. H2 (as C1/C2) is not supported on Layer A; final test is Layer B.
+- Evidence path: results/paired-*.json; reasons in raw/runs/paired-*/rep*/*.json (git-ignored)
+
+### Result 6: Gold vs the diagnosis's must-keep list
+
+- Informs: RQ1 acceptance criterion (must-keep cases)
+- Run status: completed
+- Input: raw/gold/gold.json
+- Configuration: score.kp_demonstrated, AND and OR
+- Output: Account_alanna KP4 demonstrated (AND and OR); Account_Georgia KP4 not demonstrated (no unit: the only on-topic reply was "No" to a tutor question that stated the meaning, rule 3 / spec clarification 2026-11-15 (1)); Movie_Georgia KP1 not demonstrated (behavior M1b shown, observation M1o not)
+- Metric and value: 1 of 3 must-keep cases supported by gold
+- Observation: the earlier diagnosis credited Georgia KP4 through the prerequisite reading (KP4 implied by a KP5 answer); spec-based gold does not.
+- Interpretation: the must-keep list is itself a calibration question for the owner; until owner calibration, both readings are reported.
+- Evidence path: raw/gold/gold.json, raw/gold/transcripts/d4abc70e-94e1-49f3-b6b1-52801126d5cf.md
+
 ## Iterations
 
 ### Iteration 0: 2026-12-07T04:50-05:00
@@ -172,6 +226,16 @@ python3 score.py raw/runs/baseline-r1
 - Results: Result 1, Result 2, Result 3
 - Decision: revise. Layer A failed its preregistered fidelity threshold (Result 2), so Layer B becomes the acceptance test; Layer A is kept for cheap directional screening of candidates.
 - Revision note: per DESIGN revision 8; no threshold changed.
+
+### Iteration 1: 2026-12-07T06:45-05:00
+
+- Hypothesis: H1 (K), H2 (C1, C2, C3)
+- Source commit: 12deae5d plus uncommitted harness edits (committed with this iteration)
+- Files or configs changed: arms/deoverlap-v1.json (K: three duplicated clauses moved/removed, derive-arm.py), arms/coop-c1.json (progress format evidence_v1), arms/coop-c2.json (C1 + consolidation evidence sentence), arms/coop-c3.json and arms/paired-*.json, replay.cjs (arm switches), paired.py (decision-level paired comparison), score.py (rule-based target extraction)
+- Commands: Command 6
+- Results: Result 4, Result 5, Result 6
+- Decision: inconclusive for H1 (Layer A cannot test questioning; no measurable judgment effect); reject C1 and C2 as tutor-judgment fixes on Layer A (no effect beyond tutor noise on identical inputs); C3 likewise no effect on Layer A.
+- Revision note: move to Layer B (closed-loop simulation, no contaminated history) for K, C1 and C3; independent-run Layer A comparisons are replaced by paired tutor-only comparisons when only the tutor changes.
 
 ## Corrections And Deviations
 
