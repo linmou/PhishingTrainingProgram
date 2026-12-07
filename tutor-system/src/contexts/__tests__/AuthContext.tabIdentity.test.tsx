@@ -313,7 +313,8 @@ describe('assessment-api work in flight when another tab signs out', () => {
     invoke.mockImplementationOnce(() => new Promise(resolve => { releaseInitialize = resolve; }));
 
     const saving = ChecklistService.initializeTransferChecklistForStudent('room-1', 'learner-1', [
-      { area_text: 'Check the sender', item_type: 'detection_area', priority: 'important' },
+      { area_text: 'Check the sender', item_type: 'detection_area', priority: 'important',
+        learning_fields: { observation: 'Recognize an unofficial sender.', behavior: 'Verify through the official app.' } },
     ]);
     await waitFor(() => expect(invoke).toHaveBeenCalledTimes(1));
     localStorage.removeItem(USER_KEY);

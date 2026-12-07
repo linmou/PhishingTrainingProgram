@@ -55,10 +55,12 @@ export function generateSystemPrompt(config: SystemPromptConfig): string {
     ...styleParameterSections(config),
 
     "## Detection Areas to Focus On:",
-    ...config.detection_areas.map(area => `- ${area}`),
+    ...(config.knowledge_points
+      ? config.knowledge_points.map(point => JSON.stringify(point))
+      : config.detection_areas.map(area => `- ${area}`)),
 
     "## Verification Steps to Teach:",
-    ...config.verification_steps.map(step => `- ${step}`),
+    ...(config.knowledge_points ? [] : config.verification_steps.map(step => `- ${step}`)),
   ];
 
   return sections.filter(Boolean).join('\n\n');

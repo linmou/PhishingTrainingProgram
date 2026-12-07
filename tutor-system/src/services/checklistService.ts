@@ -13,6 +13,8 @@ import {
 import { CYBERBULLYING_LEARNING_TARGETS, CYBERBULLYING_TARGET_VERSION } from './detectionTemplates';
 import { transferAssessmentService } from './transferAssessmentService';
 import type { LearningTargetInput } from '../types/checklist';
+import { isValidKnowledgeFields } from './learningFieldCoverage';
+import { parseExplicitKnowledgePoint } from './knowledgePoints';
 
 export class ChecklistService {
 
@@ -34,10 +36,15 @@ export class ChecklistService {
       throw new Error('Room, student, and valid learning targets are required');
     }
 
+    const structuredItems = items.map(item => ({
+      ...item,
+      learning_fields: isValidKnowledgeFields(item.learning_fields)
+        ? item.learning_fields : parseExplicitKnowledgePoint(item.area_text).fields,
+    }));
     const result = await transferAssessmentService.initializeChecklist({
       roomId,
       studentId,
-      items,
+      items: structuredItems,
     });
 
     const checklist = await this.getChecklistForStudent(roomId, studentId);
@@ -227,7 +234,7 @@ export class ChecklistService {
     }));
 
     // A single insert gives every target the same timestamp; use document order.
-    if (checklist.target_version === CYBERBULLYING_TARGET_VERSION) {
+    if ([CYBERBULLYING_TARGET_VERSION, 'cyberbullying_doc_20261112'].includes(checklist.target_version)) {
       const targetOrder = new Map(CYBERBULLYING_LEARNING_TARGETS.map((target, index) => [target.key, index]));
       scopedItems.sort((a: any, b: any) =>
         (targetOrder.get(a.target_key) ?? targetOrder.size) -
@@ -358,6 +365,9 @@ export class ChecklistService {
       target_key: dbItem.target_key ?? null,
       id: dbItem.id,
       area_text: dbItem.area_text,
+      learning_fields: dbItem.learning_fields ?? null,
+      learning_fields_version: dbItem.learning_fields_version,
+      field_evidence: dbItem.field_evidence ?? {},
       item_type: dbItem.item_type,
       priority: dbItem.priority,
       status: dbItem.status,

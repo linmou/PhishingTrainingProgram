@@ -7,6 +7,14 @@ import { PRESET_CONFIGS, generateSystemPrompt } from '../services/systemPrompts'
 import { SystemPromptConfig } from '../services/prompts/types';
 import { isTutorRoleLocked, roleIntensityToTone } from '../utils/studentAITone';
 import './AIAssistantSettings.css';
+import { KnowledgePointFields, emptyKnowledgePoint } from './KnowledgePointFields';
+import { isKnowledgePoint, parseExplicitKnowledgePoint, renderPoint } from '../services/knowledgePoints';
+import type { KnowledgePoint } from '../services/knowledgePoints';
+
+const editablePoints = (texts: string[]): KnowledgePoint[] => texts.map((text, index) => {
+    try { return parseExplicitKnowledgePoint(text, 'kp' + (index + 1)); }
+    catch { return { ...emptyKnowledgePoint('kp' + (index + 1)), title: text }; }
+});
 
 interface AIAssistantSettingsProps {
     onClose: () => void;
@@ -57,8 +65,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
     const [useModularPrompts, setUseModularPrompts] = useState(false);
     const [selectedPreset, setSelectedPreset] = useState<'casual_peer' | 'supportive_adult'>('supportive_adult');
     const [selectedScenario, setSelectedScenario] = useState<ScenarioTemplate | ''>('');
-    const [customDetectionAreas, setCustomDetectionAreas] = useState<string>('');
-    const [customVerificationSteps, setCustomVerificationSteps] = useState<string>('');
+    const [knowledgePoints, setKnowledgePoints] = useState<KnowledgePoint[]>([]);
     
     // Communication Style Parameters
     const [teenSlang, setTeenSlang] = useState<'low' | 'high'>('low');
@@ -78,15 +85,11 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
     const [confidenceBuilding, setConfidenceBuilding] = useState<'low' | 'high'>('high');
 
     const getEffectiveScenarioContent = useCallback(() => {
-        const detectionAreas = customDetectionAreas.split(/\r?\n[\t ]*\r?\n/).filter(area => area.trim());
-        const verificationSteps = customVerificationSteps.split('\n').filter(step => step.trim());
-        const scenarioData = selectedScenario ? SCENARIO_TEMPLATES[selectedScenario] : null;
-
         return {
-            detectionAreas: detectionAreas.length > 0 ? detectionAreas : (scenarioData?.detection_areas || []),
-            verificationSteps: verificationSteps.length > 0 ? verificationSteps : (scenarioData?.verification_steps || [])
+            detectionAreas: knowledgePoints.filter(isKnowledgePoint).map(renderPoint),
+            verificationSteps: [] as string[]
         };
-    }, [customDetectionAreas, customVerificationSteps, selectedScenario]);
+    }, [knowledgePoints]);
 
     const handleScenarioChange = (scenario: ScenarioTemplate | '') => {
         setSelectedScenario(scenario);
@@ -96,8 +99,8 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
         }
 
         const template = SCENARIO_TEMPLATES[scenario];
-        setCustomDetectionAreas(template.detection_areas.join('\n\n'));
-        setCustomVerificationSteps(template.verification_steps.join('\n'));
+        setKnowledgePoints(template.knowledge_points.length
+            ? template.knowledge_points : editablePoints(template.detection_areas));
     };
 
     // Initialize form with current configuration
@@ -116,8 +119,9 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
             setValidationFrequency(promptConfig.emotional_parameters.validation_frequency);
             setMistakeNormalization(promptConfig.emotional_parameters.mistake_normalization);
             setConfidenceBuilding(promptConfig.emotional_parameters.confidence_building);
-            setCustomDetectionAreas(promptConfig.detection_areas.join('\n\n'));
-            setCustomVerificationSteps(promptConfig.verification_steps.join('\n'));
+            setKnowledgePoints(promptConfig.knowledge_points?.every(isKnowledgePoint)
+                ? promptConfig.knowledge_points
+                : editablePoints([...promptConfig.detection_areas, ...promptConfig.verification_steps]));
             setSelectedScenario(getScenarioFromPromptConfig(promptConfig));
         };
 
@@ -125,8 +129,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
             setUseModularPrompts(false);
             setSelectedPreset('supportive_adult');
             setSelectedScenario('');
-            setCustomDetectionAreas('');
-            setCustomVerificationSteps('');
+            setKnowledgePoints([]);
 
             const defaultPreset = PRESET_CONFIGS.supportive_adult;
             setTeenSlang(defaultPreset.communication_style.teen_slang);
@@ -242,6 +245,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                     mistake_normalization: mistakeNormalization,
                     confidence_building: confidenceBuilding
                 },
+                knowledge_points: knowledgePoints,
                 detection_areas: finalDetectionAreas,
                 verification_steps: finalVerificationSteps
             };
@@ -249,7 +253,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
             const generatedPrompt = generateSystemPrompt(config);
             setSystemPrompt(generatedPrompt);
         }
-    }, [useModularPrompts, selectedPreset, getEffectiveScenarioContent,
+    }, [useModularPrompts, selectedPreset, getEffectiveScenarioContent, knowledgePoints,
         teenSlang, conversationalMarkers, uncertaintyExpression,
         conceptDensity, perspectiveTaking, personalExamples, consequenceHighlighting,
         enthusiasmLevel, validationFrequency, mistakeNormalization, confidenceBuilding,
@@ -267,6 +271,9 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
 
         setIsSaving(true);
         try {
+            if (useModularPrompts && (!knowledgePoints.length || !knowledgePoints.every(isKnowledgePoint))) {
+                throw new Error('Define an observation or understanding task and a behavior task for every knowledge point before saving.');
+            }
             const {
                 detectionAreas: finalDetectionAreas,
                 verificationSteps: finalVerificationSteps
@@ -281,6 +288,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
 
             const promptConfig = useModularPrompts ? {
                 scenario: selectedScenario || null,
+                knowledge_points: knowledgePoints,
                 role: {
                     role: effectiveRole
                 },
@@ -497,33 +505,18 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                                     </div>
 
                                     <div className="ai-setting-group">
-                                        <label className="ai-setting-label">
-                                            Custom Detection Areas
-                                            <span className="ai-setting-optional">(Separate targets with a blank line, optional)</span>
-                                        </label>
-                                        <textarea
-                                            value={customDetectionAreas}
-                                            onChange={(e) => setCustomDetectionAreas(e.target.value)}
-                                            disabled={isSaving || loadingAI}
-                                            className="ai-setting-textarea"
-                                            placeholder="Red flags to watch for (optional - will use template if empty)"
-                                            rows={3}
-                                        />
-                                    </div>
-
-                                    <div className="ai-setting-group">
-                                        <label className="ai-setting-label">
-                                            Custom Verification Steps
-                                            <span className="ai-setting-optional">(One per line, optional)</span>
-                                        </label>
-                                        <textarea
-                                            value={customVerificationSteps}
-                                            onChange={(e) => setCustomVerificationSteps(e.target.value)}
-                                            disabled={isSaving || loadingAI}
-                                            className="ai-setting-textarea"
-                                            placeholder="Steps students should take to verify content (optional)"
-                                            rows={3}
-                                        />
+                                        <h4>Knowledge points</h4>
+                                        <p>Every point requires both recognition and behavior. Changes apply to new learner sessions.</p>
+                                        {knowledgePoints.map((point, index) => <fieldset key={point.key}>
+                                            <legend>Knowledge point {index + 1}</legend>
+                                            <KnowledgePointFields point={point} id={'settings-' + point.key}
+                                                disabled={isSaving || loadingAI}
+                                                onChange={next => setKnowledgePoints(current => current.map((entry, i) => i === index ? next : entry))} />
+                                            <button type="button" disabled={isSaving || loadingAI}
+                                                onClick={() => setKnowledgePoints(current => current.filter((_, i) => i !== index))}>Remove point</button>
+                                        </fieldset>)}
+                                        <button type="button" disabled={isSaving || loadingAI}
+                                            onClick={() => setKnowledgePoints(current => [...current, emptyKnowledgePoint('custom-' + Date.now())])}>Add knowledge point</button>
                                     </div>
 
                                     {/* Communication Style Parameters */}

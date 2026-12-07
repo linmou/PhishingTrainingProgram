@@ -4,6 +4,7 @@
 
 import type { InteractionMode, StudentAIChoice } from '../../types';
 import type { ScenarioTemplate } from '../detectionTemplates';
+import type { KnowledgePoint } from '../knowledgePoints';
 
 export interface StudentToneLock {
   locked: true;
@@ -48,6 +49,7 @@ export interface SystemPromptConfig {
   };
   detection_areas: string[];
   verification_steps: string[];
+  knowledge_points?: KnowledgePoint[];
   /** @deprecated Retained for legacy configs; production requests use single_agent. */
   interaction_mode?: InteractionMode;
   /** Present when a student claimed an AI choice (single-student rooms). Ignored by prompt text generation. */

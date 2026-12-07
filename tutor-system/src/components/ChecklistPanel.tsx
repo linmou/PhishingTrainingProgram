@@ -25,6 +25,11 @@ import { useOptionalAuth } from '../contexts/AuthContext';
 import './ChecklistPanel.css';
 import { CYBERBULLYING_LEARNING_TARGETS } from '../services/detectionTemplates';
 import { newRequestId } from '../utils/requestId';
+import { hasCompleteFieldEvidence } from '../services/learningFieldCoverage';
+import type { LearningField } from '../services/learningFieldCoverage';
+import { isKnowledgePoint, renderPoint } from '../services/knowledgePoints';
+import type { KnowledgePoint } from '../services/knowledgePoints';
+import { KnowledgePointFields, emptyKnowledgePoint } from './KnowledgePointFields';
 
 interface ChecklistPanelProps {
   sharedTargets?: boolean;
@@ -45,7 +50,7 @@ interface ChecklistItemComponentProps {
   onPriorityChange: (itemId: string, newPriority: ChecklistItem['priority']) => void;
   onAddNote: (itemId: string, note: string) => Promise<boolean | void>;
   onViewEvidence: (itemId: string) => void;
-  onEditItem: (itemId: string, newText: string) => Promise<boolean | void>;
+  onEditItem: (itemId: string, point: KnowledgePoint) => Promise<boolean | void>;
   progressLocked?: boolean;
   transferPolicy?: boolean;
   readOnly?: boolean;
@@ -55,6 +60,9 @@ const serializeChecklistItem = (item: ChecklistItem) => ({
   id: item.id,
   target_key: item.target_key ?? null,
   area_text: item.area_text,
+  learning_fields: item.learning_fields ?? null,
+  learning_fields_version: item.learning_fields_version ?? null,
+  field_evidence: item.field_evidence ?? {},
   item_type: item.item_type,
   priority: item.priority ?? 'optional',
   status: item.status,
@@ -89,14 +97,23 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
   const [editingNote, setEditingNote] = useState(false);
   const [noteText, setNoteText] = useState(item.tutor_notes);
   const [editingText, setEditingText] = useState(false);
-  const [itemText, setItemText] = useState(item.area_text);
+  const [pointDraft, setPointDraft] = useState(() => item.learning_fields
+    ? { key: item.id, title: item.area_text.split('\n')[0], fields: item.learning_fields }
+    : { ...emptyKnowledgePoint(item.id), title: item.area_text });
+  const allFieldsDemonstrated = item.learning_fields
+    ? hasCompleteFieldEvidence(item.learning_fields, item.field_evidence, item.learning_fields_version) : false;
+  const historicalItem = !item.learning_fields && !item.id.startsWith('draft-');
   const [savingNote, setSavingNote] = useState(false);
   const [savingText, setSavingText] = useState(false);
 
   // A remote update may change either saved field while the other is being edited.
   React.useEffect(() => {
-    if (!editingText) setItemText(item.area_text);
-  }, [item.area_text, editingText]);
+    if (!editingText) {
+      setPointDraft(item.learning_fields
+        ? { key: item.id, title: item.area_text.split('\n')[0], fields: item.learning_fields }
+        : { ...emptyKnowledgePoint(item.id), title: item.area_text });
+    }
+  }, [item.area_text, item.learning_fields, item.id, editingText]);
   React.useEffect(() => {
     if (!editingNote) setNoteText(item.tutor_notes);
   }, [item.tutor_notes, editingNote]);
@@ -145,14 +162,15 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
   };
 
   const handleSaveItemText = async () => {
-    if (savingText || !itemText.trim()) return;
-    if (itemText.trim() === item.area_text) {
+    if (savingText || !isKnowledgePoint(pointDraft)) return;
+    const nextText = renderPoint(pointDraft);
+    if (nextText === item.area_text) {
       setEditingText(false);
       return;
     }
     setSavingText(true);
     try {
-      if (await onEditItem(item.id, itemText.trim()) !== false) setEditingText(false);
+      if (await onEditItem(item.id, pointDraft) !== false) setEditingText(false);
     } catch {
       // A rejected save must not replace the draft with the last server value.
     } finally {
@@ -161,7 +179,6 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
   };
 
   const handleCancelEditText = () => {
-    setItemText(item.area_text);
     setEditingText(false);
   };
 
@@ -213,11 +230,11 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
                 value={item.status}
                 onChange={(e) => onStatusChange(item.id, e.target.value as ChecklistItem['status'])}
                 className="status-select"
-                disabled={progressLocked}
+                disabled={progressLocked || historicalItem}
               >
                 <option value="pending">Pending</option>
                 <option value="partially_covered">Partially Covered</option>
-                <option value="covered">Covered</option>
+                <option value="covered" disabled={!allFieldsDemonstrated}>Covered</option>
                 <option value="needs_review">Needs Review</option>
               </select>
             </div>
@@ -229,11 +246,11 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
                 value={item.understanding_level || 'none'}
                 onChange={(e) => onUnderstandingChange(item.id, e.target.value as ChecklistItem['understanding_level'])}
                 className="understanding-select"
-                disabled={progressLocked}
+                disabled={progressLocked || historicalItem}
               >
                 <option value="none">None</option>
                 <option value="basic">Basic</option>
-                <option value="good">Good</option>
+                <option value="good" disabled={!allFieldsDemonstrated}>Good</option>
                 {!transferPolicy && <option value="excellent">Excellent</option>}
               </select>
             </div>
@@ -256,7 +273,7 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
           <div className="checklist-item-text-edit">
             <div className="text-edit-header">
               <label>Item Text:</label>
-              {!editingText && !progressLocked && !readOnly && (
+              {!editingText && !progressLocked && !readOnly && !historicalItem && (
                 <button
                   className="edit-text-button"
                   onClick={() => setEditingText(true)}
@@ -268,16 +285,10 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
             </div>
             {editingText && !readOnly ? (
               <div className="text-editor">
-                <input
-                  type="text"
-                  value={itemText}
-                  disabled={savingText}
-                  onChange={(e) => setItemText(e.target.value)}
-                  className="text-edit-input"
-                  placeholder="Enter checklist item text..."
-                />
+                <KnowledgePointFields point={pointDraft} onChange={setPointDraft}
+                  id={'edit-' + item.id} disabled={savingText} />
                 <div className="text-actions">
-                  <button onClick={handleSaveItemText} className="save-text" disabled={savingText || !itemText.trim()}>Save</button>
+                  <button onClick={handleSaveItemText} className="save-text" disabled={savingText || !isKnowledgePoint(pointDraft)}>Save</button>
                   <button onClick={handleCancelEditText} className="cancel-text" disabled={savingText}>Cancel</button>
                 </div>
               </div>
@@ -287,6 +298,18 @@ const ChecklistItemComponent: React.FC<ChecklistItemComponentProps> = ({
               </div>
             ) : null}
           </div>
+
+          {item.learning_fields && <dl className="knowledge-field-progress">
+            {Object.entries(item.learning_fields).map(([field, definition]) => {
+              const evidence = item.field_evidence?.[field as LearningField];
+              return <div key={field}>
+                <dt>{field.charAt(0).toUpperCase() + field.slice(1)}: {evidence?.verdict || 'missing'}</dt>
+                <dd>{definition}</dd>
+                {evidence && <dd><q>{evidence.evidence_quote}</q> — {evidence.explanation}</dd>}
+              </div>;
+            })}
+          </dl>}
+          {historicalItem && <p>Historical knowledge point: original targets and results are preserved.</p>}
 
           <div className="checklist-item-notes">
             <div className="notes-header">
@@ -500,7 +523,8 @@ const ChecklistPanel: React.FC<ChecklistPanelProps> = ({
 
   const handleAddCustomArea = async (
     areaText: string, 
-    priority: ChecklistItem['priority']
+    priority: ChecklistItem['priority'],
+    point: KnowledgePoint
   ) => {
     if (isReadOnly) return;
     try {
@@ -514,7 +538,8 @@ const ChecklistPanel: React.FC<ChecklistPanelProps> = ({
           roomId,
           itemId,
           action: 'add_item',
-          updates: { area_text: areaText, item_type: itemType, priority },
+          updates: { area_text: areaText, item_type: itemType, priority,
+            learning_fields: point.fields },
         });
       } else {
         throw new Error('Learner-owned targets must be initialized before adding an area.');
@@ -530,11 +555,11 @@ const ChecklistPanel: React.FC<ChecklistPanelProps> = ({
     }
   };
 
-  const handleEditItem = async (itemId: string, newText: string) => {
+  const handleEditItem = async (itemId: string, point: KnowledgePoint) => {
     if (isReadOnly) return false;
     try {
-      console.log('Editing checklist item:', { itemId, newText });
-      return await updateItem(itemId, { area_text: newText });
+      console.log('Editing checklist item:', { itemId, point });
+      return await updateItem(itemId, { area_text: renderPoint(point), learning_fields: point.fields });
     } catch (err) {
       console.error('Failed to edit item text:', err);
       return false;
@@ -814,7 +839,7 @@ const ChecklistPanel: React.FC<ChecklistPanelProps> = ({
               </button>
             </>
           )}
-          {!sharedTargets && !isReadOnly && <button
+          {!sharedTargets && !isReadOnly && allItems.every(item => Boolean(item.learning_fields)) && <button
             className="action-button primary"
             onClick={() => setShowAddCustomArea(true)}
             disabled={progressControlsLocked}

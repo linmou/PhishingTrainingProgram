@@ -2,13 +2,17 @@ import React, { useState } from 'react';
 import { X, Plus, AlertCircle } from 'lucide-react';
 import { ChecklistItem } from '../types/checklist';
 import './AddCustomAreaModal.css';
+import { KnowledgePointFields, emptyKnowledgePoint } from './KnowledgePointFields';
+import { isKnowledgePoint, renderPoint } from '../services/knowledgePoints';
+import type { KnowledgePoint } from '../services/knowledgePoints';
 
 interface AddCustomAreaModalProps {
   isOpen: boolean;
   onClose: () => void;
   onAdd: (
     areaText: string,
-    priority: ChecklistItem['priority']
+    priority: ChecklistItem['priority'],
+    point: KnowledgePoint
   ) => Promise<void>;
 }
 
@@ -17,7 +21,7 @@ const AddCustomAreaModal: React.FC<AddCustomAreaModalProps> = ({
   onClose,
   onAdd
 }) => {
-  const [areaText, setAreaText] = useState('');
+  const [point, setPoint] = useState(() => emptyKnowledgePoint('custom'));
   const [priority, setPriority] = useState<ChecklistItem['priority']>('important');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -25,13 +29,8 @@ const AddCustomAreaModal: React.FC<AddCustomAreaModalProps> = ({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
-    if (!areaText.trim()) {
-      setError('Please enter a description for the area');
-      return;
-    }
-
-    if (areaText.trim().length < 10) {
-      setError('Description should be at least 10 characters long');
+    if (!isKnowledgePoint(point)) {
+      setError('Define the title, recognition task, and behavior task.');
       return;
     }
 
@@ -39,10 +38,10 @@ const AddCustomAreaModal: React.FC<AddCustomAreaModalProps> = ({
       setIsSubmitting(true);
       setError(null);
       
-      await onAdd(areaText.trim(), priority);
+      await onAdd(renderPoint(point), priority, point);
       
       // Reset form
-      setAreaText('');
+      setPoint(emptyKnowledgePoint('custom'));
       setPriority('important');
       
       onClose();
@@ -55,7 +54,7 @@ const AddCustomAreaModal: React.FC<AddCustomAreaModalProps> = ({
 
   const handleClose = () => {
     if (!isSubmitting) {
-      setAreaText('');
+      setPoint(emptyKnowledgePoint('custom'));
       setPriority('important');
       setError(null);
       onClose();
@@ -95,28 +94,7 @@ const AddCustomAreaModal: React.FC<AddCustomAreaModalProps> = ({
           </div>
 
           <div className="form-group">
-            <label htmlFor="area-text">
-              Learning Area Description:
-            </label>
-            <textarea
-              id="area-text"
-              value={areaText}
-              onChange={(e) => setAreaText(e.target.value)}
-              disabled={isSubmitting}
-              className="form-textarea"
-              rows={4}
-              placeholder="e.g., Emotional manipulation through false urgency - Student should recognize pressure tactics that create artificial time pressure"
-              maxLength={500}
-            />
-            <div className="form-counter">
-              {areaText.length}/500 characters
-            </div>
-            {areaText.length < 10 && areaText.length > 0 && (
-              <div className="form-warning">
-                <AlertCircle size={14} />
-                Description should be more detailed (at least 10 characters)
-              </div>
-            )}
+            <KnowledgePointFields point={point} onChange={setPoint} id="custom-area" disabled={isSubmitting} />
           </div>
 
           {error && (
@@ -137,7 +115,7 @@ const AddCustomAreaModal: React.FC<AddCustomAreaModalProps> = ({
             </button>
             <button
               type="submit"
-              disabled={isSubmitting || !areaText.trim() || areaText.trim().length < 10}
+              disabled={isSubmitting || !isKnowledgePoint(point)}
               className="button-primary"
             >
               {isSubmitting ? (

@@ -120,8 +120,12 @@ describe('demoRoomTemplates', () => {
       expect(seed.ai_config_template.scenario).toBe('Account Security Alert');
       expect(seed.ai_config_template.prompt_config.detection_areas).toEqual(account.detection_areas);
       expect(seed.ai_config_template.prompt_config.verification_steps).toEqual(account.verification_steps);
-      for (const target of [...account.detection_areas, ...account.verification_steps]) {
-        expect(seed.ai_config_template.system_prompt).toContain(`- ${target}`);
+      for (const point of account.knowledge_points) {
+        expect(seed.ai_config_template.prompt_config.knowledge_points).toContainEqual(point);
+        for (const field of Object.values(point.fields)) {
+          const prompt = seed.ai_config_template.system_prompt;
+          expect(prompt.includes(field!) || prompt.includes(JSON.stringify(field).slice(1, -1))).toBe(true);
+        }
       }
     }
   });

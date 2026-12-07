@@ -11,6 +11,8 @@ import { useOptionalAuth } from '../contexts/AuthContext';
 import { transferAssessmentService } from '../services/transferAssessmentService';
 import { useRealtimeInvalidation } from './useRealtimeInvalidation';
 import { boundedRead } from './boundedRead';
+import { parseExplicitKnowledgePoint } from '../services/knowledgePoints';
+import type { KnowledgePoint } from '../services/knowledgePoints';
 
 interface GenerationModalState {
   mode: 'no_ai_config' | 'empty_system_prompt';
@@ -19,12 +21,13 @@ interface GenerationModalState {
 }
 
 const TRANSFER_PROGRESS_FIELDS: ReadonlyArray<keyof ChecklistItem> = [
-  'status', 'understanding_level', 'area_text', 'priority', 'item_type', 'tutor_notes',
+  'status', 'understanding_level', 'area_text', 'learning_fields', 'priority', 'item_type', 'tutor_notes',
 ];
 
 const draftStorageKey = (roomId: string) => `room-learning-target-draft:${roomId}`;
 
 interface LearningTargetDraft {
+  knowledgePoints?: KnowledgePoint[];
   detectionAreas: string[];
   verificationSteps: string[];
   priorities?: Record<string, ChecklistItem['priority']>;
@@ -38,6 +41,7 @@ const readLearningTargetDraft = (roomId: string): LearningTargetDraft | null => 
     const draft = JSON.parse(raw) as LearningTargetDraft;
     if (!Array.isArray(draft.detectionAreas) || !Array.isArray(draft.verificationSteps)) return null;
     return {
+      knowledgePoints: draft.knowledgePoints,
       detectionAreas: draft.detectionAreas.filter((value): value is string => typeof value === 'string' && value.trim().length > 0),
       verificationSteps: draft.verificationSteps.filter((value): value is string => typeof value === 'string' && value.trim().length > 0),
       priorities: draft.priorities || {},
@@ -51,9 +55,15 @@ const draftChecklist = (roomId: string, draft: LearningTargetDraft): SessionChec
   const now = new Date();
   const item = (areaText: string, itemType: ChecklistItem['item_type'], index: number): ChecklistItem => {
     const id = `draft-${roomId}-${itemType}-${index}`;
+    let learningFields: ChecklistItem['learning_fields'] = null;
+    try { learningFields = draft.knowledgePoints?.[index]?.fields || parseExplicitKnowledgePoint(areaText).fields; }
+    catch { /* Preserve an older local draft for editing; initialization still rejects missing tasks. */ }
     return {
     id,
     area_text: areaText,
+    learning_fields: learningFields,
+    learning_fields_version: 1,
+    field_evidence: {},
     item_type: itemType,
     priority: draft.priorities?.[id] || 'important',
     status: 'pending',
@@ -133,7 +143,7 @@ export interface UseChecklistReturn {
   openManualInput: () => void;
   closeModals: () => void;
   handleSetupAI: () => void;
-  handleManualSubmit: (detectionAreas: string[], verificationSteps: string[]) => Promise<void>;
+  handleManualSubmit: (detectionAreas: string[], verificationSteps: string[], knowledgePoints?: KnowledgePoint[]) => Promise<void>;
   
   // Utilities
   isItemCompleted: (itemId: string) => boolean;
@@ -206,6 +216,7 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
     setError(null);
     const items: LearningTargetInput[] = [
       ...draft.detectionAreas.map((area_text, index) => ({
+        learning_fields: draft.knowledgePoints?.[index]?.fields,
         area_text, item_type: 'detection_area' as const,
         priority: draft.priorities?.[`draft-${roomId}-detection_area-${index}`] || 'important',
       })),
@@ -237,13 +248,14 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
     }
   }, [roomId, transferStudentId, user?.current_role, transferScope]);
 
-  const saveTransferTargets = useCallback(async (detectionAreas: string[], verificationSteps: string[]) => {
+  const saveTransferTargets = useCallback(async (detectionAreas: string[], verificationSteps: string[], structuredPoints?: KnowledgePoint[]) => {
+    const knowledgePoints = structuredPoints || [...detectionAreas, ...verificationSteps].map((text, index) => parseExplicitKnowledgePoint(text, `custom-${index}`));
     const items = [
       ...detectionAreas.map(area_text => ({ area_text, item_type: 'detection_area' as const, priority: 'important' as const })),
       ...verificationSteps.map(area_text => ({ area_text, item_type: 'verification_step' as const, priority: 'important' as const })),
     ];
     if (!items.length) throw new Error('Enter at least one learning target.');
-    const draft = { detectionAreas, verificationSteps };
+    const draft = { detectionAreas, verificationSteps, knowledgePoints };
     window.localStorage.setItem(draftStorageKey(roomId), JSON.stringify(draft));
     const localChecklist = draftChecklist(roomId, draft);
     setChecklist(localChecklist);
@@ -271,11 +283,11 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
         if (!detection.length && !verification.length) {
           throw new Error('No learning targets found. Edit the room configuration or enter targets manually.');
         }
-        await saveTransferTargets(detection, verification);
+        await saveTransferTargets(detection, verification, context.knowledgePoints);
       } else {
         setShowGenerationModal({
           mode: context.type,
-          message: 'No learning targets found. Edit the room configuration or enter targets manually.',
+          message: context.error?.message || 'No learning targets found. Edit the room configuration or enter targets manually.',
           context,
         });
       }
@@ -308,14 +320,14 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
   }, []);
 
   // Handle manual checklist submission
-  const handleManualSubmit = useCallback(async (detectionAreas: string[], verificationSteps: string[]) => {
+  const handleManualSubmit = useCallback(async (detectionAreas: string[], verificationSteps: string[], knowledgePoints?: KnowledgePoint[]) => {
     if (!roomId) return;
 
     setLoading(true);
     setError(null);
 
     try {
-      await saveTransferTargets(detectionAreas, verificationSteps);
+      await saveTransferTargets(detectionAreas, verificationSteps, knowledgePoints);
     } catch (err) {
       const errorMessage = err instanceof Error ? err.message : 'Failed to create manual checklist';
       setError(errorMessage);
@@ -412,6 +424,7 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
       const draftIndex = allItems.findIndex((text, index) => `draft-${roomId}-${index < currentDraft.detectionAreas.length ? 'detection_area' : 'verification_step'}-${index < currentDraft.detectionAreas.length ? index : index - currentDraft.detectionAreas.length}` === itemId);
       if (draftIndex < 0) return false;
       const nextDraft = {
+        knowledgePoints: currentDraft.knowledgePoints ? [...currentDraft.knowledgePoints] : undefined,
         detectionAreas: [...currentDraft.detectionAreas],
         verificationSteps: [...currentDraft.verificationSteps],
         priorities: { ...(currentDraft.priorities || {}) },
@@ -424,6 +437,9 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
         : draftIndex - nextDraft.detectionAreas.length;
       if (typeof updates.area_text === 'string' && updates.area_text.trim()) {
         targetList[targetIndex] = updates.area_text.trim();
+      }
+      if (updates.learning_fields && nextDraft.knowledgePoints?.[draftIndex]) {
+        nextDraft.knowledgePoints[draftIndex] = { ...nextDraft.knowledgePoints[draftIndex], fields: updates.learning_fields };
       }
       if (updates.priority) {
         nextDraft.priorities![itemId] = updates.priority;
@@ -455,7 +471,13 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
                 : Object.prototype.hasOwnProperty.call(updates, 'priority')
                   ? 'set_priority'
                   : 'edit_item',
-          updates: updates as Record<string, unknown>,
+          updates: {
+            ...updates,
+            ...(updates.learning_fields ? {
+              target_revision: [...(checklist?.detection_areas || []), ...(checklist?.verification_steps || [])]
+                .find(item => item.id === itemId)?.learning_fields_version,
+            } : {}),
+          } as Record<string, unknown>,
         });
         if (!currentScope()) return false;
         const savedProgress = {
@@ -464,9 +486,14 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
         };
         setChecklist((current) => {
           if (!current) return current;
-          const updateItemValue = (item: ChecklistItem) => item.id === itemId
-            ? { ...item, ...updates, ...savedProgress, updated_at: new Date() }
-            : item;
+          const updateItemValue = (item: ChecklistItem) => {
+            if (item.id !== itemId) return item;
+            const fieldsChanged = updates.learning_fields
+              && JSON.stringify(updates.learning_fields) !== JSON.stringify(item.learning_fields);
+            return { ...item, ...updates, ...savedProgress,
+              ...(fieldsChanged ? { field_evidence: {}, learning_fields_version: (item.learning_fields_version || 1) + 1 } : {}),
+              updated_at: new Date() };
+          };
           const next = {
             ...current,
             detection_areas: current.detection_areas.map(updateItemValue),
@@ -482,7 +509,8 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
       
       // Refresh checklist to get updated data
       if (!currentScope()) return false;
-      if (!trustedTransferEdit) await refreshChecklist();
+      if (updates.learning_fields || updates.status || updates.understanding_level) await readChecklist();
+      else if (!trustedTransferEdit) await refreshChecklist();
       return true;
       
     } catch (err) {
@@ -493,7 +521,7 @@ export function useChecklist(roomId: string, transfer?: { enabled: boolean; stud
     } finally {
       if (currentScope()) setLoading(false);
     }
-  }, [roomId, checklist, transferScope, refreshChecklist]);
+  }, [roomId, checklist, transferScope, refreshChecklist, readChecklist]);
 
   const visibleChecklist = dataScope === transferScope ? checklist : null;
   const persistedChecklist = visibleChecklist && !visibleChecklist.id.startsWith('draft-') ? visibleChecklist : null;

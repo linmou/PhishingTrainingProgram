@@ -1,6 +1,6 @@
 # Service configuration
 
-<!-- Intent: locate maintained scenario targets, AI configuration and their verification. Updated: 2026-11-13. Baseline commit: 968331f. -->
+<!-- Intent: locate maintained scenario targets, AI configuration and their verification. Updated: 2026-12-07. Baseline commit: 968331f; structured-field release commit is recorded in the linked delivery record. -->
 
 The supported tutor/context path is `aiService.ts` → `simplifiedAIContext.ts`,
 with transport through the `ai-api` Edge Function. The application is private;
@@ -13,14 +13,26 @@ Room components use `useChecklist` directly and retain the live
 `RoomFeaturesService.checklist` facade. Components and hooks own their subscriptions
 and cleanup; the service facade does not expose lifecycle or health checks.
 
-`detectionTemplates.ts` defines the complete learning-point text directly from
+`detectionTemplates.ts` defines structured learning points from
 `General Learning Goals.docx`, with its source hash, for the six teaching
 scenarios: four points each for home-location
 and movie-meetup rooms, five for the others. The generic `General Scam Indicators`
-fallback retains its five points. Cyberbullying uses the document's five shared
+fallback retains its five historical texts; new sessions require the tutor to supply
+explicit recognition and behavior fields. Cyberbullying uses the document's five shared
 points in document order, with versioned persisted inventories.
 `demoRoomTemplates.ts` packages teaching and demo rooms; `checklistGenerationContext.ts`
-reads saved inventories; `llmExtractionService.ts` extracts the same single-list contract.
+reads saved inventories; `llmExtractionService.ts` extracts structured `knowledge_points`.
+Each point has a title, stable key, and fields containing observation (or
+understanding) plus behavior. Structured objects remain authoritative through
+settings, local drafts and learner initialization; rendered text is a display
+projection. Only explicitly labelled older configuration is parsed at ingestion.
+Unlabelled historical learner targets and their results remain unchanged.
+
+`learningFieldCoverage.ts` validates field definitions and evidence. Covered requires
+demonstrated learner evidence for every field. The checklist displays each field's
+proof and disables Covered/Good while evidence is incomplete; authoritative
+enforcement belongs to the assessment API and database. See the
+[structured coverage delivery record](../../docs/doc_update_record/documentation_update_record_v2026_12_07_structured_knowledge_coverage.md).
 
 See [AI service configuration](../../docs/aiService.md#scenario-templates) for the
 target contract and [release evidence](../../docs/doc_update_record/documentation_update_record_v2026_11_12_document_learning_targets.md)

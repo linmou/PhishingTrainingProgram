@@ -42,21 +42,21 @@ describe('AIAssistantSettings', () => {
         const view = render(<AIAssistantSettings onClose={jest.fn()} />);
         const scenario = seed.ai_config_template.scenario;
         expect(screen.getByDisplayValue(scenario)).toBeInTheDocument();
-        const targets = screen.getByPlaceholderText('Red flags to watch for (optional - will use template if empty)');
-        expect(targets).toHaveValue(aiConfig.prompt_config.detection_areas.join('\n\n'));
-        const editedTargets = ['My edited target\nIts explanation and action', 'Another target'];
-        fireEvent.change(targets, { target: { value: editedTargets.join('\n\n') } });
+        const observation = screen.getAllByLabelText('Observation task')[0];
+        expect(observation).toHaveValue(SCENARIO_TEMPLATES[scenario].knowledge_points[0].fields.observation);
+        fireEvent.change(observation, { target: { value: 'An edited observation definition.' } });
         fireEvent.click(screen.getByText('Save Settings'));
         await waitFor(() => expect(toggleAIAssistant).toHaveBeenCalledTimes(1));
         const saved = toggleAIAssistant.mock.calls[0][1];
         expect(saved.prompt_config.scenario).toBe(scenario);
-        expect(saved.prompt_config.detection_areas).toEqual(editedTargets);
+        expect(saved.prompt_config.knowledge_points[0].fields.observation).toBe('An edited observation definition.');
+        expect(saved.prompt_config.knowledge_points[0].fields.behavior)
+            .toBe(SCENARIO_TEMPLATES[scenario].knowledge_points[0].fields.behavior);
         view.unmount();
         (useRoom as jest.Mock).mockReturnValue({ ...roomContext, aiConfig: saved });
         render(<AIAssistantSettings onClose={jest.fn()} />);
         expect(screen.getByDisplayValue(scenario)).toBeInTheDocument();
-        expect(screen.getByPlaceholderText('Red flags to watch for (optional - will use template if empty)'))
-            .toHaveValue(editedTargets.join('\n\n'));
+        expect(screen.getAllByLabelText('Observation task')[0]).toHaveValue('An edited observation definition.');
     });
 
     // Covers AIAssistantSettings.tsx: Custom is explicit even when its targets equal a registry entry.
@@ -71,8 +71,7 @@ describe('AIAssistantSettings', () => {
         (useRoom as jest.Mock).mockReturnValue(roomContext);
         const view = render(<AIAssistantSettings onClose={jest.fn()} />);
         fireEvent.change(screen.getByDisplayValue('Movie Meetup Social Engineering'), { target: { value: '' } });
-        expect(screen.getByPlaceholderText('Red flags to watch for (optional - will use template if empty)'))
-            .toHaveValue(aiConfig.prompt_config.detection_areas.join('\n\n'));
+        expect(screen.getAllByLabelText('Knowledge point title')).toHaveLength(4);
         fireEvent.click(screen.getByText('Save Settings'));
         await waitFor(() => expect(toggleAIAssistant).toHaveBeenCalledTimes(1));
         const saved = toggleAIAssistant.mock.calls[0][1];
@@ -220,16 +219,9 @@ describe('AIAssistantSettings', () => {
         expect(screen.getByLabelText('Use Phishing Training Templates')).toBeChecked();
         expect(screen.getByDisplayValue('Casual Peer - Fellow learner, relatable language')).toBeInTheDocument();
 
-        await waitFor(() => {
-            expect(
-                screen.getByPlaceholderText('Red flags to watch for (optional - will use template if empty)')
-            ).toHaveValue('Suspicious links\n\nSender spoofing');
-        });
-        await waitFor(() => {
-            expect(
-                screen.getByPlaceholderText('Steps students should take to verify content (optional)')
-            ).toHaveValue('Check sender\nHover over links');
-        });
+        expect(screen.getAllByLabelText('Knowledge point title').map(input => (input as HTMLInputElement).value))
+            .toEqual(['Suspicious links', 'Sender spoofing', 'Check sender', 'Hover over links']);
+        expect(screen.getAllByLabelText('Behavior task').every(input => !(input as HTMLTextAreaElement).value)).toBe(true);
 
         expect(screen.getByText(/Temperature: 0.4/)).toBeInTheDocument();
         expect(screen.getByText(/Max Response Length: 120 tokens/)).toBeInTheDocument();
@@ -360,6 +352,7 @@ describe('AIAssistantSettings', () => {
                         verification_steps: SCENARIO_TEMPLATES['Location Sharing Risks'].verification_steps
                     }),
                     system_prompt: generateSystemPrompt({
+                        knowledge_points: SCENARIO_TEMPLATES['Location Sharing Risks'].knowledge_points,
                         role: { role: 'high' },
                         communication_style: {
                             teen_slang: 'low',

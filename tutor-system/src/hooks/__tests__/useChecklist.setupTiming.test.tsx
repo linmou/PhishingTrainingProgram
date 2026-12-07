@@ -89,7 +89,7 @@ it.each([
   await flush();
   if (alreadySubscribed) await subscribe();
   let submission!: Promise<void>;
-  act(() => { submission = tutor.current.handleManualSubmit(['Verify the sender'], []); });
+  act(() => { submission = tutor.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
   if (order === 'before-promotion') await act(async () => initial.resolve(null));
   persisted.set('room', saved('room'));
   await notify();
@@ -110,7 +110,7 @@ it('promotes when null membership becomes identified in the same batch as manual
   // One batch is the tested race: custom hook submission and learner resolution overlap.
   // eslint-disable-next-line testing-library/no-unnecessary-act
   await act(async () => {
-    const submission = tutor.current.handleManualSubmit(['Verify the sender'], []);
+    const submission = tutor.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []);
     rerender({ learner: 'learner' });
     await submission;
   });
@@ -127,7 +127,7 @@ it('rereads after a setup event arrives while the learner initial empty response
   const { result: tutor } = renderHook(() => useChecklist('room', { enabled: true, studentId: 'learner' }), { wrapper: wrapper('tutor') });
   const { result: learner } = renderHook(() => useChecklist('room', { enabled: true, studentId: 'learner' }), { wrapper: wrapper('learner') });
   await subscribe();
-  await act(async () => tutor.current.handleManualSubmit(['Verify the sender'], []));
+  await act(async () => tutor.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []));
   await notify();
   expect(learner.current.checklist).toBeNull();
   await act(async () => learnerInitial.resolve(null));
@@ -163,7 +163,7 @@ it('does not publish an old-room save into the new room and recovers its draft o
     { wrapper: wrapper('tutor'), initialProps: { room: 'room' } });
   await flush();
   let submission!: Promise<void>;
-  act(() => { submission = tutor.current.handleManualSubmit(['Verify the sender'], []); });
+  act(() => { submission = tutor.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
   rerender({ room: 'new-room' }); await flush();
   persisted.set('room', saved('room'));
   await act(async () => { promotion.resolve(persisted.get('room')!); await submission; });
@@ -181,7 +181,7 @@ it('recovers a pending save after membership changes to null then returns', asyn
     { wrapper: wrapper('tutor'), initialProps: { learner: 'learner' as string | null } });
   await flush();
   let submission!: Promise<void>;
-  act(() => { submission = tutor.current.handleManualSubmit(['Verify the sender'], []); });
+  act(() => { submission = tutor.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
   rerender({ learner: null }); await flush();
   persisted.set('room', saved('room'));
   await act(async () => { promotion.resolve(persisted.get('room')!); await submission; });
@@ -209,20 +209,20 @@ it('preserves typed manual targets when same-room membership resolves before cli
     { wrapper: wrapper('tutor') });
   await flush();
   fireEvent.click(screen.getByRole('button', { name: 'Enter Manually', exact: true }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Detection Areas' }), { target: { value: 'Verify the sender' } });
-  fireEvent.change(screen.getByRole('textbox', { name: 'Verification Steps' }), { target: { value: 'Use a trusted channel' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Knowledge point title' }), { target: { value: 'Verify the sender' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Behavior task' }), { target: { value: 'Use a trusted channel' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Observation task' }), { target: { value: 'Notice the relevant detail.' } });
   rerender(<ChecklistPanel roomId="room" studentId="learner" transferEnabled isVisible onToggleVisibility={() => {}} />);
   await flush();
   expect(api.initializeTransferChecklistForStudent).not.toHaveBeenCalled();
   expect(persisted.size).toBe(0);
   expect(window.localStorage.getItem('room-learning-target-draft:room')).toBeNull();
-  expect(screen.queryByRole('textbox', { name: 'Detection Areas' })).toHaveValue('Verify the sender');
-  expect(screen.queryByRole('textbox', { name: 'Verification Steps' })).toHaveValue('Use a trusted channel');
+  expect(screen.queryByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('Verify the sender');
+  expect(screen.queryByRole('textbox', { name: 'Behavior task' })).toHaveValue('Use a trusted channel');
   fireEvent.click(screen.getByRole('button', { name: 'Create Checklist', exact: true }));
   await flush();
   expect(api.initializeTransferChecklistForStudent).toHaveBeenCalledWith('room', 'learner', [
-    { area_text: 'Verify the sender', item_type: 'detection_area', priority: 'important' },
-    { area_text: 'Use a trusted channel', item_type: 'verification_step', priority: 'important' },
+    { area_text: 'Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel', learning_fields: { observation: 'Notice the relevant detail.', behavior: 'Use a trusted channel' }, item_type: 'detection_area', priority: 'important' },
   ]);
 });
 
@@ -232,13 +232,13 @@ it('preserves the typed manual form during a pending same-room membership read',
     { wrapper: wrapper('tutor') });
   await flush();
   fireEvent.click(screen.getByRole('button', { name: 'Enter Manually', exact: true }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Detection Areas' }), { target: { value: 'Keep this unsaved target' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Knowledge point title' }), { target: { value: 'Keep this unsaved target' } });
   (api.getActiveTransferChecklistForRoom as jest.Mock).mockReturnValueOnce(nextRead.promise);
   rerender(<ChecklistPanel roomId="room" studentId="learner" transferEnabled isVisible onToggleVisibility={() => {}} />);
   await flush();
-  expect(screen.queryByRole('textbox', { name: 'Detection Areas' })).toHaveValue('Keep this unsaved target');
+  expect(screen.queryByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('Keep this unsaved target');
   await act(async () => nextRead.resolve(null));
-  expect(screen.queryByRole('textbox', { name: 'Detection Areas' })).toHaveValue('Keep this unsaved target');
+  expect(screen.queryByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('Keep this unsaved target');
 });
 
 it('preserves typed manual targets and reports a failed membership read until retry succeeds', async () => {
@@ -246,16 +246,16 @@ it('preserves typed manual targets and reports a failed membership read until re
     { wrapper: wrapper('tutor') });
   await flush();
   fireEvent.click(screen.getByRole('button', { name: 'Enter Manually', exact: true }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Detection Areas' }), { target: { value: 'Keep this unsaved target' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Knowledge point title' }), { target: { value: 'Keep this unsaved target' } });
   (api.getActiveTransferChecklistForRoom as jest.Mock).mockRejectedValueOnce(new Error('Membership-scope read unavailable'));
   rerender(<ChecklistPanel roomId="room" studentId="learner" transferEnabled isVisible onToggleVisibility={() => {}} />);
   await flush();
-  expect(screen.getByRole('textbox', { name: 'Detection Areas' })).toHaveValue('Keep this unsaved target');
+  expect(screen.getByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('Keep this unsaved target');
   expect(screen.getByText('Membership-scope read unavailable')).toBeVisible();
   fireEvent.click(screen.getByRole('button', { name: 'Retry', exact: true }));
   await flush();
   expect(screen.queryByText('Membership-scope read unavailable')).not.toBeInTheDocument();
-  expect(screen.getByRole('textbox', { name: 'Detection Areas' })).toHaveValue('Keep this unsaved target');
+  expect(screen.getByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('Keep this unsaved target');
 });
 
 it.each(['room', 'account'])('clears unsaved manual text across a true %s identity change', async changed => {
@@ -265,20 +265,20 @@ it.each(['room', 'account'])('clears unsaved manual text across a true %s identi
   const { rerender } = render(panel('room', 'tutor'));
   await flush();
   fireEvent.click(screen.getByRole('button', { name: 'Enter Manually', exact: true }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Detection Areas' }), { target: { value: 'Private unsaved target' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Knowledge point title' }), { target: { value: 'Private unsaved target' } });
   rerender(panel(changed === 'room' ? 'other-room' : 'room', changed === 'account' ? 'other-tutor' : 'tutor'));
   await flush();
-  expect(screen.queryByRole('textbox', { name: 'Detection Areas' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('textbox', { name: 'Knowledge point title' })).not.toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Enter Manually', exact: true }));
-  expect(screen.getByRole('textbox', { name: 'Detection Areas' })).toHaveValue('');
+  expect(screen.getByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('');
 });
 
 it.each([false, true])('initializes learner-owned targets with assessments enabled=%s', async enabled => {
   const { result } = renderHook(() => useChecklist('room', { enabled, studentId: 'learner' }), { wrapper: wrapper('tutor') });
   await flush();
-  await act(async () => result.current.handleManualSubmit(['Verify the sender'], []));
+  await act(async () => result.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []));
   expect(api.initializeTransferChecklistForStudent).toHaveBeenCalledWith('room', 'learner', [
-    { area_text: 'Verify the sender', item_type: 'detection_area', priority: 'important' },
+    { area_text: 'Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.', learning_fields: { observation: 'Notice the relevant detail.', behavior: 'Use a trusted channel.' }, item_type: 'detection_area', priority: 'important' },
   ]);
   expect(result.current.checklist?.student_id).toBe('learner');
 });

@@ -8,6 +8,7 @@ import { getAIConfig } from '../aiService';
 import { ChecklistIntegration } from '../checklistIntegration';
 import { supabase } from '../supabase';
 import { getNormalTeachingTemplateSeeds, toRoomTemplateInsertRow } from '../demoRoomTemplates';
+const target = (title: string) => title + '\nObservation task: Notice the relevant detail.\nBehavior task: Use the configured safe action.';
 
 jest.mock('../aiService', () => ({
   getAIConfig: jest.fn()
@@ -66,8 +67,8 @@ describe('checklistGenerationContext', () => {
 
   it('retains a custom inventory above five and filters only blank entries', async () => {
     mockEnabledRoom();
-    const detectionAreas = Array.from({ length: 6 }, (_, index) => `Custom target ${index + 1}`);
-    const verificationSteps = ['Custom target 7', 'Custom target 8'];
+    const detectionAreas = Array.from({ length: 6 }, (_, index) => target(`Custom target ${index + 1}`));
+    const verificationSteps = [target('Custom target 7'), target('Custom target 8')];
     (getAIConfig as jest.Mock).mockResolvedValue({
       id: 'custom-config',
       system_prompt: '',
@@ -168,7 +169,7 @@ describe('checklistGenerationContext', () => {
           mistake_normalization: 'high',
           confidence_building: 'high'
         },
-        detection_areas: ['Suspicious links', 'Urgent pressure', 'Hover links', 'Verify sender domain'],
+        detection_areas: ['Suspicious links', 'Urgent pressure', 'Hover links', 'Verify sender domain'].map(target),
         verification_steps: []
       },
       temperature: 0.7,
@@ -188,7 +189,10 @@ describe('checklistGenerationContext', () => {
         'Urgent pressure',
         'Hover links',
         'Verify sender domain'
-      ],
+      ].map(target),
+      knowledgePoints: ['Suspicious links', 'Urgent pressure', 'Hover links', 'Verify sender domain'].map((title, index) => ({
+        key: `configured-${index}`, title, fields: { observation: 'Notice the relevant detail.', behavior: 'Use the configured safe action.' },
+      })),
       verificationSteps: [],
       aiConfigId: 'ai-config-1'
     });

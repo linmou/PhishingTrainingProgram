@@ -4,12 +4,16 @@
  */
 
 import { ProgressPolicyVersion } from './learningProgress';
+import type { KnowledgeFields, FieldEvidenceMap } from '../services/learningFieldCoverage';
 
 // Core checklist item interface
 export interface ChecklistItem {
   target_key?: string | null;
   id: string;                          // Unique identifier
   area_text: string;                   // The detection area or verification step text
+  learning_fields?: KnowledgeFields | null; // Null only for historical whole-point curricula.
+  learning_fields_version?: number;
+  field_evidence?: FieldEvidenceMap;
   item_type: 'detection_area' | 'verification_step' | 'understanding' | 'behavior';
   priority?: 'critical' | 'important' | 'optional'; // Optional for simplified workflow
   status: 'pending' | 'partially_covered' | 'covered' | 'needs_review';
@@ -28,7 +32,7 @@ export interface ChecklistItem {
   updated_at: Date;
 }
 
-export type LearningTargetInput = Pick<ChecklistItem, 'area_text' | 'item_type' | 'priority'>;
+export type LearningTargetInput = Pick<ChecklistItem, 'area_text' | 'item_type' | 'priority' | 'learning_fields'>;
 
 // Evidence for why an area was marked as covered
 export interface CoverageEvidence {

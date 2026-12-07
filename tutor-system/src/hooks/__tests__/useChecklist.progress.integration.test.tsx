@@ -57,6 +57,12 @@ const mixedProgress: ChecklistProgress = {
   important_pending: 1, important_covered: 0, optional_pending: 0, optional_covered: 1,
 };
 
+const persistedEdit = (source: SessionChecklist, id: string, updates: Partial<ChecklistItem>) => {
+  const update = (value: ChecklistItem) => value.id === id ? { ...value, ...updates } : value;
+  (api.getActiveTransferChecklistForRoom as jest.Mock).mockResolvedValue({ ...source,
+    detection_areas: source.detection_areas.map(update), verification_steps: source.verification_steps.map(update) });
+};
+
 beforeEach(() => {
   jest.resetAllMocks();
   window.localStorage.clear();
@@ -99,6 +105,7 @@ describe('trusted progress edits', () => {
     const reads = (api.getActiveTransferChecklistForRoom as jest.Mock).mock.calls.length;
 
     (transferAssessmentService.editLearningProgress as jest.Mock).mockResolvedValue({ status: 'covered', understanding_level: 'complete' });
+    persistedEdit(initial, 'edited', { status: 'covered', priority: 'optional' });
     await act(async () => { await result.current.updateItem('edited', { status: 'covered', priority: 'optional' }); });
     expect(result.current.progress).toEqual({
       ...mixedProgress, covered_areas: 2, pending_areas: 0, completion_percentage: 67,
@@ -107,15 +114,17 @@ describe('trusted progress edits', () => {
     expect(result.current.getItemById('edited')).toMatchObject({ priority: 'optional', status: 'covered' });
 
     (transferAssessmentService.editLearningProgress as jest.Mock).mockResolvedValue({ status: 'partially_covered', understanding_level: 'basic' });
+    persistedEdit(initial, 'edited', { status: 'partially_covered', priority: 'important' });
     await act(async () => { await result.current.updateItem('edited', { status: 'partially_covered', priority: 'important' }); });
     expect(result.current.progress).toEqual({
       ...mixedProgress, partially_covered_areas: 2, pending_areas: 0, critical_pending: 0, important_pending: 2,
     });
 
     (transferAssessmentService.editLearningProgress as jest.Mock).mockResolvedValue({ status: 'pending', understanding_level: 'none' });
+    persistedEdit(initial, 'edited', { status: 'pending', priority: 'critical' });
     await act(async () => { await result.current.updateItem('edited', { status: 'pending', priority: 'critical' }); });
     expect(result.current.progress).toEqual(mixedProgress);
-    expect(api.getActiveTransferChecklistForRoom).toHaveBeenCalledTimes(reads);
+    expect(api.getActiveTransferChecklistForRoom).toHaveBeenCalledTimes(reads + 3);
   });
 
   it('uses the trusted returned status when an edit request differs from the saved state', async () => {
@@ -123,6 +132,7 @@ describe('trusted progress edits', () => {
     (transferAssessmentService.editLearningProgress as jest.Mock).mockResolvedValue({ status: 'partially_covered', understanding_level: 'basic' });
     const { result } = renderHook(() => useChecklist('room-1'));
     await waitFor(() => expect(result.current.checklist).toBe(mixed));
+    persistedEdit(mixed, 'critical-pending', { status: 'partially_covered', understanding_level: 'basic' });
     await act(async () => { await result.current.updateItem('critical-pending', { status: 'covered' }); });
     expect(result.current.progress).toEqual({ ...mixedProgress, pending_areas: 0, partially_covered_areas: 2 });
     expect(result.current.getItemById('critical-pending')?.status).toBe('partially_covered');

@@ -12,8 +12,10 @@ jest.mock('../../services/checklistGenerationContext', () => ({ assessChecklistG
 
 it.each([false, true])('saves approved targets locally with assessments enabled=%s until a learner joins', async enabled => {
   window.localStorage.clear();
+  const point = { key: 'privacy', title: 'Protect location privacy', fields: { observation: 'Notice public location details.', behavior: 'Use private messages.' } };
+  const target = 'Protect location privacy\nObservation task: Notice public location details.\nBehavior task: Use private messages.';
   (assessChecklistGenerationContext as jest.Mock).mockResolvedValue({
-    type: 'ready_for_extraction', detectionAreas: ['Protect location privacy'], verificationSteps: ['Use private messages'],
+    type: 'ready_for_extraction', detectionAreas: [target], verificationSteps: [], knowledgePoints: [point],
   });
   const { result } = renderHook(() => useChecklist('room', { enabled, studentId: null }));
   await waitFor(() => expect(result.current.loading).toBe(false));
@@ -21,6 +23,6 @@ it.each([false, true])('saves approved targets locally with assessments enabled=
   expect(assessChecklistGenerationContext).toHaveBeenCalledWith('room', true);
   expect(result.current.checklist?.id).toBe('draft-room');
   expect(JSON.parse(window.localStorage.getItem('room-learning-target-draft:room')!)).toEqual({
-    detectionAreas: ['Protect location privacy'], verificationSteps: ['Use private messages'],
+    detectionAreas: [target], verificationSteps: [], knowledgePoints: [point],
   });
 });

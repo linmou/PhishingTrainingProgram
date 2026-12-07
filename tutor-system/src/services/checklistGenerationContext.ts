@@ -7,12 +7,15 @@
 import { getAIConfig, OAI_MODEL } from './aiService';
 import { ChecklistIntegration } from './checklistIntegration';
 import { supabase } from './supabase';
+import { isKnowledgePoint, parseExplicitKnowledgePoint, renderPoint } from './knowledgePoints';
+import type { KnowledgePoint } from './knowledgePoints';
 
 export interface ChecklistGenerationContext {
   type: 'no_ai_config' | 'empty_system_prompt' | 'ready_for_extraction';
   systemPrompt?: string;
   aiConfigId?: string;
   detectionAreas?: string[];
+  knowledgePoints?: KnowledgePoint[];
   verificationSteps?: string[];
   error?: Error;
 }
@@ -70,15 +73,21 @@ export async function assessChecklistGenerationContext(roomId: string, requireRo
     // Get system prompt (handle null/undefined)
     const systemPrompt = aiConfig.system_prompt || '';
 
-    const persistedTargets = [
+    const structuredTargets = aiConfig.prompt_config?.knowledge_points;
+    if (structuredTargets !== undefined && (!structuredTargets.length || !structuredTargets.every(isKnowledgePoint))) {
+      throw new Error('Configure both recognition and behavior for every knowledge point.');
+    }
+    const persistedTargets = structuredTargets ? structuredTargets.map(renderPoint) : [
       ...(aiConfig.prompt_config?.detection_areas || []),
       ...(aiConfig.prompt_config?.verification_steps || [])
     ].filter((target) => target.trim());
     if (persistedTargets.length > 0) {
+      const knowledgePoints = structuredTargets || persistedTargets.map((text, index) => parseExplicitKnowledgePoint(text, `configured-${index}`));
       return {
         type: 'ready_for_extraction',
         systemPrompt,
         detectionAreas: persistedTargets,
+        knowledgePoints,
         verificationSteps: [],
         aiConfigId: aiConfig.id
       };
@@ -102,6 +111,7 @@ export async function assessChecklistGenerationContext(roomId: string, requireRo
       type: 'ready_for_extraction',
       systemPrompt,
       detectionAreas: extraction.detection_areas,
+      knowledgePoints: extraction.knowledge_points,
       verificationSteps: [],
       aiConfigId: aiConfig.id
     };

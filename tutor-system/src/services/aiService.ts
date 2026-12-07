@@ -909,7 +909,16 @@ export const generateTutorSuggestion = async (
                 : await ChecklistService.getChecklistByRoom(roomId));
             if (checklist) {
                 const items = [...checklist.detection_areas, ...checklist.verification_steps];
-                const progress = items.map(item => `- ${item.area_text}: ${item.status}`).join('\n');
+                const progress = items.map(item => item.learning_fields
+                    ? JSON.stringify({
+                        item_id: item.id, target: item.area_text,
+                        learning_fields: item.learning_fields,
+                        field_evidence: item.field_evidence || {},
+                        still_missing: Object.keys(item.learning_fields).filter(field =>
+                            (item.field_evidence as Record<string, { verdict: string }> | undefined)?.[field]?.verdict !== 'demonstrated'),
+                        status: item.status
+                    })
+                    : `- ${item.area_text}: ${item.status}`).join('\n');
                 aiConfig = {
                     ...aiConfig,
                     system_prompt: `${aiConfig.system_prompt}\n\nCURRENT LEARNING PROGRESS\n${progress}`
@@ -1122,6 +1131,8 @@ export const initializeAIAssistant = async (
 
         finalPromptConfig = {
             scenario: scenarioId,
+            ...(!promptConfig.custom_detection_areas && !promptConfig.custom_verification_steps && scenario?.knowledge_points.length
+                ? { knowledge_points: scenario.knowledge_points } : {}),
             role: {
                 role: (promptConfig.role === 'peer' ? 'low' : 'high') as 'low' | 'high'
             },

@@ -30,6 +30,7 @@ const saved = (room = 'room', note = ''): SessionChecklist => ({
   template_name: 'Learning', session_start: new Date(), total_items: 1, completed_items: 0,
   completion_percentage: 0, created_at: new Date(), updated_at: new Date(), is_active: true,
   detection_areas: [{ id: `item-${room}`, area_text: 'Explain the risk', item_type: 'detection_area',
+    learning_fields: { observation: 'Notice the detail.', behavior: 'Act safely.' }, learning_fields_version: 1, field_evidence: {},
     priority: 'important', status: note ? 'covered' : 'pending', understanding_level: 'none',
     coverage_evidence: [], tutor_notes: note, last_addressed: null, attempts_count: 0,
     original_template_area: false, created_at: new Date(), updated_at: new Date() }], verification_steps: [],

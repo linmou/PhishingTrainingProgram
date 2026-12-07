@@ -2,12 +2,64 @@
 
 Intent: define how learner-message analysis reports item-level evidence and how each event changes learning progress.
 
-Updated: 2026-11-15 for the explicitly marked staging candidate below. Accepted release baseline commit: `88b3ccd`.
+Updated: 2026-12-07. Structured-field design baseline: `164fed6f`. Accepted earlier release baseline commit: `88b3ccd`.
 Status: assessment-after-full-understanding revision deployed to staging and production on 2026-10-14. See the [release evidence](../doc_update_record/documentation_update_record_v2026_10_14_final_assessment_release.md), [implementation evidence](../doc_update_record/documentation_update_record_v2026_10_13_final_assessment_implementation.md), and [model evaluation](transfer-final-assessment-evaluation-record.md) for separate validation results.
 Constitution reference: [phishing_tutor_constitution 1.0](constitution.md); adopted principles and priorities are unchanged.
 Grounding review: resolved on 2026-10-13 against constitution 1.0 and the user's explicit Partial-only decision. The contextual interpretation is recorded beside the assessment rule below and in T09.1 of the [behavior specification](tutor-behavior-specification.md#t09-transfer-assessment-and-verification-lifecycle).
 Implementation source: [assessment-api](../../supabase/functions/assessment-api/index.ts), [TypeScript transitions](../../src/services/learningProgressTransitions.ts), and the [released SQL](../../supabase/archived_migrations/20261014000000_final_assessment_after_understanding.sql).
 Evidence basis: [production learner review](../../../output/production-learning-coverage-2026-10-03/review.md).
+
+## Structured-field coverage requirement
+
+The user's 2026-12-07 decision makes coverage of every required learning field mandatory for new sessions. Implementation is under verification; deployment and acceptance remain pending in the [change record](../doc_update_record/documentation_update_record_v2026_12_07_structured_knowledge_coverage.md). Historical results and unstructured targets remain unchanged and are not re-evaluated. The sections after this structured contract describe the historical whole-point protocol.
+
+A knowledge point has an identity and title (metadata), plus separately named required learning fields. Phishing/privacy points have `observation` and `behavior`; the existing cyberbullying curriculum has `understanding` and `behavior`. Preserve these meanings and their configured alternatives when converting. The [structured conversion candidate](structured-knowledge-points.json) preserves the 33 existing explicitly labelled points and separately lists definitions needing review.
+
+```json
+{
+  "key": "kp2",
+  "title": "Watch out for exciting promises.",
+  "observation": "Words like CRAZY DEAL and got instantly make the offer sound exciting and encourage people to act quickly.",
+  "behavior": "Don't let exciting words or promises make you forget to check whether something is real."
+}
+```
+
+For each supported learning field, the analyzer reports `partial`, `demonstrated`, or `contradiction`, with exact current-message quotes. Missing fields are omitted; they never receive fabricated or empty quotes. Field judgments are upstream of whole-point coverage. The consumer validates identity, target revision, learner/room ownership, chronology, and quote attribution, then retains valid field evidence across messages. A title or ID never requires learner coverage. A missing task definition is a configuration problem, not a satisfied field.
+
+`covered` requires every required learning field to be demonstrated, with no unresolved contradiction. Observation alone, behavior alone, or partial evidence for either cannot cover a two-field point. Evidence may arrive in one message or across messages, and the same quote may support both fields only when its meaning demonstrates both. A field may itself contain multiple required actions; its declared alternatives remain alternatives, not additional mandatory tasks. The LLM still judges semantic sufficiency within a field; structural checks do not prove that judgment correct.
+
+The same invariant applies to model events, spontaneous transfer, and manual progress edits. A model-emitted `demonstrated_understanding` label is insufficient without field evidence. Changed task definitions invalidate affected evidence and stale assessment snapshots. Contradiction invalidates affected prior evidence; same-situation repair retains the existing review-to-partial-to-covered sequence. New component evidence must persist even when the whole point remains partial, without manufacturing a whole-point state change. Historical whole-point labels must not be backfilled as separate field demonstrations.
+
+The final-assessment lifecycle remains separate: all fields demonstrated is necessary for Covered, while T09 determines whether an assessment remains due. This requirement interprets TA02 under constitution P2/R1 and P4/H4; it introduces no new constitutional priority or assessment exception.
+
+### Structured response and storage
+
+`checklist_items.learning_fields` contains exactly `observation` and `behavior`, or `understanding` and `behavior`, with nonempty definitions. `learning_fields_version` begins at 1 and changes when the target is edited. `area_text` is a display projection. Historical items have null fields and retain their original protocol.
+
+```json
+{
+  "explanation": "The learner identifies the misleading promise; no safe response is supplied.",
+  "events": [{
+    "item_id": "approved item UUID",
+    "kind": "component_signal",
+    "target_revision": 1,
+    "evidence_type": "recognition",
+    "evidence_message_id": "current student message UUID",
+    "evidence_quote": "It promises an instant reward to make me rush.",
+    "explanation": "Current evidence supports observation only.",
+    "field_assessments": [{
+      "field": "observation",
+      "verdict": "demonstrated",
+      "evidence_quote": "It promises an instant reward to make me rush.",
+      "explanation": "Identifies the promise and its pressure to act."
+    }]
+  }]
+}
+```
+
+The example is illustrative, not a recorded model output. `kind` is `component_signal` or eligible `spontaneous_transfer`; `evidence_type` retains its existing enum. Each quote is a nonempty exact contiguous passage of the current message. Fields cannot repeat or name keys outside the target. Three valid independent calls vote on each `(item, revision, field, verdict)`; at least two matching votes are required. Whole-point `demonstrated_understanding` is not accepted as a structured model event.
+
+The database stores accepted field proof with verdict, quote, explanation, source message ID, and target revision. It derives the whole-point event from current and retained proofs, preserving new component evidence even when overall status remains partial. `spontaneous_transfer` still requires all fields. A later substantive demonstration can advance a repaired partial item even if it repeats correct content; new wording is not required. Manual Covered/Good edits require complete valid proofs too.
 
 ## Input and decision order
 

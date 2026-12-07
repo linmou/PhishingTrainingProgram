@@ -22,6 +22,7 @@ const refreshChecklist = jest.fn();
 const updateItem = jest.fn();
 const item = (id: string, priority: ChecklistItem['priority']): ChecklistItem => ({
   id, area_text: `Target ${id}`, item_type: 'detection_area', priority,
+  learning_fields: { observation: 'Observe a detail.', behavior: 'Take a safe action.' }, learning_fields_version: 1, field_evidence: {},
   status: 'pending', understanding_level: 'none', tutor_notes: 'Saved note',
   last_addressed: null, attempts_count: 1, original_template_area: true,
   created_at: new Date(), updated_at: new Date(),
@@ -55,17 +56,39 @@ beforeEach(() => {
   }));
 });
 
+it('requires every field proof for covered and preserves historical controls as read-only', () => {
+  const evidence = { verdict: 'demonstrated' as const, evidence_quote: 'Learner evidence', explanation: 'Supported', source_message_id: 'message', target_revision: 1 };
+  updateSaved({ field_evidence: { observation: evidence } });
+  const rendered = render(view());
+  expand();
+  const covered = () => within(screen.getByLabelText('Status:', { selector: '#status-a' })).getByRole('option', { name: 'Covered' });
+  expect(covered()).toBeDisabled();
+  updateSaved({ field_evidence: { observation: evidence, behavior: evidence } });
+  rendered.rerender(view());
+  expect(covered()).toBeEnabled();
+  updateSaved({ learning_fields_version: 2 });
+  rendered.rerender(view());
+  expect(covered()).toBeDisabled();
+  updateSaved({ field_evidence: {} });
+  rendered.rerender(view());
+  expect(covered()).toBeDisabled();
+  updateSaved({ learning_fields: null, status: 'covered' });
+  rendered.rerender(view());
+  expect(screen.getByLabelText('Status:', { selector: '#status-a' })).toBeDisabled();
+  expect(screen.getByLabelText('Status:', { selector: '#status-a' })).toHaveValue('covered');
+});
+
 it('preserves both active drafts and the same card when remote updates move its priority', () => {
   const rendered = render(view());
   expand();
   const originalCard = card();
   fireEvent.click(originalCard.querySelector('.edit-text-button')!);
   fireEvent.click(originalCard.querySelector('.edit-note-button')!);
-  fireEvent.change(screen.getByPlaceholderText('Enter checklist item text...'), { target: { value: 'Unsent target' } });
+  fireEvent.change(screen.getByLabelText('Knowledge point title'), { target: { value: 'Unsent target' } });
   fireEvent.change(screen.getByPlaceholderText("Add notes about student's understanding..."), { target: { value: 'Unsent note' } });
   updateSaved({ priority: 'critical', status: 'covered', area_text: 'Remote target', tutor_notes: 'Remote note' });
   rendered.rerender(view());
-  expect(screen.getByPlaceholderText('Enter checklist item text...')).toHaveValue('Unsent target');
+  expect(screen.getByLabelText('Knowledge point title')).toHaveValue('Unsent target');
   expect(screen.getByPlaceholderText("Add notes about student's understanding...")).toHaveValue('Unsent note');
   expect(screen.getByLabelText('Status:', { selector: '#status-a' })).toHaveValue('covered');
   expect(screen.getByText('Remote target', { selector: '.checklist-item-text' }).closest('.checklist-item')).toBe(originalCard);
@@ -163,31 +186,31 @@ it.each(['text', 'note'] as const)('keeps the %s draft until an asynchronous sav
   const rendered = render(view());
   expand();
   const originalCard = card();
-  const placeholder = field === 'text' ? 'Enter checklist item text...' : "Add notes about student's understanding...";
+  const input = () => field === 'text' ? screen.getByLabelText('Knowledge point title') : screen.getByPlaceholderText("Add notes about student's understanding...");
   fireEvent.click(originalCard.querySelector(field === 'text' ? '.edit-text-button' : '.edit-note-button')!);
-  fireEvent.change(screen.getByPlaceholderText(placeholder), { target: { value: 'Unsaved draft' } });
+  fireEvent.change(input(), { target: { value: 'Unsaved draft' } });
   let finishSave!: (success: boolean) => void;
   updateItem.mockImplementationOnce(() => new Promise<boolean>(resolve => { finishSave = resolve; }));
   const save = originalCard.querySelector(field === 'text' ? '.save-text' : '.save-note') as HTMLButtonElement;
   fireEvent.click(save);
   expect(save).toBeDisabled();
-  expect(screen.getByPlaceholderText(placeholder)).toHaveValue('Unsaved draft');
-  expect(screen.getByPlaceholderText(placeholder)).toBeDisabled();
+  expect(input()).toHaveValue('Unsaved draft');
+  expect(input()).toBeDisabled();
   fireEvent.click(save);
   expect(updateItem).toHaveBeenCalledTimes(1);
   updateSaved(field === 'text' ? { area_text: 'Remote target' } : { tutor_notes: 'Remote note' });
   rendered.rerender(view());
-  expect(screen.getByPlaceholderText(placeholder)).toHaveValue('Unsaved draft');
+  expect(input()).toHaveValue('Unsaved draft');
 
   await act(async () => { finishSave(false); });
   expect(save).toBeEnabled();
-  expect(screen.getByPlaceholderText(placeholder)).toHaveValue('Unsaved draft');
+  expect(input()).toHaveValue('Unsaved draft');
 
   const log = jest.spyOn(console, 'error').mockImplementation(() => {});
   updateItem.mockRejectedValueOnce(new Error('Save rejected'));
   await act(async () => { fireEvent.click(save); });
   log.mockRestore();
-  expect(screen.getByPlaceholderText(placeholder)).toHaveValue('Unsaved draft');
+  expect(input()).toHaveValue('Unsaved draft');
   expect(save).toBeEnabled();
 
   updateItem.mockImplementationOnce(async () => {
@@ -196,7 +219,7 @@ it.each(['text', 'note'] as const)('keeps the %s draft until an asynchronous sav
   });
   await act(async () => { fireEvent.click(save); });
   rendered.rerender(view());
-  expect(screen.queryByPlaceholderText(placeholder)).not.toBeInTheDocument();
+  expect(field === 'text' ? screen.queryByLabelText('Knowledge point title') : screen.queryByPlaceholderText("Add notes about student's understanding...")).not.toBeInTheDocument();
   expect(within(originalCard).getByText('Unsaved draft', {
     selector: field === 'text' ? '.text-display' : '.note-display',
   })).toBeInTheDocument();

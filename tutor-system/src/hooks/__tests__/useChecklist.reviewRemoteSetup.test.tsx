@@ -36,8 +36,8 @@ it.each(['postgres_changes', 'system'])('preserves manual text and blocks replac
   (RoomFeaturesService.checklist.getActiveTransferChecklistForRoom as jest.Mock).mockResolvedValue(null);
   render(<ChecklistPanel roomId="room" studentId="learner" transferEnabled isVisible onToggleVisibility={() => {}} />);
   fireEvent.click(await screen.findByRole('button', { name: 'Enter Manually', exact: true }));
-  fireEvent.change(screen.getByRole('textbox', { name: 'Detection Areas' }), { target: { value: 'My unfinished target' } });
-  fireEvent.change(screen.getByRole('textbox', { name: 'Verification Steps' }), { target: { value: 'My verification step' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Knowledge point title' }), { target: { value: 'My unfinished target' } });
+  fireEvent.change(screen.getByRole('textbox', { name: 'Behavior task' }), { target: { value: 'My verification step' } });
   (RoomFeaturesService.checklist.getActiveTransferChecklistForRoom as jest.Mock).mockResolvedValue({
     id: 'saved-checklist', room_id: 'room', student_id: 'learner', progress_policy_version: 'transfer_v1',
     template_name: 'Learning', detection_areas: [{ id: 'saved-item', area_text: 'Target from another tab',
@@ -48,16 +48,16 @@ it.each(['postgres_changes', 'system'])('preserves manual text and blocks replac
     handlers.find(handler => handler.kind === kind)!.callback({ extension: 'postgres_changes', status: 'ok' });
     jest.advanceTimersByTime(300);
   });
-  expect(screen.queryByRole('textbox', { name: 'Detection Areas' })).toHaveValue('My unfinished target');
-  expect(screen.getByRole('textbox', { name: 'Verification Steps' })).toHaveValue('My verification step');
+  expect(screen.queryByRole('textbox', { name: 'Knowledge point title' })).toHaveValue('My unfinished target');
+  expect(screen.getByRole('textbox', { name: 'Behavior task' })).toHaveValue('My verification step');
   expect(screen.getByRole('button', { name: 'Create Checklist', exact: true })).toBeDisabled();
   // Keyboard submission must obey the same conflict guard as the button.
   // The form has no accessible name; submit its DOM event independently of the disabled button.
   // eslint-disable-next-line testing-library/no-node-access
-  fireEvent.submit(screen.getByRole('textbox', { name: 'Detection Areas' }).closest('form')!);
+  fireEvent.submit(screen.getByRole('textbox', { name: 'Knowledge point title' }).closest('form')!);
   expect(RoomFeaturesService.checklist.initializeTransferChecklistForStudent).not.toHaveBeenCalled();
   expect(window.localStorage.getItem('room-learning-target-draft:room')).toBeNull();
   fireEvent.click(screen.getByRole('button', { name: 'Cancel', exact: true }));
-  expect(screen.queryByRole('textbox', { name: 'Detection Areas' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('textbox', { name: 'Knowledge point title' })).not.toBeInTheDocument();
   expect(screen.getByText('Target from another tab')).toBeInTheDocument();
 });

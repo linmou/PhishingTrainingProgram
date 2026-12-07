@@ -113,12 +113,13 @@ describe('AI service Edge Function boundary', () => {
   });
 
   it('routes checklist extraction through ai-api and removes legacy browser provider paths', async () => {
+    const point = { key: 'domain', title: 'Domain verification', fields: { observation: 'Suspicious domains', behavior: 'Verify through the official app' } };
     const { supabase } = await import('../supabase');
     const invoke = supabase.functions.invoke as jest.Mock;
     invoke.mockResolvedValue({
       data: {
         content: JSON.stringify({
-          detection_areas: ['Suspicious domains', 'Verify through the official app'],
+          knowledge_points: [point],
         }),
         model: 'qwen3.5-flash',
         finish_reason: 'stop',
@@ -129,7 +130,8 @@ describe('AI service Edge Function boundary', () => {
     const { LLMExtractionService } = await import('../llmExtractionService');
     await expect(LLMExtractionService.extractFromSystemPrompt('## Detection Areas\n- Suspicious domains'))
       .resolves.toEqual({
-        detection_areas: ['Suspicious domains', 'Verify through the official app'],
+        detection_areas: ['Domain verification\nObservation task: Suspicious domains\nBehavior task: Verify through the official app'],
+        knowledge_points: [point],
       });
     expect(invoke).toHaveBeenCalled();
 

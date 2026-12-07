@@ -14,6 +14,7 @@ import { parseAssessmentAnswer } from '../../../src/services/assessmentAnswerPar
 import { parseAssessmentEvent } from '../../../src/services/assessmentRendering.ts';
 import { applyLearningEvent, isValidTransferProgress } from '../../../src/services/learningProgressTransitions.ts';
 import type { LearningEventKind, TransferProgress } from '../../../src/services/learningProgressTransitions.ts';
+import { isValidFieldEvent, isValidKnowledgeFields } from '../../../src/services/learningFieldCoverage.ts';
 
 const OPERATIONS = new Set([
   'configure_assessment', 'initialize_checklist', 'join_room', 'edit_learning_progress', 'read_learning_evidence', 'post_message', 'analyze_message',
@@ -79,6 +80,15 @@ const ERROR_STATUS: Record<string, { status: number; retryable: boolean }> = {
   OBSERVER_READ_ONLY: { status: 403, retryable: false },
   WRONG_LEARNER: { status: 409, retryable: false },
   ITEM_VALIDATION_FAILED: { status: 409, retryable: false },
+  INVALID_LEARNING_FIELDS: { status: 409, retryable: false },
+  STRUCTURED_FIELDS_REQUIRED: { status: 409, retryable: false },
+  HISTORICAL_TARGET_IMMUTABLE: { status: 409, retryable: false },
+  ALL_LEARNING_FIELDS_REQUIRED: { status: 409, retryable: false },
+  STALE_TARGET_REVISION: { status: 409, retryable: false },
+  STALE_SOURCE_EVIDENCE: { status: 409, retryable: false },
+  INVALID_SOURCE_EVIDENCE: { status: 409, retryable: false },
+  INVALID_FIELD_EVIDENCE: { status: 409, retryable: false },
+  FIELD_ASSESSMENTS_REQUIRED: { status: 409, retryable: false },
   INVALID_SCOPE: { status: 409, retryable: false },
   LEGACY_CHECKLIST: { status: 409, retryable: false },
   LEGACY_ASSESSMENT_INCOMPLETE: { status: 409, retryable: false },
@@ -308,6 +318,7 @@ async function analyzeMessage(
     ? history.findIndex((turn: unknown) => asRecord(turn).id === messageId)
     : -1;
   if (message.id !== messageId || message.room_id !== roomId || message.user_role !== 'student' ||
+      typeof message.content !== 'string' || !message.content.trim() ||
       message.user_id !== scope.student_id || !Array.isArray(items) || !items.length ||
       focusIndex < 0 || asRecord(history[focusIndex]).user_id !== scope.student_id ||
       asRecord(history[focusIndex]).user_role !== 'student' ||
@@ -315,7 +326,14 @@ async function analyzeMessage(
     throw new Error('INVALID_SCOPE');
   }
   const provider = providerConfig(deps);
-  const allowedKinds = new Set(['initial_signal', 'demonstrated_understanding', 'post_repair_signal', 'spontaneous_transfer', 'contradiction']);
+  const structured = items.some((item: any) => item.learning_fields != null);
+  if (structured && !items.every((item: any) => isValidKnowledgeFields(item.learning_fields) &&
+      Number.isInteger(item.learning_fields_version) && item.learning_fields_version > 0)) {
+    throw new Error('INVALID_LEARNING_FIELDS');
+  }
+  const allowedKinds = new Set(structured
+    ? ['component_signal', 'spontaneous_transfer']
+    : ['initial_signal', 'demonstrated_understanding', 'post_repair_signal', 'spontaneous_transfer', 'contradiction']);
   const allowedEvidenceTypes = new Set(['action', 'recognition', 'explanation']);
   const outcomes = await Promise.allSettled(Array.from({ length: 3 }, async () => {
 
@@ -330,8 +348,9 @@ async function analyzeMessage(
             evidence_message_id: messageId,
             ...(scope.practice_type === 'cyberbullying' ? { practice_type: scope.practice_type, scenario: scope.scenario } : {}),
             message,
-            items: items.map((item: any) => ({ ...item, eligible_event_kinds: [...allowedKinds].filter(kind =>
-              applyLearningEvent(item, kind as LearningEventKind).disposition === 'apply') })),
+            items: items.map((item: any) => ({ ...item, eligible_event_kinds: structured
+              ? ['component_signal', ...(item.status === 'covered' ? [] : ['spontaneous_transfer'])]
+              : [...allowedKinds].filter(kind => applyLearningEvent(item, kind as LearningEventKind).disposition === 'apply') })),
             dialogue_history: history.slice(0, focusIndex + 1),
             eligible_event_kinds: [],
           }, ordinal > 1 ? { previous_response: previousAttemptResponse } : undefined),
@@ -380,6 +399,7 @@ async function analyzeMessage(
       const evidence = asRecord(event);
       const item = items.find((candidate: any) => candidate.id === evidence.item_id);
       return !item || !allowedKinds.has(evidence.kind) ||
+        (structured ? !isValidFieldEvent(evidence, item, message.content) : evidence.field_assessments !== undefined) ||
         !allowedEvidenceTypes.has(evidence.evidence_type) ||
         !isValidTransferProgress(item) ||
         evidence.evidence_message_id !== messageId ||
@@ -390,8 +410,9 @@ async function analyzeMessage(
         typeof analysis.explanation !== 'string' || !analysis.explanation.trim()) {
       throw new Error('AI_OUTPUT_INVALID');
     }
-    const rejected = analysis.events.filter((event: any) => applyLearningEvent(
-      items.find((item: any) => item.id === event.item_id), event.kind).disposition !== 'apply');
+    const rejected = analysis.events.filter((event: any) => structured
+      ? event.kind === 'spontaneous_transfer' && items.find((item: any) => item.id === event.item_id).status === 'covered'
+      : applyLearningEvent(items.find((item: any) => item.id === event.item_id), event.kind).disposition !== 'apply');
     return {
       events: analysis.events.filter((event: any) => !rejected.includes(event)),
       rejected_events: rejected.map((event: any) => ({ ...event, rejection_reason: 'INELIGIBLE_TRANSITION' })),

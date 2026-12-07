@@ -4,6 +4,8 @@
 
 import { SessionChecklist, ChecklistItem } from '../types/checklist';
 import { LLMExtractionService, ExtractionResult } from './llmExtractionService';
+import { parseExplicitKnowledgePoint } from './knowledgePoints';
+import type { KnowledgePoint } from './knowledgePoints';
 
 export type { ExtractionResult } from './llmExtractionService';
 
@@ -13,10 +15,13 @@ export interface ChecklistGenerationResult {
   userPrompt: string | null;
 }
 
-function createChecklistItems(texts: string[]): ChecklistItem[] {
+function createChecklistItems(texts: string[], points?: KnowledgePoint[]): ChecklistItem[] {
   return texts.map((text, index) => ({
     id: `detection_area-${index}`,
     area_text: text,
+    learning_fields: points?.[index]?.fields || parseExplicitKnowledgePoint(text).fields,
+    learning_fields_version: 1,
+    field_evidence: {},
     item_type: 'detection_area',
     priority: 'important',
     status: 'pending',
@@ -44,7 +49,7 @@ export async function generateChecklistFromSystemPrompt(
     };
   }
 
-  const detectionItems = createChecklistItems(extraction.detection_areas);
+  const detectionItems = createChecklistItems(extraction.detection_areas, extraction.knowledge_points);
   const checklist: SessionChecklist = {
     id: `checklist-${roomId}`,
     room_id: roomId,

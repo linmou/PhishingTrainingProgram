@@ -218,3 +218,22 @@
     border-color: #6b7280;
   }
 }
+.knowledge-point-fields {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.knowledge-point-fields input,
+.knowledge-point-fields select,
+.knowledge-point-fields textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #c9cdd2;
+  border-radius: 4px;
+  font: inherit;
+}
+.knowledge-field-progress dd {
+  margin: 4px 0 12px 12px;
+  white-space: pre-wrap;
+}

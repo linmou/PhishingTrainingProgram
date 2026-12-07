@@ -64,6 +64,84 @@ function dependencies(overrides: Partial<AssessmentApiDependencies> = {}): Asses
   };
 }
 
+// Covers assessment-api's structured analysis boundary: component consensus, preserved proofs, and malformed/stale output rejection.
+function fieldAnalysisHarness(makeEvents: (call: number) => unknown[]) {
+  const content = 'Strangers can see the invitation. I will message my friends privately.';
+  const applications: Record<string, any>[] = [];
+  let calls = 0;
+  const message = { id: 'focus-1', room_id: 'room-1', user_id: 'learner-1', user_role: 'student', content };
+  const item = { id: 'item-1', area_text: 'Invite safely', status: 'partially_covered', understanding_level: 'basic',
+    learning_fields: { observation: 'Recognize the public audience.', behavior: 'Invite trusted friends privately.' },
+    learning_fields_version: 3, field_evidence: { observation: { verdict: 'demonstrated', source_message_id: 'earlier',
+      evidence_quote: 'Everyone can see it.', explanation: 'Earlier recognition.' } } };
+  const deps = dependencies({
+    env: name => ({ OAI_API_KEY: 'test', OAI_BASE_URL: 'https://provider.invalid/v1', OAI_MODEL: 'test-model' } as Record<string, string>)[name],
+    fetch: async (_url, init) => {
+      const payload = JSON.parse(String(init?.body));
+      const input = JSON.parse(payload.messages[1].content);
+      assertEquals(input.items[0].learning_fields, item.learning_fields);
+      assertEquals(Object.hasOwn(input.items[0], 'field_evidence'), false);
+      assertEquals(input.items[0].status, item.status);
+      assertEquals(input.items[0].learning_fields_version, item.learning_fields_version);
+      assertEquals(input.items[0].eligible_event_kinds, ['component_signal', 'spontaneous_transfer']);
+      calls += 1;
+      return new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: {
+        content: JSON.stringify({ explanation: 'Current field evidence.', events: makeEvents(calls) }),
+      } }] }));
+    },
+  });
+  deps.rpc = async (name, args) => {
+    if (name === 'get_transfer_message_analysis_context_v1') return { data: {
+      room_id: 'room-1', student_id: 'learner-1', checklist_id: 'checklist-1', message,
+      items: [item], dialogue_history: [message],
+    }, error: null };
+    if (name === 'record_transfer_provider_attempt_v1') return { data: 'audit-id', error: null };
+    if (name === 'apply_transfer_message_analysis_v1') {
+      applications.push(args.p_analysis as Record<string, any>);
+      return { data: { applied: [] }, error: null };
+    }
+    throw new Error('Unexpected RPC ' + name);
+  };
+  const field = (name: string) => ({ field: name, verdict: 'demonstrated',
+    evidence_quote: content, explanation: 'Demonstrates the configured field.' });
+  const event = { item_id: 'item-1', kind: 'component_signal', target_revision: 3,
+    evidence_message_id: 'focus-1', evidence_type: 'action', evidence_quote: content,
+    explanation: 'Field evidence.', field_assessments: [field('observation'), field('behavior')] };
+  return { handler: createAssessmentApiHandler(deps), applications, event, calls: () => calls };
+}
+
+Deno.test('structured analysis classifies current evidence and forwards field consensus with revision', async () => {
+  const fixture = fieldAnalysisHarness(call => [{ ...fixture.event,
+    field_assessments: call === 1 ? fixture.event.field_assessments : [fixture.event.field_assessments[0]],
+  }]);
+  const response = await fixture.handler(request('analyze_message', { room_id: 'room-1', message_id: 'focus-1' }));
+  assertEquals(response.status, 200);
+  assertEquals(fixture.calls(), 3);
+  assertEquals(fixture.applications.length, 1);
+  const accepted = fixture.applications[0].events;
+  assertEquals(accepted.length, 1);
+  assertEquals(accepted[0].kind, 'component_signal');
+  assertEquals(accepted[0].target_revision, 3);
+  assertEquals(accepted[0].field_assessments.map((field: any) => field.field), ['observation']);
+});
+
+for (const invalid of ['stale_revision', 'invented_quote', 'duplicate_field', 'whole_point_completion']) {
+  Deno.test(`structured analysis rejects ${invalid} after bounded repair without applying progress`, async () => {
+    const fixture = fieldAnalysisHarness(() => {
+      const event: Record<string, any> = structuredClone(fixture.event);
+      if (invalid === 'stale_revision') event.target_revision = 2;
+      if (invalid === 'invented_quote') event.field_assessments[0].evidence_quote = 'A quote the learner never said';
+      if (invalid === 'duplicate_field') event.field_assessments[1].field = 'observation';
+      if (invalid === 'whole_point_completion') event.kind = 'demonstrated_understanding';
+      return [event];
+    });
+    const response = await fixture.handler(request('analyze_message', { room_id: 'room-1', message_id: 'focus-1' }));
+    assert(response.status >= 400);
+    assertEquals(fixture.calls(), 6);
+    assertEquals(fixture.applications.length, 0);
+  });
+}
+
 Deno.test('evidence read derives actor from verifier and forwards only scoped identifiers', async () => {
   const calls: unknown[] = [];
   const rows = [{ id: 'evidence-1', item_id: 'item-1', evidence_text: 'Recorded evidence' }];

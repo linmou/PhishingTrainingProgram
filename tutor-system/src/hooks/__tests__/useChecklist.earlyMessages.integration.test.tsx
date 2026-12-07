@@ -167,7 +167,7 @@ describe('goals saved after learner messages', () => {
   const saveGoals = async () => {
     const hook = renderHook(() => useChecklist(ROOM, { enabled: true, studentId: LEARNER }));
     await waitFor(() => expect(hook.result.current.loading).toBe(false));
-    await act(async () => { await hook.result.current.handleManualSubmit(['Verify the sender'], []); });
+    await act(async () => { await hook.result.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
     return hook;
   };
 
@@ -255,7 +255,7 @@ describe('goals saved after learner messages', () => {
     const { result, rerender } = renderHook(({ studentId }: { studentId: string | null }) =>
       useChecklist(ROOM, { enabled: true, studentId }), { initialProps: { studentId: null as string | null } });
     await waitFor(() => expect(result.current.loading).toBe(false));
-    await act(async () => { await result.current.handleManualSubmit(['Verify the sender'], []); });
+    await act(async () => { await result.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
     expect(supabase.functions.invoke).not.toHaveBeenCalled();
     messages = [message('early')];
     rerender({ studentId: LEARNER });
@@ -272,7 +272,7 @@ describe('goals saved after learner messages', () => {
     const { result } = renderHook(() => useChecklist(ROOM, { enabled: true, studentId: LEARNER }));
     await waitFor(() => expect(result.current.loading).toBe(false));
     let submission: Promise<void>;
-    act(() => { submission = result.current.handleManualSubmit(['Verify the sender'], []); });
+    act(() => { submission = result.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
     await waitFor(() => expect(analysisIds()).toEqual(['a']));
     expect(window.localStorage.getItem(DRAFT_KEY)).not.toBeNull();
     await act(async () => { release(); await submission; });
@@ -379,7 +379,7 @@ describe('goals saved after learner messages', () => {
     const { result } = renderHook(() => useChecklist(ROOM, { enabled: true, studentId: LEARNER }));
     await waitFor(() => expect(result.current.loading).toBe(false));
     let save: Promise<void>;
-    act(() => { save = result.current.handleManualSubmit(['Verify the sender'], []); });
+    act(() => { save = result.current.handleManualSubmit(['Verify the sender\nObservation task: Notice the relevant detail.\nBehavior task: Use a trusted channel.'], []); });
     await waitFor(() => expect(analysisIds()).toEqual(['x']));
     messages.push(message('b', { created_at: '2026-10-14T12:02:00Z' }));
     const live = ChecklistService.analyzeStudentMessages(ROOM, LEARNER, 'b');

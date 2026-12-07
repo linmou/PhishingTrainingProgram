@@ -1,15 +1,12 @@
-/**
- * ManualChecklistInput Component
- * Form for manually creating checklist items
- * TDD Green Phase: Minimal implementation to pass tests
- */
-
-import React, { useState, useMemo } from 'react';
-import { Check, X, Download, Eye } from 'lucide-react';
+// Purpose: author new knowledge points with separate required recognition and behavior tasks.
+import React, { useRef, useState } from 'react';
+import { KnowledgePointFields, emptyKnowledgePoint } from './KnowledgePointFields';
+import { isKnowledgePoint, parseExplicitKnowledgePoint, renderPoint } from '../services/knowledgePoints';
+import type { KnowledgePoint } from '../services/knowledgePoints';
 import './ManualChecklistInput.css';
 
 export interface ManualChecklistInputProps {
-  onSubmit: (detectionAreas: string[], verificationSteps: string[]) => void;
+  onSubmit: (detectionAreas: string[], verificationSteps: string[], knowledgePoints?: KnowledgePoint[]) => void;
   onCancel: () => void;
   suggestedTemplate?: string;
   initialDetectionAreas?: string[];
@@ -20,147 +17,49 @@ export interface ManualChecklistInputProps {
 }
 
 export const ManualChecklistInput: React.FC<ManualChecklistInputProps> = ({
-  onSubmit,
-  onCancel,
-  suggestedTemplate,
-  initialDetectionAreas = [],
-  initialVerificationSteps = [],
-  title = 'Create Manual Checklist',
-  allowVerificationOnly = false,
-  submitDisabled = false
+  onSubmit, onCancel, initialDetectionAreas = [], initialVerificationSteps = [],
+  title = 'Create Manual Checklist', submitDisabled = false
 }) => {
-  const [detectionAreasText, setDetectionAreasText] = useState(initialDetectionAreas.join('\n'));
-  const [verificationStepsText, setVerificationStepsText] = useState(initialVerificationSteps.join('\n'));
+  const [points, setPoints] = useState<KnowledgePoint[]>(() => {
+    const initial = [...initialDetectionAreas, ...initialVerificationSteps];
+    return initial.length ? initial.map((text, i) => {
+      try { return parseExplicitKnowledgePoint(text, `custom-${i}`); }
+      catch { return { ...emptyKnowledgePoint(`custom-${i}`), title: text }; }
+    }) : [emptyKnowledgePoint('custom-0')];
+  });
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [validationError, setValidationError] = useState('');
-
-  // Parse text areas into arrays, filtering empty lines and trimming
-  const parsedItems = useMemo(() => {
-    const parseTextArea = (text: string): string[] => {
-      return text
-        .split('\n')
-        .map(line => line.trim())
-        .filter(line => line.length > 0);
-    };
-
-    const detectionAreas = parseTextArea(detectionAreasText);
-    const verificationSteps = parseTextArea(verificationStepsText);
-
-    return { detectionAreas, verificationSteps };
-  }, [detectionAreasText, verificationStepsText]);
-
-  const handleSubmit = async (event: React.FormEvent) => {
+  const nextKey = useRef(points.length);
+  const [error, setError] = useState('');
+  const valid = points.length > 0 && points.every(isKnowledgePoint);
+  const submit = async (event: React.FormEvent) => {
     event.preventDefault();
-    if (submitDisabled) return;
-    setValidationError('');
-
-    // Validation: At least one detection area required
-    if (parsedItems.detectionAreas.length === 0 &&
-      (!allowVerificationOnly || parsedItems.verificationSteps.length === 0)) {
-      setValidationError(allowVerificationOnly ? 'Enter at least one learning target' : 'At least one detection area is required');
-      return;
-    }
-
+    if (submitDisabled || !valid) return;
     setIsSubmitting(true);
-    
-    try {
-      await onSubmit(parsedItems.detectionAreas, parsedItems.verificationSteps);
-    } finally {
-      setIsSubmitting(false);
-    }
+    setError('');
+    try { await onSubmit(points.map(renderPoint), [], points); }
+    catch (failure) { setError(failure instanceof Error ? failure.message : 'Could not save knowledge points.'); }
+    finally { setIsSubmitting(false); }
   };
-
-  const handleImportTemplate = () => {
-    // TODO: Implement template import functionality
-    console.log('Import from template:', suggestedTemplate);
-  };
-
-  return (
-    <div className="manual-checklist-input">
-      <div className="manual-checklist-header">
-        <h2>{title}</h2>
+  return <div className="manual-checklist-input">
+    <h2>{title}</h2>
+    <p>Each point needs both a recognition task and a behavior task.</p>
+    <form onSubmit={submit} className="manual-checklist-form">
+      {points.map((point, index) => <fieldset key={point.key} disabled={isSubmitting || submitDisabled}>
+        <legend>Knowledge point {index + 1}</legend>
+        <KnowledgePointFields point={point} id={'manual-' + point.key}
+          onChange={next => setPoints(current => current.map((entry, i) => i === index ? next : entry))} />
+        {points.length > 1 && <button type="button"
+          onClick={() => setPoints(current => current.filter((_, i) => i !== index))}>Remove point</button>}
+      </fieldset>)}
+      <button type="button" disabled={isSubmitting || submitDisabled}
+        onClick={() => { const key = 'custom-' + nextKey.current++; setPoints(current => [...current, emptyKnowledgePoint(key)]); }}>Add knowledge point</button>
+      {error && <p role="alert">{error}</p>}
+      <div className="form-actions">
+        <button type="button" onClick={onCancel} disabled={isSubmitting}>Cancel</button>
+        <button type="submit" disabled={isSubmitting || submitDisabled || !valid}>
+          {isSubmitting ? 'Creating...' : 'Create Checklist'}
+        </button>
       </div>
-
-      <form onSubmit={handleSubmit} className="manual-checklist-form">
-        <div className="form-group">
-          <label htmlFor="detection-areas" className="form-label">
-            Detection Areas
-          </label>
-          <textarea
-            id="detection-areas"
-            className="form-textarea"
-            value={detectionAreasText}
-            onChange={(e) => setDetectionAreasText(e.target.value)}
-            placeholder="Enter detection areas, one per line:&#10;&#10;Too good to be true pricing&#10;Urgent language pressure&#10;Suspicious or shortened URLs&#10;Poor grammar and spelling"
-            rows={6}
-            aria-label="Detection Areas"
-          />
-        </div>
-
-        <div className="form-group">
-          <label htmlFor="verification-steps" className="form-label">
-            Verification Steps
-          </label>
-          <textarea
-            id="verification-steps"
-            className="form-textarea"
-            value={verificationStepsText}
-            onChange={(e) => setVerificationStepsText(e.target.value)}
-            placeholder="Enter verification steps, one per line:&#10;&#10;Check sender authenticity&#10;Verify website legitimacy&#10;Look for official contact methods&#10;Cross-reference with known sources"
-            rows={6}
-            aria-label="Verification Steps"
-          />
-        </div>
-
-        <div className="form-preview">
-          <div className="preview-header">
-            <Eye size={16} />
-            <span>
-              Preview ({parsedItems.detectionAreas.length} detection areas, {parsedItems.verificationSteps.length} verification steps)
-            </span>
-          </div>
-        </div>
-
-        {suggestedTemplate && (
-          <div className="template-import-section">
-            <button
-              type="button"
-              className="template-import-button"
-              onClick={handleImportTemplate}
-            >
-              <Download size={16} />
-              Import from "{suggestedTemplate}" template
-            </button>
-          </div>
-        )}
-
-        {validationError && (
-          <div className="validation-error">
-            {validationError}
-          </div>
-        )}
-
-        <div className="form-actions">
-          <button
-            type="button"
-            className="cancel-button"
-            onClick={onCancel}
-            disabled={isSubmitting}
-          >
-            <X size={16} />
-            Cancel
-          </button>
-          
-          <button
-            type="submit"
-            className="submit-button"
-            disabled={isSubmitting || submitDisabled}
-          >
-            <Check size={16} />
-            {isSubmitting ? 'Creating...' : 'Create Checklist'}
-          </button>
-        </div>
-      </form>
-    </div>
-  );
+    </form>
+  </div>;
 };

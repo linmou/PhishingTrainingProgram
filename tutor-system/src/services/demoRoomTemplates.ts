@@ -65,6 +65,7 @@ export function buildCasualPeerAIConfig(
     ...PRESET_CONFIGS.casual_peer,
     scenario,
     detection_areas: scenarioData.detection_areas,
+    ...(scenarioData.knowledge_points.length ? { knowledge_points: scenarioData.knowledge_points } : {}),
     verification_steps: []
   };
 

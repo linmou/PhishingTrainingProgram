@@ -58,10 +58,15 @@ const checklistApi = RoomFeaturesService.checklist as unknown as {
   initializeTransferChecklistForStudent: jest.Mock;
 };
 
+const target = (title: string) => title + '\nObservation task: Notice the relevant detail.\nBehavior task: Check through the official channel.';
+
 const buildItem = (overrides: Record<string, unknown> = {}) => ({
   id: CHECKLIST_ITEM_ID,
   checklist_id: CHECKLIST_ID,
   area_text: 'Verify payment requests',
+  learning_fields: { observation: 'Notice the relevant detail.', behavior: 'Check through the official channel.' },
+  learning_fields_version: 1,
+  field_evidence: {},
   priority: 'critical' as const,
   status: 'partially_covered' as const,
   understanding_level: 'basic' as const,
@@ -98,7 +103,7 @@ const transferChecklist = buildChecklist();
 const legacyChecklist = buildChecklist({
   progress_policy_version: 'legacy_v1',
   student_id: null,
-  itemOverrides: { status: 'pending', understanding_level: 'none' },
+  itemOverrides: { status: 'pending', understanding_level: 'none', learning_fields: null },
 });
 
 const setUser = (role: 'tutor' | 'student') => {
@@ -152,8 +157,8 @@ describe('useChecklist transfer progress ownership', () => {
   // useChecklist.ts: a room draft is promoted when the tutor observes the learner seat.
   it('synchronizes a saved room draft when a learner joins', async () => {
     window.localStorage.setItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`, JSON.stringify({
-      detectionAreas: ['Check the sender'],
-      verificationSteps: ['Use the official support channel'],
+      detectionAreas: [target('Check the sender')],
+      verificationSteps: [target('Use the official support channel')],
     }));
     checklistApi.getActiveTransferChecklistForRoom.mockResolvedValue(null);
     checklistApi.initializeTransferChecklistForStudent.mockResolvedValue(transferChecklist);
@@ -170,8 +175,8 @@ describe('useChecklist transfer progress ownership', () => {
 
     await waitFor(() => expect(checklistApi.initializeTransferChecklistForStudent)
       .toHaveBeenCalledWith(TRANSFER_ROOM_ID, LEARNER_A_ID, [
-        { area_text: 'Check the sender', item_type: 'detection_area', priority: 'important' },
-        { area_text: 'Use the official support channel', item_type: 'verification_step', priority: 'important' },
+        { area_text: target('Check the sender'), item_type: 'detection_area', priority: 'important' },
+        { area_text: target('Use the official support channel'), item_type: 'verification_step', priority: 'important' },
       ]));
     await waitFor(() => expect(window.localStorage.getItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`)).toBeNull());
   });
@@ -184,7 +189,7 @@ describe('useChecklist transfer progress ownership', () => {
     }));
 
     await act(async () => {
-      await result.current.handleManualSubmit(['Check the sender'], ['Use the official channel']);
+      await result.current.handleManualSubmit([target('Check the sender')], [target('Use the official channel')]);
     });
 
     expect(window.localStorage.getItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`)).toBeNull();
@@ -204,12 +209,12 @@ describe('useChecklist transfer progress ownership', () => {
     );
 
     await act(async () => {
-      await result.current.handleManualSubmit(['Check the sender'], []);
+      await result.current.handleManualSubmit([target('Check the sender')], []);
     });
     rerender({ studentId: LEARNER_A_ID });
 
     await waitFor(() => expect(checklistApi.initializeTransferChecklistForStudent).toHaveBeenCalled());
-    expect(window.localStorage.getItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`)).toContain('Check the sender');
+    expect(JSON.parse(window.localStorage.getItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`)!).detectionAreas).toContain(target('Check the sender'));
     expect(result.current.checklist?.id).toBe(`draft-${TRANSFER_ROOM_ID}`);
     await waitFor(() => expect(result.current.error).toMatch(/learner session not ready/i));
   });
@@ -217,7 +222,7 @@ describe('useChecklist transfer progress ownership', () => {
   // useChecklist.ts: repeated refresh clicks cannot submit duplicate initialization calls.
   it('keeps one synchronization request in flight and preserves the draft until it succeeds', async () => {
     window.localStorage.setItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`, JSON.stringify({
-      detectionAreas: ['Check the sender'], verificationSteps: [],
+      detectionAreas: [target('Check the sender')], verificationSteps: [],
     }));
     let completeSync!: (value: typeof transferChecklist) => void;
     checklistApi.initializeTransferChecklistForStudent.mockImplementationOnce(() => new Promise(resolve => {
@@ -240,7 +245,7 @@ describe('useChecklist transfer progress ownership', () => {
     const nextLearner = changedScope === 'learner' ? LEARNER_B_ID : LEARNER_A_ID;
     for (const room of [TRANSFER_ROOM_ID, nextRoom]) {
       window.localStorage.setItem(`room-learning-target-draft:${room}`, JSON.stringify({
-        detectionAreas: ['Check the sender'], verificationSteps: [],
+        detectionAreas: [target('Check the sender')], verificationSteps: [],
       }));
     }
     let finishOld!: (value: typeof transferChecklist) => void;
@@ -280,7 +285,7 @@ describe('useChecklist transfer progress ownership', () => {
   // useChecklist.ts: an ownerless server projection cannot hide a valid tutor-local draft.
   it('keeps the local draft when the server returns ownerless transfer progress', async () => {
     window.localStorage.setItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`, JSON.stringify({
-      detectionAreas: ['Check the sender'],
+      detectionAreas: [target('Check the sender')],
       verificationSteps: [],
     }));
     checklistApi.getActiveTransferChecklistForRoom.mockRejectedValue(new Error(
@@ -303,7 +308,7 @@ describe('useChecklist transfer progress ownership', () => {
   // ChecklistPanel.tsx: a failed promotion leaves the locally editable targets visible.
   it('shows a non-blocking sync error while keeping the local draft editable', async () => {
     window.localStorage.setItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`, JSON.stringify({
-      detectionAreas: ['Check the sender'],
+      detectionAreas: [target('Check the sender')],
       verificationSteps: [],
     }));
     checklistApi.getActiveTransferChecklistForRoom.mockResolvedValue(null);
@@ -313,7 +318,7 @@ describe('useChecklist transfer progress ownership', () => {
     render(<ChecklistPanel roomId={TRANSFER_ROOM_ID} transferEnabled studentId={LEARNER_A_ID}
       isVisible onToggleVisibility={jest.fn()} />);
 
-    expect(await screen.findByText('Check the sender')).toBeInTheDocument();
+    expect(await screen.findByText(/Check the sender/, { selector: '.checklist-item-text' })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByText(/saved locally/i)).toBeInTheDocument());
     expect(screen.getByRole('alert')).toHaveTextContent(
       'Learning targets are not saved. Learner progress is not being recorded.');
@@ -478,6 +483,8 @@ describe('ChecklistPanel transfer presentation', () => {
     });
     renderPanel();
     await expandFirstItem();
+    checklistApi.getActiveTransferChecklistForRoom.mockResolvedValue({ ...transferChecklist,
+      detection_areas: transferChecklist.detection_areas.map(item => ({ ...item, status: 'covered', understanding_level: 'good' })) });
     fireEvent.change(screen.getByRole('combobox', { name: 'Understanding:' }), { target: { value: 'good' } });
     await waitFor(() => expect(transferAssessmentService.editLearningProgress).toHaveBeenCalledWith({
       roomId: TRANSFER_ROOM_ID, itemId: CHECKLIST_ITEM_ID, action: 'set_understanding',
@@ -495,6 +502,8 @@ describe('ChecklistPanel transfer presentation', () => {
     });
     const { result } = renderHook(() => useChecklist(TRANSFER_ROOM_ID));
     await act(async () => { await result.current.refreshChecklist(); });
+    checklistApi.getActiveTransferChecklistForRoom.mockResolvedValue({ ...transferChecklist,
+      detection_areas: transferChecklist.detection_areas.map(item => ({ ...item, status: 'covered', understanding_level: 'good' })) });
     await act(async () => { await result.current.updateItem(CHECKLIST_ITEM_ID, { status: 'covered' }); });
     expect(result.current.checklist?.detection_areas[0]).toMatchObject({ status: 'covered', understanding_level: 'good' });
     expect(result.current.progress).toMatchObject({ covered_areas: 1, completion_percentage: 100 });
@@ -535,7 +544,7 @@ describe('ChecklistPanel transfer presentation', () => {
     expect(transferAssessmentService.editLearningProgress).toHaveBeenCalledWith(expect.objectContaining({
       roomId: TRANSFER_ROOM_ID,
       itemId: CHECKLIST_ITEM_ID,
-      updates: { area_text: 'Verify the sender independently' },
+      updates: { area_text: target('Verify the sender independently'), learning_fields: buildItem().learning_fields, target_revision: 1 },
     }));
   });
 
@@ -572,7 +581,7 @@ describe('ChecklistPanel transfer presentation', () => {
     window.localStorage.clear();
     checklistApi.getActiveTransferChecklistForRoom.mockResolvedValue(null);
     (assessChecklistGenerationContext as jest.Mock).mockResolvedValue({
-      type: 'ready_for_extraction', detectionAreas: ['Check the sender'], verificationSteps: [],
+      type: 'ready_for_extraction', detectionAreas: [target('Check the sender')], verificationSteps: [],
     });
     render(<ChecklistPanel roomId={TRANSFER_ROOM_ID} transferEnabled studentId={null}
       isVisible onToggleVisibility={jest.fn()} />);
@@ -580,12 +589,12 @@ describe('ChecklistPanel transfer presentation', () => {
     const generate = await screen.findByRole('button', { name: 'Generate Learning Targets' });
     expect(generate).toBeEnabled();
     fireEvent.click(generate);
-    expect(await screen.findByText('Check the sender')).toBeInTheDocument();
+    expect(await screen.findByText(/Check the sender/, { selector: '.checklist-item-text' })).toBeInTheDocument();
     expect(screen.queryByText('Approve Learning Targets')).not.toBeInTheDocument();
     expect(screen.queryByLabelText('Detection Areas')).not.toBeInTheDocument();
     expect(screen.queryByText(/Wait for the learner to join before saving learning targets/i)).not.toBeInTheDocument();
     expect(checklistApi.initializeTransferChecklistForStudent).not.toHaveBeenCalled();
-    expect(window.localStorage.getItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`)).toContain('Check the sender');
+    expect(JSON.parse(window.localStorage.getItem(`room-learning-target-draft:${TRANSFER_ROOM_ID}`)!).detectionAreas).toContain(target('Check the sender'));
   });
 
   // ChecklistPanel.tsx and useChecklist.ts: enabling assessment must keep prior room progress visible.
