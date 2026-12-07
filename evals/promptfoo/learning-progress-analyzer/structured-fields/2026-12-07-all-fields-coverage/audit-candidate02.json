@@ -1,0 +1,14 @@
+{
+  "auditor":"/root/field_evaluation",
+  "independence":"Did not author candidate02 prompt/helper/handler; authored evaluation harness and cases.",
+  "candidate_prompt_sha256":"aa6e03c1d23d8742f6c30d5dae08569781a4e4b42e63c4944405f5e3bee3fd49",
+  "verdict":"changes_required",
+  "findings":[
+    {"id":"A1","status":"resolved","observation":"All 186 initial baseline/candidate outputs valid. Ecological candidate ensemble macro-F1 1.0; sparse current-quote guidance resolved observed malformed missing-field entries."},
+    {"id":"A2","status":"resolved_on_development","observation":"Action-only e01 recognizes the permitted official-app alternative without requiring typed website address as well."},
+    {"id":"A3","status":"unresolved","requirement":"TA03","observation":"All three d13 outputs omit a substantive current full demonstration because it repeats prior learner wording. Required later partial-to-covered recovery can stall.","evidence":"output/candidate02/generations/candidate-d13-1.json"},
+    {"id":"A4","status":"unresolved","requirement":"TA01/TA02","observation":"One action-only holdout is classified complete, violating the zero false-complete gate. Aggregate failure informed final refinement; this holdout set is retired as exposed. Its content is retained privately and replacement author was isolated from it."}
+  ],
+  "shortcut_review":"Changes were generic sparse-output and configured-alternative rules, with no case IDs or surface-specific exceptions. Generalization is not accepted because recovery and false-complete gates fail.",
+  "exposure":"Old holdout retired before candidate03. Candidate03 requires independently authored replacement baseline/candidate comparison."
+}
