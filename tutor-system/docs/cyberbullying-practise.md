@@ -1,5 +1,7 @@
 # Cyberbullying practise
 
+<!-- Updated 2026-12-06; classifier audit parity baseline d167615. See doc_update_record/documentation_update_record_v2026_12_06_classifier_audits.md for release status. -->
+
 <!-- Updated 2026-10-23; scenarios are global room templates, release acc3987 (PR #17). Verification: doc_update_record/documentation_update_record_v2026_10_23_cyberbullying_templates.md. Previous: 2026-10-22; identity fix release 8e5f880. AI generation and learner analysis pass the active room actor to progress transport so an already-open tab does not depend on a second localStorage identity read. Verification: doc_update_record/documentation_update_record_v2026_10_22_cyberbullying_identity.md. -->
 
 Intent: describe the shared learning workflow and the contracts used by Cyberbullying rooms.
@@ -50,7 +52,7 @@ Sending atomically saves the message, review and final Guard state through the s
 | Create/reuse template | TutorView → room/template services; stored immutable practice type | Complete scenario, opening dialogue and images |
 | Join/rejoin | assessment-api → `join_room_v1`; active application profile | Serialized learner allocation; five targets initialized once |
 | Save learner reply | RoomContext → shared message boundary; active learner membership | Saved message precedes analysis; observers cannot contribute evidence |
-| Update progress | assessment-api → context/apply RPCs; learner or owning tutor | Per-target provider audit, validated current-message evidence, atomic application and retry |
+| Update progress | assessment-api → context/apply RPCs; learner or owning tutor | Each classifier vote/repair records its exact request and raw response privately for both phishing and cyberbullying; validated current-message evidence, atomic application and retry |
 | Generate/regenerate | ai-api → `get_cyberbullying_context_v1`; owning tutor and enabled AI | Full saved context read without draft writes; browser request epoch protects against late results |
 | Review/reject/replace | Existing `ai_suggestion_feedback` insertion; owning tutor and scoped learner message | Original/final text, character, Guard, action and reviewer; unsent reviews remain unpublished |
 | Approve/send | `send_reviewed_tutor_response`; owning tutor and scoped learner message | Atomic message, feedback and Guard update, using browser-reported originals as phishing does |
