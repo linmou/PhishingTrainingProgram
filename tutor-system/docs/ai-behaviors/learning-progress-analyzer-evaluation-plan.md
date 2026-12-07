@@ -6,6 +6,12 @@ Naming update: 2026-10-17, baseline `c6d5129`. The suite is now [learning-progre
 
 Updated: 2026-10-15. Source baseline: `8dc7271`; added cases: `af86353`. Current policy follows the user's approved removal of analysis flags and their assessment blockers. Historical results retain their original frozen contract and metrics.
 
+## Structured-field comparison, 2026-12-07
+
+The [bounded experiment plan](../../../evals/promptfoo/learning-progress-analyzer/structured-fields/2026-12-07-all-fields-coverage/README.md) owns the new all-fields coverage comparison. It preserves every historical case and assertion below. New structured inputs compare against baseline `164fed6f` with the same full target meaning and history, using three independent calls and field-wise candidate aggregation. The caller verified current production settings through Supabase MCP: qwen3.5-flash, temperature 0, max_tokens 2400, thinking disabled. Twelve ecological template cases and seventeen eligible independent synthetic holdouts require 174 calls. One additional synthetic case is excluded before execution for ambiguous partial-versus-missing labeling.
+
+Whole-point binary macro-F1 is primary: individual minimum .70; three-member strictly above .90 overall and in each ecological/eligible-holdout partition. Validity, declared pairs and complete manifest coverage require 100%; false complete coverage of incomplete fields must be zero. Per-field verdict metrics are secondary diagnostics. Candidate acceptance also requires non-regression on comparable partitions, an independent refinement audit and caller-owned product checks. The exact source/manifest/thresholds freeze before execution; detailed holdouts remain private until candidate freeze. Existing suites receive deterministic compatibility checks; fresh full legacy live benchmarking is outside the bounded API budget and cannot be claimed from older different-request runs.
+
 ## Added-case continuation and subsequent full suites
 
 The user requested the 40 branch additions for the current candidates after completing the tutor runs, reusing saved evidence. `current.cjs freeze DIR --coverage added` freezes only those cases against the current learning-progress handler/reducer. This component is identical across the tutor candidates; one analyzer run supplies shared component evidence. Older transfer runs use different prompts and remain historical evidence.

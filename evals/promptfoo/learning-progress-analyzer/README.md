@@ -1,7 +1,9 @@
-<!-- Updated: 2026-10-17. Naming review baseline: c6d5129; imported evaluation commit: af86353. -->
+<!-- Updated: 2026-12-07. Structured evaluation baseline: 164fed6f; naming review baseline: c6d5129; imported evaluation commit: af86353. -->
 # Learning-progress analyzer evaluation
 
 Intent: test per-item event classification through the current product handler and preserve reproducible results.
+
+The [structured-field experiment](structured-fields/2026-12-07-all-fields-coverage/README.md) adds all-required-fields coverage comparisons. Its private outputs preserve unchanged-baseline and candidate requests separately. Historical suites and labels stay attached to their original contracts. The current snapshot loader now includes the shared learning-analysis prompt and field-coverage helper when freezing the current handler.
 
 ## Scope and naming
 

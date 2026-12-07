@@ -72,6 +72,12 @@ function freeze(dir,coverage) {
   if(fs.existsSync(dir)) throw new Error('Freeze requires a new directory');
   const snapshot=read(path.join(archive,'production-edge.json'));
   snapshot.files=snapshot.files.map(f=>{const content=fs.readFileSync(path.join(root,'tutor-system',f.name),'utf8');return {...f,content,sha256:hash(content)};});
+  for (const name of ['src/services/learningAnalysisPrompt.ts','src/services/learningFieldCoverage.ts']) {
+    if (!snapshot.files.some(file => file.name === name)) {
+      const content=fs.readFileSync(path.join(root,'tutor-system',name),'utf8');
+      snapshot.files.push({name,content,sha256:hash(content)});
+    }
+  }
   const {cases,original_case_ids}=suiteCases(coverage), aliases=aliasesFor(cases);
   const files=[...codeFiles,...sources,'development.json','holdouts.json','final-assessment-cases.json','final-assessment-holdouts.json','final-assessment-refinement-holdouts.json','final-assessment-refinement-holdouts-v2.json'].map(f=>path.relative(root,path.join(__dirname,f)));
   files.push(...['constitution.md','tutor-behavior-specification.md','transfer-status-response-contract.md','learning-progress-analyzer-evaluation-plan.md'].map(f=>'tutor-system/docs/ai-behaviors/'+f));
