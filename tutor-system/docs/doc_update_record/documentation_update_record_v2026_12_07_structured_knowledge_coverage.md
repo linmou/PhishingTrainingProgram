@@ -3,7 +3,7 @@
 Intent: record the user's coverage decision, its implementation scope, and evidence required before release.
 
 Date: 2026-12-07. Source baseline: `164fed6f`. Owner: Codex main agent.
-Status: implementation in progress; historical preservation explicitly approved; release not completed.
+Status: implementation and deterministic validation complete; model acceptance failed; draft PR [#131](https://github.com/linmou/PhishingTrainingProgram/pull/131), no hosted deployment or release.
 
 ## Decision and existing authority
 
@@ -40,3 +40,11 @@ Selected release scope: interacting schema, classification, lifecycle, and ident
 - Build-only assessment-api bundling succeeded against staging without deploying: version remained 89, candidate bundle version 90. This checked an intermediate candidate and is not deployment or final artifact evidence.
 - Model candidates 01–03 did not pass acceptance. Candidate02 had a false full-coverage judgment and suppressed later recovery evidence; candidate03 still suppressed the recovery update in all three development repetitions. Failed inputs/outputs and independent audits are retained in the evaluation package. A controlled input ablation is investigating whether exposing stored proofs causes that suppression. No hosted mutation is authorized by a failed model gate.
 - The controlled recovery ablation removed only stored `field_evidence` from classifier input: all three calls produced complete current field judgments, versus three empty outputs with stored proof. Candidate04 therefore separates current evidence classification from database accumulation. The caller-selected checkpoint budget was extended from 500 to 750 calls for one complete comparable iteration, preserving acceptance thresholds and fresh holdouts; it was not a user-imposed spending cap. Candidate04 acceptance remains pending.
+
+## Current acceptance and resumption
+
+Candidate04 completed at 606 provider calls across the investigation. Recovery passed all three repetitions and response validity was 100%, but fresh holdout ensemble macro-F1 was 0.74825 and overall macro-F1 was 0.88018, below the required threshold. Three false-full cases repeated in all three votes. Independent post-run label review confirmed missing recognition, a missing required extension-removal action, and missing required time redaction; frozen labels were retained. The audit also found a development observation being misclassified as contradictory behavior, which could erase valid earlier proof. Both the behavioral gate and independent refinement audit require changes. These are semantic errors, not database coverage aggregation failures.
+
+Implementation commit `570ca0a` passed all three GitHub CI jobs: `isolation-harness`, `frontend-jest`, and `frontend-build`. Subsequent browser harness/evaluation evidence commits require their own current CI result. The opt-in `structured-status-events` journey and adapted `checklist-management` journey are prepared with offline checks; neither has run against a hosted candidate. Scripted learner inputs and real-provider classification are explicitly distinguished in the journey evidence.
+
+No shared staging lease was acquired and neither hosted project was changed. A read-only staging MCP preflight returned an internal tool error; it did not run a migration. Main agent remains release owner. Next step: resolve the classifier strategy, pass the unchanged behavioral gates, then execute PR review, leased SQL-before-Edge staging verification, merge-before-production, exact artifact promotion and live cleanup. A stronger-model comparison versus continued current-model refinement was presented to the user; no model switch or release waiver has been assumed.

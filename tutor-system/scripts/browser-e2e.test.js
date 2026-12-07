@@ -183,6 +183,7 @@ test('selects the transfer status workflow alongside the existing browser workfl
   assert.deepEqual(selectWorkflows(['--workflow=assessment-answer']), ['assessment-answer']);
   assert.deepEqual(selectWorkflows(['--workflow=exit-assessment']), ['exit-assessment']);
   assert.deepEqual(selectWorkflows(['--workflow=transfer-status-events']), ['transfer-status-events']);
+  assert.deepEqual(selectWorkflows(['--workflow=structured-status-events']), ['structured-status-events']);
   assert.deepEqual(selectWorkflows(['--workflow=early-message-recheck']), ['early-message-recheck']);
   assert.deepEqual(selectWorkflows(['--workflow=learning-progress-realtime']), ['learning-progress-realtime']);
   assert.throws(() => selectWorkflows(['--workflow=unknown']), /Unknown workflow/);

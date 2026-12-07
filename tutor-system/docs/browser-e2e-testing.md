@@ -1,5 +1,28 @@
 # Browser E2E Testing
 
+<!-- Structured authoring update: 2026-12-07; release commit tracked in documentation_update_record_v2026_12_07_structured_knowledge_coverage.md. -->
+
+`checklist-management` now authors separate observation and behavior fields,
+checks that incomplete definitions cannot be submitted and Covered is disabled
+without field evidence, changes a field definition, and verifies its new revision,
+cleared evidence, pending status and preserved priority after reload. It uses a
+learner-owned session fixture under the runner's existing cleanup. Historical
+read-only progress is covered by `ChecklistPanel.live.test.tsx`; this workflow
+does not rewrite historical records.
+
+Opt-in `--workflow=structured-status-events` uses one explicitly structured target
+and scripted learner replies with real provider analysis. It checks observation-only
+Partial, later behavior Covered, contradiction, fresh observation repair, fresh
+behavior recovery and an unrelated message. The persisted oracle checks every
+field's verdict, revision, exact quote, source message and learner ownership.
+After observation-only evidence it probes tutor Covered/Good and learner editing
+through the public Edge API, verifying denial and unchanged progress. The runner
+retains request/response pairs, inbox events, persisted field proofs and screenshots
+before its normal fixture cleanup. This dedicated journey leaves the older shared
+`startStatusJourney` assessment assumptions intact. Offline oracle tests are in
+`scripts/browser-e2e/structured-status-events.test.js`; they do not establish live
+provider reliability or cross-learner authorization.
+
 <!-- Realtime acceptance updated: 2026-11-12; baseline 33aaeec. -->
 
 `--workflow=learning-progress-realtime` checks two live browser viewers, remote
