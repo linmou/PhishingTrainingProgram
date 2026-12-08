@@ -2,14 +2,14 @@
 
 Intent: record the staging and production release evidence for addressee-based character selection in `ai-api`.
 
-Updated: 2026-12-08. Release commit: `46ff93aa` (merge of PR #138, change `929bdcf3`). Owner: linmou. Status: **production verified**.
+Updated: 2026-12-08. Release commit: `46ff93aa` (merge of PR #138, change `929bdcf3`). Owner: linmou. Status: **`ai-api` production verified. `assessment-api` on the new model: staging verified, production check blocked** (see "Assessment-api model change").
 
 ## Scope
 
 - Edge-only: `ai-api` (`index.ts`, `cyberbullying.ts`). No SQL and no frontend change.
 - Behavior: the model reports `talking_to` (a character or `everyone`). The addressed character must reply unless the tutor selected one. `talking_to` is returned with the draft and stored in `generation_provenance`. Prompt version `copilot-89e7fda-supervised-v3-talking-to`. The peer-first order is removed.
 - Inherited change: `f0c94962` (11-13, read the model from `OAI_MODEL`) had never been deployed to `ai-api`. It is released here too, which closes the `ai-api` part of the [11-13 model record](documentation_update_record_v2026_11_13_env_oai_model.md).
-- Model decision: the user chose `qwen3.8-flash` for all of production, matching what production `ai-api` had always used. The user set `OAI_MODEL=qwen3.8-flash` on both projects at 2026-12-08 18:51–18:52 UTC (verified by SHA-256 digest `da666201…`). This also moved `assessment-api` from `qwen3.5-flash` to `qwen3.8-flash` (it reads the secret; its source was not redeployed).
+- Model decision: the user chose `qwen3.8-flash` for all of production, matching what production `ai-api` had always used. The user set `OAI_MODEL=qwen3.8-flash` on both projects at 2026-12-08 18:51–18:52 UTC (verified by SHA-256 digest `da666201…`). This also moved `assessment-api` from `qwen3.5-flash` to `qwen3.8-flash`. It reads the secret; its source was not redeployed. Production `private.transfer_provider_attempts` shows 93 valid `qwen3.5-flash` calls from 2026-11-17 to 2026-11-20 and no assessment traffic since then.
 
 ## Local evidence
 
@@ -42,8 +42,16 @@ Updated: 2026-12-08. Release commit: `46ff93aa` (merge of PR #138, change `929bd
   - prompt version `v3-talking-to`, model `qwen3.8-flash`; chat pass-through → 200
 - Cleanup: the operation writes nothing. QA room counts were 3 messages and 2 feedback rows, the same before and after.
 
+## Assessment-api model change
+
+Changing `OAI_MODEL` changed `assessment-api` configuration, so its earlier evidence no longer covers it (raised by Codex review on PR #139).
+
+- Staging: `npm run test:e2e:staging -- --workflow=assessment-answer` **passed** on run `20261208191010-e4dfc54d` at commit `42aece5f`, under the runner's own staging lease. All 23 provider calls recorded `qwen3.8-flash`. Cleanup passed for rooms `d6b6b8f0…`, `79be49a2…` and `286de02f…`. One `qwen3.5-flash` string appears only as a room's stored `ai_model` field in the recovery backup.
+- Production: `npm run test:e2e:production -- --workflow=assessment-answer` **failed its fixture precondition** on run `20261208191337-7c6afbd6`. The documented production fixture rooms `d6b6b8f0…`, `79be49a2…` and `286de02f…` do not exist in production. No assessment request was sent and no data was changed.
+- Handoff: production acceptance for `assessment-api` on `qwen3.8-flash` stays open. Owner: linmou. The next action is to restore the production assessment fixture rooms (a production data change that needs the owner's approval), then rerun the production workflow. Alternatively, record the first real production assessment calls on `qwen3.8-flash`.
+
 ## Follow-ups
 
 - The Supabase access token in the local `.env` cannot write Edge secrets. Secret changes need the dashboard or a token with `edge_functions_secrets_write`.
-- `assessment-api` behavior on `qwen3.8-flash` was not re-checked live. It used that model until its `OAI_MODEL`-reading deploy, and the exact switch date is not established.
+- The local `.env` has no `OAI_MODEL`, which the frontend build now requires. The browser runs passed it as `OAI_MODEL=qwen3.8-flash`.
 - Render's frontend `OAI_MODEL` build value was not checked. It sets only the displayed and recorded model name, not the provider call.

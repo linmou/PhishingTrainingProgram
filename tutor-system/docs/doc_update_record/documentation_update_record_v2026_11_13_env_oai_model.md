@@ -1,6 +1,6 @@
 # Environment-configured production model release
 
-Owner: root/Codex. Batch: 2026-11-13-env-oai-model. Status: closed 2026-12-08, released (see "Closure" below).
+Owner: root/Codex. Batch: 2026-11-13-env-oai-model. Status: `ai-api` released 2026-12-08; `assessment-api` production check on `qwen3.8-flash` open (see "Closure" below).
 
 ## Scope and acceptance
 
@@ -40,6 +40,6 @@ Assessment-api source manifest SHA-256: d4224b3db89d9a107f1e78249eb9d1d1fd698760
 
 PR #83 was merged on 2026-11-13 without the staging and production steps. The Codex review blocker above no longer applies: Codex review became optional (PR #124), and `no_sign_up` requires only the CI checks.
 
-- `assessment-api`: production already reads `OAI_MODEL` (deployed 2026-12-06).
+- `assessment-api`: production already reads `OAI_MODEL`. Its provider attempts used `qwen3.5-flash` from at least 2026-11-17. On `qwen3.8-flash` it is staging verified; production acceptance stays open, see the release record below.
 - `ai-api`: staging and production were released on 2026-12-08 from `46ff93aa`, together with the cyberbullying `talking_to` change. Evidence is in the [talking_to release record](documentation_update_record_v2026_12_08_cyberbullying_talking_to_release.md).
 - Model: the user set `OAI_MODEL=qwen3.8-flash` on both projects. This resolves the `qwen3.5-flash` mismatch noted above.
