@@ -1,0 +1,22 @@
+{
+  "intent": "Independently verify fixed mixed-sample provenance without inspecting final holdouts or making model calls.",
+  "auditor": "/root/mixed_audit",
+  "date": "2026-12-07",
+  "sample_path": "output/prompt-only-mixed-20261207-v2/sample.json",
+  "sample_file_sha256": "8d60b42d8bad91789538ba93b203e427436d4f5d5630f2565a9e11909c67a784",
+  "verdict": "clear",
+  "counts": {"hard": 30, "normal": 20, "unique": 50},
+  "normal_actual_event_classes": {"contradiction": 3, "demonstrated_understanding": 6, "none": 4, "initial_signal": 3, "post_repair_signal": 2, "spontaneous_transfer": 2},
+  "checks": [
+    {"check": "Normal sample eligibility", "result": "pass", "evidence": "Every normal case was valid and correct for event/state/route under both immutable original baseline and c01 saved outputs."},
+    {"check": "Disjoint partitions and closure", "result": "pass", "evidence": "All 50 IDs are unique. Independent joins against frozen cases/jobs found no incomplete pair, multi-target message or propagated sequence."},
+    {"check": "Deterministic pre-call selection", "result": "pass", "evidence": "mixed.cjs uses fixed mixed-normal-v1 hash ranking, group-level round robin and fixed caps. Hard selection uses c05 expected-event/error classes; no c06 results enter selection."},
+    {"check": "Label preservation", "result": "pass", "evidence": "The hard selection temporarily annotates a separately loaded c05 selection object, while the new reference retains original labels from the original frozen input. Known-defect sensitivity is separate."}
+  ],
+  "limits": [
+    "Normal means previously passing controls, not a random sample of production traffic. Conditioning on baseline and c01 success makes its historical baseline 100 percent by construction.",
+    "The sample is small, event-enriched and includes dependent paired cases. It detects sampled regressions but cannot establish population accuracy or absence of broader regression.",
+    "Stratum names describe the first case of each indivisible group; they do not imply every case in a pair/inventory/sequence has the same class. Actual per-case class counts are reported above.",
+    "Hard selection uses exposed c05 results. Its measured improvement is development evidence; final untouched holdouts must remain separate."
+  ]
+}

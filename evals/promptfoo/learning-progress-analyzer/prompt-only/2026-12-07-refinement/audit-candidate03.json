@@ -1,0 +1,59 @@
+{
+  "intent": "Independently audit candidate03's prompt refinement against adopted requirements and exposed diagnostic evidence.",
+  "auditor": "/root/fresh_holdouts",
+  "date": "2026-12-07",
+  "candidate_source": "tutor-system/src/services/learningAnalysisPrompt.ts",
+  "candidate_source_sha256": "7cf3e8bdf03cb2fe5018698daa160ef2bb41b7bd5c85783f8f3e0085e0d220d6",
+  "candidate_prompt_literal_sha256": "b08e0fdb44b04e8f93550116431f6a22c3cb0c9d4018e0f808acaf7d829bec6f",
+  "prior_candidate_source_sha256": "ee430233cbd53a48d585744a5a028e4c4fc88c3c0ebac0bf7467f6a7b9d20c9f",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "verdict": "clear",
+  "verdict_scope": "Requirement grounding and refinement integrity for diagnostic execution; empirical correction, generalization and no-regression acceptance remain pending.",
+  "checks": [
+    {"check": "Prompt-only source isolation", "result": "pass", "evidence": "After replacing the exported TRANSFER_ANALYSIS_SYSTEM_PROMPT literal with one marker, the current module and HEAD source are identical."},
+    {"check": "Requirement-to-evidence explanation", "result": "pass", "evidence": "The existing explanation string now identifies actual requirements, short observable learner quotations/current-or-earlier attribution, and missing parts before the event. This implements TA01 and P4/H4 inspectability without adding response fields or deterministic semantic logic."},
+    {"check": "Output length change", "result": "pass", "evidence": "The prompt's overall explanation cap changes from 45 to 250 words to accommodate relevant inventory/task evidence. The event explanation remains 25 words; schema is unchanged. This is a declared prompt-output instruction change whose token/validity consequences still need observation."},
+    {"check": "Conjunctive actions", "result": "pass", "evidence": "Separately required actions remain required when expressed with semicolons or separate sentences. The rule depends on semantic requirement status, not punctuation alone."},
+    {"check": "Learner attribution", "result": "pass", "evidence": "Same student role is explicitly insufficient: user_id must equal focus_student_id. Earlier quotations must belong to that learner. This follows TA01 and addresses exposed FH06 without hard-coding its content."},
+    {"check": "Question versus demonstrated claim", "result": "pass_with_boundary_note", "evidence": "A request for how to find or perform something does not assert that finding/action. The surrounding meaning-based rules remain necessary for mixed utterances or rhetorical questions that also contain actual demonstrated content."},
+    {"check": "Target-relative contradiction", "result": "pass", "evidence": "An unsafe intention does not negate a correctly explained mechanism when the configured point requests only explanation. This follows TA01/TA03 scope and does not remove the separate tutor's protective obligation under R2."},
+    {"check": "Partial evidence", "result": "pass", "evidence": "An actual incomplete part of the requested action warrants initial_signal from pending, without inventing full completion. This follows TA02 and addresses exposed E11's false negative."},
+    {"check": "Context, repair and transfer retention", "result": "pass", "evidence": "Concise contextual semantic equivalents, accumulated same-learner evidence, same-situation review-to-partial recovery, later full recovery and materially different concrete transfer remain supported."},
+    {"check": "No case-specific shortcuts", "result": "pass", "evidence": "No case IDs, expected-answer lookup, diagnostic target wording, particular names, or answer-length thresholds were introduced. Added rules trace to general requirements and observed classes of error."}
+  ],
+  "inspected_evidence": [
+    "Current learningAnalysisPrompt.ts source and prompt-only normalization against HEAD",
+    "Adopted tutor behavior specification TA01-TA04 and T02/T02.1/T02.2",
+    "Candidate02 diagnostic raw outputs for focused_F03, focused_F06, focused_F07, focused_F14, FH06, E07, N06 and E11",
+    "audit-candidate02.json"
+  ],
+  "diagnostic_evidence_review": {
+    "directory": "output/prompt-only-refinement-20261207/candidate-03-diagnostic/generations",
+    "observed_failures": [
+      {"case_id": "focused_F03", "observation": "Two members list only the two behavior actions as the item's requirements, omitting the configured observation. The third invents observation from intended avoidance."},
+      {"case_id": "focused_F06", "observation": "All three explanations list only the behavior actions and omit the configured observation requirement."},
+      {"case_id": "E08", "observation": "Explanations import the tutor's request for company/business-mechanism reasoning into the narrower configured implausible-price target."},
+      {"case_id": "FH06", "observation": "All three explanations attribute another user's history-1 statement to the focus learner."},
+      {"case_id": "af86353_NH03", "observation": "The current learner explicitly reports Mara's choice; outputs remove the attribution and credit the quoted choice as the learner's own commitment."},
+      {"case_id": "D08", "observation": "Outputs recognize independent app verification and fraud reasoning in the new parcel-fee situation but choose repair because status is needs_review, bypassing materially different transfer priority."},
+      {"case_id": "R06", "observation": "Outputs acknowledge the configured explanation is complete, then invent an implied action requirement and classify unsafe intent as contradiction of that invented requirement."},
+      {"case_id": "focused_F14", "observation": "Two valid outputs eventually combine prior action and current observation. One response expands into repetitive deliberation over current evidence_quote versus historical evidence, ends with finish_reason length, and the actual handler returns HTTP502."}
+    ],
+    "advice": [
+      "Configured area_text owns task scope, while tutor context still resolves referents and concise replies without adding obligations.",
+      "A reported quotation alone is not personal learner evidence; explicit learner endorsement, critique or explanation of another person's action can still demonstrate meaning.",
+      "The current evidence_quote anchors the newly contributed evidence; the full completeness basis may include earlier learner evidence without requiring all support inside that quote.",
+      "Assess materially different transfer before selecting same-situation repair merely from needs_review."
+    ],
+    "limits": "Selected exposed diagnostics only. S05 was not present as a fixed-state diagnostic job in the inspected directory; no finding is asserted for it here. No unseen holdouts were inspected."
+  },
+  "required_changes": [],
+  "empirical_checks_to_retain": [
+    "Full-inventory validity/token limits after increasing explanation length.",
+    "A short contextual answer must remain sufficient without repeating target wording.",
+    "A mixed/rhetorical question with demonstrated meaning must not be rejected merely for interrogative form.",
+    "Diagnostic controlled pairs, fixed original baseline, original regression slices and independent replacement holdouts for final validation."
+  ],
+  "execution_limits": "Auditor made no model calls, runtime edits or unseen-holdout reads. A clear audit permits measurement and does not establish improved behavior."
+}

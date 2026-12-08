@@ -1,0 +1,29 @@
+{
+  "intent": "Audit candidate05's concise contrastive instruction and preserve its exact pre-run findings.",
+  "auditor": "/root/fresh_holdouts",
+  "date": "2026-12-07",
+  "candidate_source_sha256": "c881490f39632542ce2b471d7872af2a27abe4f275b8692436ac7222ab131df5",
+  "candidate_prompt_literal_sha256": "e4c503abfea3528c0bb0352dd5fde7ebebe989b14a5467dd4bc461edeee1d208",
+  "superseded_pre_freeze_sha256": "3a75763017747ba06da5f204fa331a3b1af1401ca60e91c0cb61cac5a277ec1d",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "verdict": "clear",
+  "verdict_scope": "Requirement grounding and refinement integrity permit diagnostic execution; behavior acceptance remains pending.",
+  "checks": [
+    {"check": "Changed-factor isolation", "result": "pass", "evidence": "Source remains identical to HEAD outside TRANSFER_ANALYSIS_SYSTEM_PROMPT literal."},
+    {"check": "Contrastive teaching examples", "result": "pass", "evidence": "Drawing consent, old-version help pages, ridicule mechanisms and private-file actions teach general task-scope/ownership/conjunction contrasts with positive and negative cases. No benchmark IDs or answer lookups are introduced; these are legitimate few-shot teaching examples traceable to TA01/TA02."},
+    {"check": "Attribution and context", "result": "pass", "evidence": "Learner identity, unendorsed quotations, tutor context versus scope, own earlier evidence, short answers and unrelated-current-message boundaries remain represented."},
+    {"check": "Direct full coverage and partial evidence", "result": "pass", "evidence": "Specific intended action can complete an action-only target from pending, while incomplete actual components stay partial. Examples preserve the distinction between narrow tasks and combined targets."},
+    {"check": "Recovery and transfer", "result": "pass", "evidence": "Materially different reasoned applications take precedence; same-situation review first repairs to partial, followed by a later complete demonstration."},
+    {"check": "Output contract", "result": "pass", "evidence": "Existing schema and current evidence quote retained; prior evidence may support completeness. Overall explanation cap becomes 150 words with factual mapping, leaving format/token behavior to empirical verification."}
+  ],
+  "findings": [{
+    "id": "C05-01",
+    "status": "resolved_before_execution",
+    "evidence": "Event rule 1 says 'A direct denial of a requirement ... contradiction' and characterizes excluded behavior through denial alone.",
+    "concern": "TA03 permits directly conflicting claims/intended actions, not only verbal denial. A learner's intention to share a secret conflicts with a configured keep-private action even without saying the target proposition is false.",
+    "requested_resolution": "Retain direct denial OR conflicting claim/action about this point's actual requirement, while preserving the exclusion for unrelated unsafe behavior.",
+    "resolution": "Verified final source event rule 1 explicitly includes direct denial or conflicting claim/action about this point's required meaning and excludes unsafe behavior outside the configured requirements."
+  }],
+  "limits": "No empirical improvement or final acceptance claimed. Auditor did not inspect unseen replacement holdouts or make model calls."
+}
