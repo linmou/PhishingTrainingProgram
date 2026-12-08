@@ -1,0 +1,63 @@
+{
+  "builtin": [
+    {
+      "checks": [
+        "gitleaks"
+      ],
+      "parts": [
+        "javascript"
+      ],
+      "tool": "gitleaks"
+    },
+    {
+      "checks": [
+        "behavioral_redundancy"
+      ],
+      "parts": [
+        "javascript"
+      ],
+      "tool": "js-behavioral-redundancy"
+    },
+    {
+      "checks": [
+        "depcheck",
+        "package_audit"
+      ],
+      "parts": [
+        "javascript"
+      ],
+      "tool": "js-depcheck"
+    },
+    {
+      "checks": [
+        "eslint",
+        "package_lint"
+      ],
+      "parts": [
+        "javascript"
+      ],
+      "tool": "js-eslint"
+    },
+    {
+      "checks": [
+        "jscpd"
+      ],
+      "parts": [
+        "javascript"
+      ],
+      "tool": "js-jscpd"
+    },
+    {
+      "checks": [
+        "madge_circular"
+      ],
+      "parts": [
+        "javascript"
+      ],
+      "tool": "js-madge"
+    }
+  ],
+  "detectors": [],
+  "parts_order": [],
+  "schema": "csm-detectors/1"
+}

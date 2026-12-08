@@ -1,0 +1,894 @@
+{
+  "blocks": {
+    "analyzers": "38d446548f816735ae2af2d42373cdf227096f8a4cbedf2e79263329f372deb6",
+    "constraints": "817436ec05d28408f5cd8504154d3a1b08968119a70d4e356be86502552c6bcf",
+    "coverage": "756039ee531f38f23d36f9b1dce355eab215536dd6d863812ab81b75ea1cb32a",
+    "data-access": "a6975fdf3a2516fbe0bfe1e6921248a736ba164873611ea5f0bf9e5d4e9e7274",
+    "detectors": "9e16806230ddb4febb7c334f237beddcc85864c73dd953aac644552c3c4a3af3",
+    "packages": "8fd0092985e97e5c9f295af904db195dfa63dc2db8f28cab486afaee55ce7f67",
+    "provenance": "5d894d4494a6b88c2f466f7f4a6d4f49bb375e3a326c563fb02769f58747c8dd",
+    "rules": "624b92e8a4704f7cc37cb68019666a9e98f204238401203c18f5c71efb3e2776",
+    "toolchain": "343b278adcb9c82ebab9f23b50d31dd197514a667f07e8512607152c744edc3f",
+    "toolkit": "8217cd023ae1f02aae647632531967faa7c4c7d8e8492a991db4af8cf9f6714c",
+    "workflow": "87a221124ad8f3dffe0504b1a7b54a7b758058619451e94e888cad84e8b2ffe6"
+  },
+  "copied": {
+    "contract": "1.3.0",
+    "files": {
+      "catalog/catalog.json": "108cb2a9c949fbe22dae7cbf3a51b3c9864e35f6267b759e19c46c7198cf8b37",
+      "catalog/fixtures/ast-grep-firestore/negative/sync.ts": "3aaa805d12b1c8da4376451217776caca3f62498a7b4eda604da658ecc1bae27",
+      "catalog/fixtures/ast-grep-firestore/positive/sync.ts": "9b6fa3404b0c0fb4d5faea43e66e66bf030fa1d0a7cc704305d1392419515de1",
+      "catalog/fixtures/deno-check/negative/handler.ts": "89474adf4f216d7347116347758178cca0648c2c1a73aed24c704d6def11c208",
+      "catalog/fixtures/deno-check/positive/handler.ts": "6a22af7fa3cffac76cb7b205e8f627993850178126fa161f3e565fa40e4bf9ce",
+      "catalog/fixtures/deno-cycles/negative/handler.ts": "19bdba168d5464833c185bf7f191af5542bcb7d0ce29d06fe715f0346de9fdea",
+      "catalog/fixtures/deno-cycles/negative/util.ts": "1715e977d977c22aaf9cdba14ae5a98486001b94db2d816316f4e8b294c178b8",
+      "catalog/fixtures/deno-cycles/positive/a.ts": "bd593a6aa15db43bcd72606f23d80386b7cd14b9730ec459bfd3cf0fdee29117",
+      "catalog/fixtures/deno-cycles/positive/b.ts": "1b9331b20e3dd08129e8390607e3ec1868b36550f23fd299892c8b5853c08c17",
+      "catalog/fixtures/deno-lint/negative/handler.ts": "83b5dd6ecc4f0f827125690cfe2c5d80ab39d74178e0b130fe51026d4a824777",
+      "catalog/fixtures/deno-lint/positive/handler.ts": "9b25774beb0f735dd7021ac441345215c8062251ebf748cf17d45e68ea5b807e",
+      "catalog/fixtures/jscpd/negative/rooms.sql": "464789230fa04120239f1c2b6eb6efcdad45db2ed02cdfd90744f9c1b644466e",
+      "catalog/fixtures/jscpd/negative/users.sql": "43b1441eab353a763fa33308134517c93e739d56b53923e447f0452e20cba9bb",
+      "catalog/fixtures/jscpd/positive/report_a.sql": "8411378f64b74525ca278bdfa8d26dc8c2474aced83bbaf5a1bdf39c15274b8b",
+      "catalog/fixtures/jscpd/positive/report_b.sql": "8411378f64b74525ca278bdfa8d26dc8c2474aced83bbaf5a1bdf39c15274b8b",
+      "catalog/fixtures/lizard/negative/sum.ts": "db968d738bd14d2311ab53d2916d72888314e76246bf80d3840d40ab92d86b22",
+      "catalog/fixtures/lizard/positive/route.ts": "740baba1753e2cc1dda9caf049ac45e32c2dc378232f03ff9d1bfed06d301357",
+      "catalog/fixtures/sql-complexity/negative/migration.sql": "754e15aa6db817e8f185f01ffa7677e7d68eac77de36095b5f10c5d361d3eaf2",
+      "catalog/fixtures/sql-complexity/positive/migration.sql": "f0d9adcf82cc0217db48373d44d0ec29d993c298f2cb0dc748bea7844208d700",
+      "catalog/fixtures/squawk/negative/20260102_report.sql": "9695f18c525be78df4ee18df57e663c7a9a13f9859e5765db55617e7f78ded93",
+      "catalog/fixtures/squawk/positive/20260101_add_age.sql": "65cda61f8489ffff45dd6ec4340048a275ef823615e15f40ddde617c2dbdcae3",
+      "catalog/rules/ast-grep-firestore/rules/firestore.yml": "5ef048446e3fb9ed2ea74a3f02426ea93d9bd142a6ac82b3717b46434235cc1b",
+      "catalog/rules/ast-grep-firestore/sgconfig.yml": "329f05cc3da607f4a42fc716fe10c70a97a0f45836356b7c56943f9071175085",
+      "references/agent-interpretation.md": "9a2a2dbea4d96a65cfb0a2487be68c4f6ba337d823638fe519608127d6cefe9f",
+      "references/architecture-analysis.md": "1b25e0b74f43de2b00719eb485d74f37785280a5ef8ba2dd74dd757ee3aabd98",
+      "references/data-access-review.md": "36256f7aa98e7a73f3f3c83d9615e86a8a9a1dec1f9d1556eed8383f93c7c5e3",
+      "references/focused-review.md": "8053e0b7d6a6c543ce537104d9e6283e44bcfe0c22432a7db5b052fe7d214505",
+      "references/redundancy-review.md": "9c933bb8ea3a27d1c9e1a689cdb794e442c92e350839e3fca5094fcd0a38b6bf",
+      "references/review-workflow.md": "ce60b8cf36b6de996955fdf7179b04af5f65eead5caf7cdc89a85c4ea1c763cf",
+      "references/tool_matrix.md": "e3a6a51667ca518cca0a14c1d442c857dcb8aa22eb728ca494cb07ea7d57e28d",
+      "scripts/architecture_graph.py": "4961fe0d93cfa35ad11c9d5519395fd479eb3209ed9ba4e3c9dbd58eb38e48bc",
+      "scripts/behavioral_redundancy.cjs": "5e2340142615cf09ceb2bc4ec6b5e574a92eadafcd4caee5c95b64ea3f164691",
+      "scripts/code_smell_monitor.py": "0d81a09abe9a3bcd16377cf738b83680539d14da083f27922709492ad04c39e2",
+      "scripts/compact_redundancy.py": "3dbd8a7d95652199b3d58b8f4add0fb3836072325a9cec5e5dc6cf4ec24b4b4b",
+      "scripts/data_access.cjs": "49f4ce5afed30ac4a6d27f52c5bb82cca052cd728d2b671a3437994273cad02b",
+      "scripts/focused_redundancy.py": "84c38fc0916a454ad3315796088317b597d11f55c7b376f8708bd24acab6e500",
+      "scripts/frameworks.py": "ac752ec4a584975e4a96438d2602e2708feef188694245f12bbcf19421930c5f",
+      "scripts/local_detectors.py": "09aedd7b1afccc5c6b3dda5c644c277fb2401a9f9e05adf9d597ed4fad8c805a",
+      "scripts/monitor_freshness.py": "0211c6c7e7426d22a15ab6a09bcb59073070f0a2321e14d33863063be39ebc8a",
+      "scripts/requirement_interpretation.py": "13043341a8334f29fe7b6f37f541bc7fe85136b72e425260a9c8b4df284e4c36",
+      "scripts/source_inventory.cjs": "5e2f172cfd8b1bc46323b2d7ba5bc85487fa12c0498098e212522d64c039a852",
+      "scripts/sql_complexity.py": "72aa464e40935d0174e30b80970fe1c2b1776d32ab28d5e5e6c3107f9cf589e5",
+      "scripts/toolchain.py": "1eda052bf5dcd0b8a7e52899c67a087060dd4d4ac9406b2f73f9939a4b22893a"
+    },
+    "from": "code-smell-monitor"
+  },
+  "discovery": {
+    "analyzer_configs": [
+      "tutor-system/functions/tsconfig.json#tsc",
+      "tutor-system/package.json#eslint",
+      "tutor-system/tsconfig.json#tsc"
+    ],
+    "governing_docs": {
+      "AGENTS.md": "55583ce1219e27488ab2b86d78a355028674768f3e9a33d8d3ce4d990a501598",
+      "tutor-system/AGENTS.md": "2c0fe2f59c825340afcc1ef7874089f8b5f7c41bc5eeb00b389222d5d988b403"
+    },
+    "package_roots": [
+      "evals/web",
+      "tutor-system",
+      "tutor-system/functions"
+    ],
+    "parts": {
+      "evals/web": [
+        "javascript[]"
+      ],
+      "tutor-system": [
+        "postgres-sql[]",
+        "react[supabase-js]",
+        "supabase-edge-functions[supabase-js]"
+      ],
+      "tutor-system/functions": [
+        "firebase-functions[firestore]"
+      ]
+    },
+    "stacks": {
+      "evals/web": [
+        "javascript"
+      ],
+      "tutor-system": [
+        "javascript",
+        "typescript"
+      ],
+      "tutor-system/functions": [
+        "javascript",
+        "typescript"
+      ]
+    },
+    "top_level_source_dirs": [
+      "docs",
+      "evals",
+      "plan",
+      "scripts",
+      "tools",
+      "tutor-system"
+    ],
+    "unowned_sources": {
+      "javascript": [
+        "evals",
+        "scripts",
+        "tests",
+        "tools"
+      ],
+      "python": [
+        "plan"
+      ],
+      "typescript": [
+        "tests"
+      ]
+    }
+  },
+  "generated": [
+    ".gitignore",
+    "detectors/evals-web.json",
+    "detectors/tutor-system-functions.json",
+    "detectors/tutor-system.json",
+    "detectors/tutor-system.query-apis.json",
+    "toolchain.json"
+  ],
+  "generator": "code-smell-monitor child_skill.py",
+  "inputs": {
+    "AGENTS.md": {
+      "blocks": [
+        "rules"
+      ],
+      "sha256": "55583ce1219e27488ab2b86d78a355028674768f3e9a33d8d3ce4d990a501598"
+    },
+    "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md": {
+      "blocks": [
+        "constraints",
+        "rules"
+      ],
+      "sha256": "54b8e6b5eac101e6cde0a049dcfd5ad0439cf97f484b0a509e873541e95f67d4"
+    },
+    "evals/web/package.json": {
+      "blocks": [
+        "packages"
+      ],
+      "sha256": "1d0f471ba440e724052421c00e3af2842ba1c0597932dd2bbbada134fc1e68fc"
+    },
+    "tutor-system/AGENTS.md": {
+      "blocks": [
+        "rules"
+      ],
+      "sha256": "2c0fe2f59c825340afcc1ef7874089f8b5f7c41bc5eeb00b389222d5d988b403"
+    },
+    "tutor-system/deno.json": {
+      "blocks": [
+        "packages"
+      ],
+      "sha256": "cc26b92507ef03e8f311b475d7d659d887e114a36aa0cf71a3f0082ff486c52f"
+    },
+    "tutor-system/docs/RoomContext.md": {
+      "blocks": [
+        "constraints",
+        "rules"
+      ],
+      "sha256": "3a8181c094abed50593fa486785ce3e9ca9dbc4a98e55bfc6149c635a16437a3"
+    },
+    "tutor-system/docs/message-feedback-loading.md": {
+      "blocks": [
+        "constraints",
+        "rules"
+      ],
+      "sha256": "e9500c3ca18c73d0a286d330a46ae18ff54db0d56439a6a9888d02718b88f71c"
+    },
+    "tutor-system/docs/scalability-engineering-roadmap.md": {
+      "blocks": [
+        "constraints"
+      ],
+      "sha256": "7baa6bc4154e339c55c6c5e97d6d0d3963b6c9d1acdb9d777c3945b4cd66c718"
+    },
+    "tutor-system/functions/package.json": {
+      "blocks": [
+        "packages"
+      ],
+      "sha256": "f9e7bb9be510128cdaec88d7aa323b567ce77add4755821123490978dc599de0"
+    },
+    "tutor-system/functions/tsconfig.json": {
+      "blocks": [
+        "analyzers"
+      ],
+      "sha256": "2c41309d7326a28fdcc63aad376d42859d666f57bb4335acfe71c67e1ff41448"
+    },
+    "tutor-system/package-lock.json": {
+      "blocks": [
+        "packages"
+      ],
+      "sha256": "501922254f2f40ad292541217c55294d13e76c747361153718d310d01177f6c0"
+    },
+    "tutor-system/package.json": {
+      "blocks": [
+        "analyzers",
+        "packages",
+        "rules"
+      ],
+      "sha256": "98264b933911e9239189e89bb2d07a166c3853d9f53853bd245e6a70dbbd11ac"
+    },
+    "tutor-system/src/services/supabase.ts": {
+      "blocks": [
+        "data-access"
+      ],
+      "sha256": "ace8cc955d03fb41a1455bc0c5a4a6670dfcb983102638909dc49013068b362f"
+    },
+    "tutor-system/src/services/transferAssessmentService.ts": {
+      "blocks": [
+        "data-access"
+      ],
+      "sha256": "10eb3aa249d08df3f55f48cd30a83a7660d467bcac76fa3db13e0b7f6f2a64a5"
+    },
+    "tutor-system/src/types/assessmentApi.ts": {
+      "blocks": [
+        "data-access"
+      ],
+      "sha256": "9b4e4035dda7b9a35376b33a072f264c0d5ffe340c62f3a2819a188afcd5031f"
+    },
+    "tutor-system/tsconfig.json": {
+      "blocks": [
+        "analyzers"
+      ],
+      "sha256": "be92a88ebfc1b54e3bdafc12fa85d65fc3a3d3fa32258f5794e8bae363958868"
+    }
+  },
+  "schema": "csm-child/1",
+  "spec": {
+    "analyzers": [
+      {
+        "config": "tutor-system/package.json",
+        "name": "eslint",
+        "package": "tutor-system",
+        "use": "CRA eslintConfig (react-app, react-app/jest); the bundled runner prefers the package lint script when present"
+      },
+      {
+        "config": "tutor-system/tsconfig.json",
+        "name": "tsc",
+        "package": "tutor-system",
+        "use": "type checking for static_safety"
+      },
+      {
+        "config": "tutor-system/functions/tsconfig.json",
+        "name": "tsc",
+        "package": "tutor-system/functions",
+        "use": "type checking for Cloud Functions"
+      }
+    ],
+    "constraints": [
+      {
+        "applies_to": [
+          "tutor-system/src/contexts",
+          "tutor-system/src/services"
+        ],
+        "authority": "Architecture spine, status final, updated 2026-11-02; Consistency Conventions row (untagged)",
+        "id": "bounded-history-reads",
+        "sources": [
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:127"
+        ],
+        "statement": "Server tables are the source of truth; join and recovery reconcile with bounded history reads ordered by message id, and every path merges by message id."
+      },
+      {
+        "applies_to": [
+          "tutor-system/src/hooks"
+        ],
+        "authority": "Architecture spine, status final; Consistency Conventions row",
+        "id": "learning-progress-refresh",
+        "sources": [
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:128"
+        ],
+        "statement": "Learning-progress refresh scopes reads to the room/learner, coalesces bursts, serializes reads, discards obsolete responses and never retries mutations."
+      },
+      {
+        "applies_to": [
+          "tutor-system/src/contexts/roomMessageSync.ts"
+        ],
+        "authority": "Component documentation listed in tutor-system/docs/README.md; describes current behavior",
+        "id": "message-reconciliation-scan",
+        "sources": [
+          "tutor-system/docs/RoomContext.md:71"
+        ],
+        "statement": "roomMessageSync reads at most 100 rows per request with an id keyset and intentionally scans the entire persisted history, because no trusted mutation cursor exists."
+      },
+      {
+        "applies_to": [
+          "tutor-system/src/services/supabase.ts",
+          "tutor-system/src/hooks"
+        ],
+        "authority": "Component documentation, updated 2026-10-24 (source baseline 7762cbb)",
+        "id": "feedback-read-contract",
+        "sources": [
+          "tutor-system/docs/message-feedback-loading.md:9"
+        ],
+        "statement": "Feedback reads filter by room and at most 100 message IDs, run at most three batches concurrently, and page by feedback row id in groups of 1,000."
+      },
+      {
+        "applies_to": [
+          "tutor-system/src/contexts",
+          "tutor-system/src/services"
+        ],
+        "authority": "Proposed roadmap, not implemented (document status line); intent only, never a current violation",
+        "conflicts": "Current documented behavior (message-reconciliation-scan) still scans full history; the roadmap is the proposed replacement",
+        "id": "read-path-scaling",
+        "sources": [
+          "tutor-system/docs/scalability-engineering-roadmap.md:3",
+          "tutor-system/docs/scalability-engineering-roadmap.md:61"
+        ],
+        "statement": "Quantify full-history polling and move to incremental cursor/bootstrap reads with capped page sizes."
+      }
+    ],
+    "data_access": {
+      "entrypoints": [
+        {
+          "name": "StudentView",
+          "notes": "learner landing: rooms and sessions",
+          "paths": [
+            "tutor-system/src/pages/StudentView.tsx"
+          ]
+        },
+        {
+          "name": "TutorView",
+          "notes": "tutor dashboard: rooms and learner status",
+          "paths": [
+            "tutor-system/src/pages/TutorView.tsx"
+          ]
+        },
+        {
+          "name": "RoomPagePost",
+          "notes": "room page",
+          "paths": [
+            "tutor-system/src/pages/RoomPagePost.tsx"
+          ]
+        },
+        {
+          "name": "Room join",
+          "notes": "join, history load and answer lifecycle restore",
+          "paths": [
+            "tutor-system/src/contexts/useRoomMembership.ts",
+            "tutor-system/src/contexts/roomMessageSync.ts"
+          ]
+        }
+      ],
+      "observations": [],
+      "query_apis": [
+        {
+          "bounds": [
+            "limit",
+            "range",
+            "single",
+            "maybeSingle"
+          ],
+          "call": "supabase.from(table).select(...)",
+          "descriptor": {
+            "bounds": [
+              "limit",
+              "range",
+              "single",
+              "maybeSingle"
+            ],
+            "entry": {
+              "methods": [
+                "from"
+              ]
+            },
+            "read": [
+              "select"
+            ],
+            "resource_arg": 0,
+            "write": [
+              "insert",
+              "update",
+              "upsert",
+              "delete"
+            ]
+          },
+          "name": "supabase",
+          "packages": [
+            "tutor-system"
+          ],
+          "pagination": "range(offset, offset+N-1) loops and an id keyset in roomMessageSync",
+          "sources": [
+            "tutor-system/src/services/supabase.ts:13"
+          ]
+        },
+        {
+          "bounds": [
+            "server read contract"
+          ],
+          "call": "this.request(operation, payload) → functions.invoke('assessment-api')",
+          "descriptor": {
+            "bounded_by_server": true,
+            "entry": {
+              "methods": [
+                "request"
+              ]
+            },
+            "read": [],
+            "read_resources": [
+              "read_learning_evidence",
+              "read_review",
+              "read_history_readiness"
+            ],
+            "resource_arg": 0,
+            "write_resources": [
+              "configure_assessment",
+              "initialize_checklist",
+              "join_room",
+              "edit_learning_progress",
+              "post_message",
+              "analyze_message",
+              "prepare_turn",
+              "send_reviewed",
+              "process_message",
+              "clear_chat_history"
+            ]
+          },
+          "name": "assessment-api",
+          "packages": [
+            "tutor-system"
+          ],
+          "pagination": "server-owned",
+          "sources": [
+            "tutor-system/src/services/transferAssessmentService.ts:319",
+            "tutor-system/src/types/assessmentApi.ts:3"
+          ]
+        }
+      ]
+    },
+    "detectors": [],
+    "gaps": [
+      {
+        "area": "dependency_health",
+        "package": "tutor-system",
+        "part": "supabase-edge-functions",
+        "reason": "Edge Functions import pinned esm.sh URLs; no catalog tool audits them."
+      },
+      {
+        "area": "data_access",
+        "not_applicable": true,
+        "package": "evals/web",
+        "part": "javascript",
+        "reason": "The eval web harness (evals/web/src) has no database or query-API client to analyse."
+      },
+      {
+        "area": "javascript outside package roots",
+        "reason": "154 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them."
+      },
+      {
+        "area": "typescript outside package roots",
+        "reason": "2 files in tests belong to no package manifest."
+      },
+      {
+        "area": "python",
+        "reason": "plan/ and tutor-system/src/services/test_aiService.py are outside the selected stacks."
+      },
+      {
+        "area": "architecture graph",
+        "reason": "dependency-cruiser is not a project dependency; architecture is off. Enable it only where the tool is installed."
+      },
+      {
+        "area": "edge-functions resolution",
+        "reason": "Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs); deno lint and deno check cover these files instead."
+      },
+      {
+        "area": "ai-api invocations",
+        "reason": "supabase.functions.invoke('ai-api') calls in aiService.ts are not described as a query API; AI request volume is out of scope."
+      }
+    ],
+    "local_tools": [],
+    "packages": [
+      {
+        "architecture": false,
+        "existing_checks": [
+          "npm run test:tasks",
+          "npm run build"
+        ],
+        "install": "npm ci",
+        "root": "tutor-system",
+        "scopes": [
+          {
+            "name": "services",
+            "paths": [
+              "tutor-system/src/services"
+            ],
+            "purpose": "Supabase PostgREST and assessment-api gateway data access layer"
+          },
+          {
+            "name": "room-state",
+            "paths": [
+              "tutor-system/src/contexts",
+              "tutor-system/src/hooks"
+            ],
+            "purpose": "room join, realtime reconciliation, feedback cache and learning-progress refresh"
+          },
+          {
+            "name": "pages",
+            "paths": [
+              "tutor-system/src/pages"
+            ],
+            "purpose": "page-load entrypoints (StudentView, TutorView, RoomPagePost, ObserverView)"
+          },
+          {
+            "name": "components",
+            "paths": [
+              "tutor-system/src/components"
+            ],
+            "purpose": "React UI components"
+          },
+          {
+            "name": "edge-functions",
+            "paths": [
+              "tutor-system/supabase/functions"
+            ],
+            "purpose": "Deno Edge Functions behind the trusted gateway (assessment-api, ai-api)"
+          },
+          {
+            "name": "database",
+            "paths": [
+              "tutor-system/supabase/archived_migrations",
+              "tutor-system/supabase/migration-components"
+            ],
+            "purpose": "PostgreSQL migration artifacts: schema, RLS policies and RPCs"
+          }
+        ],
+        "stacks": [
+          "javascript",
+          "typescript"
+        ]
+      },
+      {
+        "architecture": false,
+        "existing_checks": [
+          "npm run build"
+        ],
+        "install": null,
+        "root": "tutor-system/functions",
+        "scopes": [
+          {
+            "name": "cloud-functions",
+            "paths": [
+              "tutor-system/functions/src"
+            ],
+            "purpose": "Firebase Cloud Functions"
+          }
+        ],
+        "stacks": [
+          "typescript"
+        ]
+      },
+      {
+        "architecture": false,
+        "existing_checks": [
+          "npm test"
+        ],
+        "install": null,
+        "root": "evals/web",
+        "scopes": [
+          {
+            "name": "eval-web",
+            "paths": [
+              "evals/web/src"
+            ],
+            "purpose": "evaluation web harness"
+          }
+        ],
+        "stacks": [
+          "javascript"
+        ]
+      }
+    ],
+    "repo_name": "PhishingTrainingProgram",
+    "rules": [
+      {
+        "category": "static_safety",
+        "config": "tutor-system/package.json",
+        "enforcement": "configured",
+        "evidence": [
+          "tutor-system/package.json:58-63",
+          "tutor-system/AGENTS.md"
+        ],
+        "id": "lint",
+        "reason": "The CRA ESLint configuration is the repository's declared lint policy",
+        "selection": "enabled"
+      },
+      {
+        "category": "data_access",
+        "evidence": [
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:127"
+        ],
+        "id": "unbounded-read",
+        "reason": "Recovery and history reads are expected to be bounded; unbounded PostgREST reads on page-load paths are review candidates",
+        "selection": "advisory"
+      },
+      {
+        "category": "data_access",
+        "evidence": [
+          "tutor-system/docs/message-feedback-loading.md:9"
+        ],
+        "id": "per-item-requests",
+        "reason": "Feedback reads are batched by contract; per-item PostgREST or gateway requests in collection loops contradict that pattern",
+        "selection": "advisory"
+      },
+      {
+        "category": "data_access",
+        "evidence": [
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:128"
+        ],
+        "id": "client-side-narrowing",
+        "reason": "Reads should be scoped to the room/learner on the server; filters are selection, not authorization",
+        "selection": "advisory"
+      },
+      {
+        "category": "data_access",
+        "evidence": [
+          "tutor-system/docs/RoomContext.md:71"
+        ],
+        "id": "loop-read",
+        "reason": "Paged full scans exist by design in reconciliation; each other paging loop needs a stated reason to read every row",
+        "selection": "advisory"
+      },
+      {
+        "category": "dead_code",
+        "evidence": [
+          "AGENTS.md"
+        ],
+        "id": "dead-code",
+        "reason": "CRA routing, BDD step definitions and Edge Function entrypoints hide callers from Knip",
+        "selection": "advisory"
+      },
+      {
+        "category": "security",
+        "evidence": [
+          "AGENTS.md"
+        ],
+        "id": "secrets",
+        "reason": "A checked-in tutor-system/.env targets production; secret scanning must stay covered",
+        "selection": "enabled"
+      }
+    ],
+    "runtime_checks": [
+      {
+        "decision": "pending",
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "tool": "postgres-live-query-review"
+      }
+    ],
+    "schema": "csm-child/1",
+    "skills_dir": ".agents/skills",
+    "toolchain": [
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "gitleaks"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-behavioral-redundancy"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-depcheck"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-eslint"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-jscpd"
+      },
+      {
+        "package": "evals/web",
+        "parts": [
+          "javascript"
+        ],
+        "tool": "js-madge"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "Edge Functions run on Deno; the React tsconfig does not include supabase/functions.",
+        "tool": "deno-check"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "Deno's own linter understands URL and npm: imports in the Edge Functions.",
+        "tool": "deno-lint"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql",
+          "react",
+          "supabase-edge-functions"
+        ],
+        "tool": "gitleaks"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react",
+          "supabase-edge-functions"
+        ],
+        "tool": "js-behavioral-redundancy"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-depcheck"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-eslint"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react",
+          "supabase-edge-functions"
+        ],
+        "tool": "js-jscpd"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-knip"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-madge"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "react"
+        ],
+        "tool": "js-tsc"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "reason": "Clone detection across migration components and archived migrations.",
+        "tool": "jscpd"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "ESLint's CRA config is not applied to Deno code; lizard measures Edge Function complexity.",
+        "tool": "lizard"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "reason": "Migration safety (locks, required columns) for the deployable SQL artifacts.",
+        "tool": "squawk"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "reason": "firebase-admin is a dependency; starter rules flag unbounded or per-item Firestore reads.",
+        "tool": "ast-grep-firestore"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "gitleaks"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-behavioral-redundancy"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-depcheck"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-eslint"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-jscpd"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-knip"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-madge"
+      },
+      {
+        "package": "tutor-system/functions",
+        "parts": [
+          "firebase-functions"
+        ],
+        "tool": "js-tsc"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "supabase-edge-functions"
+        ],
+        "reason": "madge cannot resolve Deno URL and npm: imports; deno info gives the real module graph.",
+        "tool": "deno-cycles"
+      },
+      {
+        "package": "tutor-system",
+        "parts": [
+          "postgres-sql"
+        ],
+        "reason": "PL/pgSQL functions in the migrations hold most server-side business rules (for example send_reviewed_tutor_response_v4).",
+        "tool": "sql-complexity"
+      }
+    ],
+    "unknowns": [
+      "No trace, query log or query plan is checked in; every data-access finding stays static_risk. The message-feedback benchmark counts client requests against a simulated network, not database cost.",
+      "The live schema is authoritative over migrations (AGENTS.md); table sizes and indexes are unknown to static review."
+    ]
+  }
+}
