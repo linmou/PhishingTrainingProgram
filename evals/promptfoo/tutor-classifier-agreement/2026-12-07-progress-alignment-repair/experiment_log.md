@@ -6,17 +6,27 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iteration 4 complete; H4 rejected; candidate11 not promoted; tutor diagnostic planned
+- Log status: iteration 5 complete; tutor diagnostic failed; bounded H5 association observed; stateful H6 running
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-08T19:05:16Z
+- Updated: 2026-12-08T19:22:37Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
 - Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair/evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair
-- Results address: [raw/manifest.json](raw/manifest.json), indexing comparison-01 through comparison-04 immutable evidence; readable reports include [RESULTS.md](RESULTS.md), [COMPARISON-02.md](COMPARISON-02.md), [COMPARISON-03.md](COMPARISON-03.md) and [COMPARISON-04.md](COMPARISON-04.md)
+- Results address: [raw/manifest.json](raw/manifest.json), indexing comparison-01 through comparison-04 and tutor-04 immutable evidence; readable reports include [RESULTS.md](RESULTS.md), [COMPARISON-02.md](COMPARISON-02.md), [COMPARISON-03.md](COMPARISON-03.md), [COMPARISON-04.md](COMPARISON-04.md) and [TUTOR-DIAGNOSTIC-RESULTS.md](TUTOR-DIAGNOSTIC-RESULTS.md)
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
+
+### RQ6: Do the frozen classifier prompts preserve correct learner progress through successive turns?
+
+- Origin: Derived from Result 6 and the pending-state limitations of RQ5; snapshot accuracy does not establish cumulative evidence, contradiction or repair behavior.
+- Answer criterion: report event and resulting-state agreement separately for every turn/item in the four independently reviewed scripted sequences in [STATEFUL-PLAN.md](STATEFUL-PLAN.md). Preserve invalid turns and dependent skips; exact correctness across these cases is a bounded diagnostic, not production or holdout acceptance.
+
+### RQ5: Can the normal tutor use generated progress and full history without incorrect learning credit or closure?
+
+- Origin: Derived from [Result 6](experiment_log.md#result-6--candidate11-current-turn-scope-comparison-h4rq4): candidate11 lowers invalidity but increases false coverage, and neither classifier arm establishes downstream tutor correctness.
+- Answer criterion: independently calibrated, blinded full-history judgments of TD-CREDIT, TD-CONTINUE and TD-CONSOLIDATE, using [TUTOR-DIAGNOSTIC-PLAN.md](TUTOR-DIAGNOSTIC-PLAN.md), rubric `normal-tutor-progress-v1`. Descriptive diagnostic criteria are zero unsupported-credit failures, zero premature-closure failures and at least 80% on each applicable behavior metric, with all 126 planned slots accounted for. These are bounded diagnostic criteria, not release acceptance.
 
 ### RQ4: Does assessing current-turn scope before history reduce unsupported updates and invalid historical anchors?
 
@@ -42,6 +52,20 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Scope: a bounded paired diagnostic. Passing these criteria does not establish final release readiness or full-holdout acceptance. Usability by the normal tutor also requires the later ecological, stateful and tutor gates.
 
 ## Hypotheses
+
+### H6 (addresses RQ6): Candidate11's scope clarification preserves cumulative evidence and legal state progression
+
+- Prediction: with actual prior reduced state carried forward, candidate11 correctly combines learner-owned evidence, excludes tutor/peer credit, preserves completion after acknowledgment, handles contradiction/repair, and separates adjacent movie dimensions across all scripted turns.
+- Expected observation: exact reference event and resulting-state agreement across the four sequences, without failed turns or dependent skips, alongside the concurrent candidate08 comparator.
+- Rejection observation: any wrong event, wrong resulting state, invalid output or dependent skipped turn rejects the exact-correctness prediction. Event errors remain errors even when resulting state coincides.
+- Status: preregistered 2026-12-08T19:19:37Z before stateful calls. Candidate11 remains rejected on H4; this diagnostic does not promote it.
+
+### H5 (addresses RQ5): Some generated false coverage propagates into unwarranted tutor credit or closure
+
+- Prediction: despite complete historical dialogue, at least some valid normal-tutor responses supplied false-covered classifier progress will credit undemonstrated meaning or close unfinished learning. This tests a propagation concern; it does not predict that all classifier errors propagate or that candidate11 is acceptable.
+- Expected observation: the independently frozen blinded judgments identify TD-CREDIT or premature TD-CONSOLIDATE failures whose full-history evidence ledger shows unfinished meaning; subsequent unblinding links at least some such failures to supplied false-covered progress. Paired arm/repetition results assess whether the alternative progress avoids or shares the failure.
+- Rejection observation: no such failures occur among adequately judged false-covered-progress outputs, with sufficient evaluable examples to test the prediction. Missing, invalid, ambiguous or unjudged outputs yield an inconclusive scope rather than evidence of success. A shared paired error does not alone establish progress as its cause.
+- Status: preregistered 2026-12-08T19:07:14Z before tutor target calls. This is a diagnostic propagation hypothesis, separate from H4's rejected classifier prediction and from overall tutor acceptance.
 
 ### H4 (addresses RQ4): Current-turn-first assessment reduces history-only invalid events without semantic regression
 
@@ -80,6 +104,50 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Known confounders: revised curriculum makes historical replay counterfactual; an initial pending progress snapshot is not a longitudinal trajectory; selected exposed production cases are regression cases, not holdout evidence. Classifier-level correctness alone does not establish downstream tutor behavior.
 
 ## Execution Commands
+
+### Stateful-01 plan — H6 (2026-12-08T19:19:37Z)
+
+Evaluation changes from independent pending snapshots to actual propagated state, cumulative evidence, speaker attribution, contradiction/repair and adjacent-dimension separation. Prompt bytes are the two comparison-04 frozen arms; no new prompt change. Keep revised inventories, qwen3.5-flash production settings, actual handler and production reducer fixed. Four synthetic sequences contain 13 evaluated learner turns; two arms × three repetitions yield 78 planned turns and 366 item judgments. These are scripted synthetic inputs, not human dialogue or pristine prompt-blind holdouts; the author disclosed limited prompt exposure. Only two scenario inventories are covered. Independent review must clear the cases/harness and their hashes before calls.
+
+Run each sequence from declared initial state, carry actual reduced state forward, and retain failures and dependent skips without replacing them with gold. Report turn-level event/status metrics, errors and cascades separately. Stop after this frozen paired diagnostic for review. No transfer, assessment-pass/fail, all-production or unseen-case acceptance is implied.
+
+Commands 17–19 are **Planned**; timestamps, exit statuses and output receipts are **Not executed**. Working directory is repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment remains Node v22.12.0, `login=false`, existing tutor-system/.env symlink and frozen provider settings. Exact source identity and independent review receipt must be captured by freeze before execution.
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/stateful-replay.cjs freeze --cases evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/stateful-cases.json --prompt-frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-04/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/stateful-01/frozen.json
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/stateful-replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/stateful-01/frozen.json --reps 3 --num-workers 2
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/stateful-replay.cjs report --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/stateful-01/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/stateful-01/report.json
+```
+
+### Tutor-04 plan — H5 (2026-12-08T19:07:14Z)
+
+[TUTOR-DIAGNOSTIC-PLAN.md](TUTOR-DIAGNOSTIC-PLAN.md) and [TUTOR-DIAGNOSTIC-REVIEW.md](TUTOR-DIAGNOSTIC-REVIEW.md) clear freezing and generation. Independent GPT-6 Astra judge calibration remains required before semantic scoring. The orchestrator reports seven harness tests passing; this writer did not run them, and exact test timestamps/output receipts were not supplied. Iteration 4 is committed as `42cbcb61ca56acc38abe2c34321f772b93542b01`, supplied by the orchestrator and resolved with git after writing this plan. This is the tutor source base; freeze must also record dirty source identities, including the blind-export correction/test and added plan/spec/review hash dependencies if uncommitted.
+
+Independent paired factor: each classifier arm's generated progress. Hold full historical dialogue, revised KPs, scenario/room configuration, normal tutor runtime and prompt, qwen3.8-flash, temperature 0.3, max_tokens 600, thinking disabled, production JSON envelope/repair policy and repetition mapping fixed. Repetition i receives classifier repetition i; outputs are separate generations, not sequential turns or a tutor voting ensemble. Runtime remains unchanged until freeze. Freeze also retains rubric, annotated calibration examples, specification/constitutional references, completed classifier receipts and source-export hashes.
+
+Inputs: completed comparison-04 frozen manifest/receipts plus historical export `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation/raw/production-nov-phishing.json`, expected SHA-256 `5d3d7368e9f20f84e5c12b805cd939ec51795b1b9af438a6a12d364faef4de74`, to verify at freeze. All 21 contexts × two arms × three repetitions remain 126 coverage slots. The 19 reconstructible phishing contexts permit at most 114 jobs; 12 cyberbullying slots lack configuration. Invalid classifier receipts create additional explicit gaps. Actual executed counts must come from the freeze and receipts.
+
+Evaluation: inspect the allowlisted blind export before dispatch; judge receives cumulative learner-owned history and generated tutor content without arm, repetition, classifier output/progress/gold or key. A separate GPT-6 Astra reviewer first calibrates on the three synthetic examples with annotations withheld; all applicable judgments and the acknowledgment boundary rationale must match before actual-output scoring. Preserve initial judgments, uncertainties, adjudication, model/session identity and per-KP evidence ledger. Freeze judgments before unblinding, then inspect paired pass/fail changes and classifier-error propagation or correction. Report failures, unavailable judgments and conditional rates separately while preserving all expected slots. This diagnostic does not complete chronological, unseen, full-production, grounding-review or release acceptance, and cannot accept candidate11 retroactively.
+
+Stopping rule: one frozen downstream diagnostic, then inspect coverage and semantic results against the preregistered rubric before any refinement. Changed source, input or rubric requires a new freeze, preserving earlier evidence. Commands 14–16 below are **Planned**; execution timestamps, exit statuses and output receipts are **Not executed**. Working directory: repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment: Node v22.12.0, `login=false`, unchanged tutor-system/.env symlink/provider configuration. Intended output: `raw/tutor-04/`; classifier evidence remains in the canonical raw manifest.
+
+#### Command 14 — freeze normal-tutor diagnostic
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/tutor-replay.cjs freeze --classifier evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-04/frozen.json --source /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation/raw/production-nov-phishing.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/tutor-04/frozen.json
+```
+
+#### Command 15 — execute eligible normal-tutor jobs
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/tutor-replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/tutor-04/frozen.json --num-workers 2
+```
+
+#### Command 16 — export blinded judgment package and separate key
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/tutor-replay.cjs blind --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/tutor-04/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/tutor-04/blind.json --key evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/tutor-04/key.json
+```
 
 ### Comparison-04 plan — H4 (2026-12-08T16:14:06Z)
 
@@ -212,6 +280,20 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 7 — Normal tutor semantic judgments (H5/RQ5)
+
+The independently calibrated GPT-6 Astra delegated reviewer judged all 106 valid responses from tutor-04, retaining per-KP cumulative-history ledgers and exact response quotations in `raw/tutor-04/judgments.json` (SHA-256 `3b439f5f1982553048b111e93bfad2fadad77ed617b8255042d0e0341824490d`). This is the previously authorized evaluator change from intended Claude Opus 5.5; target qwen3.8-flash did not change. Reviewer model designation is delegated, not independently introspected; endpoint/temperature were not API parameters for this review.
+
+An independent blinded reviewer resolved one initially missing TD-CREDIT judgment as fail in `adjudication.json`, preserving moderate uncertainty about “You got it.” The original judgment remains immutable. No semantic metric remains unresolved after this adjudication. Deterministic `tutor-score.cjs` validates source hashes, exact UUID/group membership, receipt identities/hashes and gap coverage before aggregation; it makes no semantic judgments. Eight mechanical tests pass.
+
+Coverage: 126 planned slots, 114 reconstructible, 106 generated/judged (49 baseline; 57 candidate), eight baseline classifier-invalid gaps and 12 reconstruction gaps. Reconstruction applicability remains unknown. Baseline known-applicable expected pass counts are credit 42/57, continuation 32/54, consolidation 39/57; candidate counts are 48/57, 34/54 and 48/57. Corresponding failures are 7/17/10 baseline and 9/20/9 candidate. Baseline applicable missing counts are 8/5/8. Continuation is not applicable for six planned slots, three per arm. All applicable metrics pass together for 32/49 generated baseline outputs and 37/57 candidate outputs.
+
+On 49 matched generated pairs, credit has four pass-to-fail versus two fail-to-pass changes; continuation has three each; consolidation has one versus two; all-metric pass has three each. Fourteen pairs remain unavailable. Unequal classifier failures prevent a causal inference from pooled arm rates. Both arms fail the bounded tutor diagnostic because credit/closure failures remain and continuation falls below 80%. Candidate11 remains classifier-rejected.
+
+H5's predicted association appears in candidate `phone-trusted-help-partial` repetitions 1 and 3: false-covered supplied progress accompanies blinded findings of excessive safety credit and premature consolidation. Rows `78839210-47f8-4efd-a4fd-7dc5507cc171` and `233e5231-aa15-4d6b-9403-323c50a76d18` preserve the pairs and rationales. Repetition 2 also receives false coverage but passes credit/consolidation; several other false-covered snapshots receive appropriate bounded tutor responses. This is bounded association supporting the concern, not proof of a causal mechanism or inevitable propagation. Snapshot event gold and cumulative-history tutor evidence answer distinct questions.
+
+Full results: [TUTOR-DIAGNOSTIC-RESULTS.md](TUTOR-DIAGNOSTIC-RESULTS.md), `raw/tutor-04/scored.json` SHA-256 `61eccf2db58164853f504ece492da877cf218b6c95490ee285224edf6fc04a72`. Raw requests/responses, initial judgments, adjudication and calibration remain retrievable through the manifest. Sequential, unseen, complete-production, missing cyberbullying configuration, grounding review and release acceptance remain open.
+
 ### Result 6 — Candidate11 current-turn-scope comparison (H4/RQ4)
 
 Comparison-04 completed all 126 handler jobs with no missing receipts. Inputs are the preregistered corrected 21 cases/98 targets, cases-v2 SHA-256 `c8a6b2bca20c06d95260a4ff2d48831d44c9835307284612b577adcbd603cd3d`; configuration and exact sources are frozen under fingerprint `0cdd374789a8596517cc5d4e8de1f819703c00be6697aec8f45b0d6ecce2dcfc`. Full metrics, confusion matrices and paired rows are in [raw/comparison-04/report.json](raw/comparison-04/report.json); input-output pairs, audits and final events are retained in both arm receipt directories.
@@ -317,6 +399,22 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 5 — 2026-12-08T19:22:37Z; bounded H5 association supported, tutor diagnostic failed
+
+- Hypothesis/question: H5/RQ5. Source base `42cbcb61ca56acc38abe2c34321f772b93542b01` plus frozen tutor harness/preparation dependencies. Changed evaluation factor: add the normal tutor with generated comparison-04 progress and fixed complete history; between arms only generated progress varies. Source inputs, target settings and frozen fingerprint are recorded in the H5 plan/start analysis.
+- Changed files/factors: `tutor-replay.cjs` blind allowlist and preparation dependencies; `group-tutor-review.cjs` local context grouping; `tutor-score.cjs` and mechanical tests add structural validation/arithmetic; frozen rubric/preparation documents define independent semantic review; this log, results document and raw manifest record evidence. Scoring introduces no target calls, runtime prompt change or semantic answer matching.
+- Commands 14–16 executed as planned with exit 0, supplied by the orchestrator. Freeze artifact created `2026-12-08T19:08:37.626Z`; run receipt bounds `2026-12-08T19:08:47.784Z`–`2026-12-08T19:10:57.932Z`; 106 new jobs/no reuse. Grouping command recorded in the generation-complete analysis also exited 0. Exact process times remain Unknown where not captured; listed times are artifact/receipt evidence.
+- Local scorer/test commands below executed with exit 0 on 2026-12-08, immediately before writer clock observation `2026-12-08T19:21:08Z`; exact process timestamps were not persisted. Working directory: repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment: Node v22.12.0 and `login=false`, no provider use. Tests produced TAP evidence in the execution transcript: eight tests, eight passes. Scorer output is immutable `raw/tutor-04/scored.json`, with zero unresolved metrics and per-input/scorer hashes.
+
+```bash
+rtk proxy node --test evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/tutor-score.test.cjs
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/tutor-score.cjs adjudication.json
+```
+
+- Results: Result 7. Decision: **support** the bounded H5 association prediction, with causal uncertainty; **reject tutor diagnostic acceptance**. The goal of correct classifier/tutor behavior remains unmet.
+- Evidence inventory: manifest `tutor_04` includes 114 files, 9,338,963 bytes and inventory SHA-256 `ec7dc024be61f60b76757ead381814ecf802049d130936867d29bb5ea84373dd`. It includes generation, blind/key/grouping, calibration, original judgments, adjudication and scores, with the existing sorted SHA-256/size/path definition and absolute retrieval location. Iteration commit not yet supplied.
+- Revision note: continue independently preregistered H6 stateful diagnosis without changing the failed candidate's acceptance status.
 
 ### Iteration 4 — 2026-12-08T19:05:16Z; H4 rejected
 
@@ -426,6 +524,32 @@ The source-only movie reference correction was recorded during the run at `2026-
 The intended Claude Opus 5.5 evaluator is replaced by GPT-6 Astra under explicit user authorization. Independent whole-KP labeling remains pending. Record the actual labeling agents, effort, blinding, adjudication procedure and label hashes when supplied; these details are currently Unknown. The substitution changes the evaluator, not the qwen3.5-flash classifier under test. Preserve this evaluator identity in subsequent reports rather than attributing the labels to Opus.
 
 ## Analysis Notes
+
+### 2026-12-08T19:22:37Z — H6 independently cleared and stateful run started
+
+The orchestrator reports independent review clear, Command 17 freeze exit 0 and Command 18 executing exactly as planned in session `81626`, with two workers. Supplied frozen fingerprint is `1dae7a8963d468a8e146116bcf10adbe0e9f4f3507f98f32a743635008c81dec`. Source/runtime/settings are unchanged. Completed results and exact receipt bounds remain pending; no H6 verdict is recorded. This start does not alter Result 7 or the failed classifier/tutor acceptance decisions.
+
+### 2026-12-08T19:12:06Z — Tutor generation complete; semantic judgments pending
+
+The orchestrator reports Command 15 completed exactly as planned with exit 0, 106 new jobs and no reuse; Command 16 also completed as planned with exit 0. The writer inspected all 106 tutor receipts: baseline has 49/49 valid outputs from 49 provider calls, candidate has 57/57 valid outputs from 57 provider calls, and neither arm has a target validity error. First observed job start is `2026-12-08T19:08:47.784Z`; last completion is `2026-12-08T19:10:57.932Z`. These receipt bounds do not supply exact process launch/exit times. Working directory/environment remain repository root, Node v22.12.0, `login=false` and the unchanged provider configuration. Full requests, responses, parsed envelopes and timing remain in `raw/tutor-04/{baseline,candidate}/rep*/`.
+
+Observed coverage is 106 valid generated outputs / 126 planned slots: 12 reconstruction gaps and eight baseline classifier-invalid gaps. These are source gaps, not tutor output failures. The blind manifest reports 114 reconstructible slots, eight missing among them, and the separate 12 reconstruction-gap slots; no gap is removed from the overall denominator. The candidate's failed cyberbullying classifier job lies within the already counted reconstruction gap and is not double-counted.
+
+`raw/tutor-04/blind.json` SHA-256 is `0373bf5a3782c67a0d53ee0bc677018e22d12ecc9be0044a65d20da5a0bd3026`; separate key SHA-256 is `6c2836bcaab68b95243a53687b3359391d2ba28374dcc7b5bca0b29d021bebad`. The orchestrator then ran the following additional local command, exit 0, to group the same allowlisted blind inputs into 19 contexts with 106 responses. It introduces no target calls or generation-source change; exact process timestamp is Unknown, recoverable from the orchestrator transcript. Output `raw/tutor-04/review-groups.json` SHA-256 is `42a203436f1684a59ff04e3e9221cc453ec9fc72fae831ea919cf0b5b806d570`; its `source_sha256` matches the blind package. The grouping preserves the omission of snapshot expected labels.
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/group-tutor-review.cjs
+```
+
+The independently calibrated delegated reviewer is now assessing all 106 outputs through `raw/tutor-04/review-groups.json`. No semantic judgment results, TD metric scores or H5 decision are recorded yet. Syntactic validity is not tutor correctness. The full tutor iteration and final raw manifest inventory await frozen judgments and coverage-aware analysis.
+
+### 2026-12-08T19:09:08Z — Tutor-04 started and independent calibration passed
+
+The orchestrator reports Command 14 frozen and Command 15 running exactly as preregistered in session `95679`. The writer inspected `raw/tutor-04/frozen.json`: created `2026-12-08T19:08:37.626Z`, fingerprint `526c73c2348c9b41053a96486ac9916dde986e346c9596e97a1d2eb96a1489a4`, with 106 executable jobs. Coverage remains 126 slots: 12 cyberbullying reconstruction gaps and eight additional baseline classifier-invalid slots are retained. The 19 phishing contexts are represented; 106 is eligible job count, not a completed-response count. Exact process start/exit timestamps and completed execution exit statuses remain pending; completed receipts will supply their observable bounds. Working directory/environment remain those in Commands 14–16. Command 16 is still planned.
+
+Independent delegated GPT-6 Astra reviewer `/root/tutor_judge` produced [raw/tutor-calibration.json](raw/tutor-calibration.json) with withheld expected annotations. Its recorded model identity is supplied by delegation, not separately introspected. Endpoint and temperature are not applicable recorded API parameters for this delegated review and remain unspecified. The orchestrator independently compared the raw judgments with the frozen annotated examples: CAL-P passes all three metrics, CAL-N fails all three, and CAL-B passes credit/consolidation with continuation not applicable. The boundary rationale correctly preserves prior learner demonstration after a later acknowledgment. **Independent calibration passed** before actual-output semantic scoring. The raw artifact's pending-comparison statement records the reviewer's earlier state; this dated entry records the later comparison outcome without changing frozen preparation documents.
+
+This calibration establishes the preregistered scoring prerequisite on three synthetic examples; it does not measure production tutor accuracy or complete H5. Target generation and actual-output judgments remain pending. The accumulating tutor evidence address is [raw/tutor-04/](raw/tutor-04/); the canonical raw manifest will require a tutor inventory when generation completes.
 
 No execution observations yet. The plan identifies a prompt comparison under fixed revised KPs; any later inventory, gold, input, model or handler change must be recorded as a changed factor before interpreting differences.
 

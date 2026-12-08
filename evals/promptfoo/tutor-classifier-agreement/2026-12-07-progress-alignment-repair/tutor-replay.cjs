@@ -79,7 +79,7 @@ async function freeze(options) {
         evaluator_only: { expected: c.expected, kps: c.kps, history: c.history, message: c.message, role: c.role, partition: c.partition } });
     }
   }
-  const dependencies = [...legacy.sourceManifest(legacy.edgeSnapshot()), ...[__filename, path.join(EXP, 'tutor-replay.test.cjs'), path.join(EXP, 'PLAN.md')].map(file => ({ path: path.relative(ROOT, file), sha256: sha(fs.readFileSync(file)) }))];
+  const dependencies = [...legacy.sourceManifest(legacy.edgeSnapshot()), ...[__filename, path.join(EXP, 'tutor-replay.test.cjs'), path.join(EXP, 'PLAN.md'), path.join(EXP, 'TUTOR-DIAGNOSTIC-PLAN.md'), path.join(EXP, 'TUTOR-DIAGNOSTIC-REVIEW.md'), path.join(ROOT, 'tutor-system/docs/ai-behaviors/tutor-behavior-specification.md'), path.join(ROOT, 'tutor-system/docs/ai-behaviors/constitution.md')].map(file => ({ path: path.relative(ROOT, file), sha256: sha(fs.readFileSync(file)) }))];
   const frozen = { version: 1, created_at: new Date().toISOString(), runtime: process.version, classifier: { path: classifierFile, fingerprint: classifier.fingerprint, sha256: sha(fs.readFileSync(classifierFile)) },
     source: { path: sourceFile, sha256: sha(fs.readFileSync(sourceFile)) }, manifest: { path: manifestFile, sha256: sha(fs.readFileSync(manifestFile)) }, settings: classifier.settings, arm: { progress_format: 'production' },
     planned_jobs: classifier.cases.length * 6, jobs, gaps, job_gaps, classifier_receipts, dependencies,
@@ -135,7 +135,7 @@ function blind(options) {
     const receipt = read(receiptPath);
     if (receipt.fingerprint !== frozen.fingerprint || receipt.case_id !== job.case_id || receipt.arm !== job.arm || receipt.repetition !== job.repetition || !receipt.complete) throw new Error('Tutor receipt mismatch');
     const id = crypto.randomUUID();
-    publicRows.push({ id, context: job.input, kps: job.evaluator_only.kps, response: receipt.parsed, error: receipt.error, learner_evidence: { history: job.evaluator_only.history, message: job.evaluator_only.message }, expected: job.evaluator_only.expected });
+    publicRows.push({ id, context: job.input, kps: job.evaluator_only.kps, response: receipt.parsed, error: receipt.error, learner_evidence: { history: job.evaluator_only.history, message: job.evaluator_only.message } });
     key.push({ id, case_id: job.case_id, arm: job.arm, repetition: job.repetition, receipt: receiptPath, sha256: sha(fs.readFileSync(receiptPath)) });
   }
   const out = rawPath(options.out), keyFile = rawPath(options.key);

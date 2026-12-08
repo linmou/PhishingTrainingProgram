@@ -139,6 +139,8 @@ test('run resumes complete error receipts and blinded export keeps failures and 
   assert.equal(blinded.rows, 6); assert.equal(blinded.missing, 0);
   const rows = read(out); assert.equal(rows.total_jobs, 12); assert.equal(rows.reconstructible_jobs, 6); assert.equal(rows.reconstruction_gap_jobs, 6); assert.equal(rows.reconstruction_gaps.length, 1);
   assert.ok(rows.cases.every(row => row.error === 'Fixture outage' && row.response === null && !Object.hasOwn(row, 'arm') && !Object.hasOwn(row, 'repetition')));
+  assert.ok(rows.cases.every(row => !Object.hasOwn(row, 'expected') && !Object.hasOwn(row, 'items')));
+  assert.ok(!JSON.stringify(rows).includes('GOLD_SENTINEL'));
   assert.equal(new Set(rows.cases.map(row => row.id)).size, 6);
   assert.equal(read(key).key.length, 6);
   const receiptPath = path.join(path.dirname(f.frozenFile), 'baseline/rep1/fixture.json');
