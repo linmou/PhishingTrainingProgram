@@ -5,13 +5,16 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const assert = require('node:assert/strict');
-const dir = path.join(__dirname, 'raw/tutor-04');
+const dir = process.argv[2] ? path.resolve(process.argv[2]) : path.join(__dirname, 'raw/tutor-04');
+assert(dir.startsWith(path.join(__dirname, 'raw') + path.sep), 'Review evidence must stay inside experiment raw/');
 const input = fs.readFileSync(path.join(dir, 'blind.json'));
 const parsed = JSON.parse(input);
 const groups = new Map();
 const ids = new Set();
 for (const row of parsed.cases) {
-  assert.deepEqual(Object.keys(row).sort(), ['context', 'error', 'id', 'kps', 'learner_evidence', 'response'].sort());
+  const fields = ['context', 'error', 'id', 'kps', 'learner_evidence', 'response'];
+  if (Object.hasOwn(row, 'available')) { assert.equal(typeof row.available, 'boolean'); fields.push('available'); }
+  assert.deepEqual(Object.keys(row).sort(), fields.sort());
   assert(!ids.has(row.id)); ids.add(row.id);
   const context = { context: row.context, kps: row.kps, learner_evidence: row.learner_evidence };
   const hash = crypto.createHash('sha256').update(JSON.stringify(context)).digest('hex');
