@@ -2,7 +2,22 @@
 
 Intent: detect ordinary-case regression while refining difficult coverage judgments without rerunning the complete suite.
 
-Updated: 2026-12-07. Source baseline: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`. Selected prompt commit: `7b4ad03`.
+Updated: 2026-12-07. Documentation review baseline: `e632e4b4`. Source baseline: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`. Selected prompt commit: `7b4ad03`.
+
+## Audit conclusions
+
+This table is the reading summary; linked records retain exact hashes and supporting details. Clear means the reviewed prompt, design or evidence is consistent with the experiment contract, not production acceptance.
+
+| Review | Finding and resolution | Conclusion |
+| --- | --- | --- |
+| [Sampling](audit-sampling.json) | Verified 30 difficult and 20 ordinary targets, complete pairs/inventories/sequences, no overlap, and prior correctness of ordinary controls. | Clear; small selected sample, not representative production traffic. |
+| [Candidate 06](audit-candidate06.json) | Ownership/scope rules and teaching examples grounded. Flagged output-length pressure and overfitting risk for measurement. | Clear to test; 24/30 difficult and 19/20 ordinary correct. |
+| [Candidate 07](audit-candidate07.json) | Causal-completeness rule restricted to targets requesting a causal outcome; recognition/action-only tasks exempt. | Clear to test; added rule did not improve the balanced score. |
+| [Candidate 08](audit-candidate08.json) | Caught blanket rejection of reported choices, which could reject learner endorsement. Qualified as **unendorsed** before execution. | Revised prompt clear to test; 23/30 difficult and 20/20 ordinary correct. |
+| [Selection](audit-selection.json) | Highest balanced score chooses winner; separate one-point gain threshold governs plateau. | Selection and plateau follow declared rules; difficult-case F1 tradeoff remains visible. |
+| [Final evidence](audit-final.json) | Recomputed 232 scores from 216 receipts without mismatches; verified 578 new calls and prompt-only runtime changes. Hash discrepancy was file bytes versus compact JSON. | Report verified. Unseen accuracy ties baseline at 14/16, with one new missed coverage; broad superiority not established. |
+
+The [metrics](metrics.json) contain compact numerical results; the [experiment log](experiment_log.md) preserves chronology. Remaining sections explain design and interpretation without requiring every audit JSON to be opened.
 
 The user replaced the previous zero-case-regression goal with a sampled comparison and plateau stopping rule. The only runtime factor is `TRANSFER_ANALYSIS_SYSTEM_PROMPT`; handler, schema, sampling settings and original reference labels are fixed.
 

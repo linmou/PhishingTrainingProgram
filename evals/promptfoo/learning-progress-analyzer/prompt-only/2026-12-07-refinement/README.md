@@ -2,7 +2,20 @@
 
 Intent: retain each prompt candidate's evidence and reject case-level regressions rather than hiding them in averages.
 
-Updated: 2026-12-07. Initial evidence commit: `f4e6dd2ce7572e9bedcf6d4d24234522cbea958a`.
+Updated: 2026-12-07. Documentation review baseline: `e632e4b4`. Initial evidence commit: `f4e6dd2ce7572e9bedcf6d4d24234522cbea958a`.
+
+## Audit conclusions
+
+Read this table for the review conclusions; linked records retain exact hashes and evidence. All candidates cleared prompt-integrity review, permitting tests without establishing behavioral acceptance.
+
+| Candidate / review | Finding and resolution | Measured outcome |
+| --- | --- | --- |
+| 02: [primary](audit-candidate02.json), [second reviewer](audit-candidate2.json) | Prompt-only scope and semantic rules supported. Harness retained complete pairs and original-case reporting; prior holdouts treated as exposed. | 37/59 correct; seven regression entries. Rejected under the then-current gates. |
+| [03](audit-candidate03.json) | Requirement/evidence mapping grounded; output length and short contextual replies identified as risks to measure. | 39/59 correct; one handler failed at the token limit. Rejected. |
+| [04](audit-candidate04.json) | Scope and attribution rules grounded. Post-run inspection confirmed tutor-supplied observations and extra tutor demands still affected decisions. | 34/59 correct; 14 missed-covered outcomes. Rejected. |
+| [05](audit-candidate05.json) | Caught contradiction rule covering denial but potentially omitting conflicting intended actions; corrected before execution. Teaching examples were general contrasts. | 48/59 correct; four regression entries and five false-covered outcomes remained. Rejected under the then-current gates. |
+
+The [experiment log](experiment_log.md) records chronology; candidate sections below retain results and raw-evidence locations. The later [mixed experiment](../2026-12-07-mixed/README.md) records the user's replacement selection and plateau criteria.
 
 Superseded on 2026-12-07 at source `cf136d40290f560810bb1e5fa3ff704d7da62dd7`: the user replaced the zero-case-regression objective below with a fixed normal/hard sample and plateau stopping rule. See the [bounded mixed-sample plan](../2026-12-07-mixed/README.md). Historical results and decisions below remain unchanged.
 

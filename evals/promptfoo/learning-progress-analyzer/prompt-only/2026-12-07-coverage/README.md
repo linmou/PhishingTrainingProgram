@@ -2,9 +2,22 @@
 
 Intent: show whether the frozen classifier prompt improves semantic coverage decisions, with inspectable inputs, outputs and failures.
 
-Updated: 2026-12-07. Runtime candidate: `1cbf75874ec612a2833e7a6e589ea45e54769090`.
+Updated: 2026-12-07. Documentation review baseline: `e632e4b4`. Runtime candidate: `1cbf75874ec612a2833e7a6e589ea45e54769090`.
 
 **Result: the candidate fails acceptance.** It improves the independent holdout from 13/16 to 15/16 correct decisions, but still falsely marks incomplete points covered. Across all scored targets, false-covered outcomes fall from 11 to 9 while missed-covered outcomes rise from 15 to 19. Exact event accuracy falls from 141/178 to 139/178. This experiment does not justify releasing the frozen prompt.
+
+## Audit conclusions
+
+This is the reading summary of the [detailed audit](independent-audit.json), which retains exact hashes and evidence. A clear integrity review permits testing or reporting; it does not mean the prompt passed behavioral acceptance.
+
+| Review | Finding and resolution | Conclusion |
+| --- | --- | --- |
+| Prompt | Only the prompt literal changed; completeness and learner-ownership rules grounded in the specification. No test-specific lookups found. | Clear to test; accuracy required measurement. |
+| Harness and labels | Fixed holdout ingestion, fixed-state versus propagated-sequence handling, macro-F1 non-regression, original-case reporting and exact sequence checks before freezing. All 14 focused labels supported; RECON03 excluded from scoring because original context was insufficient. | Comparison integrity clear; reconstruction remains descriptive. |
+| Advisory judge | Calibration agreed on 8/8; saved review agreed on 29/30 applicable comparisons. Remaining judgment wrongly rejected valid transfer to a different context. | Judge advisory; original labels retained. |
+| Completed run | All 314 saved handler records replayed correctly; all 157 paired initial inputs differed only in the prompt. Raw outputs confirmed false coverage and regressions. | Evidence verified; candidate fails behavioral acceptance. |
+
+The [experiment log](experiment_log.md) preserves chronology and corrections; [metrics](metrics.json) summarize measured outcomes. Detailed audits are supporting records, not a separate performance score.
 
 ## What changed in the experiment
 
