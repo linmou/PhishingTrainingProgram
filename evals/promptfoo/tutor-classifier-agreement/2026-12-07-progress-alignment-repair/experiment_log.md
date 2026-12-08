@@ -6,17 +6,22 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iteration 3 completed; local H3 joint prediction rejected; candidate10 not promoted
+- Log status: iteration 4 complete; H4 rejected; candidate11 not promoted; tutor diagnostic planned
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-08T16:11:10Z
+- Updated: 2026-12-08T19:05:16Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
 - Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair/evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair
-- Results address: [raw/manifest.json](raw/manifest.json), indexing comparison-01 through comparison-03 immutable evidence; readable reports include [RESULTS.md](RESULTS.md) and [COMPARISON-02.md](COMPARISON-02.md)
+- Results address: [raw/manifest.json](raw/manifest.json), indexing comparison-01 through comparison-04 immutable evidence; readable reports include [RESULTS.md](RESULTS.md), [COMPARISON-02.md](COMPARISON-02.md), [COMPARISON-03.md](COMPARISON-03.md) and [COMPARISON-04.md](COMPARISON-04.md)
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
+
+### RQ4: Does assessing current-turn scope before history reduce unsupported updates and invalid historical anchors?
+
+- Origin: Derived from [Result 5](experiment_log.md#result-5--candidate10-semantic-instruction-comparison-local-h3rq3) and [CANDIDATE-11.md](CANDIDATE-11.md). Repeated unrelated-history updates and historical evidence IDs motivate a procedure-order clarification; candidate09 and candidate10 remain rejected.
+- Answer criterion: test H4 against concurrent candidate08, preserving all diagnostic and broader acceptance gates.
 
 ### RQ3: Does item-specific interpretation of contextual learner evidence improve candidate08's semantic assessment?
 
@@ -37,6 +42,13 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Scope: a bounded paired diagnostic. Passing these criteria does not establish final release readiness or full-holdout acceptance. Usability by the normal tutor also requires the later ecological, stateful and tutor gates.
 
 ## Hypotheses
+
+### H4 (addresses RQ4): Current-turn-first assessment reduces history-only invalid events without semantic regression
+
+- Prediction: candidate11 produces fewer invalid events anchored only in history and fewer unsupported current updates than concurrent candidate08, without increased false coverage or baseline-correct positive-control regression.
+- Expected observation: fewer historical-ID/quote validation failures in retained provider audits and fewer source-reviewed updates unsupported by the current message, with no worse false coverage or positive-control preservation. Review actual receipts for semantic history-only attribution; total invalid counts alone cannot establish that mechanism.
+- Rejection observation: the predicted failure type does not decrease, false coverage increases, or baseline-correct positive controls regress. Any invalid final output or other strict-gate failure still blocks acceptance.
+- Status: preregistered 2026-12-08T16:14:06Z before comparison-04 calls; independent final review pending.
 
 ### H3 (addresses RQ3): Contextual and item-specific evidence instructions reduce semantic errors without false-coverage or positive-control regression
 
@@ -68,6 +80,34 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Known confounders: revised curriculum makes historical replay counterfactual; an initial pending progress snapshot is not a longitudinal trajectory; selected exposed production cases are regression cases, not holdout evidence. Classifier-level correctness alone does not establish downstream tutor behavior.
 
 ## Execution Commands
+
+### Comparison-04 plan — H4 (2026-12-08T16:14:06Z)
+
+Iteration 3 commit is `8c3ff10028f0b1212627e36bf1dc1660a95a2c0d`, verified with git. Comparison-04 source is that commit plus the uncommitted prompt addition in `tutor-system/src/services/learningAnalysisPrompt.ts`. [CANDIDATE-11.md](CANDIDATE-11.md) contains the exact text: restore candidate08 completely, then add only CURRENT-TURN SCOPE before ASSESS MEANING. The changed factor combines procedure order, current evidence anchors and an explanation/event consistency reminder. It is not an isolated test of one sentence. Final independent review and exact candidate prompt hash remain pending; complete them and freeze before calls.
+
+Baseline remains candidate08 at `34877bdc745f5623c984decbb1b53a2d5f1659d6`. Both arms use cases-v2 SHA-256 `c8a6b2bca20c06d95260a4ff2d48831d44c9835307284612b577adcbd603cd3d`, the same 21 cases/98 targets, revised KPs, histories, corrected labels and fixed positive-control memberships. Hold all other candidate08 source, examples, output mapping, builders, handler, response schema and scorer fixed. Provider/settings remain qwen3.5-flash, temperature 0, max_tokens 2400, thinking disabled, JSON output, three internal votes, two format attempts, one transport attempt, 90-second timeout, three repetitions and two workers. Tutor model configuration remains unused by the classifier comparison.
+
+Evaluate whole-point metrics, unchanged ensembles, false/missed coverage, paired positive-control regressions and final validity with all errors retained; inspect historical-anchor errors and unsupported-current-update receipts for H4's proposed mechanism. Stop after one frozen paired run for review. Strict gates remain ensemble macro-F1 > 0.90, zero false coverage, no positive-control regression and zero invalid output. Exposed-case, pending-state, intercepted-persistence, holdout, covered-movie-control, sequential and normal-tutor limitations remain. A result may reject H4 without resolving which part of the added paragraph caused it.
+
+Commands 11–13 are **Planned**; timestamps, exit statuses and actual output receipts are **Not executed**. Working directory is repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment is unchanged Node v22.12.0 and tutor-system/.env symlink/provider configuration. Intended evidence is `raw/comparison-04/`; current canonical manifest still indexes completed comparisons only. No calls before independent review clears.
+
+#### Command 11 — freeze candidate08/candidate11
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/replay.cjs freeze --cases evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/cases-v2.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-04/frozen.json --classifier-model qwen3.5-flash --tutor-model qwen3.8-flash --baseline-ref 34877bdc745f5623c984decbb1b53a2d5f1659d6
+```
+
+#### Command 12 — paired classifier execution
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-04/frozen.json --reps 3 --num-workers 2
+```
+
+#### Command 13 — score comparison-04
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/replay.cjs report --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-04/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-04/report.json
+```
 
 ### Comparison-03 plan — H3 (2026-12-08T16:04:34Z)
 
@@ -172,6 +212,29 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 6 — Candidate11 current-turn-scope comparison (H4/RQ4)
+
+Comparison-04 completed all 126 handler jobs with no missing receipts. Inputs are the preregistered corrected 21 cases/98 targets, cases-v2 SHA-256 `c8a6b2bca20c06d95260a4ff2d48831d44c9835307284612b577adcbd603cd3d`; configuration and exact sources are frozen under fingerprint `0cdd374789a8596517cc5d4e8de1f819703c00be6697aec8f45b0d6ecce2dcfc`. Full metrics, confusion matrices and paired rows are in [raw/comparison-04/report.json](raw/comparison-04/report.json); input-output pairs, audits and final events are retained in both arm receipt directories.
+
+| Metric | Concurrent candidate08 | Candidate11 |
+| --- | ---: | ---: |
+| Real provider calls | 217 | 193 |
+| Failed final jobs / 63 | 11 | 1 |
+| Provider audit outcomes marked invalid | 44 | 5 |
+| Correct pooled points / 294 | 218 | 254 |
+| Pooled event/resulting-status accuracy | 74.15% | 86.39% |
+| Pooled macro-F1 | 0.619425 | 0.619586 |
+| False covered / missed covered | 4 / 13 | 18 / 11 |
+| Execution-error points | 52 | 5 |
+| Semantic errors / valid-output points | 24 / 242 | 35 / 289 |
+| Three-repetition ensemble macro-F1 | 0.569444 | 0.579167 |
+
+Error points remain in the acceptance denominator; provider attempts, failed jobs and error points are distinct units. Candidate11's sole failed job is `cyber-report-and-support` repetition 1, `AI_OUTPUT_TRUNCATED`. Baseline has nine `AI_OUTPUT_INVALID` and two `AI_OUTPUT_TRUNCATED` failed jobs. The reduced invalidity does not resolve correctness: false coverage increases by 14 and nine baseline-correct positive-control point decisions regress (four execution errors and five semantic errors). Conditional semantic rates are 9.92% baseline and 12.11% candidate on different valid subsets; those rates do not isolate a causal effect.
+
+All four behavioral/validity gates fail: three-repetition ensemble macro-F1 > 0.90, zero false coverage, complete validity and preservation of baseline-correct positive controls. Labeled controls are present. **Reject H4's joint prediction** because its no-false-coverage-regression condition fails, irrespective of whether later receipt review supports a specific historical-anchor mechanism. Candidate11 is not promoted. The output-only explanation remains unresolved; this semantic/order/anchor clarification is not a pure output-only experiment.
+
+Representative durable pairs include `raw/comparison-04/candidate/rep1/cyber-report-and-support.json` (truncated final failure), `candidate/rep2/account-sender-check.json` (covered reference under-credited to initial_signal), and `candidate/rep2/phone-trusted-help-partial.json` (retained paired input/output for partial-evidence review). See [COMPARISON-04.md](COMPARISON-04.md) for compact evidence. Tutor behavior, hosted persistence, longitudinal progress, complete production coverage and unseen-case accuracy are not measured by these classifier calls.
+
 ### Result 5 — Candidate10 semantic-instruction comparison (local H3/RQ3)
 
 - Run status: completed 126/126 fresh jobs, no reuse, run and report exits 0 supplied by the orchestrator; no missing receipts. Input is the same corrected cases-v2 SHA-256 `c8a6b2bca20c06d95260a4ff2d48831d44c9835307284612b577adcbd603cd3d`, with identical labels/configuration in both arms. Baseline is candidate08; candidate is candidate10.
@@ -254,6 +317,17 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 4 — 2026-12-08T19:05:16Z; H4 rejected
+
+- Hypothesis/question: H4/RQ4. Source base: `8c3ff10028f0b1212627e36bf1dc1660a95a2c0d` plus the uncommitted candidate11 insertion in `tutor-system/src/services/learningAnalysisPrompt.ts`. Changed factor: candidate08 restored plus the CURRENT-TURN SCOPE ordering, evidence-anchor and explanation/event-consistency paragraph; exact full-file and declaration hashes are recorded in the audit-clear analysis.
+- Commands 11–13 executed exactly as preregistered; all exit 0 supplied by the orchestrator, with 126 completed jobs for session `90589`. Exact commands remain in Execution Commands. Working directory: repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment: Node v22.12.0, `login=false`, unchanged tutor-system/.env symlink and frozen provider settings.
+- Command 11 output/time: `raw/comparison-04/frozen.json`, created `2026-12-08T19:00:41.131Z`, SHA-256 `f04beef2f06663fc2b2d2d77e72215b7a0edaa341dce0ae0b34a09b97e1dfd51`.
+- Command 12 output/time: run.json and 126 arm receipts. First job start `2026-12-08T19:00:41.471Z`; last job completion `2026-12-08T19:04:02.002Z`. Run-manifest SHA-256 `9f9316f1f4849859d030ec50f8c5045b6ac847be34fba9ff48b47cc3a6d9cd44`.
+- Command 13 output/time: report generated `2026-12-08T19:04:17.867Z`, SHA-256 `1f785a191f5efe194e87fc83f970d1c6c7321fe7fefbf6771d9955b750d74910`. Exact process launch/exit times remain Unknown; listed times are observed artifact/receipt fields.
+- Result: Result 6. Decision: **reject**, because false coverage rises from 4 to 18, positive controls regress and all behavioral/validity gates fail despite fewer failed jobs.
+- Evidence inventory: `raw/manifest.json` comparison_04 lists 129 files, 27,670,511 bytes, inventory SHA-256 `5ff6c94986c59747438270ddd51712fe35cc3364059f85d48cac4098d56f2d9e`, using the original sorted SHA-256/size/path line definition. Raw generation commands are Commands 11–13; the manifest's absolute location preserves retrieval context.
+- Revision note: next normal-tutor diagnostic will use the same comparison-04 statuses, with exact tutor sources/settings frozen before calls. That diagnostic is planned, not a promotion or an acceptance result. Runtime is to remain unchanged until its freeze. This iteration's later commit is not yet supplied.
 
 ### Iteration 3 — 2026-12-08T16:11:10Z; local H3 rejected
 
@@ -355,6 +429,14 @@ The intended Claude Opus 5.5 evaluator is replaced by GPT-6 Astra under explicit
 
 No execution observations yet. The plan identifies a prompt comparison under fixed revised KPs; any later inventory, gold, input, model or handler change must be recorded as a changed factor before interpreting differences.
 
+### 2026-12-08T19:01:35Z — H4 audit cleared and comparison-04 started
+
+[CANDIDATE-11-REVIEW.md](CANDIDATE-11-REVIEW.md) records independent audit **clear** for the exact current-turn-scope candidate and bounded diagnostic. Candidate11's complete runtime file SHA-256 is `9dae3b0f300058ba4dc8f1ee4f6fb5c05c60e2d4319921d5f4afadb6a171d9ff`; its system-prompt declaration SHA-256 is `e704266d5cc9310917e9e1adf7d7c6a36fc1b826a2d8fae7b23425b34a362ed5`. These are distinct hash scopes. The audit confirms that removing the insertion reproduces candidate08 byte-for-byte, and retains the disclosed combined change to ordering, current evidence anchors and explanation/event consistency. It does not establish the candidate's empirical correctness.
+
+The orchestrator reports that the frozen comparison is now running in session `90589` under the exact planned Commands 11 and 12 above. The writer inspected `raw/comparison-04/frozen.json`: its `created_at` is `2026-12-08T19:00:41.131Z` and its fingerprint is `0cdd374789a8596517cc5d4e8de1f819703c00be6697aec8f45b0d6ecce2dcfc`, matching the supplied identity. The source base is Iteration 3 commit `8c3ff10028f0b1212627e36bf1dc1660a95a2c0d` plus the candidate11 prompt change. Working directory remains the repository root stated above; environment remains Node v22.12.0, `login=false`, the existing tutor-system/.env symlink and frozen provider settings. Exact process start/exit timestamps and completed exit statuses are not yet supplied; the frozen artifact timestamp is not a process-start claim. Completed command receipts and Iteration 4 await the orchestrator's completion evidence. Command 13 remains planned.
+
+The accumulating evidence location is [raw/comparison-04/](raw/comparison-04/); the canonical [raw/manifest.json](raw/manifest.json) currently indexes completed comparisons 01–03 and will need its comparison-04 inventory after execution. No metric or H4 verdict is recorded here. The objective remains correct classifier assessments and resulting normal-tutor behavior: the unchanged diagnostic gates and subsequent ecological, unseen-case, stateful, tutor and release checks remain open.
+
 ### 2026-12-08T03:12:40Z — Pre-call specification and supporting verification
 
 [PLAN.md](PLAN.md) now resolves the baseline and scoring definitions that were Unknown at plan creation. Baseline source is `63d01e5a1f8899193bb129812888627cc3904a04`; only that source's system-prompt literal replaces the candidate literal, with both arms using the same current runtime and evidence-message builders. Twenty-one production cases spanning all seven revised inventories have been prepared; independent labeling review is still ongoing. No live experiment calls have run.
@@ -380,6 +462,14 @@ The review clarifies that the macro-F1 acceptance threshold applies to the fixed
 The canonical evidence address changes from `Not produced` to `raw/comparison-01/`, which contains [frozen.json](raw/comparison-01/frozen.json), [run.json](raw/comparison-01/run.json) and accumulating arm receipts. Historical statements above describe their recorded times; labeling and review are now complete for this diagnostic, while model execution and scoring remain in progress.
 
 ## Next Research Directions
+
+### Direction 5: Do the observed classifier errors affect the normal tutor's response?
+
+- Motivating evidence: comparison-04 reduces failed jobs but increases false coverage to 18, leaving the classifier correctness gate failed; classifier receipts alone do not show downstream tutor behavior.
+- Proposed question: how does the normal tutor respond to the retained comparison-04 progress states, especially false covered and missed covered items?
+- Factor to change: evaluation context, adding a separately frozen tutor-response diagnostic. Hold comparison-04 inputs, classifier outputs/statuses and runtime fixed until that freeze; disclose tutor model, prompt, selection and judgment procedure before execution.
+- Evaluation: actual tutor input-output pairs and source-grounded judgments of progression, unsupported completion and ordinary valid completion. A diagnostic can locate errors without granting candidate11 promotion or replacing the open sequential, holdout and release gates.
+- Priority: next diagnostic, planned by the orchestrator; commands and results not yet supplied.
 
 ### Direction 4: Can validity improve without losing candidate10's conditional semantic gains?
 
