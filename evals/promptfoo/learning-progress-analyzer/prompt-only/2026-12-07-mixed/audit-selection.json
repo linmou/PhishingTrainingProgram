@@ -1,0 +1,21 @@
+{
+  "intent": "Check winner selection and plateau against the policy recorded before the final candidate outcomes.",
+  "auditor": "/root/mixed_audit",
+  "date": "2026-12-07",
+  "verdict": "clear",
+  "inspected_artifacts": [
+    "7b5e747:evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/README.md",
+    "output/prompt-only-mixed-20261207-v2/candidate-06/frozen.json",
+    "output/prompt-only-mixed-20261207-v2/candidate-07/frozen.json",
+    "output/prompt-only-mixed-20261207-v2/candidate-08-reviewed/frozen.json",
+    "mixed-summary.json in each of those three candidate directories"
+  ],
+  "declared_selection": "Maximize the mean of hard and normal exact-event accuracy, weighted equally.",
+  "declared_stopping": "Two successive candidates improving less than 0.01 over the best score establish plateau.",
+  "balanced_accuracy": {"candidate06": 0.875, "candidate07": 0.8583333333333334, "candidate08": 0.8833333333333333},
+  "selected_candidate": "candidate08",
+  "plateau_reached": true,
+  "reason": "Candidate08 has the highest measured selection score. Candidate07 falls below candidate06 and candidate08 improves by only 0.0083333333333333 over candidate06, so both trials are subthreshold for resetting the stopping counter. The predeclared text separates maximizing the selected score from the meaningful-gain stopping threshold; no new selection criterion is required.",
+  "required_interpretation": "This is a metric-dependent tradeoff, not uniform improvement. Compared with candidate06, candidate08 changes hard exact accuracy from 24/30 to 23/30 and hard macro-F1 from 0.8099537037037037 to 0.7062324929971988, while normal accuracy improves from 19/20 to 20/20. Both strata and secondary metrics must remain visible.",
+  "limits": "The small difference is not evidence of statistically significant superiority. Final untouched holdout results were not inspected for this decision."
+}

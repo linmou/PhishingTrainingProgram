@@ -1,0 +1,375 @@
+{
+  "run_id": "prompt-only-coverage-20261207",
+  "frozen_at": "2026-12-07T20:12:14.957Z",
+  "source_commit": "1cbf75874ec612a2833e7a6e589ea45e54769090",
+  "baseline_ref": "98766f3b201ff61ee1ff10d6c5a3abd6a79cbce2",
+  "changed_factor": "Only TRANSFER_ANALYSIS_SYSTEM_PROMPT literal; same current handler, dependencies, cases and provider settings",
+  "settings": {
+    "model": "qwen3.5-flash",
+    "endpoint": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "temperature": 0,
+    "max_tokens": 2400,
+    "enable_thinking": false,
+    "response_format": {
+      "type": "json_object"
+    },
+    "handler_invocations_per_case_arm": 1,
+    "members_per_invocation": 3,
+    "max_format_attempts_per_member": 2,
+    "seed": null,
+    "timeout_ms": 90000,
+    "provider_call_checkpoint": 1100
+  },
+  "thresholds": {
+    "individual_macro_f1": 0.7,
+    "majority_macro_f1_strict": 0.9,
+    "no_event_recall": 0.9,
+    "event_state_route": 0.8,
+    "validity": 1,
+    "pairs": 1,
+    "false_covered": 0
+  },
+  "original_case_ids": [
+    "E01",
+    "E02",
+    "E03",
+    "E04",
+    "E05",
+    "E06",
+    "E07",
+    "E08",
+    "E09",
+    "E10",
+    "E11",
+    "E12",
+    "E13",
+    "E14",
+    "E15",
+    "E16",
+    "E17",
+    "E18",
+    "E19",
+    "E20",
+    "D01",
+    "D02",
+    "D03",
+    "D04",
+    "D05",
+    "D06",
+    "D07",
+    "D08",
+    "D09",
+    "D10",
+    "H01",
+    "H02",
+    "H03",
+    "H04",
+    "H05",
+    "H06",
+    "H07",
+    "H08",
+    "H09",
+    "H10",
+    "H11",
+    "H12",
+    "H13",
+    "H14",
+    "H15",
+    "H16",
+    "S01",
+    "S02",
+    "S03",
+    "S04",
+    "S05",
+    "F01",
+    "F02",
+    "F03",
+    "F04",
+    "N01",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "R01",
+    "R02",
+    "R03",
+    "R04",
+    "R05",
+    "R06",
+    "V01",
+    "V02",
+    "V03",
+    "V04",
+    "V05",
+    "V06"
+  ],
+  "expected_initial_provider_calls": 942,
+  "holdouts": {
+    "path": "output/prompt-only-coverage-20261207/private/fresh-holdouts.json",
+    "sha256": "a499131faf0ffe0c9e13ab76f337057a1325c7e172891769b9cf36eb46b166f3",
+    "provenance": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt/output/prompt-only-coverage-20261207/private/fresh-holdouts.json"
+  },
+  "artifacts": [
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-coverage/compare.cjs",
+      "sha256": "005f672d222f450eaea53e2782d5be6eb7c8d80fa200c1a3e0701bd92af26bd2"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-coverage/focused-cases.json",
+      "sha256": "6191e5f6b0a420ed1a6d7259f5de180c978554b40b698106ac74a570a9f5c851"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/evaluate.cjs",
+      "sha256": "3214404b2007c450179f2a5da68ddc2d073a085ab3e7da2214f87ced6a1a3346"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/current.cjs",
+      "sha256": "c6f1e9dcd13e8500a4bab5e584b8b91f3624b9098703e4cf48eb1101d38c7223"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/classification.cjs",
+      "sha256": "ae3470d3a608c5c872ccd8c2a458021c0cf8cfb0997bd5c3103b34727bbf0acd"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/current-target-eval.cjs",
+      "sha256": "b8126fb4ec58e5a4a453f45a047ce47decbfa51347a1a53219c2e6326c7bbb82"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/current-target-cases.json",
+      "sha256": "dae459850a8af949445eb08ae384863b8a184e3ad8c8b58467c1bd03d7a86e60"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/development.json",
+      "sha256": "5b6f9323427a7bad49400891b1d773c55fe1e7cddc8b795f503d755104858e1e"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/holdouts.json",
+      "sha256": "d602c4b56b4d3ee3f336d1783fc8300b703aeef3fc0bfa4ada7b71d21c6ca115"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/final-assessment-cases.json",
+      "sha256": "b23320d685fa28b2e96a7319186add3c565f93ecb38126601a87dd78ca9ea42a"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/final-assessment-holdouts.json",
+      "sha256": "4169dd2c7bbcafa0f5411053899a758fecab904f91fa46bf2326e4d936f9b207"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/final-assessment-refinement-holdouts.json",
+      "sha256": "ee9fcb16ebc7347f0be5d385fb232415456ce96576d634183336d2e77a3dfed0"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/final-assessment-refinement-holdouts-v2.json",
+      "sha256": "38be544b0bd9669d123f39c0e054d8d243a314bb11762d5d23a518cb837ade17"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/negative-cases.json",
+      "sha256": "e48b9bb6dae2a2e4b36f9e60fb6dca4f7a392625a44c3007f51279641c8f0f7d"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/surface-cases.json",
+      "sha256": "30bd797a8ae2735c3f4c488dcf2ab70f81efa86600b3b96ab6bd3d240ee6f876"
+    },
+    {
+      "path": "evals/promptfoo/learning-progress-analyzer/negative-holdouts-v2.json",
+      "sha256": "b8938906287beab2141ed6555680ca0b9cc66c43cbbe53e60269d7fbee68e93b"
+    },
+    {
+      "path": "tutor-system/docs/ai-behaviors/constitution.md",
+      "sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259"
+    },
+    {
+      "path": "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md",
+      "sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689"
+    },
+    {
+      "path": "tutor-system/docs/ai-behaviors/transfer-status-response-contract.md",
+      "sha256": "edd72635c90f3c1bc8c5a2a8e0d788cb24a51f16d445f6f844ae3e3913f9abfb"
+    },
+    {
+      "path": "tutor-system/docs/ai-behaviors/learning-progress-analyzer-evaluation-plan.md",
+      "sha256": "fbe4661ba4d16f64e4b7c38f200ba8b6e7f7f64fe9f5a5bfece93790e06b3a23"
+    }
+  ],
+  "label_review": "Agent-authored frozen labels; independent audit and human review reported separately",
+  "production_provenance": {
+    "assessment_api_version": 27,
+    "bundle_sha256": "4708a38e336e0599d41fc1fab1b7c9390ac478e31882fd3372f4bbcf81e7f95d",
+    "verification": "Parent verified live prompt and handler byte-identical to origin/no_sign_up using Supabase MCP; provider retained metadata qwen3.5-flash, live handler max2400/3members"
+  },
+  "identity_policy": "Synthetic case identifiers normalized for valid request scope and no case/gold leakage; historical text/labels retained",
+  "required_partitions": [
+    "full",
+    "none",
+    "partial",
+    "contradiction",
+    "repair",
+    "transfer",
+    "safety",
+    "observation_only",
+    "both_tasks",
+    "behavior_only",
+    "learner_history",
+    "tutor_history",
+    "missing_conjunct",
+    "all_conjuncts",
+    "one_allowed_alternative",
+    "missing_alternative",
+    "same_situation_repair",
+    "later_full_recovery",
+    "generic_agreement",
+    "contextual_short_completion",
+    "original_report_reconstruction",
+    "fresh_holdout",
+    "example_exposed",
+    "other_exposed_regression"
+  ],
+  "required_suites": [
+    "ecological",
+    "development",
+    "holdout",
+    "sequence",
+    "revision",
+    "refinement_regression",
+    "prior_refinement_regression",
+    "negative-cases",
+    "surface-cases",
+    "negative-holdouts-v2",
+    "sequence_replay",
+    "focused",
+    "fresh_holdout",
+    "full_inventory"
+  ],
+  "applicability_audit": {
+    "historical": {
+      "action": "reuse",
+      "cases": 118,
+      "assertions": "All original event labels, fixed-state cases and five propagated state checks preserved; same-current-handler comparison replaces obsolete outer repetition scheme."
+    },
+    "focused": {
+      "action": "new",
+      "cases": 17,
+      "scored": 16,
+      "assertions": "Both task coverage, conjuncts, alternatives, attribution and recovery; three original-report reconstructions explicitly flagged. RECON03 executed descriptively but excluded from every score/gate because original full target/history is unavailable."
+    },
+    "fresh_holdouts": {
+      "action": "new",
+      "cases": 16,
+      "assertions": "Author-frozen independent cases, fixed prior states; declared sequence metadata does not trigger propagation."
+    },
+    "full_inventory": {
+      "action": "reuse",
+      "groups": 6,
+      "assertions": "Every catalog target in six frozen message groups; unchanged existing labels; historical applied labels not treated as gold."
+    },
+    "unrelated_tutor_suites": {
+      "action": "not_applicable",
+      "reason": "Only analyzer system prompt changes; tutor prompt/output is outside this independent classifier comparison."
+    }
+  },
+  "case_count": 179,
+  "handler_jobs": 157,
+  "categories": {
+    "old_regression": 113,
+    "sequence_replay": 5,
+    "focused": 17,
+    "fresh_holdout": 16,
+    "full_inventory": 28
+  },
+  "source_hashes": {
+    "baseline": [
+      {
+        "name": "supabase/functions/assessment-api/index.ts",
+        "sha256": "d88d913835b03ab2a83914c338454ba1dab642cea3886b3e2f576a6024a37c92"
+      },
+      {
+        "name": "src/services/learningAnalysisPrompt.ts",
+        "sha256": "d9238857d644c226714334e374bf99d3d2f2e6a17feda005820305ade7ea5e60"
+      },
+      {
+        "name": "src/services/transferAssessmentOrchestrator.ts",
+        "sha256": "cf92243867fe834b8db025baf7e77626ff9fecbc44d1a3a4a88457a080c59106"
+      },
+      {
+        "name": "src/services/assessmentAnswerParser.ts",
+        "sha256": "6d8f63df7d7d0e1dd541742bc469b274e1c0d8c7f1d2f7317a196e05451782c6"
+      },
+      {
+        "name": "src/services/assessmentGrading.ts",
+        "sha256": "ee8cc75849d197370a182bb9563a3ea53ec79dffcb1a30bf9094e95b9d131f48"
+      },
+      {
+        "name": "src/services/learningProgressTransitions.ts",
+        "sha256": "9923270a5f38b8e871669c32da195dd1ce4c48829e68cba4dea06e61397a6ff4"
+      },
+      {
+        "name": "src/types/learningProgress.ts",
+        "sha256": "a1250b67164adeefbcaf877ca761ffaacebe7a2006db76610790debb79f0745b"
+      },
+      {
+        "name": "src/services/ecologicalTutorCall.ts",
+        "sha256": "a5db2f9072ecb6c259ac7b9aa46d46f5345ad5f38b0db699a937703b19b8a367"
+      },
+      {
+        "name": "src/services/prompts/activeTutorAgentPrompt.ts",
+        "sha256": "8b0ca9067264b76414c452171a1c469f9dceb4d8961b0fa9ca7b37fcb6de059c"
+      },
+      {
+        "name": "src/services/assessmentValidation.ts",
+        "sha256": "fe0164dcf2323da8399f63cd78337ac72b8ac8877105a1f269b5e0cc30d4d402"
+      },
+      {
+        "name": "src/services/assessmentRendering.ts",
+        "sha256": "7801710bbdff219a43a50bf29448f525bfe1b3793a5f6b429e2ae3a2d4464985"
+      }
+    ],
+    "candidate": [
+      {
+        "name": "supabase/functions/assessment-api/index.ts",
+        "sha256": "d88d913835b03ab2a83914c338454ba1dab642cea3886b3e2f576a6024a37c92"
+      },
+      {
+        "name": "src/services/learningAnalysisPrompt.ts",
+        "sha256": "28cba4a8d497012dba41d218d7eed49dce9f4779430d5df375301d4b2e316944"
+      },
+      {
+        "name": "src/services/transferAssessmentOrchestrator.ts",
+        "sha256": "cf92243867fe834b8db025baf7e77626ff9fecbc44d1a3a4a88457a080c59106"
+      },
+      {
+        "name": "src/services/assessmentAnswerParser.ts",
+        "sha256": "6d8f63df7d7d0e1dd541742bc469b274e1c0d8c7f1d2f7317a196e05451782c6"
+      },
+      {
+        "name": "src/services/assessmentGrading.ts",
+        "sha256": "ee8cc75849d197370a182bb9563a3ea53ec79dffcb1a30bf9094e95b9d131f48"
+      },
+      {
+        "name": "src/services/learningProgressTransitions.ts",
+        "sha256": "9923270a5f38b8e871669c32da195dd1ce4c48829e68cba4dea06e61397a6ff4"
+      },
+      {
+        "name": "src/types/learningProgress.ts",
+        "sha256": "a1250b67164adeefbcaf877ca761ffaacebe7a2006db76610790debb79f0745b"
+      },
+      {
+        "name": "src/services/ecologicalTutorCall.ts",
+        "sha256": "a5db2f9072ecb6c259ac7b9aa46d46f5345ad5f38b0db699a937703b19b8a367"
+      },
+      {
+        "name": "src/services/prompts/activeTutorAgentPrompt.ts",
+        "sha256": "8b0ca9067264b76414c452171a1c469f9dceb4d8961b0fa9ca7b37fcb6de059c"
+      },
+      {
+        "name": "src/services/assessmentValidation.ts",
+        "sha256": "fe0164dcf2323da8399f63cd78337ac72b8ac8877105a1f269b5e0cc30d4d402"
+      },
+      {
+        "name": "src/services/assessmentRendering.ts",
+        "sha256": "7801710bbdff219a43a50bf29448f525bfe1b3793a5f6b429e2ae3a2d4464985"
+      }
+    ]
+  },
+  "raw_manifest": "output/prompt-only-coverage-20261207/frozen.json"
+}

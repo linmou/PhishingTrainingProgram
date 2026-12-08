@@ -1,0 +1,36 @@
+{
+  "intent": "Independently review the second prompt candidate before diagnostic execution.",
+  "auditor": "/root/refinement_audit",
+  "candidate_file": "tutor-system/src/services/learningAnalysisPrompt.ts",
+  "candidate_sha256": "ee430233cbd53a48d585744a5a028e4c4fc88c3c0ebac0bf7467f6a7b9d20c9f",
+  "baseline_ref": "98766f3b201ff61ee1ff10d6c5a3abd6a79cbce2",
+  "independence": "Auditor did not author or edit the candidate. Fresh independent holdouts were frozen before reading the candidate or any development outputs.",
+  "inspected": [
+    "AGENTS.md",
+    ".agents/skills/ai-behavior-design-eval/SKILL.md",
+    ".agents/skills/ai-behavior-design-eval/references/evaluation-contract.md",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md:TA01-TA04,T02-T02.2",
+    "tutor-system/docs/ai-behaviors/transfer-status-response-contract.md",
+    "tutor-system/docs/ai-behaviors/learning-progress-analyzer-evaluation-plan.md",
+    "tutor-system/src/services/learningAnalysisPrompt.ts working-tree diff"
+  ],
+  "scope_check": "Direct baseline/current comparison with only the TRANSFER_ANALYSIS_SYSTEM_PROMPT literal replaced yields identical surrounding source. No runtime implementation outside the literal was edited by this candidate.",
+  "findings": [],
+  "rule_grounding": [
+    {"change":"Point-defined scope, concise paraphrases and no invented explanation","requirements":["TA01","TA02","T02.1","T02.2"],"assessment":"Legitimate task semantics; no wording, length or entity shortcut."},
+    {"change":"Both configured tasks, conjunctive obligations and permitted alternatives","requirements":["TA01","TA02"],"assessment":"Preserves complete target coverage while avoiding expansion of illustrative examples into obligations."},
+    {"change":"Learner ownership and current-plus-earlier evidence","requirements":["TA01","TA02","TA03"],"assessment":"Requires current relevant contribution; excludes tutor/other-speaker substance and invalidated earlier evidence."},
+    {"change":"Same-situation repair stays repair even when complete","requirements":["TA03"],"assessment":"Preserves review-to-partial recovery stage."},
+    {"change":"Transfer assesses corresponding requirements in genuinely new context","requirements":["TA04"],"assessment":"Avoids demanding original scenario nouns while retaining reason and all configured requirements."}
+  ],
+  "regression_risks_to_measure": [
+    "Relaxing elaboration requirements must not relax an actual explanation task.",
+    "Contextual answers must remain distinct from acknowledgment of tutor-supplied meaning.",
+    "Illustrative examples must be distinguished from expressly conjunctive steps.",
+    "Accumulated evidence must not reuse contradicted history or generate a new recovery event from acknowledgment.",
+    "A renamed original situation must not be promoted to spontaneous transfer."
+  ],
+  "overfitting_assessment": "No case IDs, expected-answer lookup, copied evaluation solutions or case-specific exception in changed prompt. Changes are general requirement and attribution rules. Behavioral generalization remains an empirical question for diagnostic and complete frozen comparisons.",
+  "verdict": "clear",
+  "scope_of_verdict": "Clear to execute diagnostics for this exact hash; not benchmark acceptance. Full original regression suite, case-level non-regression, complete supporting validity and finalist-only fresh-holdout comparison remain required."
+}

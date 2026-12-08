@@ -1,0 +1,44 @@
+{
+  "intent": "Audit candidate04's general requirement and attribution refinements before measurement.",
+  "auditor": "/root/fresh_holdouts",
+  "date": "2026-12-07",
+  "candidate_source": "tutor-system/src/services/learningAnalysisPrompt.ts",
+  "candidate_source_sha256": "7e54d039bf72d2a89c1f3c91b9fabfd9cd65188bf45e8c8cfa29ed51ae48b5b0",
+  "candidate_prompt_literal_sha256": "e24bb3f19f0dcb783f1f26c5e6bbd1d759cda62182ab781c04cc6be31396cc42",
+  "superseded_pre_freeze_source_sha256": "713bb92a7952133b070de46d79b6f0c93718e82905fce805453a028eb9b1bdcc",
+  "prior_candidate_source_sha256": "7cf3e8bdf03cb2fe5018698daa160ef2bb41b7bd5c85783f8f3e0085e0d220d6",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "verdict": "clear",
+  "verdict_scope": "Static requirement grounding and refinement integrity permit diagnostic execution. No claim of acceptance or empirical improvement.",
+  "checks": [
+    {"check": "Prompt-only isolation", "result": "pass", "evidence": "Current module versus HEAD is identical after replacing the exported prompt literal with a common marker."},
+    {"check": "Requirement authority", "result": "pass", "evidence": "area_text defines scope. Tutor questions resolve context without adding requirements. General safe conduct cannot replace the configured point. This addresses observed E08/R06 without hard-coding those cases."},
+    {"check": "Quotation attribution", "result": "pass", "evidence": "A current message's quotation attributed to another person is not automatically the learner's choice. Endorsement, explanation or application can demonstrate the learner's meaning, preserving semantic reasoning about others."},
+    {"check": "Initial versus full evidence", "result": "pass", "evidence": "Pending can directly become covered; incomplete actual components warrant initial_signal, while vague promises/questions without a component do not. The rule preserves TA02's task-specific partial and full distinctions."},
+    {"check": "Item eligibility", "result": "pass", "evidence": "Combined inputs use each item's eligible_event_kinds. Empty top-level eligibility must not cancel nonempty item eligibility; no deterministic event policy is changed."},
+    {"check": "Transfer versus repair", "result": "pass", "evidence": "Materially different concrete application with sound reasoning takes precedence over same-situation understanding/repair, retaining all corresponding required tasks and TA04's semantic boundary."},
+    {"check": "Explanation versus evidence quote", "result": "pass", "evidence": "The exact current-message quote anchors new evidence; explanation can cite earlier matching-learner evidence supporting whole-point completion. This follows the response contract and avoids inventing a requirement that all evidence occur in the current quote."},
+    {"check": "Bounded factual summary", "result": "pass", "evidence": "Explicitly labeled tasks are mapped separately, including each behavior action; unlabeled points are mapped without invented tasks. The explanation cap changes from 250 to 180 words and prohibits repetitive reconsideration. Existing schema and event-explanation limit remain unchanged."},
+    {"check": "Teaching-example scope", "result": "pass", "evidence": "The final pre-freeze sentence says abbreviated example verdicts do not transfer to identical learner wording when the actual target has different/additional tasks. This is a general TA01 target-scope rule, not an example-specific exception; example bodies are unchanged."},
+    {"check": "Overfitting", "result": "pass", "evidence": "No case IDs, reference labels, target-specific answers or named diagnostic scenarios were added. Each change expresses a general requirement, attribution or contract rule."}
+  ],
+  "inspected_artifacts": ["Current learningAnalysisPrompt.ts", "Prompt-only normalization against HEAD", "audit-candidate03.json", "Previously inspected candidate03 raw failures and adopted TA01-TA04/T02 requirements"],
+  "post_diagnostic_spot_review": {
+    "summary_reported_by_runner": "output/prompt-only-refinement-20261207/candidate-04-diagnostic/summary-1796676192159.json",
+    "raw_cases_independently_read": ["focused_F06", "E08"],
+    "findings": [
+      "F06 explicitly marks observation missing, then credits the tutor-established premise or action-implied recognition and emits full understanding. Listing requirements alone did not prevent unsupported attribution/inference.",
+      "E08 two members import tutor-requested economic reasoning as an extra requirement, while one correctly recognizes the configured price judgment as complete. The majority remains partial.",
+      "A requested N04 filename was absent in this diagnostic directory; no direct raw-evidence claim is made for that case."
+    ],
+    "verdict": "Observed failures remain despite the static integrity clearance."
+  },
+  "required_changes": [],
+  "empirical_boundaries": [
+    "Keep contextual short replies and specific partial-action evidence in regression coverage; a vague-promise rule must not suppress an actual demonstrated component.",
+    "Observe full-inventory token/format validity under the bounded requirement mapping; prompt instructions alone do not prove the earlier truncation is resolved.",
+    "Retain original baseline-correct cases and all pair siblings; final acceptance requires unseen replacement holdouts and the complete frozen gates."
+  ],
+  "execution_limits": "No API calls, runtime changes or unseen-holdout inspection by the auditor."
+}
