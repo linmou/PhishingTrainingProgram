@@ -1,4 +1,86 @@
 {
+  "builtin": [
+    {
+      "checks": [
+        "gitleaks"
+      ],
+      "parts": [
+        "supabase-edge-functions",
+        "postgres-sql",
+        "react"
+      ],
+      "tool": "gitleaks"
+    },
+    {
+      "checks": [
+        "behavioral_redundancy"
+      ],
+      "parts": [
+        "supabase-edge-functions",
+        "react"
+      ],
+      "tool": "js-behavioral-redundancy"
+    },
+    {
+      "checks": [
+        "depcheck",
+        "package_audit"
+      ],
+      "parts": [
+        "react"
+      ],
+      "tool": "js-depcheck"
+    },
+    {
+      "checks": [
+        "eslint",
+        "package_lint"
+      ],
+      "parts": [
+        "react"
+      ],
+      "tool": "js-eslint"
+    },
+    {
+      "checks": [
+        "jscpd"
+      ],
+      "parts": [
+        "supabase-edge-functions",
+        "react"
+      ],
+      "tool": "js-jscpd"
+    },
+    {
+      "checks": [
+        "knip_dead_code",
+        "knip_production"
+      ],
+      "parts": [
+        "react"
+      ],
+      "tool": "js-knip"
+    },
+    {
+      "checks": [
+        "madge_circular"
+      ],
+      "parts": [
+        "react"
+      ],
+      "tool": "js-madge"
+    },
+    {
+      "checks": [
+        "tsc_no_emit",
+        "package_typecheck"
+      ],
+      "parts": [
+        "react"
+      ],
+      "tool": "js-tsc"
+    }
+  ],
   "detectors": [
     {
       "categories": [
@@ -214,6 +296,18 @@
     "supabase-edge-functions",
     "postgres-sql",
     "react"
+  ],
+  "runtime_checks": [
+    {
+      "areas": [
+        "data_access"
+      ],
+      "decision": "pending",
+      "parts": [
+        "postgres-sql"
+      ],
+      "tool": "postgres-live-query-review"
+    }
   ],
   "schema": "csm-detectors/1"
 }

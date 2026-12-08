@@ -1,4 +1,82 @@
 {
+  "builtin": [
+    {
+      "checks": [
+        "gitleaks"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "gitleaks"
+    },
+    {
+      "checks": [
+        "behavioral_redundancy"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-behavioral-redundancy"
+    },
+    {
+      "checks": [
+        "depcheck",
+        "package_audit"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-depcheck"
+    },
+    {
+      "checks": [
+        "eslint",
+        "package_lint"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-eslint"
+    },
+    {
+      "checks": [
+        "jscpd"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-jscpd"
+    },
+    {
+      "checks": [
+        "knip_dead_code",
+        "knip_production"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-knip"
+    },
+    {
+      "checks": [
+        "madge_circular"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-madge"
+    },
+    {
+      "checks": [
+        "tsc_no_emit",
+        "package_typecheck"
+      ],
+      "parts": [
+        "firebase-functions"
+      ],
+      "tool": "js-tsc"
+    }
+  ],
   "detectors": [
     {
       "advisory": true,
