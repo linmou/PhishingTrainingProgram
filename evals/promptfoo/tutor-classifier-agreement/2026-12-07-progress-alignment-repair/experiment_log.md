@@ -6,14 +6,14 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iteration 7 complete; H7 rejected despite unresolved account ledger; H8 execution complete, separate result record pending
+- Log status: iterations 1–8 complete; no diagnostic achieved acceptance; product repair unfinished; no run active; nine H7 semantic metrics remain explicitly unresolved
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-08T19:44:42Z
+- Updated: 2026-12-08T19:47:44Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
 - Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair/evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair
-- Results address: [raw/manifest.json](raw/manifest.json), indexing comparison-01 through comparison-04 and tutor-04 immutable evidence; readable reports include [RESULTS.md](RESULTS.md), [COMPARISON-02.md](COMPARISON-02.md), [COMPARISON-03.md](COMPARISON-03.md), [COMPARISON-04.md](COMPARISON-04.md) and [TUTOR-DIAGNOSTIC-RESULTS.md](TUTOR-DIAGNOSTIC-RESULTS.md)
+- Results address: [raw/manifest.json](raw/manifest.json), indexing comparisons 01–04, tutor-04, stateful-01, tutor-prompt-01 and model-01. [README.md](README.md) links the individual readable result reports; all earlier evidence addresses remain preserved.
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
@@ -338,6 +338,12 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 10 — Classifier model-only comparison (H8/RQ8)
+
+All 126 handler jobs completed with receipts; 416 real provider calls comprise 222 baseline qwen3.5-flash and 194 candidate qwen3.8-flash requests. Both arms use identical candidate08 prompt bytes and corrected cases. Failed final jobs fall from 11 to two, but false-covered individual judgments rise from seven to ten. Candidate correct points are 268/294 versus 217/294; three-repetition ensemble macro-F1 is 0.819583 versus 0.480581. Seven baseline-correct positive-control decisions regress. **Reject H8:** all four behavioral/validity gates fail, despite improved validity and average accuracy. Controls are labeled, but that is not correctness acceptance.
+
+[MODEL-DIAGNOSTIC-RESULTS.md](MODEL-DIAGNOSTIC-RESULTS.md) contains complete per-repetition/ensemble metrics, conditional valid-output diagnostics, failed-job identities and paired semantic examples. Report SHA-256: `2c15d13b7fea3df3066c3aa25b0151c601ab6fee93d3667b437e0696e17cd57a`. Full inputs/outputs, actual arm model/settings, votes, repairs and errors remain in `raw/model-01/`; the canonical manifest includes its inventory. The model-only change improves measured reliability on these cases but does not solve semantic false credit. No model, prompt or revised runtime component field is promoted by this result.
+
 ### Result 9 — Configured-task tutor prompt comparison (H7/RQ7)
 
 Both arms received identical 57 fixed inputs/progress states. All 114 generated responses are valid, with 114 provider requests and no repairs; 12 reconstruction gaps remain within 126 theoretical slots. The final composed section-5 prompt replacement is the only paired target change. Evaluator component ledgers do not constitute runtime component-evidence fields.
@@ -479,6 +485,15 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 8 — 2026-12-08T19:47:44Z; H8 rejected
+
+- Hypothesis/question: H8/RQ8. Changed factor is only classifier model identifier, qwen3.5-flash versus qwen3.8-flash. Source base is `b48d0f4ee97a64df685ffc604013166ac0c09495` plus frozen experiment-local `model-replay.cjs`, tests and plan/review artifacts; identical candidate08 prompt bundle, corrected cases, production handler/reducer/scorer and inference settings are recorded in the H8 plan/freeze. No deployed runtime change.
+- Commands23–25 executed exactly as preregistered, all exit0 supplied by orchestrator; run session30164, 126 receipts and416 provider calls. Working directory: repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment Node v22.12.0, `login=false`, existing tutor-system/.env and frozen provider settings. Exact commands remain above.
+- Freeze created `2026-12-08T19:36:13.518Z`; receipt bounds `2026-12-08T19:36:22.490Z`–`2026-12-08T19:40:07.138Z`; report generated `2026-12-08T19:41:08.095Z`. These are artifact/receipt times; exact process launch/exit timestamps remain Unknown. Frozen fingerprint is `1bd6a2a7f798fe7b965d89786c73679a42a841c91119ba19b7627bffe5c85b0c`; shared prompt/case hash scopes are recorded in the start analysis and results document.
+- Result: Result10. Decision: **reject** because false coverage, positive-control regressions, invalid final outputs and ensemble macro-F1 below threshold persist. The difference between validity gains and semantic false-credit failure remains explicit.
+- Raw evidence inventory: `raw/manifest.json` model_01,129 files,43,767,049 bytes, inventory SHA-256 `3f33049be4d562d63224699382ae5415a00c63375b941ef63b80afe3a7c9b3ce`, with the established sorted per-file hash/size/path definition and absolute retrieval address. Generation commands are23–25. No bulk evidence is newly added to tracked source by this entry.
+- Prior iteration provenance: Iteration7 committed as `d2815b51b3cb7501453d6e65851af7737cd37555`, supplied by orchestrator and resolved with git. Iteration8 commit pending. All runs are completed; nine H7 semantic metrics remain unresolved without changing H7's decisive rejection. Product correctness, independent unseen coverage, complete production-failure acceptance and release delivery remain unfinished.
 
 ### Iteration 7 — 2026-12-08T19:44:42Z; H7 rejected with nine explicit pending metrics
 
@@ -713,6 +728,14 @@ The review clarifies that the macro-F1 acceptance threshold applies to the fixed
 The canonical evidence address changes from `Not produced` to `raw/comparison-01/`, which contains [frozen.json](raw/comparison-01/frozen.json), [run.json](raw/comparison-01/run.json) and accumulating arm receipts. Historical statements above describe their recorded times; labeling and review are now complete for this diagnostic, while model execution and scoring remain in progress.
 
 ## Next Research Directions
+
+### Direction 6: Separate semantic false credit from formal response validity
+
+- Motivating evidence: H8 reduces failed final jobs from11 to2 while false coverage rises from7 to10; H7 has definite credit/closure regressions despite valid outputs. This rules out treating improved JSON validity or average accuracy as the product fix.
+- Question: which remaining whole-point evidence decisions and tutor attribution/continuity rules explain the observed false credit, and can a bounded repair preserve ordinary correct completion?
+- Factor to change: not yet selected; inspect the retained paired semantic failures before preregistering another change. Hold reviewed inputs, whole-point references, ordinary controls and strict acceptance gates fixed when comparing a repair. Any runtime component-field design would be a new factor; evaluator ledgers in this experiment do not implement it.
+- Evaluation: paired semantic and validity outcomes with every error retained, followed by sequential, independent unseen, complete production-failure and normal-tutor acceptance. Keep the nine disputed H7 judgments separate; resolving them cannot erase its already definite regressions.
+- Priority: next evidence-led diagnosis. No additional run, runtime adoption or release is claimed by this research direction.
 
 ### Direction 5: Do the observed classifier errors affect the normal tutor's response?
 
