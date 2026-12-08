@@ -6,17 +6,23 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iteration 1 completed; diagnostic gates failed; decision revise
+- Log status: iteration 2 completed; H2 rejected; candidate09 not promoted
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-08T15:54:39Z
+- Updated: 2026-12-08T16:01:01Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
 - Working directory: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair/evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair
-- Results address: [RESULTS.md](RESULTS.md), indexing original and corrected scores and [raw/manifest.json](raw/manifest.json)
+- Results address: [raw/manifest.json](raw/manifest.json), indexing comparison-01 and comparison-02 immutable evidence; readable reports: [RESULTS.md](RESULTS.md) and [COMPARISON-02.md](COMPARISON-02.md)
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
+
+### RQ2: Does changing only candidate08's output-instruction paragraph improve response validity while preserving whole-KP assessment?
+
+- Origin: Derived from [this experiment log, Iteration 1](experiment_log.md#iteration-1--2026-12-08-completed-comparison-and-corrected-scoring).
+- Prior result: candidate08 produced 10/63 failed final executions and 46/294 point errors, including invalid evidence identifiers and truncation; its corrected pooled false coverage was 7/294 and three-repetition ensemble macro-F1 was 0.483345.
+- Answer criterion: test H2 using the paired comparison below. Diagnostic acceptance still requires three-repetition ensemble macro-F1 > 0.90 in each required partition, zero false covered across all cases, no baseline-correct positive-control regression and all outputs valid. Full ecological, holdout, stateful, tutor and release acceptance remain separate.
 
 ### RQ1: Does the latest PR132 classifier prompt correctly assess learner-owned evidence with the revised 33 KPs and produce progress usable by the normal tutor without false completion?
 
@@ -26,6 +32,13 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Scope: a bounded paired diagnostic. Passing these criteria does not establish final release readiness or full-holdout acceptance. Usability by the normal tutor also requires the later ecological, stateful and tutor gates.
 
 ## Hypotheses
+
+### H2 (addresses RQ2): Shorter output instructions reduce invalid final responses without semantic regression against candidate08
+
+- Prediction: candidate09 produces fewer than candidate08's observed 10/63 invalid/truncated final handler responses and fewer than its concurrently rerun paired baseline, without increasing false-covered judgments or losing baseline-correct positive-control decisions. Historical corrected candidate08 false coverage is 7/294 pooled predictions; the paired comparator is assessed separately rather than pooled with that historical run.
+- Expected observation: fewer failed final responses, no more than 7/294 false-covered judgments and no increase against the concurrent candidate08 arm, and no paired baseline-correct positive-control regression. All original strict acceptance gates remain unchanged; satisfying this directional prediction alone is insufficient for acceptance.
+- Rejection observation: no reduction in invalid final responses, increased false coverage, or positive-control regression. Any remaining invalid output blocks promotion under the unchanged complete-valid gate, even if its frequency falls.
+- Status: preregistered for comparison-02 on 2026-12-08T15:55:50Z, before any comparison-02 provider calls. H2 is motivated by observed H1 results; it is not a preregistered explanation of comparison-01.
 
 ### H1 (addresses RQ1): The selected PR132 prompt reduces false coverage relative to the pre-PR132 production prompt while the revised KP inventory and learner inputs are held fixed.
 
@@ -44,7 +57,37 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Execution Commands
 
-Not supplied. Harness construction is pending. No experiment command has executed under this plan; exact commands, working directory, environment references and planned output paths must be recorded before running. Secrets will be represented only by variable or environment-file references.
+### Comparison-02 plan — H2 (recorded 2026-12-08T15:55:50Z)
+
+- Source: iteration 1 committed as `609027fe3e0f2c8b2ede7a4f16968688891ca4e9`; candidate09 runtime has the uncommitted output-instruction paragraph change in `tutor-system/src/services/learningAnalysisPrompt.ts`. The source base alone does not include that candidate edit.
+- Independent factor: only the final output-instruction paragraph in [CANDIDATE-09.md](CANDIDATE-09.md). Candidate prompt-literal SHA-256 supplied by the orchestrator: `465ce8e6bd6ac2f6acbc0b40ae57266dd040e4f75c07fb3048cbb9dcaf9af895`. The orchestrator reports independent review clear and the exact proposal applied; the proposal document's earlier pending status is historical. Freeze verifies exact executed artifacts before calls.
+- Comparator: PR132 candidate08 prompt at `34877bdc745f5623c984decbb1b53a2d5f1659d6`, prompt-literal SHA-256 `618e4cbe17bb42d237201f90078e2d73b500a02a0efac8da2edff2d15877a2fd`. This differs from comparison-01's pre-PR132 baseline; do not pool these arm identities.
+- Inputs: `raw/cases-v2.json`, SHA-256 `c8a6b2bca20c06d95260a4ff2d48831d44c9835307284612b577adcbd603cd3d`, same 21 cases and 98 point targets, with corrected movie reference applied equally to both arms. Distribution 81 no-event / 9 initial-signal / 8 demonstrated. Nine positive-control memberships remain fixed, including the corrected partial movie control.
+- Controls: same revised 33 KPs, learner histories/messages, semantic evidence rules, contrast examples, event selection, request builders, actual classifier handler, response schema, qwen3.5-flash, temperature 0, max_tokens 2400, thinking off, JSON output, three internal votes, at most two format attempts, one transport attempt, 90-second timeout, three repetitions and two workers. qwen3.8-flash remains frozen for later tutor work but is not called by this comparison.
+- Evaluation: original deterministic scorer and ensemble invalid/tie policies; compare final-invalid and truncated counts, fixed-label macro-F1, false/missed covered, and paired positive-control regressions. Preserve full requests, responses, provider audit trails, source/config hashes and scores. No thresholds or semantic labels change after results.
+- Stopping rule: one frozen paired diagnostic, then evidence-directed decision; do not change the candidate during execution. Any failed strict gate blocks advancement.
+- Known confounders: output instructions can also influence semantic reasoning, so fewer invalid outputs do not establish causation by length alone. Historical failures are exposed regression cases, not holdout evidence. Same pending-state/counterfactual/database-interception/tutor limits as Iteration 1 apply. Independently reviewed covered movie control remains a later coverage gap.
+- All three commands below: **Planned**, not executed. Timestamps, exit status and output receipts: **Not executed**. Working directory: repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`. Planned environment: Node v22.12.0, existing `tutor-system/.env` symlink and unchanged provider settings. Intended evidence: `raw/comparison-02/`; current canonical results address still refers to completed comparison-01 until comparison-02 produces evidence.
+
+#### Command 5 — freeze corrected cases and candidate08/candidate09 prompts
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/replay.cjs freeze --cases evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/cases-v2.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-02/frozen.json --classifier-model qwen3.5-flash --tutor-model qwen3.8-flash --baseline-ref 34877bdc745f5623c984decbb1b53a2d5f1659d6
+```
+
+#### Command 6 — execute three repetitions per arm
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-02/frozen.json --reps 3 --num-workers 2
+```
+
+#### Command 7 — score comparison-02 with the corrected reference
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/replay.cjs report --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-02/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/comparison-02/report.json
+```
+
+At initial plan creation: commands were not supplied and harness construction was pending. The original planned records below retain that chronology; their completed receipts appear under Iteration 1. Secrets are represented only by variable or environment-file references.
 
 ### Command 1: Freeze the paired production regression diagnostic
 
@@ -86,6 +129,25 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 ```
 
 ## Results
+
+### Result 4 — Candidate09 output-only comparison (H2/RQ2)
+
+- Run status: completed 126/126 jobs, no reuse, process exit 0; report process exit 0, supplied by the orchestrator. Missing receipts: none. This is a real-provider diagnostic.
+- Input/configuration: comparison-02 fingerprint `145b96b80fe274eb565a046718bcc8925947ddb5faac5f8b91e36d96b6d16f44`, corrected cases-v2 hash `c8a6b2bca20c06d95260a4ff2d48831d44c9835307284612b577adcbd603cd3d`; 21 cases, 98 points, same corrected labels in both arms. Comparator is candidate08, candidate is the candidate09 output-paragraph revision; other factors and scoring definitions are those preregistered for H2.
+- Evidence and full input-output pairs: [frozen source/config/input bundle](raw/comparison-02/frozen.json), [report](raw/comparison-02/report.json), and all 126 `raw/comparison-02/{baseline,candidate}/rep{1,2,3}/` receipts. [COMPARISON-02.md](COMPARISON-02.md) provides the detailed review. Metrics retain errors in their denominators and use the same fixed three-label macro-F1 and false/missed-covered definitions as Result 1.
+
+| View | Arm | Correct / total | Macro-F1 | False covered | Missed covered | Error point predictions |
+| --- | --- | --- | --- | --- | --- | --- |
+| Pooled | Candidate08 baseline | 246/294 | 0.700848 | 4 | 11 | 24 |
+| Pooled | Candidate09 | 253/294 | 0.566011 | 25 | 7 | 5 |
+| Three-repetition ensemble | Candidate08 baseline | 76/98 | 0.660237 | 1 | 4 | 14 |
+| Three-repetition ensemble | Candidate09 | 81/98 | 0.525542 | 9 | 3 | 5 |
+
+Candidate08 made 221 provider calls and had five invalid final handler executions. Candidate09 made 190 provider calls and had one invalid final execution (`cyber-report-and-support`, repetition 1). Both arms had zero provider outputs with `finish_reason: length`; all six failed final executions were `AI_OUTPUT_INVALID`. Fewer candidate09 failed jobs yield fewer point errors, but do not compensate for the increase from 4 to 25 false-covered predictions. Candidate09 fails macro-F1, zero-false-covered, complete-valid and no-positive-control-regression gates; only positive-control-label presence passes.
+
+Observation: output validity and raw accuracy improve, while false completion increases and macro-F1 falls against the concurrent comparator. Interpretation: **H2 rejected; do not promote candidate09**. Historical candidate08 from comparison-01 had 10 failed jobs and 7 false-covered predictions; its concurrent rerun has five and four despite temperature zero. Preserve this variation rather than treating historical and concurrent outcomes as identical. No tutor, longitudinal, holdout or hosted persistence acceptance is established.
+
+The added `comparison_02` section in [raw/manifest.json](raw/manifest.json) inventories 129 files, 26,601,505 bytes; inventory SHA-256 `c69ab642e77841c85fde7f5e858c5a871cb8bbe92588d437399c898953539585`, using the previously specified line format. It preserves the original comparison-01 inventory. Frozen file SHA-256 is `15bd1b83b1e5f8af3ec45d8afbe3375c1c0fbd11b828e9ba0cf1e02792687a48`; report SHA-256 is `d3cb52759096fc9d1bf2a15a58195d2ec9e60c381059dc6fd8ef62128d58d677`.
 
 At plan creation: not produced. Completed iteration 1 results are recorded below; downstream tutor evidence remains pending.
 
@@ -130,6 +192,17 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 2 — 2026-12-08T16:01:01Z; H2 rejected
+
+- Source used: `609027fe3e0f2c8b2ede7a4f16968688891ca4e9` plus the uncommitted candidate09 output-paragraph edit in `tutor-system/src/services/learningAnalysisPrompt.ts`. Exact runtime bytes and both prompts are archived in comparison-02 frozen.json; comparator candidate08 comes from `34877bdc745f5623c984decbb1b53a2d5f1659d6`.
+- Changed factors/files: only the runtime prompt's final output paragraph changes between arms, as specified in `CANDIDATE-09.md`; cases-v2 corrected labels apply equally. The log, raw manifest and `COMPARISON-02.md` record the outcome. No mid-run changes are reported.
+- Commands: 5–7 executed exactly as preregistered; all exit 0, supplied by the orchestrator. Their exact commands are preserved above. Working directory and environment remain the repository root, Node v22.12.0 and existing tutor-system/.env symlink recorded for H2; model/configuration are frozen unchanged.
+- Command 5 timestamp/output: frozen `created_at` `2026-12-08T15:57:00.579Z`, `raw/comparison-02/frozen.json`.
+- Command 6 timestamp/output: first job starts `2026-12-08T15:57:00.875Z`; last job completes `2026-12-08T15:59:58.409Z`. Provider attempt bounds are `2026-12-08T15:57:01.088Z` to `2026-12-08T15:59:58.408Z`; output is run.json and 126 receipts, all newly produced.
+- Command 7 timestamp/output: report `generated_at` `2026-12-08T16:00:15.076Z`, `raw/comparison-02/report.json`. These artifact and receipt timestamps are not process-launch/exit timestamps; exact process times remain Unknown and would require the orchestrator transcript.
+- Results: Result 4. Decision: **reject**. Reduced invalidity meets only part of H2; false coverage rises, positive-control regressions remain, and every behavioral/validity gate fails. Candidate09 is not promoted.
+- Revision note: preserve frozen candidate09 for review before any runtime restoration or further candidate. Restoring candidate08 or editing a next candidate is not claimed as completed by this log entry. The iteration commit will be recorded when supplied.
 
 ### Iteration 1 — 2026-12-08 completed comparison and corrected scoring
 
@@ -188,6 +261,10 @@ rtk node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignmen
 
 ## Corrections And Deviations
 
+### 2026-12-08T16:01:01Z — Comparison-02 results address
+
+Prior canonical index [RESULTS.md](RESULTS.md) remains the comparison-01 report. Canonical address is now [raw/manifest.json](raw/manifest.json), with a separate comparison-02 inventory and [COMPARISON-02.md](COMPARISON-02.md). All historical score versions, source snapshots and reference corrections remain preserved.
+
 ### 2026-12-08T15:54:39Z — Completed-run provenance and reference correction
 
 The previous canonical address `raw/comparison-01/` remains the original raw evidence location. The canonical index is now [RESULTS.md](RESULTS.md), with per-file provenance in [raw/manifest.json](raw/manifest.json). Earlier pending statements remain readable as historical records. The provider environment reference previously marked Unknown is now supplied and recorded in the completed command receipts.
@@ -227,6 +304,14 @@ The review clarifies that the macro-F1 acceptance threshold applies to the fixed
 The canonical evidence address changes from `Not produced` to `raw/comparison-01/`, which contains [frozen.json](raw/comparison-01/frozen.json), [run.json](raw/comparison-01/run.json) and accumulating arm receipts. Historical statements above describe their recorded times; labeling and review are now complete for this diagnostic, while model execution and scoring remain in progress.
 
 ## Next Research Directions
+
+### Direction 3: Can compact output retain explicit evidence sufficiency without increasing false completion?
+
+- Motivating evidence: H2 lowered invalid final jobs from five to one but raised pooled false coverage from four to 25. This distinguishes output validity from assessment quality; it does not identify which changed output clause caused the regression.
+- Proposed question: can a separately specified prompt retain short valid output while explicitly assessing each item's required learner-owned evidence and preserving contextual positive controls?
+- Factor to change: one bounded evidence-sufficiency/output formulation after reviewing comparison-02 receipts; freeze the exact change before calls. Hold corrected cases, KPs, handler, model, budget, repetitions and scorer constant.
+- Evaluation: concurrent candidate08 comparator, all strict diagnostic gates, false/missed coverage, provider validity and paired positive controls; broader tutor/stateful evaluation only after diagnostic acceptance.
+- Priority: next prompt investigation. Candidate09 remains rejected; this direction is not an accepted repair.
 
 ### Direction 2: Can a shorter output instruction prevent invalid responses without changing evidence judgments?
 
