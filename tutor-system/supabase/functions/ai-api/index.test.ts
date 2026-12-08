@@ -59,7 +59,7 @@ function practiceDependencies(overrides: Partial<AiApiDependencies> = {}) {
     fetch: async (_input, init) => {
       providerBodies.push(JSON.parse(String(init?.body)));
       return new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({
-        student_role: 'Constructive upstanders', response_in_role: 'same_age_peer', final_response: 'A complete role reply.',
+        student_role: 'Constructive upstanders', talking_to: 'everyone', response_in_role: 'same_age_peer', final_response: 'A complete role reply.',
       }) } }] }));
     },
     ...overrides,
@@ -88,7 +88,7 @@ Deno.test('cyberbullying reads full context and returns a browser draft for each
     fixture.deps.fetch = async (_input, init) => {
       fixture.providerBodies.push(JSON.parse(String(init?.body)));
       return new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({
-        student_role: 'Constructive upstanders', response_in_role: character, final_response: 'A complete role reply.',
+        student_role: 'Constructive upstanders', talking_to: 'everyone', response_in_role: character, final_response: 'A complete role reply.',
       }) } }] }));
     };
     const result = await createAiApiHandler(fixture.deps)(practiceRequest({
@@ -168,6 +168,98 @@ Deno.test('retired proposal review operation and invalid characters cannot call 
   const invalid = await createAiApiHandler(review.deps)(practiceRequest({ character: 'invented' }));
   assertEquals(invalid.status, 400);
   assertEquals(review.providerBodies.length, 0);
+});
+
+// Covers ai-api/cyberbullying.ts talking_to contract: the addressed character answers, and the target is recorded.
+function scriptedProvider(outputs: Array<Record<string, unknown> | string>) {
+  const fixture = practiceDependencies();
+  let index = 0;
+  fixture.deps.fetch = async (_input, init) => {
+    fixture.providerBodies.push(JSON.parse(String(init?.body)));
+    const output = outputs[Math.min(index, outputs.length - 1)];
+    index += 1;
+    const content = typeof output === 'string' ? output : JSON.stringify(output);
+    return new Response(JSON.stringify({ choices: [{ finish_reason: 'stop', message: { content } }] }));
+  };
+  return fixture;
+}
+
+const roleReply = (talking_to: unknown, response_in_role: string) => ({
+  student_role: 'Constructive upstanders', talking_to, response_in_role, final_response: 'A complete role reply.',
+});
+
+Deno.test('the addressed character answers and talking_to is returned and kept in persisted provenance', async () => {
+  for (const character of ['same_age_peer', 'older_peer', 'victim', 'bully', 'educator']) {
+    const fixture = scriptedProvider([roleReply(character, character)]);
+    const result = await createAiApiHandler(fixture.deps)(practiceRequest({}));
+    assertEquals(result.status, 200);
+    const draft = (await result.json()).data;
+    assertEquals(draft.raw_character, character);
+    assertEquals(draft.talking_to, character);
+    assertEquals(draft.generation_provenance.talking_to, character);
+    assertEquals(fixture.providerBodies.length, 1);
+  }
+});
+
+Deno.test('talking_to everyone lets the model choose any character', async () => {
+  for (const character of ['older_peer', 'educator', 'bully']) {
+    const fixture = scriptedProvider([roleReply('everyone', character)]);
+    const result = await createAiApiHandler(fixture.deps)(practiceRequest({}));
+    assertEquals(result.status, 200);
+    const draft = (await result.json()).data;
+    assertEquals(draft.raw_character, character);
+    assertEquals(draft.talking_to, 'everyone');
+  }
+});
+
+Deno.test('a reply from a character other than the addressed one is repaired, then rejected', async () => {
+  const repaired = scriptedProvider([roleReply('victim', 'same_age_peer'), roleReply('victim', 'victim')]);
+  const ok = await createAiApiHandler(repaired.deps)(practiceRequest({}));
+  assertEquals(ok.status, 200);
+  const draft = (await ok.json()).data;
+  assertEquals(draft.raw_character, 'victim');
+  assertEquals(draft.generation_provenance.attempts.length, 2);
+  const repairInstruction = repaired.providerBodies[1].messages.at(-1).content;
+  assert(repairInstruction.includes('talking_to'), 'repair instruction must name talking_to');
+
+  const stubborn = scriptedProvider([roleReply('bully', 'same_age_peer')]);
+  const failed = await createAiApiHandler(stubborn.deps)(practiceRequest({}));
+  assertEquals(failed.status, 502);
+  assertEquals((await failed.json()).error.code, 'AI_OUTPUT_INVALID');
+  assertEquals(stubborn.providerBodies.length, 2);
+});
+
+Deno.test('missing, invented or non-string talking_to is invalid output', async () => {
+  const noTarget = { student_role: 'Constructive upstanders', response_in_role: 'victim', final_response: 'A complete role reply.' };
+  for (const output of [noTarget, roleReply('Dylan', 'victim'), roleReply('', 'victim'), roleReply(null, 'victim'), roleReply(['victim'], 'victim')]) {
+    const fixture = scriptedProvider([output]);
+    const result = await createAiApiHandler(fixture.deps)(practiceRequest({}));
+    assertEquals(result.status, 502);
+    assertEquals((await result.json()).error.code, 'AI_OUTPUT_INVALID');
+  }
+});
+
+Deno.test('a tutor-selected character overrides talking_to, which is still recorded', async () => {
+  const fixture = scriptedProvider([roleReply('victim', 'bully')]);
+  const result = await createAiApiHandler(fixture.deps)(practiceRequest({ character: 'bully' }));
+  assertEquals(result.status, 200);
+  const draft = (await result.json()).data;
+  assertEquals(draft.raw_character, 'bully');
+  assertEquals(draft.talking_to, 'victim');
+  const mismatch = scriptedProvider([roleReply('bully', 'victim')]);
+  const rejected = await createAiApiHandler(mismatch.deps)(practiceRequest({ character: 'bully' }));
+  assertEquals(rejected.status, 502);
+});
+
+Deno.test('prompt asks for talking_to, names every character and drops the peer-first order', async () => {
+  const fixture = scriptedProvider([roleReply('everyone', 'same_age_peer')]);
+  await createAiApiHandler(fixture.deps)(practiceRequest({}));
+  const system = fixture.providerBodies[0].messages[0].content as string;
+  assert(system.includes('"talking_to"'), 'response format must contain talking_to');
+  assert(!system.includes('Peer Roles First'), 'peer-first ordering must be gone');
+  for (const name of ['Jerry', 'Tom', 'Dylan', 'Sarah', 'Ms. Smith']) assert(system.includes(name), 'missing ' + name);
+  const draft = (await (await createAiApiHandler(fixture.deps)(practiceRequest({}))).json()).data;
+  assertEquals(draft.generation_provenance.prompt_version, 'copilot-89e7fda-supervised-v3-talking-to');
 });
 
 const validBody = {
