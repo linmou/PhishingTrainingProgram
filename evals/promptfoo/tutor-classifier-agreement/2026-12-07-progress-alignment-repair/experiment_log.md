@@ -6,9 +6,9 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iteration 5 complete; tutor diagnostic failed; bounded H5 association observed; stateful H6 running
+- Log status: iteration 6 complete; H6 rejected; classifier and tutor acceptance remain failed
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-08T19:22:37Z
+- Updated: 2026-12-08T19:24:54Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
@@ -280,6 +280,16 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 8 — Stateful classifier progression (H6/RQ6)
+
+Commands 17–19 completed the four reviewed synthetic sequences, with 78 receipt slots and 366 planned item judgments. [STATEFUL-RESULTS.md](STATEFUL-RESULTS.md) reports the full results and receipt-grounded mechanisms. The canonical raw manifest now additionally indexes `raw/stateful-01/`, preserving earlier comparison/tutor addresses.
+
+Candidate08 has 31 valid turns, three failed turns and five dependent skips from 39 planned turns; candidate11 has 32/2/5. Provider calls: 106 baseline and 110 candidate. Correct event judgments are 135/183 and 141/183; correct resulting states are 127/183 and 132/183. Unavailable item judgments are 40 and 35 and remain in denominators. Available-state false coverage is zero in both arms; candidate has six missed-covered states. These zero false-covered counts do not erase unavailable state or semantic failures.
+
+Candidate stateful-01 repetition1 under-credits items1/3 at s01-m02; later event-correct no_change preserves the wrong partial states for two more turns. Candidate stateful-03 repetition1 emits an incorrect contradiction on a pending item that the reducer leaves unchanged; raw event scoring retains the error despite matching resulting state. Both arms omit partial saved-number evidence in repeated cases. Exact IDs, source messages, expected/actual events and states, and full provider request/output pairs are retained in `report.json` and arm receipts. These are semantic/propagation failures alongside exact item-ID, evidence-quote and truncation failures detailed in the results document.
+
+**Reject H6's exact-correctness prediction.** Candidate11 remains rejected; neither classifier arm meets complete validity or sequential correctness. Evidence is synthetic regression on two inventories with disclosed author prompt exposure, not pristine holdout or human learner accuracy. Hosted persistence and broader product/release acceptance remain unverified.
+
 ### Result 7 — Normal tutor semantic judgments (H5/RQ5)
 
 The independently calibrated GPT-6 Astra delegated reviewer judged all 106 valid responses from tutor-04, retaining per-KP cumulative-history ledgers and exact response quotations in `raw/tutor-04/judgments.json` (SHA-256 `3b439f5f1982553048b111e93bfad2fadad77ed617b8255042d0e0341824490d`). This is the previously authorized evaluator change from intended Claude Opus 5.5; target qwen3.8-flash did not change. Reviewer model designation is delegated, not independently introspected; endpoint/temperature were not API parameters for this review.
@@ -399,6 +409,16 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 6 — 2026-12-08T19:24:54Z; H6 rejected
+
+- Hypothesis/question: H6/RQ6. Prompt identities remain immutable comparison-04 candidate08/candidate11. Exact runtime, inventory, cases/gold and provider identities are in `raw/stateful-01/frozen.json`; its fingerprint is `1dae7a8963d468a8e146116bcf10adbe0e9f4f3507f98f32a743635008c81dec`. A single execution source commit is not exposed as a top-level frozen field; frozen source bytes/hashes are the authoritative identity rather than an inferred later commit.
+- Changed files/factors: `stateful-cases.json`, `STATEFUL-PLAN.md`, independent review and `stateful-replay.cjs`/tests add synthetic sequential evaluation with actual carried-forward state, source attribution and failure-dependent skips. Model, two prompt arms, inventories and production reducer remain fixed. Results/log/manifest are evidence artifacts, not runtime fixes.
+- Commands 17–19 executed exactly as preregistered, all exit 0 supplied by the orchestrator; run session `81626` produced 78 receipt slots. Working directory remains repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment Node v22.12.0, `login=false`, existing tutor-system/.env/provider configuration. Exact commands remain above.
+- Freeze created `2026-12-08T19:21:22.772Z`, file SHA-256 `dfe4f097e168bcf2fc666111a786aff14d26249cbca82c2ec0ca4e3103ef3783`. First/last receipt bounds `2026-12-08T19:21:33.466Z`–`2026-12-08T19:23:23.482Z`. Report generated `2026-12-08T19:23:51.609Z`, SHA-256 `db4abf3109b7bc22f0d4b88b968d65e9023d39fade4df5182092deab6b707642`. Process launch/exit timestamps remain Unknown; these are observed artifact/receipt timestamps.
+- Result: Result 8. Decision: **reject**, because invalidity, dependent skips and incorrect events/resulting states violate H6. No acceptance or release claim.
+- Raw manifest stateful_01: 81 files, 22,267,819 bytes, inventory SHA-256 `65259a370ac7daa4a1147331023f317f4c68ba2acc39c06c7c69bc3f4ccd9fc8`; generation Commands 17–19 and absolute evidence location retained. Later iteration commit pending.
+- Provenance update: prior tutor Iteration 5 is committed as `6c7b26f1838510f0a43b95a2c2ddbb3a3231421c`, resolved with git after the run; it is not substituted for the stateful run's frozen source identity.
 
 ### Iteration 5 — 2026-12-08T19:22:37Z; bounded H5 association supported, tutor diagnostic failed
 
