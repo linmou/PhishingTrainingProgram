@@ -6,9 +6,9 @@ Record a fixed mixed-sample prompt experiment, its cost limits, evidence, and pl
 
 ## Metadata
 
-- Log status: development plateau reached; Candidate 08 selected, untouched validation pending.
+- Log status: completed sampled experiment; development plateau reached, untouched validation inconclusive for generalization.
 - Created: 2026-12-07T23:43:39Z.
-- Updated: 2026-12-07T23:53:06Z.
+- Updated: 2026-12-07T23:55:10Z.
 - Author or agent: Codex mixed-refinement runner; experiment-log-writer owns this log.
 - Repository and working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/classifier-covered-prompt`.
 - Initial source commit: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`.
@@ -92,6 +92,17 @@ rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07
 
 ## Iterations
 
+### Iteration 4: 2026-12-07T23:55:10Z — frozen winner validation
+
+- Hypothesis: H1. Candidate 08 winner selection was frozen at 2026-12-07T23:54:02.453Z before holdout calls; source commit `7b4ad03d7b738a7d2010b71d396dd416a9c0d395`. Prompt unchanged; only final validation inputs changed to the 16 untouched cases.
+- Executed command: `rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/final-validation.cjs run`, 2026-12-07T23:54:02.895Z to 23:54:18.707Z, exit 0. Same working directory and model environment. Evidence: `output/prompt-only-mixed-20261207-v2/final-holdout/` execution record and generation receipts.
+- Result 4 (H1): all final records valid; baseline and winner each 14/16 exact events. Macro-F1 0.877949 → 0.904444; false coverage 1 → 1; missed coverage 0 → 1. `FH2_12` improves repair-versus-transfer classification; `FH2_06` regresses from complete coverage to initial signal for an allowed alternative behavior. Both arms falsely cover `FH2_08`, where behavior lacks the required observation. Full input/output pairs remain in `final-holdout/generations/`; compact metrics in [metrics.json](metrics.json), full report `output/prompt-only-mixed-20261207-v2/final-report.json` (file SHA256 `ea159e7f17f23e1b1b934b32c0507da9dd9bac544ac13cce6b1443a6cd6c740f`).
+- Decision: inconclusive for generalization; experiment complete at development plateau, with no post-holdout tuning. Untouched accuracy does not improve and the false-coverage defect remains. This is evidence for a draft PR, not merge or deployment acceptance.
+- Costs: 96 new holdout calls with no repairs. Complete phase: 578 new calls = 570 initial + eight format repairs; zero new judge calls. The 81 historical Candidate 05 calls reused earlier are counted separately.
+- Offline label sensitivity: changing only inventory REAL-9 KP3/KP4 to initial signal yields balanced scores baseline 0.783333, Candidate 06 0.858333, Candidate 08 0.866667. Winner ranking remains unchanged. Original labels and primary scores are preserved.
+- Validation reported by runner: selection/cache tests 4/4, reused refinement tests 4/4, focused Jest 15/15. The first Jest invocation failed because `OAI_MODEL` was missing; the explicit `OAI_MODEL=qwen3.5-flash` rerun passed. Exact commands/timestamps for these verification runs are not supplied here; use the runner's validation artifacts to reproduce them.
+- Raw final validation artifacts: run `final-holdout`, 35 files, 3,977,260 bytes; SHA256 of sorted `{path,bytes,sha256}` inventory JSON `b4cb1226cba6b792aca3857fc2d369ee592477797a625b996b1bb0ed0e0eba36`. Generation command is above.
+
 ### Iteration 3: 2026-12-07T23:53:06Z
 
 - Hypothesis: H1; Candidate 08 preregistration and audit correction are preserved below.
@@ -144,10 +155,18 @@ rtk proxy node evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07
 
 ## Next Research Directions
 
+### Direction 2: Can a future independently designed evaluation distinguish genuine all-field coverage improvements from development-set fitting?
+
+- Motivating evidence: Result 4 shows equal untouched accuracy, one shared false-coverage failure, and one new missed-coverage decision despite improved mixed development performance.
+- Factor to change: Future evaluation inputs and independently reviewed labels; do not tune on the now-exposed holdout.
+- Factors to hold constant: Selected prompt, model settings, actual majority handler, and evidence ownership policy when measuring it.
+- Evaluation: A separately authorized fresh sample contrasting behavior-only evidence with complete observation/behavior evidence and explicit alternative actions. Report both error directions and ordinary-case retention.
+- Priority: High for any later generalization claim; no further experiment is launched by this record.
+
 ### Direction 1: Does the frozen best prompt retain gains on untouched examples?
 
 - Motivating evidence: Failure-focused development can overfit; the new normal sample is also development data once inspected.
 - Factor to change: Evaluation inputs only, after winner selection.
 - Factors to hold constant: Frozen winner and original baseline prompts, classifier configuration, handler, and reference policy.
 - Evaluation: One final paired baseline/winner run on the 16 independently authored, previously unviewed cases; no subsequent tuning against these results.
-- Priority: High, as the planned final generalization check; sample limitations remain explicit.
+- Priority: Completed once in Result 4; accuracy gain was not established, and sample limitations remain explicit.

@@ -2,7 +2,7 @@
 
 Intent: detect ordinary-case regression while refining difficult coverage judgments without rerunning the complete suite.
 
-Updated: 2026-12-07. Source baseline: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`.
+Updated: 2026-12-07. Source baseline: `cf136d40290f560810bb1e5fa3ff704d7da62dd7`. Selected prompt commit: `7b4ad03`.
 
 The user replaced the previous zero-case-regression goal with a sampled comparison and plateau stopping rule. The only runtime factor is `TRANSFER_ANALYSIS_SYSTEM_PROMPT`; handler, schema, sampling settings and original reference labels are fixed.
 
@@ -19,3 +19,21 @@ Commands use `mixed.cjs prepare`, `freeze NAME`, `seal NAME`, `run NAME`, and `s
 See [experiment_log.md](experiment_log.md) for hypotheses, exact commands, results and iteration decisions.
 
 Candidate06 improved the balanced development score from candidate05's 81.67% to 87.5% (hard 22/30 → 24/30, normal 18/20 → 19/20). Candidate07's extra final-check paragraph reduced it to 85.83%. Candidate08's explicit evidence mapping scored 88.33% (hard23/30, normal20/20), a 0.83-point gain over candidate06, below the predeclared one-point meaningful-gain threshold. These two successive subthreshold trials establish the stopping-rule plateau. Final winner selection and untouched validation are recorded in the log.
+
+## Final result
+
+Candidate08 was selected by the declared highest balanced accuracy. The one-point threshold determines when to stop, not which numerical winner to select. It retains all20 normal cases, but is not uniformly better than candidate06: both have43/50 correct overall; hard accuracy falls24/30→23/30 and hard macro-F1 falls0.810→0.706. Mixed false coverage falls4→1 while missed coverage rises2→3.
+
+| Fixed sample | Original baseline | Candidate05 | Selected candidate08 |
+| --- | ---: | ---: | ---: |
+| Hard correct | 18/30 | 22/30 | 23/30 |
+| Normal correct | 20/20 | 18/20 | 20/20 |
+| Balanced accuracy | 80.00% | 81.67% | 88.33% |
+| False covered | 6 | 4 | 1 |
+| Missed covered | 5 | 3 | 3 |
+
+The untouched final16 produce **14/16 correct for both original baseline and selected prompt**, macro-F1 0.878→0.904, false coverage1→1 and missed coverage0→1. The candidate fixes one repair/transfer error but regresses one valid alternative behavior to partial credit. Both still falsely credit a behavior-only reply when observation is required. This is no demonstrated unseen accuracy improvement, and the coverage bug is not eliminated. No further tuning used the holdout.
+
+The phase used **578 new qwen3.5-flash calls:570 initial plus8 format repairs**, and zero new judge calls.81 historical candidate05 calls were reused separately. All final handler records were valid. Four mixed-harness tests, four existing refinement-harness tests and15 focused prompt/transition tests passed. The first focused Jest launch lacked `OAI_MODEL`; the successful rerun explicitly supplied the existing `qwen3.5-flash` setting.
+
+Original reference labels remain primary. Changing only the two independently flagged inventory labels in an offline sensitivity check preserves the selected ordering: candidate08 balanced86.67%, candidate06 85.83%, baseline78.33%. Full raw inputs/outputs and frozen snapshots remain under `output/prompt-only-mixed-20261207-v2/`; [metrics.json](metrics.json) and the log preserve compact results and provenance. PR132 remains a draft; this experiment is complete, deployment acceptance is not established.

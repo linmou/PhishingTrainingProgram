@@ -1,0 +1,39 @@
+{
+  "intent": "Compact original-label mixed refinement and untouched validation evidence; full receipts retained locally.",
+  "status": "experiment_complete_not_release_acceptance",
+  "source_commit": "7b4ad03d7b738a7d2010b71d396dd416a9c0d395",
+  "winner": "candidate-08-reviewed",
+  "prompt_file_sha256": "5a7596212b168e2a61d431e5b4c5d653b475da1f912d53c141e098b2d3c613fe",
+  "selection_before_holdout_at": "2026-12-07T23:54:02.453Z",
+  "selection_rule": "Maximize mean of hard and normal event accuracy. Two successive gains below 0.01 stop development; the threshold does not restrict selection of the numerical best.",
+  "stop_reason": "plateau",
+  "sample": {"hard_targets": 30, "hard_jobs": 26, "normal_targets": 20, "normal_jobs": 20, "seed": "mixed-normal-v1"},
+  "metric_order": ["hard_correct", "normal_correct", "balanced_accuracy", "hard_macro_f1", "normal_macro_f1", "total_false_covered", "total_missed_covered"],
+  "mixed": {
+    "baseline": [18, 20, 0.8, 0.41527093596059117, 1, 6, 5],
+    "candidate-05": [22, 18, 0.8166666666666667, 0.49537037037037035, 0.8873015873015873, 4, 3],
+    "candidate-06": [24, 19, 0.875, 0.8099537037037037, 0.9538461538461539, 4, 2],
+    "candidate-07": [23, 19, 0.8583333333333334, 0.780357142857143, 0.9538461538461539, 3, 4],
+    "candidate-08-reviewed": [23, 20, 0.8833333333333333, 0.7062324929971988, 1, 1, 3]
+  },
+  "holdout": {
+    "count": 16,
+    "baseline": {"correct": 14, "macro_f1": 0.877948717948718, "false_covered": 1, "missed_covered": 0},
+    "candidate": {"correct": 14, "macro_f1": 0.9044444444444444, "false_covered": 1, "missed_covered": 1},
+    "improved_case": "FH2_12",
+    "regressed_case": "FH2_06",
+    "shared_false_coverage_case": "FH2_08",
+    "post_holdout_tuning": false,
+    "manifest_object_sha256": "ed6f04c17815209f09a9af77e322e6f6cf694a46cee44880dc8ed9a5402e12df"
+  },
+  "label_sensitivity": {
+    "policy": "Offline only: inventory_REAL-9-KP3 and inventory_REAL-9-KP4 -> initial_signal. Primary labels and original results unchanged.",
+    "balanced_accuracy": {"baseline": 0.7833333333333333, "candidate-05": 0.8, "candidate-06": 0.8583333333333334, "candidate-07": 0.8416666666666666, "candidate-08-reviewed": 0.8666666666666667},
+    "winner_unchanged": true
+  },
+  "calls": {"new_initial": 570, "new_format_repair": 8, "new_total": 578, "new_judge": 0, "historical_candidate05_reused": 81},
+  "verification": {"all_final_records_valid": true, "selection_cache_tests_passed": 4, "refinement_tests_passed": 4, "focused_jest_tests_passed": 15, "jest_configuration_note": "Passed after setting OAI_MODEL=qwen3.5-flash; initial missing-model invocation failed."},
+  "raw_report": "output/prompt-only-mixed-20261207-v2/final-report.json",
+  "raw_report_file_sha256": "ea159e7f17f23e1b1b934b32c0507da9dd9bac544ac13cce6b1443a6cd6c740f",
+  "conclusion": "Normal sample retention improved and development plateau reached. Untouched accuracy did not improve; false coverage and one new missed coverage remain. Draft PR, not merged or deployed."
+}
