@@ -6,9 +6,9 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iterations 1–10 complete; H10 bounded six-case screen rejected; product repair unfinished; nine H7 metrics unresolved
+- Log status: iterations 1–11 complete; H11 bounded screen rejected; product repair unfinished; nine H7 metrics unresolved
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-09T18:48:30Z
+- Updated: 2026-12-09T18:53:09Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
@@ -17,6 +17,11 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
+
+### RQ11: Can contextual reconstruction and explicit component matching jointly retain both previous screens' correct decisions?
+
+- Origin: Derived from [this log's H10 results](experiment_log.md) and [CANDIDATE-13-RESULTS.md](CANDIDATE-13-RESULTS.md): candidate12 and candidate13 each scored 26/27, with complementary photo-check and movie errors.
+- Answer criterion: 27/27 unchanged reference decisions correct, all outputs valid, zero false coverage and no regression from baseline or either saved previous screen.
 
 ### RQ10: Does a context-first evidence summary recover the remaining photo-check decision while preserving candidate12's repairs?
 
@@ -72,6 +77,13 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Scope: a bounded paired diagnostic. Passing these criteria does not establish final release readiness or full-holdout acceptance. Usability by the normal tutor also requires the later ecological, stateful and tutor gates.
 
 ## Hypotheses
+
+### H11 (addresses RQ11): Context plus exact component matching repairs both targets
+
+- Status: Preregistered; executed and rejected in Iteration11.
+- Prediction: candidate14's combined instruction retains photo-check contextual credit while restoring the movie point's missing-component boundary.
+- Expected observation: all 27 decisions correct, including the three original targets, with valid final outputs and no regressions against saved model-01, candidate12 or candidate13.
+- Rejection observation: any wrong reference decision, false coverage, invalid/missing output or regression.
 
 ### H10 (addresses RQ10): Context-first explanation repairs the remaining miss
 
@@ -152,6 +164,24 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Known confounders: revised curriculum makes historical replay counterfactual; an initial pending progress snapshot is not a longitudinal trajectory; selected exposed production cases are regression cases, not holdout evidence. Classifier-level correctness alone does not establish downstream tutor behavior.
 
 ## Execution Commands
+
+### Screen-14 plan — H11 (2026-12-09T18:50:39Z)
+
+Source base: `aca43cda70a724da3715f2df8505e2438ef2d938` plus candidate14 plan/patch/review and this preregistration. Independent factor: the combined system-prompt instructions in [CANDIDATE-14-PATCH.json](CANDIDATE-14-PATCH.json), retaining candidate12's boundary insert and combining contextual reconstruction with explicit minimal-requirement/owned-quote/missing-component mapping and exact relationship matching. [Independent review](CANDIDATE-14-REVIEW.md) clears this bounded screen.
+
+Controls: unchanged six full histories/inventories and 27 whole-point reference decisions, screen helper, reducer, actual three-vote handler, qwen3.8-flash, temperature0, max_tokens2400, thinking disabled, JSON output, two format attempts, one transport attempt and 90,000ms timeout. Saved model-01 candidate repetition1 supplies baseline; saved screens12/13 are secondary comparisons. No baseline or judge API calls. One repetition produces 18 initial requests; hard cap36 includes all repair/resume attempts. Prior screens spent36, so maximum cumulative expenditure is72.
+
+Evaluation: score every reference point and retain failures in denominators; require the RQ11 gate and inspect target votes plus regressions against both previous screens. Stop after this bounded screen; no automatic larger run. Known confounders: exposed-case tuning, one repetition, temporal provider variation from saved baseline, and multiple combined instruction changes prevent isolation of a single causal mechanism. No component-evidence fields are implemented or tested.
+
+Commands32–34 are **Planned**, in freeze/run/report order. Execution timestamp, exit status and outcome: **Not executed**. Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment: Node v22.12.0, `login=false`, existing tutor-system/.env/provider configuration. Purpose: freeze the reviewed artifact, run the bounded classifier screen, then score it. Outputs: `raw/screen-14/frozen.json`, candidate/provider receipts and `raw/screen-14/report.json`. H11 results address: Not produced.
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs freeze --source evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/model-01/frozen.json --patch evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-14-PATCH.json --plan evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-14.md --review evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-14-REVIEW.md --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-14/frozen.json
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-14/frozen.json --num-workers 2
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs report --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-14/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-14/report.json
+```
+
+Priority next research direction: the complementary saved errors motivate RQ11. Change only the registered prompt instructions; hold inputs, labels and runtime settings fixed. Evaluate the complete 27-point screen and saved individual votes before selecting any further factor. A passing screen would motivate broader preregistered validation, not establish it.
 
 ### Screen-13 plan — H10 (2026-12-09T03:02:50Z)
 
@@ -394,6 +424,10 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 13 — Combined context and component screen (H11/RQ11)
+
+Completed real-model screen14: 24/27 whole-point decisions correct, two false covered, one missed covered, zero invalid/missing outputs and no missing cases. Photo-check is repaired, iTunes/movie false credit returns, and phone-exposed-information newly regresses. H11 is rejected. Input: unchanged frozen six-case/27-point set; configuration: registered candidate14 instructions and fixed qwen3.8-flash three-vote settings. Result and complete provenance: [CANDIDATE-14-RESULTS.md](CANDIDATE-14-RESULTS.md); machine evidence: [raw/screen-14/report.json](raw/screen-14/report.json). Durable qualitative input-output pairs and member votes: raw/screen-14/candidate/*.json and provider-attempts/*.json. Accuracy is exact event agreement over all27 references; false/missed coverage use the unchanged report definitions. This result does not isolate a causal sentence-level mechanism.
+
 ### Result 12 — Context-first evidence summary screen (H10/RQ10)
 
 Candidate13 scores 26/27 whole-point decisions versus saved candidate08/qwen3.8 repetition1's 24/27 and saved candidate12's 26/27. False covered is one (down from baseline two, up from candidate12 zero); missed covered falls to zero; all six final outputs validate. `itunes-bare-no` point 0 remains `no_event` and `location-photo-check` point 1 is repaired to `demonstrated_understanding`. However, `movie-publish-afterwards` point 1 regresses from candidate12's `initial_signal` back to `demonstrated_understanding` in all three votes because removing the explicit instruction to first name minimal requirements from `area_text` allowed vague paraphrasing of KP2's observation task. **Reject H10:** one regression relative to candidate12 and one remaining false-covered point.
@@ -553,6 +587,15 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 11 — 2026-12-09T18:52:14.867Z; H11 rejected
+
+- Source commit: `aca43cda70a724da3715f2df8505e2438ef2d938` plus candidate14 patch/plan/review. Changed factor: combined prompt instructions only; unchanged harness and controls.
+- Commands32–34: **Executed exactly as planned**, all exit0, supplied by the orchestrator. Working directory and environment match the preregistration. Freeze at 18:51:45.980Z, candidate receipts 18:51:46.354Z–18:52:02.143Z and report at 18:52:14.867Z, all 2026-12-09 UTC. These are artifact times; exact process launch/exit timestamps are Unknown, requiring transcript recovery if needed. Outputs: raw/screen-14/frozen.json, candidate/provider receipts and report.json.
+- Result13: 24/27 correct; false2, missed1, error0. Decision: reject because three wrong points and an ordinary-case regression violate the registered gate.
+- Actual expenditure: 18 calls, no repairs or uncertain dispatches; 70,578 prompt + 4,228 completion = 74,806 tokens. Cumulative screens12–14: 54 calls. No baseline/judge calls. Dollar cost not measured.
+- H11 results address: raw/screen-14/report.json; the global canonical manifest remains unchanged. Raw run location, 45-file/4,726,780-byte inventory, SHA-256 identities, generation commands and complete pair paths are recorded in CANDIDATE-14-RESULTS.md.
+- Revision note: stop paid calls in this batch and further semantic-wording tuning. Preserve candidate12 as an unaccepted development artifact; do not promote the rejected fix. A future experiment requires a distinct evidence-grounded repair before expenditure.
 
 ### Iteration 10 — 2026-12-09T06:59:38.956Z; H10 rejected
 
@@ -820,6 +863,12 @@ The review clarifies that the macro-F1 acceptance threshold applies to the fixed
 The canonical evidence address changes from `Not produced` to `raw/comparison-01/`, which contains [frozen.json](raw/comparison-01/frozen.json), [run.json](raw/comparison-01/run.json) and accumulating arm receipts. Historical statements above describe their recorded times; labeling and review are now complete for this diagnostic, while model execution and scoring remain in progress.
 
 ## Next Research Directions
+
+### 2026-12-09 — Input presentation question after H11 rejection
+
+Candidate12 retained both false-credit repairs but missed the contextual photo answer; candidates13/14 recovered that answer while losing other correct judgments. The root's offline inspection confirms actual requests already include the preceding question and learner history, so a missing-input cause is not established. An input-adjacency proposal is untested, not preregistered or authorized. The 26/27, 26/27, 24/27 sequence is a plateau with unstable controls. Stop paid calls in this batch. Before future expenditure, identify and justify a distinct repair using saved evidence; hold full inputs, references and settings fixed, then evaluate all27 decisions and ordinary-control stability. No specific next factor is selected yet.
+
+Interpretation correction, 2026-12-09T18:53:09Z: the earlier candidate13 narrative saying saved calls “isolate why” the movie regression occurred overstates the evidence. The observed prompt difference and explanations support a hypothesis, not causal proof. Preserve the original record; candidate14's failed combination further cautions against that inference.
 
 ### Direction 8: Combine context-first proposition reconstruction with explicit component mapping from area_text
 

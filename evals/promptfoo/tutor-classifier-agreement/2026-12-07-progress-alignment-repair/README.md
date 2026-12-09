@@ -2,7 +2,7 @@
 
 Intent: show the current product verdict, the evidence behind it, and the remaining work without treating completed experiments as a released fix.
 
-Updated: 2026-12-08. Documentation baseline: `b48d0f4`. Worktree branch: `fix/tutor-progress-prompt-repair`.
+Updated: 2026-12-09. Documentation baseline: `aca43cda`. Worktree branch: `fix/tutor-progress-prompt-repair`.
 
 **The product issue is not fixed. No evaluated candidate passes the complete diagnostic gate, and nothing from this experiment has been deployed.** The runtime classifier source in this experimental branch contains failed candidate11; its presence in a commit is not promotion approval. PR132 candidate08 remains the reference for subsequent classifier comparisons.
 
@@ -18,6 +18,9 @@ Updated: 2026-12-08. Documentation baseline: `b48d0f4`. Worktree branch: `fix/tu
 | Sequential classifier progression | Correct states 127/183 → 132/183; early under-credit persists into later turns, and failed calls block dependencies. | [Stateful diagnostic](STATEFUL-RESULTS.md) |
 | Tutor configured-task correction | Three definite credit regressions reject the candidate, independently of an unresolved conditional-task interpretation. | [Tutor correction](TUTOR-CANDIDATE-01-RESULTS.md) |
 | Classifier model 3.5 → 3.8, same candidate08 prompt | Correct judgments 217/294 → 268/294; failed turns 11 → 2, but false coverage 7 → 10. | [Model diagnostic](MODEL-DIAGNOSTIC-RESULTS.md) |
+| Bounded evidence-boundary repair, candidate12 | 24/27 → 26/27; both false-credit targets corrected, photo answer still under-credited. 18 new calls. | [Candidate12](CANDIDATE-12-RESULTS.md) |
+| Context-first summary, candidate13 | 26/27; photo answer recovered, movie false credit returned. 18 new calls. | [Candidate13](CANDIDATE-13-RESULTS.md) |
+| Combined context/requirement summary, candidate14 | 24/27; photo answer recovered, both false credits and one control error remain. 18 new calls. | [Candidate14](CANDIDATE-14-RESULTS.md) |
 
 The rows describe distinct comparisons, not a common pooled benchmark. Each record identifies its fixed factors, changed factor, repetitions, missing/error denominators and exact artifacts. The model comparison's 294 denominator is 98 KP judgments across three repetitions per arm; it is not 294 learners. Tutor rows measure response behavior, not learner improvement.
 
@@ -32,6 +35,8 @@ Whole-KP coverage remains the classifier LLM's semantic decision. No Edge/SQL co
 ## Next repair and acceptance
 
 Separate exact identifier/quotation/truncation failures from the remaining semantic boundaries: contextual short answers, distinguishing an expressed action from its missing observation, and satisfying every required action without importing neighboring targets. Use the preserved full input/output pairs to select a minimal correction; keep a fixed ordinary-control sample and the current gates. The observed model sensitivity justifies retaining qwen3.8-flash as a research candidate, not changing the deployed default.
+
+The three bounded follow-ups reused saved baselines and made 54 target requests total, with no new baseline or semantic-judge API calls. Combining their prompt instructions did not preserve the individual corrections. Saved actual requests contain the preceding tutor question and learner history, so missing context has not been demonstrated as an implementation defect. Further sentence combinations are not an evidence-backed use of the limited budget. All three candidates remain unaccepted; none changes deployed prompts or credit computation.
 
 Before release, still required: correct production failures and ordinary controls, an independently authored unseen set, sequential progression, normal tutor behavior, resolved relevant specification interpretations, runtime revised-KP integration, hosted persistence verification, and staging/merge/production acceptance. The two cyber tutor contexts lack reconstructible room configuration. A valid covered movie control also remains missing after the reference correction. None of these gaps is a passing result.
 
