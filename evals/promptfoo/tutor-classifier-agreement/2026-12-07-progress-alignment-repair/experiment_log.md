@@ -6,9 +6,9 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iterations 1–9 complete; H9 bounded six-case screen rejected; product repair unfinished; nine H7 metrics unresolved
+- Log status: iterations 1–10 complete; H10 bounded six-case screen rejected; product repair unfinished; nine H7 metrics unresolved
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-09T02:59:05.534Z
+- Updated: 2026-12-09T18:48:30Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
@@ -17,6 +17,11 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
+
+### RQ10: Does a context-first evidence summary recover the remaining photo-check decision while preserving candidate12's repairs?
+
+- Origin: Derived from [this experiment log's Result11](experiment_log.md#result-11--bounded-evidence-boundary-screen-h9rq9) and [CANDIDATE-12-RESULTS.md](CANDIDATE-12-RESULTS.md): candidate12 repairs two false-credit targets but all three photo-check votes miss the contextual answer.
+- Answer criterion: all 27 unchanged whole-point references correct, zero invalid/missing outputs and zero regressions from saved candidate12 or the original baseline across the same six cases. A screen pass is not formal acceptance.
 
 ### RQ9: Can a narrow evidence-boundary repair correct three saved failures without losing correct judgments in a six-case screen?
 
@@ -67,6 +72,13 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Scope: a bounded paired diagnostic. Passing these criteria does not establish final release readiness or full-holdout acceptance. Usability by the normal tutor also requires the later ecological, stateful and tutor gates.
 
 ## Hypotheses
+
+### H10 (addresses RQ10): Context-first explanation repairs the remaining miss
+
+- Prediction: retaining candidate12's insertion and changing only the specified explanation sentence makes photo-check point1 `demonstrated_understanding`, preserves both corrected targets and every previously correct point.
+- Expected observation: 27/27 correct whole-point decisions, all six outputs valid, zero false/missed coverage and zero paired regressions.
+- Rejection observation: any reference mismatch, missing/invalid output or previously correct point regression.
+- Status: preregistered 2026-12-09T03:02:50Z before calls. Independent candidate13 review is clear; orchestrator's delta assertion confirms only the declared sentence differs from candidate12.
 
 ### H9 (addresses RQ9): Evidence-boundary clarification repairs the targeted decisions without regression
 
@@ -140,6 +152,20 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Known confounders: revised curriculum makes historical replay counterfactual; an initial pending progress snapshot is not a longitudinal trajectory; selected exposed production cases are regression cases, not holdout evidence. Classifier-level correctness alone does not establish downstream tutor behavior.
 
 ## Execution Commands
+
+### Screen-13 plan — H10 (2026-12-09T03:02:50Z)
+
+Source base `c532b7bce9f311601bd493a34ea6810169cacc9d`, which committed Iteration9, plus candidate13 plan/patch/review and this preregistration. Independent factor: retain candidate12's evidence-boundary insertion and replace one existing explanation instruction with contextual question-plus-answer reconstruction, then earlier learner-owned evidence and configured requirements. The exact factor is in [CANDIDATE-13.md](CANDIDATE-13.md) and its patch. No new response fields or deterministic semantic mapping are introduced.
+
+Controls: same six full-inventory cases, full histories, unchanged references, unchanged screen harness/reducer, qwen3.8-flash and frozen settings. Reuse model-01 candidate repetition1 as baseline; saved candidate12 is a secondary comparison. No candidate12 rerun, baseline API calls or judge API calls. One repetition × six cases × three internal votes: 18 initial requests, hard cap36 including repairs/resumed attempts; completed candidate12 plus this planned run has an actual combined maximum54 requests. Retain every point and failed output. Stop after the screen for saved-output inspection; no automatic broader run. Exposed tuning, one repetition and temporal baseline reuse remain confounders.
+
+Commands29–31 are **Planned**. Execution timestamps, exit status and outcome: **Not executed**. Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment: Node v22.12.0, `login=false`, existing tutor-system/.env/provider configuration. Intended outputs: `raw/screen-13/frozen.json`, immutable candidate/provider receipts and `raw/screen-13/report.json`. Purpose: freeze the independently reviewed candidate, execute the bounded real-handler screen, then score unchanged references. Results address for H10: Not produced.
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs freeze --source evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/model-01/frozen.json --patch evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-13-PATCH.json --plan evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-13.md --review evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-13-REVIEW.md --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-13/frozen.json
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-13/frozen.json --num-workers 2
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs report --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-13/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-13/report.json
+```
 
 ### Screen-12 plan — H9 (2026-12-08T21:22:34Z)
 
@@ -368,6 +394,12 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 12 — Context-first evidence summary screen (H10/RQ10)
+
+Candidate13 scores 26/27 whole-point decisions versus saved candidate08/qwen3.8 repetition1's 24/27 and saved candidate12's 26/27. False covered is one (down from baseline two, up from candidate12 zero); missed covered falls to zero; all six final outputs validate. `itunes-bare-no` point 0 remains `no_event` and `location-photo-check` point 1 is repaired to `demonstrated_understanding`. However, `movie-publish-afterwards` point 1 regresses from candidate12's `initial_signal` back to `demonstrated_understanding` in all three votes because removing the explicit instruction to first name minimal requirements from `area_text` allowed vague paraphrasing of KP2's observation task. **Reject H10:** one regression relative to candidate12 and one remaining false-covered point.
+
+[CANDIDATE-13-RESULTS.md](CANDIDATE-13-RESULTS.md) records exact identities, paired changes, call-level diagnostics and raw inventory. Eighteen real candidate requests used 70,056 prompt and 3,783 completion tokens (73,839 total), with no repairs, dispatch uncertainty, new baseline calls or judge API calls. Results address for this iteration: [raw/screen-13/report.json](raw/screen-13/report.json).
+
 ### Result 11 — Bounded evidence-boundary screen (H9/RQ9)
 
 Candidate12 corrects 26/27 whole-point decisions versus saved candidate08/qwen3.8 repetition1's 24/27. False covered falls from two to zero; missed covered remains one; all six final outputs validate in both arms. The itunes bare-agreement and movie consequence decisions are repaired. The photo-check contextual answer remains `no_event` in all three internal votes despite reference `demonstrated_understanding`. Zero baseline-correct points regress. **Reject H9:** one of the three required targets remains wrong.
@@ -521,6 +553,15 @@ The raw evidence inventory is [raw/manifest.json](raw/manifest.json): 133 files,
 Interpretation limits: these are real provider calls on counterfactual revised KPs and historical dialogue, with initially pending state. Database RPC was intercepted and resulting states came from the production reducer. Hosted persistence, full longitudinal learner trajectories, holdout accuracy and normal tutor responses were not measured by this diagnostic.
 
 ## Iterations
+
+### Iteration 10 — 2026-12-09T06:59:38.956Z; H10 rejected
+
+- Hypothesis/question: H10/RQ10. Source base `c532b7bce9f311601bd493a34ea6810169cacc9d` plus `CANDIDATE-13-PATCH.json`, plan/review and unchanged `screen-replay.cjs`. Only the single output-instruction sentence changes relative to candidate12; cases, inventories, references, model/settings and whole-point reducer remain fixed.
+- Freeze and run executed `2026-12-09T03:03:49Z`–`03:04:03Z` before session interruption; report executed `2026-12-09T06:59:38.956Z` on resume (Node `v22.12.0`, existing provider config). Exact commands are preserved in the Screen-13 plan above. Independent review cleared before calls; `screen-replay.test.cjs` passes 5/5 tests after resume.
+- Freeze created `2026-12-09T03:03:49.111Z`; receipt bounds `2026-12-09T03:03:53.473Z`–`2026-12-09T03:04:03.301Z`; report generated `2026-12-09T06:59:38.956Z`. Frozen fingerprint: `d1ca698720a5a54269bfbba895c050a5211831fd106a0da28468642ab60c85ee`.
+- Result: Result12. Decision: **reject**, because `movie-publish-afterwards` point 1 regresses from candidate12's `initial_signal` to `demonstrated_understanding`, despite repairing `location-photo-check` point 1 and preserving `itunes-bare-no` and all three controls. All 18 requests have usage receipts; total tokens 73,839 (36 cumulative requests across candidate12 and candidate13, within the 54-call cap).
+- Evidence: `raw/screen-13/`, 45 files, 4,678,551 bytes; inventory SHA-256 `7401a9803d7243e7f04e1fbbd7747239919e5f4564adb002d185198c11db57d7`. Exact hashes and report metadata are in [CANDIDATE-13-RESULTS.md](CANDIDATE-13-RESULTS.md). Result report SHA-256: `08e8b1247f682833a888427991a60793a99a8ffb6761b2a9181d07a8b7738e28`.
+- Revision note: historical Screen-13 planned entries remain unchanged; this dated entry records execution and completion after session recovery.
 
 ### Iteration 9 — 2026-12-09T02:59:05.534Z; H9 rejected
 
@@ -779,6 +820,13 @@ The review clarifies that the macro-F1 acceptance threshold applies to the fixed
 The canonical evidence address changes from `Not produced` to `raw/comparison-01/`, which contains [frozen.json](raw/comparison-01/frozen.json), [run.json](raw/comparison-01/run.json) and accumulating arm receipts. Historical statements above describe their recorded times; labeling and review are now complete for this diagnostic, while model execution and scoring remain in progress.
 
 ## Next Research Directions
+
+### Direction 8: Combine context-first proposition reconstruction with explicit component mapping from area_text
+
+- Motivating evidence: H9 (candidate12) passed `itunes-bare-no` and `movie-publish-afterwards` but missed `location-photo-check`; H10 (candidate13) repaired `location-photo-check` via context-first reconstruction + category rule, but regressed `movie-publish-afterwards` by deleting the explicit instruction to name minimal requirements from `area_text` and map each required component to an owned quote.
+- Question: does prepending candidate13's context-first proposition and category guidance while **restoring** candidate12's explicit component-by-component `area_text` mapping sentence achieve 27/27 across the six-case screen with zero regressions?
+- Factor to change: candidate14 output-instruction paragraph only, keeping candidate12's `EVIDENCE BOUNDARIES` insertion, cases, references, settings and saved baseline fixed.
+- Evaluation: separately preregistered and independently reviewed six-case screen, 18 initial/36 maximum calls, no new baseline/judge calls; only if 27/27 passes, proceed to full 21-case / sequential validation.
 
 ### Direction 7: Recover the remaining contextual answer without losing the two repairs
 
