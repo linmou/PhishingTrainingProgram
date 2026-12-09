@@ -2,11 +2,11 @@
 
 Intent: show the current product verdict, the evidence behind it, and the remaining work without treating completed experiments as a released fix.
 
-Updated: 2026-12-09. Documentation baseline: `685e063a`. Worktree branch: `fix/tutor-progress-prompt-repair`.
+Updated: 2026-12-09. Documentation baseline: `9e50cf3b`. Worktree branch: `fix/tutor-progress-prompt-repair`.
 
 **The product issue is not fixed. No evaluated candidate passes the complete diagnostic gate, and nothing from this experiment has been deployed.** The runtime classifier source in this experimental branch contains failed candidate11; its presence in a commit is not promotion approval. PR132 candidate08 remains the reference for subsequent classifier comparisons.
 
-After the user's overfitting concern, the [gate revision](EVALUATION-GATE-REVISION.md) retires the perfect six-case/individual-vote rule as a universal release veto. Original preregistered verdicts remain intact. The attribution-only candidate is eligible for broader independent evaluation;27/27 twice on exposed cases establishes neither generalization nor release readiness.
+After the user's overfitting concern, the [gate revision](EVALUATION-GATE-REVISION.md) retires the perfect six-case/individual-vote rule as a universal release veto. Original preregistered verdicts remain intact. The attribution-only candidate was evaluated more broadly and failed the 21-case production-derived diagnostic. A paired six-case synthetic diagnostic met its narrow continuation criterion but showed no improvement over candidate08. Combined validation did not pass; no candidate is accepted or deployed.
 
 ## Completed evidence
 
@@ -26,6 +26,10 @@ After the user's overfitting concern, the [gate revision](EVALUATION-GATE-REVISI
 | AutoSciLab explicit evidence-check comparison | Attribution-only27/27 twice versus baseline24/27 twice; individual false credits remain. Requirements-only and combined25/27. Six queries,108 calls; no acceptance. | [AutoSciLab results](autoscilab-01/RESULTS.md) |
 | AutoSciLab structured evidence/consistency |25/27 and24/27, each4 individual false credits. Evidence-schema valid3/18 and6/18.36calls; neither accepted. | [Successor summary](autoscilab-02/SUMMARY.json), [independent review](autoscilab-02/RESULTS-REVIEW.md) |
 | AutoSciLab learner-requirement input labels |23/27 with4 format-error judgments in one photo case; all23 available majority judgments correct, but1 individual movie false credit remains.19calls including1repair,100requestedworkers. | [Input-label summary](autoscilab-03/SUMMARY.json) |
+| AutoSciLab plain output consistency |26/27, one false Covered and three individual false-credit votes;18 calls. | [Summary](autoscilab-04/SUMMARY.json) |
+| AutoSciLab generic observation contrast |24/27, two false Covered, one missed Covered and four individual false-credit votes;18 calls. | [Summary](autoscilab-05/SUMMARY.json) |
+| Broader frozen attribution-only diagnostic |82/98 final judgments, macro F1 0.679 versus saved candidate08 92/98 and 0.824; nine errors in two cases.67 calls; continuation failed. | [Summary](broader-attribution-01/SUMMARY.json), [log](broader-attribution-01/experiment_log.md) |
+| Fresh paired synthetic-case diagnostic |Both candidate08 and attribution-only scored27/28, macro F1 0.926, zero errors; same initial-signal miss.36 calls; narrow continuation passed but no gain. | [Summary](holdout-attribution-01/SUMMARY.json), [log](holdout-attribution-01/experiment_log.md) |
 
 For human review, generate the local [HTML progress page](progress-review.html) with `rtk proxy node build-progress-review.cjs` from this directory. The overview leads with the north star (complete journeys with correct credit, persistence and tutor behavior), its three metric branches, current results, hypotheses, research progress and recorded usage. Detailed learner dialogue, targets, reference reasons and votes remain expandable below the overview. The north star is explicitly unmeasured until complete candidate acceptance journeys supply its numerator and denominator; isolated classifier scores do not fill it.
 
@@ -47,11 +51,11 @@ Whole-KP coverage remains the classifier LLM's semantic decision. No Edge/SQL co
 
 The user subsequently authorized a bounded [AutoSciLab intervention comparison](autoscilab-01/PLAN.md). It holds the six-case panel and model fixed while comparing explicit evidence attribution, requirement checking and their combination. Its [independent audit](autoscilab-01/REVIEW.md) and [run log](autoscilab-01/experiment_log.md) distinguish development evidence from product acceptance. The batch is capped at seven queries and126 provider requests including repairs, with enough budget reserved before each fresh query to avoid deliberate truncation.
 
-Separate exact identifier/quotation/truncation failures from the remaining semantic boundaries: contextual short answers, distinguishing an expressed action from its missing observation, and satisfying every required action without importing neighboring targets. Use the preserved full input/output pairs to select a minimal correction; keep a fixed ordinary-control sample and the current gates. The observed model sensitivity justifies retaining qwen3.8-flash as a research candidate, not changing the deployed default.
+The broader diagnostic stopped the prompt-only attribution candidate from advancing: macro F1 and output reliability regressed on the complete 21-case production-derived panel. Inspect the retained photo and cyber-report-support failures and semantic errors before choosing any correction. The paired synthetic result does not offset that production-derived failure. Keep the fixed ordinary-control sample and the [revised gate](EVALUATION-GATE-REVISION.md); no further prompt variant was launched after these diagnostics.
 
 The three bounded follow-ups reused saved baselines and made 54 target requests total, with no new baseline or semantic-judge API calls. Combining their prompt instructions did not preserve the individual corrections. Saved actual requests contain the preceding tutor question and learner history, so missing context has not been demonstrated as an implementation defect. Further sentence combinations are not an evidence-backed use of the limited budget. All three candidates remain unaccepted; none changes deployed prompts or credit computation.
 
-Before release, still required: correct production failures and ordinary controls, an independently authored unseen set, sequential progression, normal tutor behavior, resolved relevant specification interpretations, runtime revised-KP integration, hosted persistence verification, and staging/merge/production acceptance. The two cyber tutor contexts lack reconstructible room configuration. A valid covered movie control also remains missing after the reference correction. None of these gaps is a passing result.
+Before release, still required: correct the broader production failures and ordinary controls, three independent generations per case across required partitions, sequential progression, normal tutor behavior, resolved relevant specification interpretations, runtime revised-KP integration, hosted persistence verification, and staging/merge/production acceptance. The two cyber tutor contexts lack reconstructible room configuration. A valid covered movie control also remains missing after the reference correction. None of these gaps is a passing result.
 
 ## Provenance and review
 

@@ -1,0 +1,34 @@
+{
+  "status": "Completed one-repetition production-derived diagnostic. Continuation gate failed; formal acceptance and release remain false.",
+  "conditions": [
+    {
+      "name": "Saved candidate08 comparator (historical)",
+      "correct": 92,
+      "total": 98,
+      "macro_f1": 0.8238541793529005,
+      "false_covered": 4,
+      "missed_covered": 2,
+      "errors": 0,
+      "calls": "0 new",
+      "tokens": "0 new"
+    },
+    {
+      "name": "Frozen attribution-only candidate",
+      "correct": 82,
+      "total": 98,
+      "macro_f1": 0.6787624140565317,
+      "false_covered": 4,
+      "missed_covered": 3,
+      "errors": 9,
+      "calls": 67,
+      "tokens": 290235
+    }
+  ],
+  "conclusion": "Attribution-only did not extend its six-case gain to the 21-case production-derived panel. Macro F1 fell from 0.824 to 0.679, missed Covered rose from two to three, and nine candidate judgments were errors. The combined continuation gate failed.",
+  "limitations": [
+    "The comparator is saved from an earlier run, not simultaneous.",
+    "This is one repetition on exposed production-derived cases, not formal acceptance or live runtime accuracy.",
+    "The two failed case jobs and all nine error judgments remain in the denominator."
+  ],
+  "next_step": "Review the two failed cases and consequential semantic errors, then evaluate full learner progress and tutor journeys only with an evidence-backed candidate and the remaining formal gates."
+}
