@@ -6,9 +6,9 @@ Record the bounded AutoSciLab question, interventions, execution and evidence wi
 
 ## Metadata
 
-- Log status: running; baseline query1 recorded; product repair remains unaccepted.
+- Log status: running; queries1–3 recorded; product repair remains unaccepted.
 - Created: 2026-12-09T19:24:34Z
-- Updated: 2026-12-09T19:26:29Z
+- Updated: 2026-12-09T19:28:11Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied facts.
 - Repository and working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`
 - Initial source commit: `76de80a74e953fe7a0d250d448e397eb6c3bf6bd`; new experiment files are uncommitted at plan creation.
@@ -103,6 +103,30 @@ Further exact acquisition, fit and observation commands will be recorded when su
 rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":0,"requirements":0}]'
 ```
 
+### Command 3: Observe attribution-only cell10
+
+- Status: Executed.
+- Timestamp:2026-12-09T19:26:03.786Z; completed2026-12-09T19:26:16.862Z, from the recorded oracle interval.
+- Working directory and environment: same repository working directory and pinned Node22.12.0/conda Python/NumPy1.24.3/SciPy1.11.1/provider `.env` as Command2.
+- Exit status:0, supplied by the orchestrator.
+- Output or log: [query2 report](../raw/autoscilab-01/query-2/report.json), engine observation2 and history.
+
+```bash
+rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":1,"requirements":0}]'
+```
+
+### Command 4: Observe acquired joint cell11
+
+- Status: Executed.
+- Timestamp:2026-12-09T19:26:56.920Z; completed2026-12-09T19:27:13.705Z, from the recorded oracle interval.
+- Working directory and environment: same as Command2.
+- Exit status:0, supplied by the orchestrator.
+- Output or log: [query3 report](../raw/autoscilab-01/query-3/report.json), engine observation3 and history. Acquisition selected11; its initial numerical score is not an information-optimality claim, as explained in Analysis Notes.
+
+```bash
+rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":1,"requirements":1}]'
+```
+
 ## Results
 
 Not produced: no live query results were supplied for this plan. The orchestrator reports three adapter tests and mypy over five model files passed; these are mechanical checks, not classification accuracy. Exact execution timestamps and durable output paths were not supplied, so no executed-command or formal result record is inferred from that report.
@@ -121,6 +145,32 @@ Not produced: no live query results were supplied for this plan. The orchestrato
 - Evidence path: [query1 report](../raw/autoscilab-01/query-1/report.json) and engine observation1.
 - Raw evidence manifest: run_id `autoscilab-01/query-1`; location `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair/evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/query-1`;44 files,2,423,096 bytes. Aggregate SHA256 `59c22c5a582efc6186134a68a5a8e1ee0032f57d79cafb09b2d5ba9556447055`, computed over JSON of the recursively filename-sorted array of `{path,bytes,sha256}` records, with relative paths and per-file SHA256. Generation command: Command2.
 
+### Result 2: Attribution-only reaches correct majorities but retains minority errors
+
+- Informs:RQ1/H2 and comparison with H1.
+- Run status:completed;18 provider calls; six cases;0 invalid final/member outputs.
+- Input: frozen panel, attribution1/requirements0; [query2 manifest](../raw/autoscilab-01/query-2/manifest.json).
+- Configuration: shared frozen fingerprint `86f0f6af9604aeccb16d8d39f338c0702d6ec7f530ab3b5596cb411ccdc95cb8`; prompt bundle SHA256 `747b4f59b300dc49dd30261d7dbf4bc3643a0e3cedae5206550f0b4513be75e6`.
+- Output and representative pairs: [query2 report](../raw/autoscilab-01/query-2/report.json); complete I/O in [query2](../raw/autoscilab-01/query-2/), including movie and photo receipts.
+- Metric and value:27/27 majority-correct;0 false credit,0 missed credit,0 invalid majority judgments;1/81 individual false credit and1/81 individual under-credit; screen_passed=false.
+- Observation: all three baseline majority errors are corrected. Movie point1 still has one demonstrated_understanding vote where initial_signal is required; photo point1 has one initial_signal vote where demonstrated_understanding is required.
+- Interpretation: promising majority result, but the preregistered individual false-credit gate fails and repeatability is unknown.
+- Usage:67,392 prompt +5,249 completion =72,641 tokens;13.076 seconds recorded oracle duration; dollar cost unknown without verified rates.
+- Raw evidence: run_id `autoscilab-01/query-2`, location `../raw/autoscilab-01/query-2/` under the absolute repository working directory;44 files,2,590,299 bytes; aggregate SHA256 `3ee75f89d266a3906fe230885f2c1c2160268cc60fc2a0860ad0ed9ffec507f4` using the same sorted relative-path/bytes/per-file-SHA256 JSON manifest algorithm as Result1. Generation command:Command3.
+
+### Result 3: Joint instructions restore both false-credit majorities
+
+- Informs:RQ1/H5 and comparison with H2/H4.
+- Run status:completed;18 provider calls; six cases;0 invalid final/member outputs.
+- Input: frozen panel, attribution1/requirements1; [query3 manifest](../raw/autoscilab-01/query-3/manifest.json).
+- Configuration: same frozen fingerprint; prompt bundle SHA256 `972f47a83870109b332278a48c52aec92f6fad0b33a1771de6357c96299e930d`.
+- Output and representative pairs: [query3 report](../raw/autoscilab-01/query-3/report.json); complete I/O in [query3](../raw/autoscilab-01/query-3/), including iTunes and movie receipts.
+- Metric and value:25/27 majority-correct;2/27 false credit,0 missed credit,0 invalid;6/81 individual false credit,0/81 invalid. Photo and phone each also contain one under-credit vote. screen_passed=false.
+- Observation: iTunes point0 and movie point1 are falsely covered by all three votes. Photo's majority remains correct.
+- Interpretation: reject this joint prompt package as an accepted repair. A single noisy batch does not formally falsify the joint-only response model, and the full factorial design is not yet complete.
+- Usage:69,588 prompt +6,073 completion =75,661 tokens;16.785 seconds recorded oracle duration; dollar cost unknown.
+- Raw evidence: run_id `autoscilab-01/query-3`, location `../raw/autoscilab-01/query-3/` under the absolute repository working directory;44 files,2,715,494 bytes; aggregate SHA256 `8935a0f60bcd3ad073254215622aab6ec84b06e034d6af14de2d6f7efaebe3c4` using the Result1 manifest algorithm. Generation command:Command4.
+
 ## Iterations
 
 Not produced.
@@ -135,6 +185,24 @@ Not produced.
 - Decision: inconclusive. A baseline alone cannot discriminate H1 from intervention-effect rivals; the development screen fails with two false credits and one missed credit.
 - Revision note: None; proceed with the preregistered attribution comparison within the frozen budget.
 
+### Iteration 2:2026-12-09T19:26:03.786Z
+
+- Hypothesis:H2.
+- Source commit:`76de80a74e953fe7a0d250d448e397eb6c3bf6bd` plus the same frozen new experiment files.
+- Changed files/factors:`interventions.json` attribution instruction enabled through `oracle.cjs`; requirements remains off. Full prompt/settings/case identities are fixed by the manifest; no mid-run edits.
+- Commands:Command3. Results:Result2.
+- Decision:inconclusive.27/27 majority correctness is promising, but one individual false credit fails the strict gate and this is one batch.
+- Revision note:None; continue factorial comparison and bounded replication.
+
+### Iteration 3:2026-12-09T19:26:56.920Z
+
+- Hypothesis:H5.
+- Source commit:same baseline and frozen artifacts as Iteration2.
+- Changed files/factors:both attribution and requirements instruction packages enabled; unchanged full-case handler and settings.
+- Commands:Command4. Results:Result3.
+- Decision:reject the joint candidate for repair acceptance, because25/27 includes two false-credit majorities and six individual false credits. Mechanistic discrimination remains inconclusive without complete-factor coverage and repeats.
+- Revision note:None; do not promote the joint package or interpret initial acquisition as optimal information gain.
+
 ## Corrections And Deviations
 
 None recorded in this new log. The plan already incorporates the pre-run Node-path correction and complete-query budget guard.
@@ -143,6 +211,8 @@ None recorded in this new log. The plan already incorporates the pre-run Node-pa
 
 - 2026-12-09T19:24:34Z: This experiment estimates effects of explicit evidence-checking prompt packages on a fixed development panel. Even a winning fitted model or passing screen does not establish reliable learning-progress updates in the product.
 - 2026-12-09T19:26:29Z: The orchestrator reported independent Astra review ready and successful pre-call freeze fingerprint `86f0f6af9604aeccb16d8d39f338c0702d6ec7f530ab3b5596cb411ccdc95cb8`. The former Results address was `Not produced`; the canonical address is now the engine observations, with raw query1 evidence retained. No later query is recorded by this entry.
+- 2026-12-09T19:28:11Z: The orchestrator supplied later iteration1 commit `635123a`; this is a subsequent provenance note, not a self-reference in the original iteration record.
+- 2026-12-09T19:28:11Z: Initial fits based on00/10 had unidentified requirements/joint coefficients and produced negative extrapolated error rates. The engine memory explicitly records those predictions as not meaningful. Selection of11 advances required factorial coverage; it is not evidence of optimal information acquisition or a discovered mechanism. All five hypotheses remain uncertain at this stage. Query4 is not recorded by this entry.
 
 ## Next Research Directions
 
