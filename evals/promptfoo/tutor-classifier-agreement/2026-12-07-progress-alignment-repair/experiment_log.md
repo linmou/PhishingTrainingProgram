@@ -6,9 +6,9 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 
 ## Metadata
 
-- Log status: iterations 1–8 complete; no diagnostic achieved acceptance; product repair unfinished; no run active; nine H7 semantic metrics remain explicitly unresolved
+- Log status: iterations 1–9 complete; H9 bounded six-case screen rejected; product repair unfinished; nine H7 metrics unresolved
 - Created: 2026-12-08T02:39:57Z
-- Updated: 2026-12-08T19:47:44Z
+- Updated: 2026-12-09T02:59:05.534Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied plan
 - Repository: /Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair
 - Initial source commit: 34877bdc745f5623c984decbb1b53a2d5f1659d6
@@ -17,6 +17,11 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Timestamp note: the experiment directory retains its supplied 2026-12-07 name; the creation timestamp above is the writer's observed UTC clock.
 
 ## Research Questions
+
+### RQ9: Can a narrow evidence-boundary repair correct three saved failures without losing correct judgments in a six-case screen?
+
+- Origin: Derived from Result10's saved qwen3.8 outputs and [CANDIDATE-12.md](CANDIDATE-12.md), using contextual fragments, agreement after tutor-supplied conclusions, and distinct configured consequences as concrete repair targets.
+- Answer criterion: every targeted reference decision corrected, all outputs valid, and zero previously correct point regresses across the six full-inventory cases. This is a rejection screen, not formal acceptance.
 
 ### RQ8: Can a classifier model change meet the unchanged correctness gates with candidate08 prompt and inputs fixed?
 
@@ -62,6 +67,13 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Scope: a bounded paired diagnostic. Passing these criteria does not establish final release readiness or full-holdout acceptance. Usability by the normal tutor also requires the later ecological, stateful and tutor gates.
 
 ## Hypotheses
+
+### H9 (addresses RQ9): Evidence-boundary clarification repairs the targeted decisions without regression
+
+- Prediction: candidate12 corrects the targeted itunes-bare-no, movie-publish-afterwards and location-photo-check decisions while preserving every baseline-correct point in all six selected cases.
+- Expected observation: targeted decisions match unchanged gold, all six final outputs validate, and no saved-baseline-correct point becomes incorrect. Recognition-only, cumulative-evidence and ordinary sender-check controls remain correct.
+- Rejection observation: any target remains incorrect, any output is invalid/missing, or any baseline-correct point regresses. A partial accuracy gain is insufficient.
+- Status: preregistered 2026-12-08T21:22:34Z before calls; independent audit and exact patch/harness compatibility remain pre-call requirements. A screen pass authorizes no extrapolated production acceptance.
 
 ### H8 (addresses RQ8): qwen3.8-flash meets the strict diagnostic with the same candidate08 prompt
 
@@ -128,6 +140,24 @@ Preserve the plan, source identities, execution evidence and interpretation limi
 - Known confounders: revised curriculum makes historical replay counterfactual; an initial pending progress snapshot is not a longitudinal trajectory; selected exposed production cases are regression cases, not holdout evidence. Classifier-level correctness alone does not establish downstream tutor behavior.
 
 ## Execution Commands
+
+### Screen-12 plan — H9 (2026-12-08T21:22:34Z)
+
+Source base `f7e5e8aae483a1cd2d697b104bfae25802d00370` plus experiment-local candidate12 patch/plan/review and screen harness/tests. Insert the exact EVIDENCE BOUNDARIES text from CANDIDATE-12-PATCH.json before ASSESS MEANING in the frozen candidate08 prompt. Only LLM instructions change: contextual elliptical answers, agreement after a supplied conclusion, and preservation of the configured consequence when combining evidence. Whole-point events remain the LLM's decision; no deterministic component aggregation or runtime component fields are added.
+
+Fixed cases: itunes-bare-no, movie-publish-afterwards, location-photo-check, phone-exposed-information, location-private-invitation and account-sender-check. Retain every configured KP, full history and unchanged reference judgment. Reuse model-01 candidate repetition1 as the exact-input/settings baseline; no new baseline or judge calls. qwen3.8-flash, temperature0, max_tokens2400, thinking disabled, JSON output, three internal votes, two format attempts and existing endpoint/transport remain fixed.
+
+One repetition × six cases × three handler votes means18 initial provider requests, hard maximum36 total including repair and resumed attempts. Immutable reservation/response records retain dispatch uncertainty rather than treating interrupted calls as free. Report actual requests, tokens when available, validity, all-point correct/false/missed coverage and paired changes; no estimated dollar amount. Temporal provider variation from baseline reuse limits causal attribution. Stop after this screen; do not automatically launch a larger run. Any failed screen is inspected before another expenditure; a pass still requires repeated/ordinary, sequential, tutor and release gates.
+
+At preregistration inspection, patch JSON used anchor/insert while the harness expected old/new replacement keys; the orchestrator was notified. Resolve this representation mismatch without changing the declared insertion, then independently audit and freeze the exact bytes before calls. Freeze also verifies the selected saved baseline receipts rather than dropping a failure. No calls before audit clearance.
+
+Commands26–28 are **Planned**; execution timestamps, exit statuses and receipts are **Not executed**. Working directory: repository root `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`; environment Node v22.12.0, `login=false`, existing tutor-system/.env/provider configuration. Intended evidence: `raw/screen-12/`.
+
+```bash
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs freeze --source evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/model-01/frozen.json --patch evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-12-PATCH.json --plan evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-12.md --review evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/CANDIDATE-12-REVIEW.md --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-12/frozen.json
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs run --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-12/frozen.json --num-workers 2
+rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/screen-replay.cjs report --frozen evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-12/frozen.json --out evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/screen-12/report.json
+```
 
 ### Model-01 plan — H8 (2026-12-08T19:34:28Z)
 
@@ -338,6 +368,12 @@ rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-al
 
 ## Results
 
+### Result 11 — Bounded evidence-boundary screen (H9/RQ9)
+
+Candidate12 corrects 26/27 whole-point decisions versus saved candidate08/qwen3.8 repetition1's 24/27. False covered falls from two to zero; missed covered remains one; all six final outputs validate in both arms. The itunes bare-agreement and movie consequence decisions are repaired. The photo-check contextual answer remains `no_event` in all three internal votes despite reference `demonstrated_understanding`. Zero baseline-correct points regress. **Reject H9:** one of the three required targets remains wrong.
+
+[CANDIDATE-12-RESULTS.md](CANDIDATE-12-RESULTS.md) records exact identities, representative paired changes, source input-output paths and raw inventory. Eighteen real candidate requests used 68,940 prompt and 3,060 completion tokens (72,000 total), with no repairs, dispatch uncertainty, new baseline calls or judge API calls. The screen is one exposed development repetition with temporally reused baseline, not production acceptance. Results address for this iteration: [raw/screen-12/report.json](raw/screen-12/report.json); the earlier canonical raw manifest remains the historical index for preceding runs, and this linked report extends that index without rewriting earlier evidence.
+
 ### Result 10 — Classifier model-only comparison (H8/RQ8)
 
 All 126 handler jobs completed with receipts; 416 real provider calls comprise 222 baseline qwen3.5-flash and 194 candidate qwen3.8-flash requests. Both arms use identical candidate08 prompt bytes and corrected cases. Failed final jobs fall from 11 to two, but false-covered individual judgments rise from seven to ten. Candidate correct points are 268/294 versus 217/294; three-repetition ensemble macro-F1 is 0.819583 versus 0.480581. Seven baseline-correct positive-control decisions regress. **Reject H8:** all four behavioral/validity gates fail, despite improved validity and average accuracy. Controls are labeled, but that is not correctness acceptance.
@@ -486,6 +522,15 @@ Interpretation limits: these are real provider calls on counterfactual revised K
 
 ## Iterations
 
+### Iteration 9 — 2026-12-09T02:59:05.534Z; H9 rejected
+
+- Hypothesis/question: H9/RQ9. Source base `f7e5e8aae483a1cd2d697b104bfae25802d00370` plus experiment-local `CANDIDATE-12-PATCH.json`, plan/review and `screen-replay.cjs`/tests. Only the frozen classifier prompt insertion varies; full cases, inventories, references, model/settings and whole-point reducer remain fixed. No runtime component fields were implemented or tested.
+- Commands 26–28 executed exactly as planned, each exit 0 reported by the orchestrator; run session `92515`. Working directory: repository root; Node v22.12.0, `login=false`, existing tutor-system/.env/provider configuration. Exact commands are preserved in the H9 plan above. Independent review cleared before calls; orchestrator reports five mechanical tests passed.
+- Freeze created `2026-12-09T02:58:21.570Z`; receipt bounds `2026-12-09T02:58:31.918Z`–`2026-12-09T02:58:44.653Z`; report generated `2026-12-09T02:59:05.534Z`. Exact process launch/exit timestamps remain Unknown because they were not captured; recover from the orchestrator execution transcript if required. Frozen fingerprint: `5968ad279d95ab9d640034d7aed2b093f5425d9dbbc860d3084921e25934d446`.
+- Result: Result11. Decision: **reject**, because the photo-check target remains incorrect despite two repairs and no regressions. All 18 actual requests have usage receipts; total tokens 72,000. No budget expansion or larger run occurred.
+- Evidence: `raw/screen-12/`, 45 files, 4,597,966 bytes; inventory SHA-256 `64af0a5f91d1edb042b27ab8c469dfbfd38f165241dd8fc62c1cf0ffb4d3bcb7`. Exact inventory serialization, absolute location, request/response pairs and report/hash metadata are in [CANDIDATE-12-RESULTS.md](CANDIDATE-12-RESULTS.md). Generation commands: 26–28. Result report SHA-256: `bcfc3d920a36a71a63977d50b537806e12359826bb42c9fbdc4baaf51b485c2a`.
+- Revision note: the preregistration's patch representation mismatch was resolved before the independently cleared freeze. Historical planned entries remain unchanged; this dated entry records execution. Iteration9 commit pending; broader correctness and release acceptance remain open.
+
 ### Iteration 8 — 2026-12-08T19:47:44Z; H8 rejected
 
 - Hypothesis/question: H8/RQ8. Changed factor is only classifier model identifier, qwen3.5-flash versus qwen3.8-flash. Source base is `b48d0f4ee97a64df685ffc604013166ac0c09495` plus frozen experiment-local `model-replay.cjs`, tests and plan/review artifacts; identical candidate08 prompt bundle, corrected cases, production handler/reducer/scorer and inference settings are recorded in the H8 plan/freeze. No deployed runtime change.
@@ -627,6 +672,12 @@ rtk node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignmen
 
 ## Corrections And Deviations
 
+### 2026-12-08T21:22:34Z — Movie explanation correction and recovered prior model evidence
+
+The orchestrator's earlier conversational explanation incorrectly merged approximate-time disclosure with publication timing into one movie KP. The configured movie inventory separates those dimensions. This corrects the explanation only: no reference label, configured requirement or prior prediction is changed. Candidate12 addresses the actual distinct consequence boundary described in its plan.
+
+The recovered [October15 qwen3.8 model comparison](../../refinement-20261014/qwen38-model-comparison-20261015.md) already documented aggregate classification gains with remaining invalid quotations/identifiers and semantic regressions; benchmark acceptance failed. The December H8 result is not a new discovery of general model superiority. Reuse saved December qwen3.8 predictions for H9; this correction does not repeat the earlier comparison or pool its different prompts, inputs and evaluator settings with current scores.
+
 ### 2026-12-08T16:11:10Z — Candidate10 hash scope correction
 
 The H3 plan labeled `4e8e103fc873422fef67d91608eb6e8aecc4e470e394093bfb0d07f6c55f3e3a` as a prompt-literal hash. Frozen sources show this is the SHA-256 of the **entire learningAnalysisPrompt.ts source file**. The system-prompt declaration SHA-256 is `d280c415dd75cb7fb3a0d45673fcef2f80ad9d342c89fb3668493e600ad33234`, supplied by the orchestrator and recorded in CANDIDATE-10-REVIEW.md. Preserve the earlier statement as a corrected provenance error; this changes hash interpretation, not executed bytes, predictions or scores.
@@ -728,6 +779,14 @@ The review clarifies that the macro-F1 acceptance threshold applies to the fixed
 The canonical evidence address changes from `Not produced` to `raw/comparison-01/`, which contains [frozen.json](raw/comparison-01/frozen.json), [run.json](raw/comparison-01/run.json) and accumulating arm receipts. Historical statements above describe their recorded times; labeling and review are now complete for this diagnostic, while model execution and scoring remain in progress.
 
 ## Next Research Directions
+
+### Direction 7: Recover the remaining contextual answer without losing the two repairs
+
+- Motivating evidence: H9 repairs two false-credit targets but all three photo-check votes still miss the contextual learner answer; the three controls and every baseline-correct point are preserved.
+- Question: does reconstructing the contextual answer and citing earlier learner-owned evidence in the explanation before mapping requirements repair this remaining decision?
+- Factor to change: candidate13 explanation instruction, retaining candidate12's evidence-boundary insertion. Hold the same six complete cases, references, settings and saved baseline fixed.
+- Evaluation: a separately preregistered and independently reviewed six-case screen, 18 initial/36 maximum calls, no new baseline/judge API calls; require every target correct, valid outputs and zero baseline-correct regression. No broader study follows automatically.
+- Priority: next bounded repair; proposed only, not executed by this entry.
 
 ### Direction 6: Separate semantic false credit from formal response validity
 
