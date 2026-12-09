@@ -6,13 +6,13 @@ Record the bounded AutoSciLab question, interventions, execution and evidence wi
 
 ## Metadata
 
-- Log status: running; queries1–3 recorded; product repair remains unaccepted.
+- Log status: completed bounded experiment, six queries; AutoSciLab protocol audit passed; development gate failed and product repair remains unaccepted.
 - Created: 2026-12-09T19:24:34Z
-- Updated: 2026-12-09T19:28:11Z
+- Updated: 2026-12-09T19:30:37Z
 - Author or agent: Codex experiment-log-writer, recording the orchestrator's supplied facts.
 - Repository and working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`
 - Initial source commit: `76de80a74e953fe7a0d250d448e397eb6c3bf6bd`; new experiment files are uncommitted at plan creation.
-- Results address: [../raw/autoscilab-01/engine/observations.json](../raw/autoscilab-01/engine/observations.json); full per-query evidence is linked below.
+- Results address: [../raw/autoscilab-01/engine/final_result.json](../raw/autoscilab-01/engine/final_result.json); [observations](../raw/autoscilab-01/engine/observations.json) and full per-query evidence remain linked below.
 - Configuration: [PLAN.md](PLAN.md), [environment.json](environment.json), [interventions.json](interventions.json), and [models/](models/).
 - Planned private evidence location: `../raw/autoscilab-01/`; exact frozen identities and evidence manifest are pending execution.
 
@@ -127,6 +127,44 @@ rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-ski
 rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":1,"requirements":1}]'
 ```
 
+### Command 5: Observe requirements-only cell01
+
+- Status: Executed.
+- Timestamp:2026-12-09T19:27:27.740Z; completed2026-12-09T19:27:40.571Z, recorded oracle interval.
+- Working directory and environment: same repository directory and pinned Node22.12.0/conda Python/NumPy1.24.3/SciPy1.11.1/provider `.env` as Command2.
+- Exit status:0, supplied by orchestrator.
+- Output or log: [query4 report](../raw/autoscilab-01/query-4/report.json), engine observation4/history.
+
+```bash
+rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":0,"requirements":1}]'
+```
+
+### Command 6: Repeat attribution-only cell10
+
+- Status: Executed.
+- Timestamp:2026-12-09T19:28:24.725Z; completed2026-12-09T19:28:41.093Z.
+- Working directory and environment: same as Command2.
+- Exit status:0, supplied by orchestrator.
+- Output or log: [query5 report](../raw/autoscilab-01/query-5/report.json), engine observation5/history.
+
+```bash
+rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":1,"requirements":0}]'
+```
+
+### Command 7: Repeat baseline cell00
+
+- Status: Executed.
+- Timestamp:2026-12-09T19:29:03.368Z; completed2026-12-09T19:29:13.103Z.
+- Working directory and environment: same as Command2.
+- Exit status:0, supplied by orchestrator.
+- Output or log: [query6 report](../raw/autoscilab-01/query-6/report.json), engine observation6/history.
+
+```bash
+rtk proxy /Users/admin/anaconda3/bin/python /Users/admin/agentic-development-skills/skills/autoscilab/scripts/autoscilab_engine.py observe --workdir evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01/engine --experiments-json '[{"attribution":0,"requirements":0}]'
+```
+
+Fit/acquire/memory/finalize events and their settings/results are preserved in [engine history](../raw/autoscilab-01/engine/history.jsonl), state and fits. Their exact shell command strings were not supplied to the writer and are not reconstructed as execution facts; recover them from the orchestrator tool trace if exact CLI replay is required.
+
 ## Results
 
 Not produced: no live query results were supplied for this plan. The orchestrator reports three adapter tests and mypy over five model files passed; these are mechanical checks, not classification accuracy. Exact execution timestamps and durable output paths were not supplied, so no executed-command or formal result record is inferred from that report.
@@ -171,6 +209,56 @@ Not produced: no live query results were supplied for this plan. The orchestrato
 - Usage:69,588 prompt +6,073 completion =75,661 tokens;16.785 seconds recorded oracle duration; dollar cost unknown.
 - Raw evidence: run_id `autoscilab-01/query-3`, location `../raw/autoscilab-01/query-3/` under the absolute repository working directory;44 files,2,715,494 bytes; aggregate SHA256 `8935a0f60bcd3ad073254215622aab6ec84b06e034d6af14de2d6f7efaebe3c4` using the Result1 manifest algorithm. Generation command:Command4.
 
+### Result 4: Requirements-only recovers photo majority but retains false credit
+
+- Informs:RQ1/H3, completing the four factorial cells.
+- Run status:completed;18 calls;0 invalid final/member outputs.
+- Input: frozen panel, attribution0/requirements1; [query4 manifest](../raw/autoscilab-01/query-4/manifest.json).
+- Configuration: unchanged freeze `86f0f6af9604aeccb16d8d39f338c0702d6ec7f530ab3b5596cb411ccdc95cb8`; prompt SHA256 `27c6395919c60c0d18c5d602ff493d46ce3d9f78e8c4e427e3b723293ca6232f`.
+- Output/evidence and representative pairs: [query4 report](../raw/autoscilab-01/query-4/report.json) and complete I/O receipts in [query4](../raw/autoscilab-01/query-4/).
+- Metric and value:25/27 correct,2 false credits,0 missed majority credit,0 invalid;6/81 member false credits. screen_passed=false.
+- Observation: iTunes and movie remain false-covered unanimously; photo majority becomes correct, with one no_event vote. Account majority is correct with one partial vote.
+- Interpretation: requirements-only does not repair the false-credit boundary and is rejected for acceptance; one batch does not resolve the mechanism.
+- Usage:67,482 prompt +4,244 completion =71,726 tokens;12.831 seconds; dollar cost unknown.
+- Raw evidence: `autoscilab-01/query-4`, repository-relative location `../raw/autoscilab-01/query-4/`;44 files,2,532,114 bytes; SHA256 `9ccec752fb3e357dd511bb6fc3af9bd15dd01860c24050e7fab02a071131d8bc` by the Result1 manifest algorithm. Generation command:Command5.
+
+### Result 5: Attribution-only repeats correct majorities, still fails individual gate
+
+- Informs:RQ1/H2 repeatability.
+- Run status:completed;18 calls;0 invalid final/member outputs.
+- Input: same frozen panel, attribution1/requirements0; [query5 manifest](../raw/autoscilab-01/query-5/manifest.json).
+- Configuration: shared freeze and same prompt SHA256 as query2, `747b4f59b300dc49dd30261d7dbf4bc3643a0e3cedae5206550f0b4513be75e6`.
+- Output/evidence and representative pairs: [query5 report](../raw/autoscilab-01/query-5/report.json), full [query5 I/O](../raw/autoscilab-01/query-5/).
+- Metric and value:27/27 correct majorities,0 majority false/missed credit,0 invalid;2/81 member false credits. screen_passed=false.
+- Observation: one vote falsely covers iTunes and one falsely covers movie; photo and phone each contain one under-credit vote, while all final majorities are correct.
+- Interpretation: supports descriptive repeatability of the majority result on this panel; strict acceptance still fails and no universal mechanism is established.
+- Usage:67,392 prompt +5,857 completion =73,249 tokens;16.368 seconds; dollar cost unknown.
+- Raw evidence: `autoscilab-01/query-5`, location `../raw/autoscilab-01/query-5/`;44 files,2,617,658 bytes; SHA256 `6d8c3666fc61cb67b0f6b635a8be5fa5673f195e9fa659d5964a812517d550cb` by the Result1 algorithm. Generation command:Command6.
+
+### Result 6: Baseline repeat preserves the original majority failures
+
+- Informs:RQ1/H1 and H2 comparator repeatability.
+- Run status:completed;18 calls;0 invalid final/member outputs.
+- Input: same frozen panel, attribution0/requirements0; [query6 manifest](../raw/autoscilab-01/query-6/manifest.json).
+- Configuration: shared freeze and same baseline prompt SHA256 as query1, `2ba3b0cf88c7a0726ec06ec83d8ed3761102f4b04cc678fd11d0e075e826d976`.
+- Output/evidence and representative pairs: [query6 report](../raw/autoscilab-01/query-6/report.json), full [query6 I/O](../raw/autoscilab-01/query-6/).
+- Metric and value:24/27 correct,2 false credits,1 missed credit,0 invalid;6/81 member false credits. screen_passed=false.
+- Observation: iTunes/movie are unanimously false-covered; photo is unanimously no_event; positive-control majorities remain correct.
+- Interpretation: the baseline failure pattern reproduced. Attribution-only's better majority performance is repeat-observed, but its residual minority errors remain disqualifying.
+- Usage:65,286 prompt +3,469 completion =68,755 tokens;9.735 seconds; dollar cost unknown.
+- Raw evidence: `autoscilab-01/query-6`, location `../raw/autoscilab-01/query-6/`;44 files,2,410,920 bytes; SHA256 `52311974a990675cabf7ba4c81e10ed28832ad5929fadd5d745e9d4eb442bd7f` by Result1 algorithm. Generation command:Command7.
+
+### Result 7: Protocol completed; confidence and product acceptance gates remain unmet
+
+- Informs:RQ1 and H1–H5.
+- Run status:completed bounded workflow; six queries,108 provider calls, all final outputs valid. No deployment.
+- Input/configuration: all six frozen queries; five response models; same noise-floor/loss assumptions.
+- Output/evidence: [final_result.json](../raw/autoscilab-01/engine/final_result.json), [fits.json](../raw/autoscilab-01/engine/fits.json), [memory.json](../raw/autoscilab-01/engine/memory.json), [history](../raw/autoscilab-01/engine/history.jsonl); representative model-generated pairs are retained in query1–6 receipts.
+- Metrics:402,426 prompt +28,605 completion =431,031 total tokens. Final selected attribution model bootstrap frequency0.5 <0.9 threshold; audit.passed=true; development_gate_passed=false; production_ready=false. Remaining18 dispatch slots are below the36-slot admission requirement.
+- Observation: baseline24/27 twice; attribution-only27/27 twice; requirements-only25/27 once; joint25/27 once. Attribution-only has three individual false credits across its two runs. No candidate passes every screen gate.
+- Interpretation: attribution-only is the best repeated majority result, provisionally selected for reporting rather than accepted as a governing mechanism or product fix. Protocol completion is distinct from behavior acceptance. Stopping preserves the hard budget and complete-query guarantee.
+- Final raw provenance snapshot at2026-12-09T19:30:37Z: run_id `autoscilab-01`; location `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair/evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-01`;498 files,19,683,062 bytes; aggregate SHA256 `4c26e1dff8e2a59eba70f2fb6203394b3370df72ea0b5b536ae445486b15513b` using the Result1 manifest algorithm. Generation:Commands2–7 plus engine fit/acquire/memory/finalize operations recorded in history. This is a timestamped tree snapshot; later added evidence requires a new snapshot.
+
 ## Iterations
 
 Not produced.
@@ -203,6 +291,33 @@ Not produced.
 - Decision:reject the joint candidate for repair acceptance, because25/27 includes two false-credit majorities and six individual false credits. Mechanistic discrimination remains inconclusive without complete-factor coverage and repeats.
 - Revision note:None; do not promote the joint package or interpret initial acquisition as optimal information gain.
 
+### Iteration 4:2026-12-09T19:27:27.740Z
+
+- Hypothesis:H3.
+- Source provenance:frozen baseline `76de80a74e953fe7a0d250d448e397eb6c3bf6bd` with the same experiment artifacts; requirements-only package enabled, attribution off. Later repository commits do not alter the frozen experimental factors.
+- Changed files/factors:`interventions.json` requirements factor selected through unchanged `oracle.cjs`.
+- Commands:Command5. Results:Result4.
+- Decision:reject candidate for acceptance due two false-credit majorities; H3 mechanism remains uncertain on the sparse panel.
+- Revision note:None; factorial coverage now complete.
+
+### Iteration 5:2026-12-09T19:28:24.725Z
+
+- Hypothesis:H2.
+- Source provenance:same frozen baseline/artifacts; no prompt revision from query2.
+- Changed files/factors:none beyond repeat provider realization of attribution-only cell10.
+- Commands:Command6. Results:Result5.
+- Decision:inconclusive for a reliable repair, with repeated majority benefit but two individual false credits. Strict acceptance still fails.
+- Revision note:None; acquire comparator repeat within budget.
+
+### Iteration 6:2026-12-09T19:29:03.368Z
+
+- Hypothesis:H1, with H2 comparator relevance.
+- Source provenance:same frozen baseline/artifacts. Current repository commit later reported as `8b5fae2`; experimental source identity remains the pinned baseline and hashes.
+- Changed files/factors:none; baseline00 repeat.
+- Commands:Command7. Results:Result6 and final synthesis Result7.
+- Decision:inconclusive mechanism and failed repair acceptance. Repeated baseline failure strengthens the descriptive comparator, but final confidence0.5 and residual individual errors prevent acceptance.
+- Revision note:stop further provider calls because18 remaining slots cannot admit a complete36-call worst-case query. No new candidate or paid run is planned in this batch.
+
 ## Corrections And Deviations
 
 None recorded in this new log. The plan already incorporates the pre-run Node-path correction and complete-query budget guard.
@@ -213,6 +328,9 @@ None recorded in this new log. The plan already incorporates the pre-run Node-pa
 - 2026-12-09T19:26:29Z: The orchestrator reported independent Astra review ready and successful pre-call freeze fingerprint `86f0f6af9604aeccb16d8d39f338c0702d6ec7f530ab3b5596cb411ccdc95cb8`. The former Results address was `Not produced`; the canonical address is now the engine observations, with raw query1 evidence retained. No later query is recorded by this entry.
 - 2026-12-09T19:28:11Z: The orchestrator supplied later iteration1 commit `635123a`; this is a subsequent provenance note, not a self-reference in the original iteration record.
 - 2026-12-09T19:28:11Z: Initial fits based on00/10 had unidentified requirements/joint coefficients and produced negative extrapolated error rates. The engine memory explicitly records those predictions as not meaningful. Selection of11 advances required factorial coverage; it is not evidence of optimal information acquisition or a discovered mechanism. All five hypotheses remain uncertain at this stage. Query4 is not recorded by this entry.
+- 2026-12-09T19:30:37Z: Iterations2/3 were subsequently committed as `8b5fae2`; iteration1 was recorded in `635123a`. Query4 completed the factorial design. The attribution model's bootstrap frequency was0.3 after query4,0.4 after query5 and0.5 after query6; none reaches0.9. Acquisition selected10 then00 for repeated comparison. All hypotheses remain uncertain; the engine completed its protocol audit at2026-12-09T19:30:09.992610Z without claiming scientific confidence or product acceptance.
+- 2026-12-09T19:30:37Z: Final result address is now `../raw/autoscilab-01/engine/final_result.json`; the former observations address is retained. The observed benefit is limited to this exposed six-case panel. Extra instruction attention/format effects, individual semantic errors and unseen-case generalization remain unresolved. No runtime structured fields or component-derived credit were introduced: labeled summaries were emitted within the existing explanation contract, and the LLM selected whole-item events.
+- Final review addendum:the orchestrator reports independent verification of all36 case receipts, hashes, request fidelity, recomputed reports and108-call usage. Qualitative inspection found requirements-only phone/photo outputs omit the requested explicit ledger, and combined phone output exceeds the150-word instruction. Valid JSON therefore does not establish consistent realization of the structured task-check intervention. Interpret results as effects of requesting those records, not proof that every requested component judgment was produced. This further limits mechanism attribution; runtime component fields were not implemented. See [RESULTS.md](RESULTS.md) for the independent-review caveat.
 
 ## Next Research Directions
 
@@ -223,6 +341,7 @@ None recorded in this new log. The plan already incorporates the pre-run Node-pa
 - Factors to hold constant: model, histories, inventories, labels, handler and inference settings.
 - Evaluation: engine acquisition predictions against the next real batch, followed by case-level checks and whole-batch uncertainty.
 - Priority: high; this is the next discriminating step after the planned initial observations.
+- Disposition2026-12-09T19:30:37Z:all four cells observed; this planned direction is complete for the bounded panel. Numerical acquisition was underidentified initially, so no maximal-information claim is supported.
 
 ### Direction 2: Does a promising intervention reproduce and generalize?
 
@@ -231,3 +350,4 @@ None recorded in this new log. The plan already incorporates the pre-run Node-pa
 - Factors to hold constant: freeze the candidate before repeats and unseen acceptance; retain reference semantics and whole-item LLM decisions.
 - Evaluation: no false credit, no invalid output, no control regression, followed by sequential tutor/classifier and hosted persistence checks under the existing release gates.
 - Priority: high if a candidate qualifies; no release inference from development-model ranking alone.
+- Disposition2026-12-09T19:30:37Z:majority repeatability observed for attribution-only, but no candidate qualifies under the individual false-credit gate. Further paid generalization work is not planned in this batch. Saved attribution-only minority-error receipts provide the concrete evidence for selecting any later repair; do not relax the gate to promote this candidate.

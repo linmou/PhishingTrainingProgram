@@ -21,6 +21,7 @@ Updated: 2026-12-09. Documentation baseline: `76de80a`. Worktree branch: `fix/tu
 | Bounded evidence-boundary repair, candidate12 | 24/27 → 26/27; both false-credit targets corrected, photo answer still under-credited. 18 new calls. | [Candidate12](CANDIDATE-12-RESULTS.md) |
 | Context-first summary, candidate13 | 26/27; photo answer recovered, movie false credit returned. 18 new calls. | [Candidate13](CANDIDATE-13-RESULTS.md) |
 | Combined context/requirement summary, candidate14 | 24/27; photo answer recovered, both false credits and one control error remain. 18 new calls. | [Candidate14](CANDIDATE-14-RESULTS.md) |
+| AutoSciLab explicit evidence-check comparison | Attribution-only27/27 twice versus baseline24/27 twice; individual false credits remain. Requirements-only and combined25/27. Six queries,108 calls; no acceptance. | [AutoSciLab results](autoscilab-01/RESULTS.md) |
 
 The rows describe distinct comparisons, not a common pooled benchmark. Each record identifies its fixed factors, changed factor, repetitions, missing/error denominators and exact artifacts. The model comparison's 294 denominator is 98 KP judgments across three repetitions per arm; it is not 294 learners. Tutor rows measure response behavior, not learner improvement.
 
