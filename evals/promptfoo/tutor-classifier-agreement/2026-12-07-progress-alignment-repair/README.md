@@ -2,7 +2,7 @@
 
 Intent: show the current product verdict, the evidence behind it, and the remaining work without treating completed experiments as a released fix.
 
-Updated: 2026-12-09. Documentation baseline: `aca43cda`. Worktree branch: `fix/tutor-progress-prompt-repair`.
+Updated: 2026-12-09. Documentation baseline: `76de80a`. Worktree branch: `fix/tutor-progress-prompt-repair`.
 
 **The product issue is not fixed. No evaluated candidate passes the complete diagnostic gate, and nothing from this experiment has been deployed.** The runtime classifier source in this experimental branch contains failed candidate11; its presence in a commit is not promotion approval. PR132 candidate08 remains the reference for subsequent classifier comparisons.
 
@@ -33,6 +33,8 @@ Seven revised KPs have no Behavior task, while the tutor prompt and parts of its
 Whole-KP coverage remains the classifier LLM's semantic decision. No Edge/SQL component aggregation was introduced. Structured per-KP evidence ledgers were implemented for independent evaluation, not as new runtime classifier fields. Runtime component-level judgments have not been implemented or tested by these iterations.
 
 ## Next repair and acceptance
+
+The user subsequently authorized a bounded [AutoSciLab intervention comparison](autoscilab-01/PLAN.md). It holds the six-case panel and model fixed while comparing explicit evidence attribution, requirement checking and their combination. Its [independent audit](autoscilab-01/REVIEW.md) and [run log](autoscilab-01/experiment_log.md) distinguish development evidence from product acceptance. The batch is capped at seven queries and126 provider requests including repairs, with enough budget reserved before each fresh query to avoid deliberate truncation.
 
 Separate exact identifier/quotation/truncation failures from the remaining semantic boundaries: contextual short answers, distinguishing an expressed action from its missing observation, and satisfying every required action without importing neighboring targets. Use the preserved full input/output pairs to select a minimal correction; keep a fixed ordinary-control sample and the current gates. The observed model sensitivity justifies retaining qwen3.8-flash as a research candidate, not changing the deployed default.
 
