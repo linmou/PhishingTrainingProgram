@@ -1,0 +1,33 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Test consistency instruction alone on the retained plain attribution prompt.",
+  "description": "Historical0 pooledattribution01reference;1 adds semanticconsistency paragraph only with originaltargetinputs andoutputcontract. Exposed sixcase27judgment actualhandler;100caseworkers,18initialcallsmax36. Manual measurements from immutable real-provider receipts; historicaltime/concurrency confounded. No proof of mechanism or release.",
+  "budget": 2,
+  "inputs": [
+    {
+      "name": "consistency_rule",
+      "kind": "integer",
+      "bounds": [
+        0,
+        1
+      ],
+      "role": "intervention",
+      "baseline": 0
+    }
+  ],
+  "observables": [
+    {
+      "name": "member_false_credit_rate"
+    },
+    {
+      "name": "majority_error_rate"
+    },
+    {
+      "name": "handler_invalid_rate"
+    }
+  ],
+  "target": {
+    "representation": "bounded repair comparison",
+    "output_format": "JSON selected_candidate, observed_result, development_gate_passed, production_ready=false, uncertainty, evidence_paths."
+  }
+}

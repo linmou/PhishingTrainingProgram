@@ -1,0 +1,12 @@
+{
+  "replacements": [
+    {
+      "old": "Keep explanation factual and brief, at most 150 words total.",
+      "new": "Before the existing item summaries, include an Attribution record in explanation for the current answer: learner_quote (exact current words), contextual_meaning (resolve references using the actual question without adding a claim), and contribution (learner_supplied_content, assent_to_tutor_supplied_answer, or unrelated). The distinction is semantic: a short answer to an open question can supply content, whereas agreeing with a conclusion already stated by the tutor supplies no independent explanation. Any historical supporting quote must identify its learner message and user_id. This record reports observable evidence; do not narrate internal deliberation. Keep explanation factual and brief, at most 150 words total."
+    },
+    {
+      "old": "EVENT SELECTION\n",
+      "new": "CONSISTENCY OF EVIDENCE AND CREDIT\nBefore returning events, check that each event agrees with your factual evidence summary. If the learner's contribution is only assent to a tutor-supplied conclusion, it supplies no new learning evidence and must not receive partial or complete credit. For a complete judgment, every mandatory observation and action in area_text must have learner-owned evidence; meeting the action alone cannot waive a missing observation. Match each observation's specific object and relationship rather than substituting a related safety risk. A task written as a factual Observation statement is still a task for the learner to demonstrate, not merely background. Preserve concise contextual answers and observation-only targets; never invent extra explanations or actions. Apply the existing eligibility and event rules to the evidence you actually found.\n\nEVENT SELECTION\n"
+    }
+  ]
+}

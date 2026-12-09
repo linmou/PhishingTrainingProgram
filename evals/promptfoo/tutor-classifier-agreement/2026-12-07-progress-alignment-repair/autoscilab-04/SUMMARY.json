@@ -1,0 +1,34 @@
+{
+  "status": "Plain output consistency screen completed. The candidate failed the false-credit gate; the product issue remains unfixed and undeployed.",
+  "conditions": [
+    {
+      "name": "Attribution only (historical, 2 repeats)",
+      "correct": 54,
+      "total": 54,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "errors": 0,
+      "member_false_credit": "3/162",
+      "calls": "0 new",
+      "tokens": "0 new"
+    },
+    {
+      "name": "Attribution plus plain consistency",
+      "correct": 26,
+      "total": 27,
+      "false_covered": 1,
+      "missed_covered": 0,
+      "errors": 0,
+      "member_false_credit": "3/81",
+      "calls": 18,
+      "tokens": 75155
+    }
+  ],
+  "conclusion": "The added consistency package corrected iTunes and photo majority decisions relative to the embedded candidate08 baseline, but movie KP2 remained falsely Covered in the majority and all three member votes. The package failed the fixed screen and was not selected for adoption.",
+  "limitations": [
+    "The attribution-only comparator is historical; the new run used 100 requested workers and completed provider calls in 5.608 seconds.",
+    "This is a complete instruction package versus the historical prompt, not a clean ablation of the earlier structured-output condition because wording and placement also changed.",
+    "Six exposed turns cannot establish generalization or product readiness."
+  ],
+  "next_step": "Test a generic matched contrast for required observation versus related risk while retaining the best plain attribution prompt. Repetition, full production and ordinary controls, independent cases, sequential progression, tutor and hosted acceptance remain open."
+}
