@@ -2,9 +2,11 @@
 
 Intent: show the current product verdict, the evidence behind it, and the remaining work without treating completed experiments as a released fix.
 
-Updated: 2026-12-09. Documentation baseline: `08efde3`. Worktree branch: `fix/tutor-progress-prompt-repair`.
+Updated: 2026-12-09. Documentation baseline: `685e063a`. Worktree branch: `fix/tutor-progress-prompt-repair`.
 
 **The product issue is not fixed. No evaluated candidate passes the complete diagnostic gate, and nothing from this experiment has been deployed.** The runtime classifier source in this experimental branch contains failed candidate11; its presence in a commit is not promotion approval. PR132 candidate08 remains the reference for subsequent classifier comparisons.
+
+After the user's overfitting concern, the [gate revision](EVALUATION-GATE-REVISION.md) retires the perfect six-case/individual-vote rule as a universal release veto. Original preregistered verdicts remain intact. The attribution-only candidate is eligible for broader independent evaluation;27/27 twice on exposed cases establishes neither generalization nor release readiness.
 
 ## Completed evidence
 
@@ -25,7 +27,11 @@ Updated: 2026-12-09. Documentation baseline: `08efde3`. Worktree branch: `fix/tu
 | AutoSciLab structured evidence/consistency |25/27 and24/27, each4 individual false credits. Evidence-schema valid3/18 and6/18.36calls; neither accepted. | [Successor summary](autoscilab-02/SUMMARY.json), [independent review](autoscilab-02/RESULTS-REVIEW.md) |
 | AutoSciLab learner-requirement input labels |23/27 with4 format-error judgments in one photo case; all23 available majority judgments correct, but1 individual movie false credit remains.19calls including1repair,100requestedworkers. | [Input-label summary](autoscilab-03/SUMMARY.json) |
 
-For human review, generate the local [HTML progress page](progress-review.html) with `node build-progress-review.cjs` from this directory. It includes actual learner exchanges, all fixed targets, reference judgments, individual and majority outcomes, costs and release gaps. The GPT-6 Sol logging agent maintains its generator and checks its browser behavior. The generated page embeds local private evidence and stays ignored. The next [input-label screen](autoscilab-03/PLAN.md) retains the strongest attribution prompt and tests learner-demand framing, with100requested workers under the user's instruction.
+For human review, generate the local [HTML progress page](progress-review.html) with `rtk proxy node build-progress-review.cjs` from this directory. The overview leads with the north star (complete journeys with correct credit, persistence and tutor behavior), its three metric branches, current results, hypotheses, research progress and recorded usage. Detailed learner dialogue, targets, reference reasons and votes remain expandable below the overview. The north star is explicitly unmeasured until complete candidate acceptance journeys supply its numerator and denominator; isolated classifier scores do not fill it.
+
+The GPT-6 Sol logging agent maintains the generator. Rebuild it after recording each result or new plan; it discovers later `autoscilab-*` plans and summaries automatically. The page shows its build/source timestamps and distinguishes a saved snapshot from live execution. A completed batch04 raw report can supply a provisional result before its final summary appears. Usage counts numeric new-call rows once, excluding historical comparator rows and unrecorded work. The generated page embeds local private evidence and stays ignored. The latest planned successor appears in the monitor with its evidence link; a missing summary is shown as pending, without asserting that a process is running.
+
+The separate [plain-English glossary](glossary.html) defines learning-credit, evaluation, research-design and release terms with examples. It supports text search, topic filters and direct links to individual definitions; the monitor links to common terms at the top. Keep definitions aligned when adding unfamiliar experiment terminology, and keep run-specific scores in the evidence records.
 
 The rows describe distinct comparisons, not a common pooled benchmark. Each record identifies its fixed factors, changed factor, repetitions, missing/error denominators and exact artifacts. The model comparison's 294 denominator is 98 KP judgments across three repetitions per arm; it is not 294 learners. Tutor rows measure response behavior, not learner improvement.
 
