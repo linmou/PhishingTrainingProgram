@@ -1,0 +1,9 @@
+{
+  "spec_version":"autoscilab-env/1",
+  "goal":"Test whether explicit learner-requirement input labels repair false credit while preserving the best attribution-only classifier prompt.",
+  "description":"Historical0 is saved pooled attribution-only baseline;1 replaces generic task labels for all inventory items with Required learner demonstration labels, preserving bodies and histories. Measurements from real saved actual-handler receipts, manual transport. One new six-case screen18initialcalls max36,100caseworkers requested but sixavailablecases yield18concurrentcalls. Label salience and concurrency differ from historical run. Exposed development screen, not production acceptance.",
+  "budget":2,
+  "inputs":[{"name":"explicit_labels","kind":"integer","bounds":[0,1],"role":"intervention","baseline":0}],
+  "observables":[{"name":"member_false_credit_rate"},{"name":"majority_error_rate"},{"name":"handler_invalid_rate"}],
+  "target":{"representation":"bounded framing intervention","output_format":"JSON with selected_input, development_gate_passed, production_ready=false, observed_result, uncertainty and evidence_paths."}
+}
