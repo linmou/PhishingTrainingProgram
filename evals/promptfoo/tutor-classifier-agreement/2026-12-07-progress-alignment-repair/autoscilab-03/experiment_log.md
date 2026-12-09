@@ -6,14 +6,14 @@ Record a bounded test of generic learner-requirement labels in the classifier in
 
 ## Metadata
 
-- Log status: partial acceptance failure; one candidate screen completed, final engine record pending.
+- Log status: completed bounded experiment; candidate failed the development gate and remains unaccepted.
 - Created: 2026-12-09T19:46:48Z
-- Updated: 2026-12-09T19:51:29Z
+- Updated: 2026-12-09T19:57:04Z
 - Author or agent: Codex experiment-log-writer, using the orchestrator's plan.
 - Repository: PhishingTrainingProgram.
 - Initial source commit: `08efde3351723ba0a37c31862f0c040a4a4d4105`; successor02/03 files are uncommitted at log creation.
 - Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`.
-- Results address: [label screen report](../raw/autoscilab-03/labels/report.json), under `evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-03/labels/`. The engine result address is pending finalization.
+- Results address: [final engine result](../raw/autoscilab-03/engine/final_result.json). The earlier partial address was [label screen report](../raw/autoscilab-03/labels/report.json); all raw receipts remain under `../raw/autoscilab-03/labels/`.
 - Configuration: [PLAN.md](PLAN.md), [input-screen.cjs](input-screen.cjs), retained attribution instruction in `../autoscilab-01/interventions.json`; independent [REVIEW.md](REVIEW.md) is required before freeze.
 
 ## Research Questions
@@ -118,10 +118,13 @@ The exact manual measurement-import and engine commands are Unknown until their 
 
 - 2026-12-09: Before dispatch, the user requested 100 LLM workers. The earlier draft planned command used `--num-workers 2`; the planned command now uses `--num-workers 100`, matching [PLAN.md](PLAN.md). The adapter bounds concurrency to six cases, each with three initial votes. No provider call had been recorded in this log when this plan changed.
 - 2026-12-09T19:51:29Z: The canonical Results address changed from `Not produced` to `../raw/autoscilab-03/labels/report.json` after the screen. Preserve this partial acceptance failure and append the final engine address after finalization.
+- 2026-12-09T19:57:04Z: The canonical Results address moved to `../raw/autoscilab-03/engine/final_result.json` after engine finalization. The former screen report address remains above. Engine protocol audit passed at 19:51:38Z, while the stored final result marks development gate and production readiness false; no input label candidate was selected.
 
 ## Analysis Notes
 
 - 2026-12-09T19:51:29Z: The handler's `error` event for all four photo points follows one member's invalid `evidence_type` in both initial and repair outputs. The report's missed-Covered count includes that error; it must not be described as a semantic under-credit. The one member false credit is a separate decision error.
+
+- 2026-12-09 later evaluation direction: The user challenged the six-case perfect-majority and zero-individual-vote gate after repeated tuning. This label candidate's preregistered failure, four handler error judgments and one member false credit remain unchanged. Independently evaluate the frozen attribution-only package on broader production and ordinary cases using final majority updates and the existing macro F1 target above 0.90; individual votes remain diagnostics. Final acceptance criteria are under revision, and this result does not become a pass.
 
 ## Next Research Directions
 

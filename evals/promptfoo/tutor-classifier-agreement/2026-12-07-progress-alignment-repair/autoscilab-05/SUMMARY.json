@@ -1,0 +1,34 @@
+{
+  "status": "Generic observation contrast screen completed. The candidate failed the development gate; the product issue remains unfixed and undeployed.",
+  "conditions": [
+    {
+      "name": "Attribution only (historical, 2 repeats)",
+      "correct": 54,
+      "total": 54,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "errors": 0,
+      "member_false_credit": "3/162",
+      "calls": "0 new",
+      "tokens": "0 new"
+    },
+    {
+      "name": "Attribution plus generic contrast",
+      "correct": 24,
+      "total": 27,
+      "false_covered": 2,
+      "missed_covered": 1,
+      "errors": 0,
+      "member_false_credit": "4/81",
+      "calls": 18,
+      "tokens": 76308
+    }
+  ],
+  "conclusion": "The candidate falsely Covered the iTunes and movie points, under-credited the phone control, and retained four individual false-credit votes. It failed the fixed screen and was not selected for adoption.",
+  "limitations": [
+    "The attribution-only comparator is historical; the new run used 100 requested workers.",
+    "The added matched examples may shift attention and can teach a nearby development failure pattern.",
+    "These six exposed turns do not establish generalization."
+  ],
+  "next_step": "Inspect the saved contradictions and choose a distinct evidence-backed repair. Full production and ordinary controls, independent cases, sequential progress, tutor behavior and hosted acceptance remain open."
+}

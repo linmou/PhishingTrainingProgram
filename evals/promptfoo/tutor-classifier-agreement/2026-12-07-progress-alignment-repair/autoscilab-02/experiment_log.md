@@ -187,6 +187,8 @@ The exact engine commands are still Unknown from the supplied operator record. T
 - 2026-12-09T19:42:52Z: Structured candidate measurement was complete; consistency output was pending at that time. The complete format-1 receipt set is preserved, including false-credit cases and schema errors. Schema invalidity is not a substitute for semantic error analysis, and the reverse is also true.
 - 2026-12-09T19:44:03Z: The engine finalized with all seven protocol audit checks passing. The final file explicitly marks the development gate and production readiness false. Its selected null model has bootstrap frequency 1.0 among the three candidate predictions, while every candidate prediction misses the observed new false-credit rate. It is a constrained comparison result, not a validated explanation.
 
+- 2026-12-09 later evaluation direction: The user challenged repeated tuning against the 27-point panel and the zero-individual-vote gate. Preserve H1–H3, the fixed gate and the failed candidate verdicts above. The attribution-only package remains the strongest repeated final-majority result on this exposed panel, but it has not been broadly validated. Next freeze it for independent production and ordinary-case final-majority evaluation with the existing macro F1 target above 0.90; treat individual votes as diagnostics. Final acceptance criteria are under revision; no historical screen is retroactively passed.
+
 ## Next Research Directions
 
 ### Direction 1: Does a candidate with valid evidence records also make semantically sound decisions?

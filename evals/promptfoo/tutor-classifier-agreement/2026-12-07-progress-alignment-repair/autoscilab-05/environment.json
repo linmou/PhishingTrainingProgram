@@ -1,0 +1,33 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Test matched semantic-observation contrasts on the retained attribution-only classifier.",
+  "description": "Historical0 pooledsavedattribution01;1 adds matchedclinicexamples distinguishinglocationexposure fromhealthdisclosure. Originalfullinputs;unchangedoutputcontract andmodelsettings. One18initial36max screen100caseworkers. Manualmeasurements from realrecordedproviderI/O; exposeddevelopment,notholdout.",
+  "budget": 2,
+  "inputs": [
+    {
+      "name": "contrast",
+      "kind": "integer",
+      "bounds": [
+        0,
+        1
+      ],
+      "role": "intervention",
+      "baseline": 0
+    }
+  ],
+  "observables": [
+    {
+      "name": "member_false_credit_rate"
+    },
+    {
+      "name": "majority_error_rate"
+    },
+    {
+      "name": "handler_invalid_rate"
+    }
+  ],
+  "target": {
+    "representation": "bounded teaching-contrast repair",
+    "output_format": "JSON selected_candidate,observed_result,development_gate_passed,production_ready=false,uncertainty,evidence_paths."
+  }
+}

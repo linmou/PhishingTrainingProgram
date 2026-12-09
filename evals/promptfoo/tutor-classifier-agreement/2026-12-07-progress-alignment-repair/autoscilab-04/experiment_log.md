@@ -6,14 +6,14 @@ Record a bounded test of a plain attribution prompt with an added decision-consi
 
 ## Metadata
 
-- Log status: running record; candidate screen completed and rejected, engine finalization pending.
+- Log status: completed bounded experiment; candidate failed the development gate and remains unaccepted.
 - Created: 2026-12-09T19:52:57Z
-- Updated: 2026-12-09T19:57:04Z
+- Updated: 2026-12-09T19:58:00Z
 - Author or agent: Codex experiment-log-writer, using the orchestrator's plan.
 - Repository: PhishingTrainingProgram.
 - Initial source commit: `b5e5efb7b7992eb944f78061dc6f6d27926eaada`; successor04 files are uncommitted at log creation. The fixed candidate08 experiment source is `../raw/model-01/frozen.json`.
 - Working directory: `/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-progress-prompt-repair`.
-- Results address: [candidate screen report](../raw/autoscilab-04/consistency/report.json), under `evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/raw/autoscilab-04/consistency/`. Engine finalization is pending; retain this partial address when it is replaced.
+- Results address: [final engine result](../raw/autoscilab-04/engine/final_result.json). The earlier partial address was [candidate screen report](../raw/autoscilab-04/consistency/report.json); full receipts remain under `../raw/autoscilab-04/consistency/`.
 - Configuration: [PLAN.md](PLAN.md), [PATCH.json](PATCH.json), saved attribution-only instructions in `../autoscilab-01/interventions.json`, and independent `REVIEW.md` required before freeze.
 
 ## Research Questions
@@ -116,10 +116,13 @@ Exact engine measurement, fit and finalization commands are Unknown until their 
 ## Corrections And Deviations
 
 - 2026-12-09T19:57:04Z: The canonical Results address changed from `Not produced` to `../raw/autoscilab-04/consistency/report.json` after the screen. Engine finalization remains pending; preserve this address when an engine index replaces it.
+- 2026-12-09T19:58:00Z: The canonical Results address moved to `../raw/autoscilab-04/engine/final_result.json` after finalization at 19:57:25Z; the earlier screen report remains linked above. The engine audit passed, while the final record explicitly sets `development_gate_passed` and `production_ready` false and selects no candidate. Its relative null ranking is not a validated mechanism.
 
 ## Analysis Notes
 
 - 2026-12-09T19:57:04Z: The added plain-output consistency package repaired the iTunes and photo majority errors seen against the embedded candidate08 baseline, but left movie false credit. No candidate promotion follows from average correctness on six exposed turns.
+
+- 2026-12-09 later evaluation direction: The user challenged the repeatedly tuned six-case screen and zero-individual-vote gate. Preserve this package's preregistered 26/27 and three false-credit-vote failure. The attribution-only package's two 27/27 final-majority results are development evidence, not broad validation. Independently evaluate frozen final-majority updates on production and ordinary cases with the existing macro F1 target above 0.90, treating member votes as diagnostics. Final acceptance criteria are under revision; no candidate is retroactively accepted.
 
 ## Next Research Directions
 
