@@ -2,7 +2,7 @@
 
 Intent: show the current product verdict, the evidence behind it, and the remaining work without treating completed experiments as a released fix.
 
-Updated: 2026-12-09. Documentation baseline: `76de80a`. Worktree branch: `fix/tutor-progress-prompt-repair`.
+Updated: 2026-12-09. Documentation baseline: `08efde3`. Worktree branch: `fix/tutor-progress-prompt-repair`.
 
 **The product issue is not fixed. No evaluated candidate passes the complete diagnostic gate, and nothing from this experiment has been deployed.** The runtime classifier source in this experimental branch contains failed candidate11; its presence in a commit is not promotion approval. PR132 candidate08 remains the reference for subsequent classifier comparisons.
 
@@ -22,6 +22,9 @@ Updated: 2026-12-09. Documentation baseline: `76de80a`. Worktree branch: `fix/tu
 | Context-first summary, candidate13 | 26/27; photo answer recovered, movie false credit returned. 18 new calls. | [Candidate13](CANDIDATE-13-RESULTS.md) |
 | Combined context/requirement summary, candidate14 | 24/27; photo answer recovered, both false credits and one control error remain. 18 new calls. | [Candidate14](CANDIDATE-14-RESULTS.md) |
 | AutoSciLab explicit evidence-check comparison | Attribution-only27/27 twice versus baseline24/27 twice; individual false credits remain. Requirements-only and combined25/27. Six queries,108 calls; no acceptance. | [AutoSciLab results](autoscilab-01/RESULTS.md) |
+| AutoSciLab structured evidence/consistency |25/27 and24/27, each4 individual false credits. Evidence-schema valid3/18 and6/18.36calls; neither accepted. | [Successor summary](autoscilab-02/SUMMARY.json), [independent review](autoscilab-02/RESULTS-REVIEW.md) |
+
+For human review, generate the local [HTML progress page](progress-review.html) with `node build-progress-review.cjs` from this directory. It includes actual learner exchanges, all fixed targets, reference judgments, individual and majority outcomes, costs and release gaps. The GPT-6 Sol logging agent maintains its generator and checks its browser behavior. The generated page embeds local private evidence and stays ignored. The next [input-label screen](autoscilab-03/PLAN.md) retains the strongest attribution prompt and tests learner-demand framing, with100requested workers under the user's instruction.
 
 The rows describe distinct comparisons, not a common pooled benchmark. Each record identifies its fixed factors, changed factor, repetitions, missing/error denominators and exact artifacts. The model comparison's 294 denominator is 98 KP judgments across three repetitions per arm; it is not 294 learners. Tutor rows measure response behavior, not learner improvement.
 
