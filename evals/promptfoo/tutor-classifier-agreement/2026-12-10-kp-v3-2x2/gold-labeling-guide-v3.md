@@ -43,3 +43,19 @@ Two independent auditors reviewed 60 round-1 cases where the classifier gave cre
 
 10. **Question context supplies the referent.** When the tutor's question names or quotes a visible detail ("Look at 'come hang out guys' — who can see it?") and the learner gives a substantive answer about that detail ("anyone can see it"), the learner has demonstrated the observation unit for that detail. A bare yes/no or "ok" still demonstrates nothing (rule 2). The detail must be the one the question actually names. Content the tutor mentioned only in an earlier turn, with no question pointing to it, does not count.
 11. **Performing a check demonstrates the check.** When a behavior unit is "check X" and the learner actually inspects X and reports what they found, the check behavior is demonstrated. Examples: "socail instead of social" for "check the sender's name"; "it doesn't say which account" for "ask which account". Restating the action as a plan is not required. This does not extend to a different action. "Check for clues" does not demonstrate "hide the clues". Deleting a post does not demonstrate describing a place in general terms.
+
+## v3.2 owner ruling: every task, lenient wording (2026-12-10, second AutoSciLab loop)
+
+The owner ruled that these basic-level KPs are measured per task, not per word. v3.2 supersedes the conflicting parts of rules 5, 8 and 11 for any run labeled under v3.2.
+
+12. **Credit a unit when the learner expresses its core idea, even vaguely.** A unit in the transcript's unit list is credited whenever the learner's own words point at that unit's idea, including loose, partial or informal wording. Steps clearly implied by that idea need not be stated.
+13. **Parts of one task are not separately required.** When units of one task are listed separately (for example "check the background" and "hide location clues", or "log in via the app", "check notifications" and "check recent logins"), credit every one of them whose core idea the learner expressed. Scoring treats all units of one task as alternatives, so the task is complete when any of its units is credited.
+14. **Leniency stays inside a task.** Do not credit an Observation unit from a Behavior answer, or a Behavior unit from an Understanding answer, unless the learner's words express that other task too. Bare agreement, yes/no replies and a clearly different action still demonstrate nothing.
+
+Owner-approved boundary anchors. **All of these count:**
+- "the link is weird" → the displayed-domain Observation (Account KP4).
+- "i wouldnt click, id check the app" → "stay calm before deciding" (Account KP1 Behavior).
+- "after is better", answering a before-or-after-posting question → "publish after leaving" (Movie KP2 Behavior).
+- "take it down", even if it refers to the address line → "ask Jasmine to remove the post" (Location KP1 Behavior).
+
+v3.1 rule 11's sentence "'Check for clues' does not demonstrate 'hide the clues'" is withdrawn under v3.2.

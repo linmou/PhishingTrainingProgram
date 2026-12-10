@@ -202,3 +202,27 @@ Round 3: a single arm, `r3-al-hybrid-gate` (v3, aligned, hybrid, gate, quorum re
 **Remaining failures:**
 - Residual classifier over-credit on specific compound KPs passes straight through the gate (14% false Covered).
 - Session errors (11%) come from classifier invalid output and tutor empty-instruction failures; quorum repair does not address them.
+
+## Second AutoSciLab loop: preregistration (2026-12-10)
+
+**Owner rulings before any new data:**
+- Completeness is per task: every Observation, Understanding and Behavior task is required.
+- Within a task, wording is lenient: a vague core-idea mention counts and implied steps need not be stated. The four boundary anchors in guide v3.2 all count.
+
+The standard, and the conflicts it creates with the current prompts and docs, are recorded in `knowledge-point-principles.md` (evidence rules, decision 7) and in guide v3.2.
+
+**Measurement change.** Gold is relabeled under guide v3.2. A v3.2 scoring map merges each KP's units by task, so any credited unit of a task completes that task, and every task of a KP is required. Earlier results remain valid under their own strict standard. Results under the two standards are reported separately and never pooled.
+
+**Data roles.**
+- The previous confirmation batch (`kp-v3-2x2-confirm`) becomes development data: it is relabeled under v3.2 to set the new baseline, and Jev is recalibrated on it.
+- A new confirmation batch with fresh seeds (base 2026122600) is reserved for the final gate.
+
+**Acceptance gate.** Unchanged: the four criteria above, evaluated once on the fresh confirmation batch against v2-current under v3.2 gold.
+
+**Budget.** 10,000 provider calls, Jev included. At most 3 exploration rounds, then the confirmation.
+
+**Hypotheses** (to be written as AutoSciLab models after the v3.2 baseline):
+- **H1.** The classifier is too strict for the v3.2 standard. A v3.2-aligned classifier prompt reaches ≥90% KP-state accuracy.
+- **H2.** Jev with a v3.2 question and recalibrated threshold, used alone as the classifier, matches or beats qwen, with no invalid outputs.
+- **H3.** With a v3.2-aligned classifier, the gate's premature wrap-ups fall by ≥50% without stalling sessions.
+- **H4.** Error sessions fall below 5% by retrying only the failed classifier vote, plus a tutor fallback after gate blocks. Under H2 they fall below 5% because Jev replaces qwen.

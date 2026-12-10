@@ -36,7 +36,7 @@ Existing content labelled "What to understand" is an Understanding task.
 
 Each KP inventory carries an inventory-level, dated version name: `kp-v<N>-<YYYY-MM-DD>`, or `kp-v<N>-<YYYY-MM>` for historical inventories. Every scenario, room configuration, experiment run and reference label records the version it used. Known versions: `kp-v1-2025-11` (November production), `kp-v2-2026-12-07` (first refinement), `kp-v3-2026-12-10` (visible-post rules and task types).
 
-Alternatives and requirements are written differently. Options joined by "or" are alternatives, and naming any one of them demonstrates the task. Parts joined by "and" are each required.
+Alternatives and requirements are written differently. Options joined by "or" are alternatives, and naming any one of them demonstrates the task. Tasks within a KP are each required. Parts joined by "and" inside one task are satisfied by expressing the task's core idea (see Evidence rules).
 
 ## Evidence rules
 
@@ -45,6 +45,7 @@ These rules state how learner messages relate to KP tasks. The tutor specificati
 - **Learner's own words.** Content counts when the learner states it in their own message. It also counts when the tutor or another learner said it earlier, including immediately before (echo). The tutor's or another learner's words alone never count.
 - **Content, not agreement.** Bare agreement ("ok", "I understand") or a yes/no reply states no content and demonstrates nothing.
 - **One alternative suffices.** For a task that lists alternatives, one named alternative demonstrates the task.
+- **Every task is required; within a task, the core idea suffices.** A KP is complete only when each task it contains (Observation, Understanding, Behavior) has been expressed by the learner. These are basic-level KPs, so within one task a vague or loose expression of its core idea counts, and steps that idea clearly implies need not be stated. For example, naming what to look for in a photo's background ("the house number", "anything that shows where I live") completes the Behavior task "check the background and hide location clues". Leniency never crosses tasks: an answer for one task does not complete a different missing task. Bare agreement and a different, unrelated action do not count.
 
 ## Application in the hierarchy
 
@@ -68,3 +69,4 @@ On 2026-12-10, the owner made these rulings during review of tutor/classifier co
 4. A learner needs to name only one of the listed alternative actions.
 5. KP inventories carry inventory-level, dated version names.
 6. The owner asked that KP design, meaning the task types and evidence rules, be summarized here. This supersedes the 2026-12-07 exclusion of structural rules, to the extent of those task types and evidence rules.
+7. (Added after the first AutoSciLab loop.) Completeness is judged per task: every Observation, Understanding and Behavior task must be expressed. Within a task, measurement is not word-strict, and a vague expression of the core idea counts. The owner's example: mentioning the background shows the learner knows what to check and will hide it.
