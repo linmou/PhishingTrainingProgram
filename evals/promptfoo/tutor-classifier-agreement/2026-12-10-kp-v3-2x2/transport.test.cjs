@@ -27,6 +27,8 @@ test('429 and all 5xx retry with exponential jitter; every attempt is durable', 
   assert.equal(receipt.calls[0].attempts.length, 4);
   assert.ok(receipt.calls[0].attempts.every(a => a.started_at && a.completed_at && a.result));
   assert.equal(retryable({ error: 'HTTP 401', attempts: [{ status: 401 }] }), false);
+  assert.equal(retryable({ error: 'fetch failed', attempts: [{ error: 'fetch failed' }] }), true);
+  assert.equal(retryable({ text: 'ok', attempts: [{ status: 200 }] }), false);
 });
 test('resume reuses complete calls and unfinished successful responses without transport', async () => {
   const file = temporary(); let count = 0;

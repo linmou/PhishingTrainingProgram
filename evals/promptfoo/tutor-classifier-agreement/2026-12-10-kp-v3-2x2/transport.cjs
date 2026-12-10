@@ -28,7 +28,8 @@ function limiter(cap) {
 }
 function retryable(result) {
   const status = result.attempts?.at(-1)?.status ?? result.status;
-  return Boolean(result.error) && (status === 429 || (status >= 500 && status <= 599));
+  // A network failure (no HTTP status, e.g. "fetch failed") is transient like 429/5xx.
+  return Boolean(result.error) && (status === undefined || status === null || status === 429 || (status >= 500 && status <= 599));
 }
 function journalCall(file, identity, invoke, limit, options = {}) {
   const maxAttempts = options.maxAttempts ?? 6;
