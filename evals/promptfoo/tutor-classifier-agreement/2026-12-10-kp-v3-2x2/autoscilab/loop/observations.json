@@ -142,5 +142,23 @@
       "open_per_wrap": 1.52,
       "failure_rate": 0.0667
     }
+  },
+  {
+    "id": 9,
+    "round": 3,
+    "source": "manual",
+    "inputs": {
+      "kp_version": "v3",
+      "prompt_alignment": "aligned",
+      "classifier_mode": "hybrid",
+      "wrapup_gate": "on",
+      "quorum": "repair"
+    },
+    "observables": {
+      "fc_rate": 0.087,
+      "unsupported_per_wrap": 1.27,
+      "open_per_wrap": 0.0,
+      "failure_rate": 0.0889
+    }
   }
 ]

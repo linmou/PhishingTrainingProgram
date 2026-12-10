@@ -21,7 +21,10 @@ function outcome(mapping, shown) {
   return complete ? 'covered' : partial ? 'partially_covered' : 'pending';
 }
 function mappingsFor(units, scenario, arm) {
-  const version = /^v([23])-/.exec(arm)?.[1] || (['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum'].includes(arm) ? '3' : null);
+  // The arm config's kp_version (e.g. kp-v3-2026-12-10) is authoritative; arm-name prefixes are a fallback.
+  const armFile = path.join(__dirname, 'arms', arm + '.json');
+  const configured = fs.existsSync(armFile) ? /^kp-v([23])-/.exec(JSON.parse(fs.readFileSync(armFile, 'utf8')).kp_version || '')?.[1] : null;
+  const version = configured || /^v([23])-/.exec(arm)?.[1] || null;
   assert(version, 'Unknown arm KP version: ' + arm);
   const mappings = units.kp_outcomes?.[scenario]?.['v' + version];
   assert(mappings && Object.keys(mappings).length, 'Missing arm-specific KP mappings');

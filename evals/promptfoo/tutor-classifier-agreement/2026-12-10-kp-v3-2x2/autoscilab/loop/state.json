@@ -1,7 +1,7 @@
 {
   "budget": 20,
-  "queries_used": 8,
-  "observe_rounds": 2,
+  "queries_used": 9,
+  "observe_rounds": 3,
   "confidence_threshold": 0.9,
   "confidence": 0.45,
   "acquisition_mode": "disambiguate",
