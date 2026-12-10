@@ -1,0 +1,34 @@
+{
+  "validated_hypotheses": [],
+  "falsified_hypotheses": [],
+  "uncertain_hypotheses": [
+    {
+      "hypothesis": "m1_independent",
+      "evidence": "obs 1-4: unsupported_per_wrap flat (3.42-3.62) across KP and prompt cells, consistent with progress-blind wrap-up; 12 params on 4 obs, not identifiable"
+    },
+    {
+      "hypothesis": "m2_gap",
+      "evidence": "obs 3-4: alignment lowered fc (0.325->0.198) while open_per_wrap rose (0.81->1.84), consistent with conflict = tutor leniency minus classifier strictness"
+    },
+    {
+      "hypothesis": "m3_design",
+      "evidence": "top BIC on obs 1-4 but conf_boot is unreliable with 4 points; over-credit concentrates on single missing observation/behavior parts (FC analysis), audit pending"
+    }
+  ],
+  "active_inputs": [
+    "kp_version",
+    "prompt_alignment"
+  ],
+  "inactive_inputs": [],
+  "untested_inputs": [
+    "classifier_mode",
+    "wrapup_gate",
+    "quorum"
+  ],
+  "notes": [
+    "loss mse with noise floor 0.01: arm rates are 45-session aggregates with bootstrap CIs of roughly +/-0.04 on fc_rate",
+    "round-1 tutor wrap-ups: 0 of 164 gold-complete in every arm; mean ~6 learner turns",
+    "over-credit cases mostly miss exactly one required part (behavior 35-44%, observation 20-34%); 60-case two-auditor audit running to separate classifier error (M2) from gold/KP-design strictness (M3)",
+    "round-2 arms chosen at gate-on and hybrid/quorum points where model predictions for unsupported_per_wrap and fc_rate diverge most (m3 ~0, m1 1.6, m2 2.9-4.3 unsupported KPs per wrap-up under the gate)"
+  ]
+}

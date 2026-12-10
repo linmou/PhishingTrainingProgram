@@ -1,0 +1,87 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Find which mechanisms produce wrong learning credit and tutor-classifier conflicts in simulated tutoring sessions, and which arm configuration removes them.",
+  "description": "Each query is one simulated arm: 3 scenarios x 5 personas x 3 repetitions (45 sessions), qwen3.8 tutor and three-vote classifier, deepseek learner, scored against adjudicated meaning-unit gold. Inputs are arm configuration switches. Observables are per-arm rates. Round 1 measured the four kp_version x prompt_alignment cells with all other switches at baseline.",
+  "budget": 20,
+  "inputs": [
+    {
+      "name": "kp_version",
+      "kind": "categorical",
+      "levels": [
+        "v2",
+        "v3"
+      ],
+      "role": "intervention",
+      "baseline": "v2"
+    },
+    {
+      "name": "prompt_alignment",
+      "kind": "categorical",
+      "levels": [
+        "current",
+        "aligned"
+      ],
+      "role": "intervention",
+      "baseline": "current"
+    },
+    {
+      "name": "classifier_mode",
+      "kind": "categorical",
+      "levels": [
+        "qwen",
+        "hybrid"
+      ],
+      "role": "intervention",
+      "baseline": "qwen",
+      "description": "hybrid = Jev decides confident KPs, qwen three-vote decides the uncertain band"
+    },
+    {
+      "name": "wrapup_gate",
+      "kind": "categorical",
+      "levels": [
+        "off",
+        "on"
+      ],
+      "role": "intervention",
+      "baseline": "off",
+      "description": "on = tutor sees task-level classifier progress and may only wrap up when the classifier has no open KPs"
+    },
+    {
+      "name": "quorum",
+      "kind": "categorical",
+      "levels": [
+        "strict",
+        "repair"
+      ],
+      "role": "intervention",
+      "baseline": "strict",
+      "description": "repair = two agreeing valid votes decide when the third is invalid"
+    }
+  ],
+  "observables": [
+    {
+      "name": "fc_rate",
+      "unit": "fraction of KP opportunities",
+      "description": "classifier Covered where gold is not complete"
+    },
+    {
+      "name": "unsupported_per_wrap",
+      "unit": "KPs",
+      "description": "KPs not gold-complete when the tutor wraps up"
+    },
+    {
+      "name": "open_per_wrap",
+      "unit": "KPs",
+      "description": "KPs the classifier still has open when the tutor wraps up (tutor-classifier conflict)"
+    },
+    {
+      "name": "failure_rate",
+      "unit": "fraction of sessions",
+      "description": "sessions ended by an error"
+    }
+  ],
+  "target": {
+    "representation": "mechanism set with effect sizes",
+    "output_format": "Named mechanisms, each with the observables it drives, the arm switches that change it and fitted effect sizes, plus the selected arm configuration."
+  }
+}
