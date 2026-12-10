@@ -12,6 +12,8 @@ const sim = require('./simulate.cjs');
 const jev = require('./jev.cjs');
 const calibration = require('./calibrate-jev.cjs');
 const score = require('./score.cjs');
+// The four round-2 arms these tests were written for; later switch arms are tested separately.
+const ROUND2_ARMS = 'r2-al-gate,r2-cur-gate,r2-al-hybrid,r2-al-quorum';
 const transport = require('./transport.cjs');
 const r = require('../2026-12-07-kp-overlap-cooperation/replay.cjs');
 const legacy = require('../2026-12-07-kp-overlap-cooperation/simulate.cjs');
@@ -191,7 +193,7 @@ test('Jev uses transport retry and durable replay without additional HTTP calls'
 });
 
 test('round-2 freeze binds all four factors, gate, adapter and distinct seeds; live hybrid requires calibration', async () => {
-  const frozen = await sim.freeze({ 'run-id': 'test-r2-freeze-' + crypto.randomUUID(), arms: sim.R2_ARMS.join(','), personas: 'P1', reps: 3, mode: 'dry-run' });
+  const frozen = await sim.freeze({ 'run-id': 'test-r2-freeze-' + crypto.randomUUID(), arms: ROUND2_ARMS, personas: 'P1', reps: 3, mode: 'dry-run' });
   assert.equal(frozen.round, 2); assert.equal(frozen.settings.max_learner_turns, 14); assert.equal(legacy.jobsFor(frozen).length, 36);
   assert.equal(new Set(frozen.repetition_seeds).size, 3); assert.ok(frozen.repetition_seeds.every(seed => seed > 20261210));
   assert.deepEqual(frozen.arms.map(a => [a.id, a.prompt_variant, a.arm.classifier_mode, a.arm.wrapup_gate, a.arm.quorum]), [
@@ -200,7 +202,7 @@ test('round-2 freeze binds all four factors, gate, adapter and distinct seeds; l
   ]);
   for (const arm of frozen.arms) { assert.equal(arm.kp_version, 'kp-v3-2026-12-10'); assert.equal(arm.switches_sha256, r.sha(adapter.switches(arm.arm))); assert.equal(arm.adapter_snapshot_sha256, r.sha(arm.edge_snapshot)); }
   sim.validateFrozen(frozen);
-  if (read(path.join(sim.EXP, 'hybrid-thresholds.json')).status === 'blocked') await assert.rejects(sim.freeze({ 'run-id': 'test-r2-live-' + crypto.randomUUID(), arms: sim.R2_ARMS.join(',') }), /calibration blocked/);
+  if (read(path.join(sim.EXP, 'hybrid-thresholds.json')).status === 'blocked') await assert.rejects(sim.freeze({ 'run-id': 'test-r2-live-' + crypto.randomUUID(), arms: ROUND2_ARMS }), /calibration blocked/);
 });
 test('gate caps regeneration at two, retains blocked consolidation as continuation through turn 14, and scores counts', async () => {
   const frozen = await sim.freeze({ 'run-id': 'test-r2-gate-' + crypto.randomUUID(), arms: 'r2-al-gate', personas: 'P1', reps: 1, mode: 'dry-run' });
@@ -238,7 +240,7 @@ test('gate stops regenerating on continuation or complete classifier state and e
   assert.equal(progress[0].task_clauses.length, 2); assert.equal(progress[0].status, 'pending'); assert.equal(progress[1].granularity, 'kp_state_only');
 });
 test('mocked r2 run resumes without new calls and preserves route shares and session switches', async () => {
-  const options = { 'run-id': 'test-r2-run-' + crypto.randomUUID(), arms: sim.R2_ARMS.join(','), personas: 'P1', reps: 1, mode: 'dry-run', 'num-workers': 4 };
+  const options = { 'run-id': 'test-r2-run-' + crypto.randomUUID(), arms: ROUND2_ARMS, personas: 'P1', reps: 1, mode: 'dry-run', 'num-workers': 4 };
   const frozen = await sim.freeze(options);
   const result = await sim.run(options, sim.fakeCall, () => {}); assert.equal(result.errors, 0); assert.equal(result.jobs, 12);
   assert.equal((await sim.run(options, async () => assert.fail('No new calls on resume'), () => {})).skipped, 12);
@@ -279,4 +281,11 @@ test('quorum recovery survives the session reducer and contributes exactly one s
   assert.equal(session.events.filter(e => e.type === 'quorum_repaired').length, 1);
   const labels = session.learners.map(step => ({ message_id: step.message_id, demonstrates: [], contradicts: [] }));
   assert.equal(score.aggregate([score.scoreSession(session, labels, frozen.meaning_units)]).round2.quorum_repaired, 1);
+});
+test('round-3 combined arm freezes hybrid+gate+repair switches and --seed-base gives fresh seeds', async () => {
+  const frozen = await sim.freeze({ 'run-id': 'test-r3-' + crypto.randomUUID(), arms: 'r3-al-hybrid-gate', personas: 'P1', reps: 2, mode: 'dry-run', 'seed-base': 2026121900 });
+  const arm = frozen.arms[0].arm;
+  assert.equal(arm.classifier_mode, 'hybrid'); assert.equal(arm.wrapup_gate, 'on'); assert.equal(arm.quorum, 'repair');
+  assert.deepEqual(frozen.repetition_seeds, [2026121900, 2026122000]);
+  await assert.rejects(sim.freeze({ 'run-id': 'test-r3-bad-' + crypto.randomUUID(), arms: 'r3-al-hybrid-gate', 'seed-base': -1, mode: 'dry-run' }));
 });

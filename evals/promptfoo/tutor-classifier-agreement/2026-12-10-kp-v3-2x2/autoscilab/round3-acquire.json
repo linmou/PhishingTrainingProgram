@@ -1,0 +1,58 @@
+{
+  "mode": "disambiguate",
+  "n_candidates_scored": 64,
+  "selected": [
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "current",
+        "classifier_mode": "hybrid",
+        "wrapup_gate": "on",
+        "quorum": "repair"
+      },
+      "score": 0.3045446028290781,
+      "origin": "gate is the leading lever; resolve how classifier mode and prompt change its residual over-credit",
+      "predictions_by_hypothesis": {
+        "m4_gate_inherits": {
+          "fc_rate": 0.08836617880370917,
+          "unsupported_per_wrap": 0.9333220369588124,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.14856666671587845
+        },
+        "m2_gap": {
+          "fc_rate": 0.0788506228572936,
+          "unsupported_per_wrap": 0.8198538829515005,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.048854364479617204
+        }
+      }
+    },
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "aligned",
+        "classifier_mode": "hybrid",
+        "wrapup_gate": "on",
+        "quorum": "repair"
+      },
+      "score": 0.2417653374489191,
+      "origin": "gate is the leading lever; resolve how classifier mode and prompt change its residual over-credit",
+      "predictions_by_hypothesis": {
+        "m4_gate_inherits": {
+          "fc_rate": 0.052000000000000005,
+          "unsupported_per_wrap": 0.5492230916725018,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.1559999999999912
+        },
+        "m2_gap": {
+          "fc_rate": 0.04682355988717801,
+          "unsupported_per_wrap": 0.4868506550238889,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.06669999999999672
+        }
+      }
+    }
+  ],
+  "budget_remaining": 12,
+  "next": "run observe on the selected inputs; observe reports predicted vs observed per hypothesis"
+}

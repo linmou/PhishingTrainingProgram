@@ -15,7 +15,8 @@ const CASES = path.resolve(r.ROOT, '../kp-refinement-effect/evals/promptfoo/tuto
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const hashFile = file => r.sha(fs.readFileSync(file));
 const ARMS = ['v2-current', 'v3-current', 'v2-aligned', 'v3-aligned'];
-const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum'];
+// Switch-based arms (rounds 2+); they share the round-2 freeze path and default seeds.
+const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum', 'r3-al-hybrid-gate'];
 const TITLES = ['Location Sharing', 'Movie Meetup', 'Account Security'];
 function positive(value, name) {
   const n = Number(value); if (!Number.isInteger(n) || n < 1) throw new Error(name + ' must be a positive integer'); return n;
@@ -107,7 +108,8 @@ async function freeze(options) {
   const frozen = { version: 3, run_id: options['run-id'], frozen_at: new Date().toISOString(),
     mode: options.mode || 'live', runtime: { node: process.version }, round: isRound2 ? 2 : 1,
     ...(isRound2 ? { gate: read(gateFile), gate_sha256: hashFile(gateFile),
-      repetition_seeds: Array.from({ length: reps }, (_, i) => 2026121100 + i * 100) } : {}),
+      // --seed-base gives a confirmation batch fresh simulator seeds; default keeps round-2 pairing.
+      repetition_seeds: Array.from({ length: reps }, (_, i) => positive(options['seed-base'] ?? 2026121100, 'seed-base') + i * 100) } : {}),
     selection: { arms: selectedArms, scenarios: 'dev', personas: selectedPersonas, reps }, personas,
     settings: { endpoint: r.endpoint(), max_learner_turns: 14, blind_seed: 20261210,
       simulator: { model: 'deepseek-v4.1-flash', temperature: 0.9, max_tokens: 300, enable_thinking: false },

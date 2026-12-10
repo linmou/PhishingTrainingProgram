@@ -1,15 +1,39 @@
 {
   "validated_hypotheses": [],
-  "falsified_hypotheses": [],
-  "uncertain_hypotheses": [],
-  "active_inputs": [],
-  "inactive_inputs": [],
-  "untested_inputs": [
+  "falsified_hypotheses": [
+    {
+      "hypothesis": "m1_independent",
+      "evidence": "obs 5-6: predicted gate unsupported_per_wrap 1.78 in both gate arms regardless of classifier; observed 1.24 (fc 0.108) vs 2.12 (fc 0.219), so the gate effect depends on classifier over-credit"
+    },
+    {
+      "hypothesis": "m3_design",
+      "evidence": "obs 7: predicted hybrid leaves fc unchanged (0.148); observed 0.052, so the classifier engine does change over-credit"
+    }
+  ],
+  "uncertain_hypotheses": [
+    {
+      "hypothesis": "m4_gate_inherits",
+      "evidence": "best BIC on obs 1-8, conf_boot 0.45; fitted k=10.6 KPs per unit fc under the gate matches obs 5 and 6 (1.24/0.108=11.5, 2.12/0.219=9.7)"
+    },
+    {
+      "hypothesis": "m2_gap",
+      "evidence": "same gate scaling shape; differs from m4 on hybrid failure rate (0.07 vs 0.16)"
+    }
+  ],
+  "active_inputs": [
     "kp_version",
     "prompt_alignment",
     "classifier_mode",
-    "wrapup_gate",
+    "wrapup_gate"
+  ],
+  "inactive_inputs": [
     "quorum"
   ],
-  "notes": []
+  "untested_inputs": [],
+  "notes": [
+    "quorum repair rescued 25 classifier turns but session failures stayed 3/45 (obs 8): failures come from other causes; kept on as harmless",
+    "round-2 hybrid first run lost 32/45 sessions to Jev network errors (transport bug, fixed); scored from rerun kp-v3-2x2-r2h",
+    "aligned+gate: 10/42 wrap-ups gold-complete (r1 baseline 0/42), learned KPs 67% vs 35%; still fails gate on classifier accuracy (79% < 90%) and premature-wrap reduction (24% < 50%)",
+    "round 3: single arm v3/aligned/hybrid/gate/repair, where both survivors predict unsupported_per_wrap ~0.5 and disagree on failures; budget kept for the confirmation batch"
+  ]
 }

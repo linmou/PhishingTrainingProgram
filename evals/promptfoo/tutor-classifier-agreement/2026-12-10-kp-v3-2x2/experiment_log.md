@@ -139,3 +139,26 @@ Genuine classifier over-credit remains on:
 Evidence: `raw/sim/kp-v3-2x2-r1/fc-audit/` (sample, auditor-1.json, auditor-2.json).
 
 AutoSciLab update: M3 (design and measurement strictness) is partly supported on the over-credit side. M1 and M2 remain open on tutor behaviour. The round-2 arms (wrap-up gate, hybrid, quorum) are unchanged by this finding, because they test the tutor and classifier mechanisms. They will be scored with guide v3.1.
+
+## Round 2 result (2026-12-10)
+
+Runs `kp-v3-2x2-r2` (gate ×2, quorum) and `kp-v3-2x2-r2h` (hybrid rerun after a transport fix: Jev `fetch failed` errors had not been retried). Gold: two blind labelers plus adjudication, guide v3.1. Round-2 agreement was κ 0.90 (413 disputes); the hybrid rerun had 107 disputes. Three mixed safe-and-unsafe answers were resolved by the round-1 precedent; see `label-conflict-corrections.json`. Calls: 5,155 for r2 and 1,251 for r2h. The first hybrid run is retained but not scored.
+
+| Arm | Classifier acc. | False Covered | Gold-complete wrap-ups | Unsupported KPs/wrap | Classifier-open KPs/wrap | KPs learned |
+|---|---:|---:|---:|---:|---:|---:|
+| r1 v2-current | 61% | 24% | 0/42 | 2.74 | 0.81 | 35% |
+| r1 v3-aligned | 75% | 11% | 2/43 | 2.51 | 1.84 | 42% |
+| aligned + gate | 79% | 11% | 10/42 | 1.24 | 0 | 67% |
+| current + gate | 69% | 22% | 2/40 | 2.12 | 0 | 47% |
+| aligned + quorum | 74% | 12% | 3/42 | 2.38 | 1.52 | 43% |
+| aligned + hybrid | 64% | 5% | 4/38 | 2.47 | 2.45 | 42% |
+
+AutoSciLab results:
+- M1 (gate effect independent of classifier) is falsified. Under the gate, unsupported KPs scale with classifier over-credit: about 10× the false-Covered rate.
+- M3 (classifier engine irrelevant) is falsified: the hybrid cut false Covered to 5%.
+- M4 (gate inherits classifier over-credit) leads M2, with conf_boot 0.45.
+- Quorum repair rescued 25 turns but did not lower session failures.
+
+The legacy Layer B metrics bridge cannot score gate-blocked consolidation events. Those historical-only metrics are therefore unavailable for round 2; primary scores are complete.
+
+Round 3: a single arm, `r3-al-hybrid-gate` (v3, aligned, hybrid, gate, quorum repair). Both surviving models predict about 0.5 unsupported KPs per wrap-up there; they disagree on failure rate. Round-2 seeds are kept for pairing. `--seed-base` was added for the fresh-seed confirmation batch.

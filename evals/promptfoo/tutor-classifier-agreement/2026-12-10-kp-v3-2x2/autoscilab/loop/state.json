@@ -1,10 +1,10 @@
 {
   "budget": 20,
-  "queries_used": 4,
-  "observe_rounds": 1,
+  "queries_used": 8,
+  "observe_rounds": 2,
   "confidence_threshold": 0.9,
-  "confidence": 1.0,
-  "acquisition_mode": "refine",
+  "confidence": 0.45,
+  "acquisition_mode": "disambiguate",
   "fit_settings": {
     "loss": "mse",
     "noise_floor": 0.01,
@@ -15,58 +15,23 @@
     {
       "inputs": {
         "kp_version": "v3",
-        "prompt_alignment": "aligned",
-        "classifier_mode": "qwen",
-        "wrapup_gate": "on",
-        "quorum": "strict"
-      },
-      "predictions": {
-        "m3_design": {
-          "fc_rate": 0.1478442691612264,
-          "unsupported_per_wrap": 1.0075594743425236,
-          "open_per_wrap": 0.0,
-          "failure_rate": 0.11109999922306502
-        },
-        "m2_gap": {
-          "fc_rate": 0.11968740790442034,
-          "unsupported_per_wrap": 0.5984370395221017,
-          "open_per_wrap": 0.0,
-          "failure_rate": 0.11109826763643495
-        },
-        "m1_independent": {
-          "fc_rate": 0.11675000003653412,
-          "unsupported_per_wrap": 1.7817881749482671,
-          "open_per_wrap": 0.0,
-          "failure_rate": 0.11110042655461992
-        }
-      }
-    },
-    {
-      "inputs": {
-        "kp_version": "v3",
         "prompt_alignment": "current",
-        "classifier_mode": "qwen",
+        "classifier_mode": "hybrid",
         "wrapup_gate": "on",
-        "quorum": "strict"
+        "quorum": "repair"
       },
       "predictions": {
-        "m3_design": {
-          "fc_rate": 0.15185258154666126,
-          "unsupported_per_wrap": 1.0348761443966412,
+        "m4_gate_inherits": {
+          "fc_rate": 0.08836617880370917,
+          "unsupported_per_wrap": 0.9333220369588124,
           "open_per_wrap": 0.0,
-          "failure_rate": 0.06670000129411464
+          "failure_rate": 0.14856666671587845
         },
         "m2_gap": {
-          "fc_rate": 0.19829127559857182,
-          "unsupported_per_wrap": 0.9914563779928591,
+          "fc_rate": 0.0788506228572936,
+          "unsupported_per_wrap": 0.8198538829515005,
           "open_per_wrap": 0.0,
-          "failure_rate": 0.06670199904103444
-        },
-        "m1_independent": {
-          "fc_rate": 0.18725000000585507,
-          "unsupported_per_wrap": 1.7817881749482671,
-          "open_per_wrap": 0.0,
-          "failure_rate": 0.06669928720076793
+          "failure_rate": 0.048854364479617204
         }
       }
     },
@@ -75,56 +40,21 @@
         "kp_version": "v3",
         "prompt_alignment": "aligned",
         "classifier_mode": "hybrid",
-        "wrapup_gate": "off",
-        "quorum": "strict"
-      },
-      "predictions": {
-        "m3_design": {
-          "fc_rate": 0.1478442691612264,
-          "unsupported_per_wrap": 2.3962329271984277,
-          "open_per_wrap": 1.7765285890613556,
-          "failure_rate": 0.11109999922306502
-        },
-        "m2_gap": {
-          "fc_rate": 0.11940996105301484,
-          "unsupported_per_wrap": 2.6275010686725024,
-          "open_per_wrap": 1.7016192067570075,
-          "failure_rate": 0.11109826763643495
-        },
-        "m1_independent": {
-          "fc_rate": 0.07497741080767843,
-          "unsupported_per_wrap": 2.62750000000045,
-          "open_per_wrap": 1.6705000076470036,
-          "failure_rate": 0.11110042655461992
-        }
-      }
-    },
-    {
-      "inputs": {
-        "kp_version": "v3",
-        "prompt_alignment": "aligned",
-        "classifier_mode": "qwen",
-        "wrapup_gate": "off",
+        "wrapup_gate": "on",
         "quorum": "repair"
       },
       "predictions": {
-        "m3_design": {
-          "fc_rate": 0.1478442691612264,
-          "unsupported_per_wrap": 2.3962329271984277,
-          "open_per_wrap": 1.7765285890613556,
-          "failure_rate": 0.02131600672444731
+        "m4_gate_inherits": {
+          "fc_rate": 0.052000000000000005,
+          "unsupported_per_wrap": 0.5492230916725018,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.1559999999999912
         },
         "m2_gap": {
-          "fc_rate": 0.11968740790442034,
-          "unsupported_per_wrap": 2.6275010686725024,
-          "open_per_wrap": 1.699195337976062,
-          "failure_rate": 0.055549133818217473
-        },
-        "m1_independent": {
-          "fc_rate": 0.11675000003653412,
-          "unsupported_per_wrap": 2.62750000000045,
-          "open_per_wrap": 1.6705000076470036,
-          "failure_rate": 0.04186406895664497
+          "fc_rate": 0.04682355988717801,
+          "unsupported_per_wrap": 0.4868506550238889,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.06669999999999672
         }
       }
     }
