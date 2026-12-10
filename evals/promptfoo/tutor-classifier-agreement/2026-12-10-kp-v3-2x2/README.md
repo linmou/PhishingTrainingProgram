@@ -2,7 +2,45 @@
 
 Intent: make the owner-approved task and evidence rules testable through a frozen, auditable closed-loop experiment.
 
-Updated: 2026-12-10. Source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`. Build artifacts are uncommitted; each run freezes its actual source hashes.
+Updated: 2026-12-10. Round-1 source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`; round-2 build baseline: `59ec102a62966b383ec9557d7a277edd1eb3499b`. Each run freezes its actual source hashes. Round-2 implementation is verified; Jev calibration is blocked.
+
+## Round 2: gate, hybrid routing and quorum repair
+
+Intent: isolate three proposed repairs to the round-1 v3 tutor/classifier disagreement.
+
+| Arm | Prompt | Classifier | Wrap-up gate | Quorum |
+| --- | --- | --- | --- | --- |
+| r2-al-gate | aligned | qwen, three votes | on | strict |
+| r2-cur-gate | current | qwen, three votes | on | strict |
+| r2-al-hybrid | aligned | Jev bands, qwen for deferred KPs | off | strict |
+| r2-al-quorum | aligned | qwen, three votes | off | repair |
+
+All use v3, three scenarios, five personas, three repetitions and the 14-turn cap. Missing switches retain round-1 behavior. Freeze records the arm switches, transformed classifier adapter, gate instructions, threshold artifact and source hashes; sessions repeat the switch and artifact identities. New simulator repetition seeds are `2026121100`, `2026121200`, `2026121300`, with the turn index added to each request. Round 1 sent no seed. Serialization is tested with mocked fetch; provider seed support is not live-verified.
+
+`round2.cjs` reuses the production request builders, validators, format repairs, majority selector and reducer. Gate-on adds each KP's latest state, its explicit Observation/Understanding/Behavior explanation clauses when present, and the latest classifier explanation. **Only KP-level state exists in the classifier contract.** Clauses are shown as evidence notes; no independent task-completion boolean is invented. Missing clauses remain explicitly KP-level. Each rejected consolidation records `gate_blocked`, the named open KPs, the exact appended instruction and the rejected response. At most two regenerated candidates are requested. A third blocked consolidation remains visible but is recorded as a continuation; it does not end the session or count as an accepted consolidation in scoring. Its raw completion claim remains available for tutor-claim accuracy.
+
+Exact gate instructions, also frozen in [gate.json](prompts/gate.json) and [owner-review.diff](prompts/owner-review.diff):
+
+> CLASSIFIER PROGRESS: The following records are the classifier's latest per-KP states and explanation clauses. Task clauses are evidence notes, not independent task-state judgments. Where no task clause is available, only KP-level state is available; do not infer which task is complete from a partial KP state. Continue teaching the missing meanings in open KPs.
+
+> CONSOLIDATION GATE: Your declared consolidation was blocked because the classifier still records these KPs as open: {open_kps}. Continue teaching one missing meaning in an open KP. Return a new tutor response using the same JSON contract; do not declare consolidation while any listed KP remains open.
+
+Quorum repair accepts exactly two wholly validated members only when their event kinds agree for every scoped item; valid omission means no event. The invalid member and its format repair remain in the audit, with a `quorum_repaired` event. Only output-invalid/truncated failures qualify; transport/auth, scope, state and audit-storage failures retain failure. The unchanged selector still requires two votes out of three. Integration tests verify the persisted analysis payload and reducer, including malformed identity/quote, omissions, disagreement and audit failure.
+
+Hybrid makes one cumulative-state Jev `noul` request per learner turn. It records every KP probability and route: `P >= T_high` adds Covered, `P <= T_low` leaves that KP unchanged, and only intermediate KPs enter the three-vote qwen request. A deferred-qwen failure prevents partial application of Jev decisions. The low band therefore also leaves an already-Covered KP unchanged. Jev uses the common bounded retry journal and concurrency limiter. The exact v3 cumulative evidence instruction is `RULES` in [jev.cjs](jev.cjs); history ends at the assessed message, learner ownership is explicit, and prior evidence persists until contradicted.
+
+Calibration initially verified **248 scored turns from 45 round-1 v3-aligned sessions**. The first request at `2026-12-10T10:35:39.734Z` failed before HTTP with `getaddrinfo ENOTFOUND api.typesafe.ai`. There was one attempted request, zero HTTP responses and zero probabilities. [hybrid-thresholds.json](hybrid-thresholds.json) therefore records `status: blocked`, null thresholds/precision/coverage, requested model `jev-latest`, and hashes of the original manifest, result and call journal. No statistical fallback can be justified without observations. Later in this build, the active round-1 gold files were externally moved to `labels-gold-v3.0/` and `gold-freeze-v3.0.json`; the loader requires the active adjudicated gold and does not substitute those archives.
+
+On a completed calibration, threshold candidates are the observed probabilities plus 0/1. Choose the smallest high threshold and largest low threshold with nonempty-band precision at least .95, inclusive at both boundaries. A band with no qualifying threshold uses .99/.01 and explicitly reports its observed precision/coverage. Overlapping selected bands fail. `calibrate-jev.cjs` hashes inputs and raw responses, checkpoints each call, logs progress and resumes exact completed requests; concurrency defaults to 25 and cannot exceed 50. Once the owner restores active adjudicated gold and an environment with Jev DNS access, start a fresh named calibration batch to preserve this failed attempt:
+
+```sh
+rtk proxy node calibrate-jev.cjs --num-workers 25 --calibration-id owner-resume-01
+rtk proxy node simulate.cjs freeze --run-id kp-v3-2x2-r2 --arms r2-al-gate,r2-cur-gate,r2-al-hybrid,r2-al-quorum
+```
+
+Live hybrid freeze refuses the blocked threshold record. The full build dry run uses clearly marked synthetic `.9/.1` thresholds and mocked transport. Its 180 sessions completed with zero errors, 1,575 mocked calls and **zero HTTP attempts**, verified against every journal. It exercised 270 blocked gate candidates; the hybrid route counts were 90 high, 60 low and 45 qwen. The dedicated quorum test exercises recovery; the full dry run has three valid votes and zero quorum repairs. Tests also cover two regenerations through all 14 turns. [round2-build-verification.json](results/round2-build-verification.json) records 53 experiment tests, 46 inherited JavaScript tests, 23 Python tests, mypy and the exact round-1 metric regression.
+
+The live-run planning range is **4,560–6,334 logical calls** if trajectory lengths match round 1, before format repairs and HTTP retries. Gates can lengthen trajectories, so this is an assumption-based estimate. The 180-session, 14-turn ceiling is 28,350 logical calls including all format repairs, or 170,100 HTTP attempts with six attempts each. Calibration is a separate 248 logical calls on the initially inspected cohort. See [round2-budget-estimate.json](results/round2-budget-estimate.json). Threshold selection on exposed round-1 data is calibration performance, not held-out accuracy; round-2 learner outcomes still require independent gold.
 
 ## Design and artifacts
 

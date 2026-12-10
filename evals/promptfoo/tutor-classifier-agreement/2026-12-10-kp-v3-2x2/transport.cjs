@@ -74,4 +74,27 @@ function journalCall(file, identity, invoke, limit, options = {}) {
     return structuredClone(entry.result);
   };
 }
-module.exports = { save, limiter, retryable, journalCall };
+async function seededSimulatorCall(messages, kind, settings) {
+  if (kind !== 'simulator' || !Number.isInteger(settings.seed)) throw new Error('Invalid seeded simulator call');
+  const { ROOT } = require('../2026-12-07-kp-overlap-cooperation/replay.cjs');
+  const dotenv = require(path.join(ROOT, 'tutor-system/node_modules/dotenv'));
+  const env = { ...dotenv.parse(fs.readFileSync(path.join(ROOT, 'tutor-system/.env'))), ...process.env };
+  if (!env.OAI_API_KEY || !env.OAI_BASE_URL) throw new Error('Missing OAI_API_KEY or OAI_BASE_URL');
+  const endpoint = env.OAI_BASE_URL.replace(/\/+$/, '');
+  const request = { model: settings.model, messages, temperature: settings.target_temperature,
+    max_tokens: settings.target_max_tokens, enable_thinking: settings.target_enable_thinking, seed: settings.seed };
+  const started = new Date().toISOString();
+  try {
+    const response = await fetch(endpoint + '/chat/completions', { method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + env.OAI_API_KEY },
+      body: JSON.stringify(request), signal: AbortSignal.timeout(settings.timeout_ms) });
+    const raw = await response.text(), attempts = [{ started, completed: new Date().toISOString(), status: response.status, raw }];
+    if (!response.ok) return { request, endpoint, attempts, error: 'HTTP ' + response.status };
+    const payload = JSON.parse(raw);
+    return { request, endpoint, attempts, payload, text: payload.choices?.[0]?.message?.content || '' };
+  } catch (error) {
+    return { request, endpoint, attempts: [{ started, completed: new Date().toISOString(), error: error.message,
+      cause: error.cause ? { code: error.cause.code, message: error.cause.message } : null }], error: error.message };
+  }
+}
+module.exports = { save, limiter, retryable, journalCall, seededSimulatorCall };

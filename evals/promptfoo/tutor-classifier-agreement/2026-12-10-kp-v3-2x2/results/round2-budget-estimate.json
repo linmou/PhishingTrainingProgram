@@ -1,0 +1,32 @@
+{
+  "purpose": "Estimate round-2 calls from observed round-1 trajectory lengths and explicit retry ceilings.",
+  "source_run": "kp-v3-2x2-r1",
+  "source_frozen_sha256": "92d4e13b36c764ace5177a204a21ea0fb8d332d787463beda0d11b1dd8d4ea06",
+  "sessions_per_arm": 45,
+  "source_observations": {
+    "v3-aligned": { "learner_turns": 250, "scored_classifier_turns": 248, "logical_calls": 1251, "errors": 2 },
+    "v3-current": { "learner_turns": 262, "scored_classifier_turns": 259, "logical_calls": 1318, "errors": 3 }
+  },
+  "ordinary_call_estimates": {
+    "r2-al-gate": { "min": 1250, "max": 1750, "formula": "250 * (1 simulator + 3 qwen + 1 tutor + 0..2 gate regenerations)" },
+    "r2-cur-gate": { "min": 1310, "max": 1834, "formula": "262 * (1 simulator + 3 qwen + 1 tutor + 0..2 gate regenerations)" },
+    "r2-al-hybrid": { "min": 750, "max": 1500, "formula": "250 * (1 simulator + 1 Jev + 1 tutor) + 3 * deferred_turns, deferred_turns in 0..250" },
+    "r2-al-quorum": { "min": 1250, "max": 1250, "formula": "250 * (1 simulator + 3 qwen + 1 tutor)" },
+    "total": { "min": 4560, "max": 6334 }
+  },
+  "turn_cap_ceiling": {
+    "learner_turns_per_arm": 630,
+    "ordinary_logical_calls": 15750,
+    "logical_calls_with_all_format_repairs": 28350,
+    "http_attempts_with_six_attempts_per_call": 170100,
+    "per_arm_logical_with_repairs": { "r2-al-gate": 8190, "r2-cur-gate": 8190, "r2-al-hybrid": 6300, "r2-al-quorum": 5670 }
+  },
+  "calibration": { "intended_logical_calls_at_initial_inventory": 248, "attempted": 1, "http_responses": 0, "status": "blocked" },
+  "assumptions": [
+    "Planning range holds trajectory lengths at round-1 values and excludes format repairs and HTTP retries.",
+    "Gating and availability repair can lengthen trajectories; the range is not a measured prediction.",
+    "Each hybrid learner turn makes one Jev call; three qwen calls are needed iff at least one KP is deferred.",
+    "Every qwen member and tutor candidate allows one format repair; each logical request permits six transport attempts on 429/5xx.",
+    "No observed hybrid defer rate, token-price quote or dollar estimate is available."
+  ]
+}

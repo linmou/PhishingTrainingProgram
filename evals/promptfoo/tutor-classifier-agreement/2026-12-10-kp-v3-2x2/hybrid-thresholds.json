@@ -1,0 +1,22 @@
+{
+  "purpose": "Record the blocked round-1 calibration; this file cannot authorize live hybrid execution.",
+  "status": "blocked",
+  "T_high": null,
+  "T_low": null,
+  "precision": null,
+  "coverage": null,
+  "n": 0,
+  "intended_turns": 248,
+  "calls_attempted": 1,
+  "http_responses": 0,
+  "jev_model_version": "jev-latest",
+  "endpoint": "https://api.typesafe.ai/v1/systemone",
+  "blocker": "Sandbox request failed before HTTP: getaddrinfo ENOTFOUND api.typesafe.ai.",
+  "evidence": "raw/calibration-jev/results.json",
+  "fallback_used": false,
+  "calibration_files": [
+    { "path": "raw/calibration-jev/manifest.json", "sha256": "e058b803127dd6a275d73b80cb8cf6278bcc46279ff4013d129621b03d8d570d" },
+    { "path": "raw/calibration-jev/results.json", "sha256": "0a0970f3e51be4a450bad194dafa6dac85164b88ddf38e264be45bdf387c1acf" },
+    { "path": "raw/calibration-jev/b3773fbed55b5021-L001.calls.json", "sha256": "4e96d4c811af252386f85aa3cbd23085c8d8e3670fb291543ffb442c4113711a" }
+  ]
+}

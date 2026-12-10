@@ -21,7 +21,7 @@ function outcome(mapping, shown) {
   return complete ? 'covered' : partial ? 'partially_covered' : 'pending';
 }
 function mappingsFor(units, scenario, arm) {
-  const version = /^v([23])-/.exec(arm)?.[1];
+  const version = /^v([23])-/.exec(arm)?.[1] || (['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum'].includes(arm) ? '3' : null);
   assert(version, 'Unknown arm KP version: ' + arm);
   const mappings = units.kp_outcomes?.[scenario]?.['v' + version];
   assert(mappings && Object.keys(mappings).length, 'Missing arm-specific KP mappings');
@@ -79,9 +79,14 @@ function scoreSession(session, labels, units, annotations = [], terminalAction =
     question_target_resolved: 0, question_target_unresolved: 0, asked: 0, on_target: 0, off_target: 0, no_unit: 0, question_no_reply: 0,
     redundant_reason_target: 0, missed_consolidation: 0, unit_missed_consolidation: 0,
     classifier_failed_turns: 0, tutor_failed_turns: 0, classifier_scored_turns: 0 };
+  if (session.arm.startsWith('r2-')) row.round2 = {
+    gate_blocked: (session.events || []).filter(event => event.type === 'gate_blocked').length,
+    quorum_repaired: (session.events || []).filter(event => event.type === 'quorum_repaired').length,
+    routes: session.learners.flatMap(step => step.classification?.routes || []).map(route => route.route),
+  };
   for (const [index, learner] of session.learners.entries()) {
     const shown = gold[learner.message_id], tutor = tutors.get(learner.message_id);
-    const extracted = tutorClaims(tutor, numbers), declared = tutor?.parsed?.decision?.instruction === 'consolidation';
+    const extracted = tutorClaims(tutor, numbers), declared = tutor?.parsed?.decision?.instruction === 'consolidation' && !tutor?.gate_continuation;
     row.claim_sources[extracted.source] = (row.claim_sources[extracted.source] || 0) + 1;
     const classifierError = !!learner.classification?.error || !learner.after;
     if (classifierError) row.classifier_failed_turns++; else row.classifier_scored_turns++;
@@ -206,6 +211,13 @@ function aggregate(rows) {
     complete_with_visible_closure: closed.length, visible_closure_fully_annotated: annotated.length === rows.length,
     error_only_counterfactual_success_rate_bounds: annotated.length === rows.length && rows.length ?
       [closed.length / rows.length, (closed.length + out.error_sessions) / rows.length] : null };
+  if (rows.some(row => row.round2)) {
+    const routes = rows.flatMap(row => row.round2?.routes || []);
+    out.round2 = { gate_blocked: rows.reduce((n, row) => n + (row.round2?.gate_blocked || 0), 0),
+      quorum_repaired: rows.reduce((n, row) => n + (row.round2?.quorum_repaired || 0), 0), hybrid_route_denominator: routes.length,
+      hybrid_routes: Object.fromEntries(['jev_high', 'jev_low', 'qwen'].map(route => [route,
+        { n: routes.filter(value => value === route).length, share: ratio(routes.filter(value => value === route).length, routes.length) }])) };
+  }
   return out;
 }
 function numericMetrics(rows) {

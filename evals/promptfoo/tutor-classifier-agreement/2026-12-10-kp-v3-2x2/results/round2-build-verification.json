@@ -1,0 +1,72 @@
+{
+  "purpose": "Record verified round-2 build behavior, exact commands, calibration blockers and owner handoff.",
+  "date": "2026-12-10",
+  "source_baseline_commit": "59ec102a62966b383ec9557d7a277edd1eb3499b",
+  "status": "implementation_verified_calibration_blocked",
+  "tests": [
+    { "cwd": "2026-12-10-kp-v3-2x2", "command": "rtk proxy node --test '*.test.cjs' autoscilab/oracle.test.cjs", "tests": 53, "passed": 53, "failed": 0, "exit_code": 0 },
+    { "cwd": "2026-12-07-kp-overlap-cooperation", "command": "rtk proxy node --test '*.test.cjs'", "tests": 46, "passed": 46, "failed": 0, "exit_code": 0 },
+    { "cwd": "2026-12-07-kp-overlap-cooperation", "command": "rtk proxy python3 -m unittest test_score_sim.py", "tests": 23, "passed": 23, "failed": 0, "exit_code": 0 },
+    { "cwd": "2026-12-10-kp-v3-2x2", "command": "rtk proxy /Users/admin/anaconda3/bin/python3 -m mypy legacy_metrics.py", "output": "Success: no issues found in 1 source file", "exit_code": 0 },
+    { "command": "rtk git diff --check", "exit_code": 0 }
+  ],
+  "intermediate_findings": [
+    "System python3 lacked mypy; the installed Anaconda mypy passed.",
+    "The initial new dataset test depended on active round-1 gold; external archival caused ENOENT. It now verifies isolated fabricated gold and leaves the real loader strict."
+  ],
+  "round1_regression": {
+    "baseline": "git show HEAD:evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/score.cjs at source_baseline_commit",
+    "sessions": 180,
+    "arms": 4,
+    "per_session_metric_objects": "exact deep equality",
+    "per_arm_aggregates": "exact deep equality",
+    "input": "Archived labels-gold-v3.0, individually SHA-256 checked against gold-freeze-v3.0; regression only"
+  },
+  "dry_run": {
+    "command": "rtk proxy node simulate.cjs dry-run --run-id kp-v3-2x2-r2-build-dry --arms r2-al-gate,r2-cur-gate,r2-al-hybrid,r2-al-quorum --num-workers 25",
+    "run_id": "kp-v3-2x2-r2-build-dry",
+    "frozen_sha256": "588df981d12aabfe8da0d2498675d70710f742beb20e2b48999127d3773c1394",
+    "sessions": 180,
+    "learner_turns": 270,
+    "errors": 0,
+    "logical_calls": 1575,
+    "mocked_attempts": 1575,
+    "http_attempts": 0,
+    "unknown_attempts": 0,
+    "peak_concurrency": 25,
+    "gate_blocked": 270,
+    "quorum_repaired": 0,
+    "quorum_repaired_note": "Full dry run uses three valid votes; dedicated handler/session tests verify one repaired invalid member.",
+    "hybrid_routes": { "jev_high": 90, "jev_low": 60, "qwen": 45, "denominator": 195 },
+    "synthetic_thresholds": { "T_high": 0.9, "T_low": 0.1, "model": "mock-jev" },
+    "audit_command": "rtk proxy node audit_sim.cjs raw/sim/kp-v3-2x2-r2-build-dry",
+    "blind_export_command": "rtk proxy node labeling.cjs export raw/sim/kp-v3-2x2-r2-build-dry",
+    "audit": "results/kp-v3-2x2-r2-build-dry-audit.json",
+    "manifest": "raw/sim/kp-v3-2x2-r2-build-dry/audit-manifest.json",
+    "manifest_sha256": "fb6801572c18f299b8632752d957f05d657bac0b601f1581234377998a867f18",
+    "manifest_files": 544
+  },
+  "calibration": {
+    "command": "rtk proxy node calibrate-jev.cjs --num-workers 25",
+    "initial_cohort": "248 scored classifier turns; 45 round-1 v3-aligned sessions",
+    "model": "jev-latest",
+    "attempts": 1,
+    "http_responses": 0,
+    "probabilities": 0,
+    "error": "fetch failed; cause ENOTFOUND: getaddrinfo ENOTFOUND api.typesafe.ai",
+    "started_at": "2026-12-10T10:35:39.734Z",
+    "completed_at": "2026-12-10T10:35:39.796Z",
+    "threshold_record": "hybrid-thresholds.json",
+    "result": "raw/calibration-jev/results.json",
+    "precision": null,
+    "coverage": null,
+    "T_high": null,
+    "T_low": null
+  },
+  "owner_handoff": [
+    "Restore/finalize active adjudicated labels-gold and gold-freeze.json after the external v3.0 archival.",
+    "Provide an execution environment where the approved Jev endpoint resolves, then run calibrate-jev.cjs --num-workers 25 --calibration-id owner-resume-01.",
+    "Review calibrated bands and freeze kp-v3-2x2-r2 only after calibration succeeds; live hybrid freeze currently fails explicitly.",
+    "Use results/round2-budget-estimate.json for the subsequent live-run budget; new independent gold is needed to assess accuracy."
+  ]
+}

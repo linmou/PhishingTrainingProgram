@@ -2,7 +2,27 @@
 
 Intent: register factors, hypotheses, estimands and decision rules before any model-generated experiment data exists.
 
-Updated: 2026-12-10. Source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`. Status: build and mocked verification; semantic experiment pending.
+Updated: 2026-12-10. Round-1 source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`; round-2 build baseline: `59ec102a62966b383ec9557d7a277edd1eb3499b`. Round-2 status: implementation verified; calibration blocked.
+
+## Round-2 build and calibration attempt — 2026-12-10
+
+Intent: isolate wrap-up gating, cumulative Jev classification and degraded-quorum availability while preserving round-1 scoring.
+
+Changed factors: `r2-al-gate` and `r2-cur-gate` add classifier progress to tutor requests and reject open-KP consolidation; `r2-al-hybrid` adds Jev high/low bands with three-vote qwen only on deferred KPs; `r2-al-quorum` accepts two valid agreeing members after the third remains invalid. All use v3, 45 sessions per arm and a 14-turn cap. Simulator requests now carry repetition seeds `2026121100/2026121200/2026121300` plus turn index; round 1 had no explicit seed. This is a common round-2 change, not a paired replay of round-1 dialogues.
+
+Exact added instructions are the two verbatim strings in [prompts/gate.json](prompts/gate.json), reproduced in the README and owner-review diff; `{open_kps}` expands to the numbered open headings. The cumulative Jev evidence instruction is frozen from `jev.cjs: RULES`. Gate progress contains the authoritative per-KP state, explicit task explanation clauses when available, and the latest classifier explanation. Task booleans remain unavailable. Two gate regenerations are allowed; the third blocked candidate is retained as continuation. Scoring reports blocked candidates, repaired turns and hybrid route shares without changing round-1 metric formulas.
+
+Calibration target: every scored classifier turn of round-1 `v3-aligned`, using the frozen v3 inventory and transcript prefix, and cumulative gold from the scorer's all-of/any-of rules. Initial inventory was 248 turns from 45 sessions. No other arm contributes threshold observations. Candidate thresholds are observed probabilities plus endpoints; require nonempty .95-precision bands, selecting smallest high/largest low with inclusive comparisons. Per-band fallback is .99/.01 only after completed calibration finds no qualifying threshold.
+
+Observed blocker: one request for `b3773fbed55b5021-L001` began at `2026-12-10T10:35:39.734Z` and returned `fetch failed`, cause `ENOTFOUND: getaddrinfo ENOTFOUND api.typesafe.ai`, at `10:35:39.796Z`. HTTP responses: 0. Scored probabilities: 0. Further dispatch stopped. Request body, model `jev-latest`, endpoint, timestamps, error and original input hashes are retained under ignored `raw/calibration-jev/`; `hybrid-thresholds.json` hashes those receipts and marks calibration blocked with null thresholds/precision/coverage. This establishes a DNS failure from the sandboxed process, not a provider response or a precision estimate.
+
+During subsequent verification, active round-1 gold was externally archived as `labels-gold-v3.0/` and `gold-freeze-v3.0.json`. The build's dataset test initially failed with ENOENT for the active gold freeze. It now uses isolated fabricated adjudication, testing selection, cumulative contradictions and prefix slicing without depending on mutable owner data. The calibration loader still requires active adjudicated gold. Archived gold was used only for a hash-verified regression comparison: all 180 session metric objects and all four arm aggregates exactly matched the pre-build scorer.
+
+Final verification: 53/53 experiment JavaScript tests, 46/46 inherited JavaScript tests, 23/23 Python tests. The system Python lacked mypy; `/Users/admin/anaconda3/bin/python3 -m mypy legacy_metrics.py` passed. Handler integration verified persisted quorum payloads and reducer transitions, all-or-nothing failure, invalid identity/quotes, audit failures, threshold boundaries, scoped hybrid votes, seed serialization, gate cap and resumable mocked receipts. These are mocked behavioral checks, not model accuracy measurements.
+
+Full zero-cost dry run: `kp-v3-2x2-r2-build-dry`, frozen SHA-256 `588df981d12aabfe8da0d2498675d70710f742beb20e2b48999127d3773c1394`; 180/180 sessions, 270 learner turns, zero errors, 1,575 mocked calls, zero HTTP or unknown attempts, peak concurrency 25. Gate arms each blocked 135 candidates; hybrid routed 90/195 high, 60/195 low and 45/195 to qwen. The synthetic .9/.1 thresholds are marked mocked in this dry freeze and cannot become live calibration evidence. The audit manifest hashes 544 files; summary and test receipts are linked in [round2-build-verification.json](results/round2-build-verification.json).
+
+Call estimate: 4,560–6,334 logical calls under round-1 trajectory lengths, before format/transport retries; 28,350 logical / 170,100 HTTP worst-case ceiling at 14 turns. The hybrid defer rate is unmeasured. Calibration remains a separate 248-call intended cohort, subject to validation of the owner's new active gold. The owner must restore/finalize that gold and provide Jev DNS access, run a fresh named calibration batch, then freeze the live r2 artifacts. The implementation and dry-run deliverables are reviewable; the calibrated threshold deliverable remains incomplete.
 
 ## Scientific purpose and hypotheses
 

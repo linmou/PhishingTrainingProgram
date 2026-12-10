@@ -1,0 +1,6 @@
+{
+  "purpose": "Freeze the round-2 classifier-progress and consolidation gate instructions.",
+  "progress_instruction": "CLASSIFIER PROGRESS: The following records are the classifier's latest per-KP states and explanation clauses. Task clauses are evidence notes, not independent task-state judgments. Where no task clause is available, only KP-level state is available; do not infer which task is complete from a partial KP state. Continue teaching the missing meanings in open KPs.",
+  "regeneration_instruction": "CONSOLIDATION GATE: Your declared consolidation was blocked because the classifier still records these KPs as open: {open_kps}. Continue teaching one missing meaning in an open KP. Return a new tutor response using the same JSON contract; do not declare consolidation while any listed KP remains open.",
+  "max_regenerations_per_turn": 2
+}
