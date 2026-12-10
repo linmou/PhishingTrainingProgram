@@ -226,3 +226,17 @@ The standard, and the conflicts it creates with the current prompts and docs, ar
 - **H2.** Jev with a v3.2 question and recalibrated threshold, used alone as the classifier, matches or beats qwen, with no invalid outputs.
 - **H3.** With a v3.2-aligned classifier, the gate's premature wrap-ups fall by ≥50% without stalling sessions.
 - **H4.** Error sessions fall below 5% by retrying only the failed classifier vote, plus a tutor fallback after gate blocks. Under H2 they fall below 5% because Jev replaces qwen.
+
+### Loop 2: hypothesis ranking and free tests (2026-12-10)
+
+Competing mechanisms are ranked by existing evidence; a formal AutoSciLab fit follows the v3.2 baseline. The owner's suggestions are included as candidates, not adopted.
+- H1: measurement mismatch.
+- H2: elicitation shortfall.
+- H3: classifier engine (Jev).
+- H4: output-format fragility.
+- H5: gold label-noise ceiling.
+- H6: simulator artifact.
+
+Results of the free tests, using existing v3.1 data and no calls:
+- **H5 falsified.** Each blind labeler matches adjudicated gold on 93–99% of KP states (r1 98.1/97.9%, r2 93.3/97.8%, confirmation 97.7/99.1%). The gold ceiling sits well above the 90% target.
+- **H6 reframed.** Persona spread is about as large as the arm effect. The selected arm's classifier accuracy ranges from 0.60 (P2) to 0.79 (P1, P5). Arms are matched within persona, so this is not a confound, but P2 ("one favorite fix": answers "keep it private / tell real friends" to most questions) is the lowest in 4 of 5 arms. New hypothesis **H7, generic-answer over-credit**: one all-purpose answer is credited to several KPs. H7 predicts that the v3.2 leniency (H1) raises false credit on P2 sessions while helping the others. This is the main risk to H1 and will be checked per persona after the relabel.
