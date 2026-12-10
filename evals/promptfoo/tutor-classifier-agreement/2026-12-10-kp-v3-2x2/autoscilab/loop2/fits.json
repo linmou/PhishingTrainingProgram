@@ -1,0 +1,200 @@
+{
+  "round": 1,
+  "n_observations": 2,
+  "settings": {
+    "loss": "mse",
+    "noise_floor": 0.01,
+    "relative_floor": 1e-12,
+    "observable_weights": {},
+    "scales": {
+      "accuracy": 0.0008500000000000174,
+      "fc_rate": 0.005649999999999995,
+      "mc_rate": 0.014449999999999998,
+      "premature_rate": 0.025000000000000022,
+      "failure_rate": 1.0
+    }
+  },
+  "ranking": [
+    "h1_classifier_leniency",
+    "h2_elicitation",
+    "h7_generic_overcredit"
+  ],
+  "confidence": null,
+  "acquisition_mode": "disambiguate",
+  "hypotheses": {
+    "h1_classifier_leniency": {
+      "structure": "mc=m0*(1+mg*g)*(1-a*c); fc=f0*(1-k*v3); acc=1-e0-fc-mc; prem=(1-g)*p0+g*s*fc; fail=r0*(1-q*vr)",
+      "predicts": [
+        "accuracy",
+        "fc_rate",
+        "mc_rate",
+        "premature_rate",
+        "failure_rate"
+      ],
+      "conf_boot": null,
+      "params": {
+        "m0": 0.04277511725370534,
+        "mg": 0.35417238925471695,
+        "a": 0.4970578135050465,
+        "f0": 0.07645109340646447,
+        "k": 0.1753040566784399,
+        "e0": 0.07675000000646015,
+        "p0": 0.55,
+        "s": 7.930351642944544,
+        "r0": 0.1111,
+        "q": 0.6504592762678163
+      },
+      "loss_value": 0.05235299599291732,
+      "per_observable_loss": {
+        "accuracy": 0.0007832974147904115,
+        "fc_rate": 0.034608735148394965,
+        "mc_rate": 0.22637294740140118,
+        "premature_rate": 0.0,
+        "failure_rate": 0.0
+      },
+      "n_residuals": 10,
+      "n_parameters": 10,
+      "bic": -6.471610202629456,
+      "params_at_bounds": [],
+      "predictions": {
+        "accuracy": [
+          0.80402378933337,
+          0.8022762106666301
+        ],
+        "fc_rate": [
+          0.07645109340646447,
+          0.06304890659480893
+        ],
+        "mc_rate": [
+          0.04277511725370534,
+          0.057924882732100835
+        ],
+        "premature_rate": [
+          0.55,
+          0.5
+        ],
+        "failure_rate": [
+          0.1111,
+          0.1111
+        ]
+      },
+      "source_sha256": "d06419afd209ebf8abdfd8d0f148e4c66fbb2b8bc2b7be6ceeccd8174a2f944c"
+    },
+    "h2_elicitation": {
+      "structure": "mc=m0*(1+mg*g)*(1-a*c); fc=f0; acc=1-e0-fc-mc; prem=p0*(1-b*g)*(1+d*t); fail=r0*(1-q*vr)",
+      "predicts": [
+        "accuracy",
+        "fc_rate",
+        "mc_rate",
+        "premature_rate",
+        "failure_rate"
+      ],
+      "conf_boot": null,
+      "params": {
+        "m0": 0.049453103442491625,
+        "mg": 0.036272609199140736,
+        "a": 0.3701923189676317,
+        "f0": 0.06974999999988252,
+        "e0": 0.0767500000101474,
+        "p0": 0.55,
+        "b": 0.09090909090909091,
+        "d": 0.3,
+        "r0": 0.1111,
+        "q": 0.6
+      },
+      "loss_value": 0.37655172413793037,
+      "per_observable_loss": {
+        "accuracy": 0.003043994685922517,
+        "fc_rate": 1.0,
+        "mc_rate": 0.8797146260037294,
+        "premature_rate": 0.0,
+        "failure_rate": 0.0
+      },
+      "n_residuals": 10,
+      "n_parameters": 10,
+      "bic": 13.258852333243292,
+      "params_at_bounds": [],
+      "predictions": {
+        "accuracy": [
+          0.8040468965474784,
+          0.8022531034526242
+        ],
+        "fc_rate": [
+          0.06974999999988252,
+          0.06974999999988252
+        ],
+        "mc_rate": [
+          0.049453103442491625,
+          0.05124689653734581
+        ],
+        "premature_rate": [
+          0.55,
+          0.5
+        ],
+        "failure_rate": [
+          0.1111,
+          0.1111
+        ]
+      },
+      "source_sha256": "33bece73797f147af1973c7bfb03f8fd546a8c9b451ba4f8b34a92bdd95c7e71"
+    },
+    "h7_generic_overcredit": {
+      "structure": "mc=m0*(1+mg*g)*(1-a*c); fc=f0*(1+h*c); acc=1-e0-fc-mc; prem=(1-g)*p0+g*s*fc; fail=r0*(1-q*vr)",
+      "predicts": [
+        "accuracy",
+        "fc_rate",
+        "mc_rate",
+        "premature_rate",
+        "failure_rate"
+      ],
+      "conf_boot": null,
+      "params": {
+        "m0": 0.04945310345006959,
+        "mg": 0.036272609154573414,
+        "a": 0.9738518234369931,
+        "f0": 0.06974999999967192,
+        "h": 1.62903282947642,
+        "e0": 0.07675000000379707,
+        "p0": 0.55,
+        "s": 7.168458781395341,
+        "r0": 0.1111,
+        "q": 0.7482485033017541
+      },
+      "loss_value": 0.37655172413793037,
+      "per_observable_loss": {
+        "accuracy": 0.003043994560705586,
+        "fc_rate": 1.0,
+        "mc_rate": 0.8797146261289464,
+        "premature_rate": 5.751017866190758e-25,
+        "failure_rate": 0.0
+      },
+      "n_residuals": 10,
+      "n_parameters": 10,
+      "bic": 13.258852333243292,
+      "params_at_bounds": [],
+      "predictions": {
+        "accuracy": [
+          0.8040468965464614,
+          0.8022531034535364
+        ],
+        "fc_rate": [
+          0.06974999999967192,
+          0.06974999999967192
+        ],
+        "mc_rate": [
+          0.04945310345006959,
+          0.05124689654299465
+        ],
+        "premature_rate": [
+          0.55,
+          0.4999999999999732
+        ],
+        "failure_rate": [
+          0.1111,
+          0.1111
+        ]
+      },
+      "source_sha256": "48147e5d46d3a1df7dc0981a9aeb37e8c5db817e0ff54b9368f73d4f8191c2c0"
+    }
+  }
+}

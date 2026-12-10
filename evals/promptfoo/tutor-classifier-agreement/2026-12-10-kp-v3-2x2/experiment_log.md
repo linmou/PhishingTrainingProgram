@@ -260,3 +260,25 @@ The new vote retry adds at most one fresh original request after a member's inva
 `verify-v31.cjs` reproduces the four historical cohorts including their 10,000-resample intervals. The archived score files remain unchanged. New files add standard metadata and a new scorer source hash; the verification normalizes only those provenance fields and compares the full remaining serialized bytes. Per-cohort hashes and differences are retained in `results/loop2-v31-identity.json`.
 
 The zero-cost dry run `kp-v3-loop2-build-dry` uses all three scenarios × five personas × one repetition × three arms (45 sessions). Mocked Jev probabilities deliberately keep some KPs open; reaching the turn cap in those arms is expected. Full inputs, outputs, state transitions, probabilities and attempt metadata remain in its frozen sessions and journals. `results/kp-v3-loop2-build-dry-audit.json` verifies the cohort and HTTP counts. These checks validate execution; second-loop semantic accuracy, empirical thresholds and the final acceptance gate remain unmeasured.
+
+### Loop 2: v3.2 baseline, Jev calibration and round-1 design (2026-12-10)
+
+**v3.2 development baseline.** The 90-session batch was relabeled under v3.2. Labeler agreement was κ 0.956, with 149 adjudicated disputes. The run-level `evidence-rules-v3.2.json` records the guide actually used.
+
+| Arm | Accuracy | False Covered | Missed Covered | Premature wrap-ups | Learned KPs |
+|---|---:|---:|---:|---:|---:|
+| v2-current | 80.4% | 7.5% | 3.6% | 22/40 | 62% |
+| aligned + gate | 80.2% | 6.4% | 6.5% | 20/40 | 79% |
+
+Under the owner's standard, the remaining classifier error is split evenly between over-credit and under-credit. P2 ("one favorite fix") false Covered rises to 14% under the gate (H7 signal).
+
+**H3 falsified.** Jev v3.2, calibrated in-sample on 1,497 turn-KP rows (344 calls), reaches 78.6% accuracy against qwen's 80.2% on the same rows (T_cov 0.55, T_part 0.16). Jev-only and hybrid arms get no live budget.
+
+**Round-1 design.** AutoSciLab loop 2 (`autoscilab/loop2/`) has three models: H1 classifier leniency, H2 tutor elicitation and H7 generic over-credit. Two arms were acquired:
+- `l2-qwen-v32cls`: v3.2 classifier prompt with the aligned tutor.
+- `l2-qwen-v32`: v3.2 classifier and v3.2 tutor.
+
+Both arms use the gate, vote retry and the tutor fallback. On development seeds 2026122000, the registered predictions are:
+- H1: accuracy 0.83 and premature 0.50 in both arms.
+- H2: premature 0.50, rising to 0.65 with the v3.2 tutor.
+- H7: false Covered about 0.18 and premature rising.

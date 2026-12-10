@@ -1,0 +1,80 @@
+{
+  "budget": 12,
+  "queries_used": 2,
+  "observe_rounds": 1,
+  "confidence_threshold": 0.9,
+  "confidence": null,
+  "acquisition_mode": "disambiguate",
+  "fit_settings": {
+    "loss": "mse",
+    "noise_floor": 0.01,
+    "relative_floor": 1e-12,
+    "observable_weights": {}
+  },
+  "pending_predictions": [
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "wrapup_gate": "on",
+        "classifier_prompt": "v32",
+        "tutor_prompt": "v31",
+        "vote_retry": "on"
+      },
+      "predictions": {
+        "h1_classifier_leniency": {
+          "accuracy": 0.8310682262249844,
+          "fc_rate": 0.06304890659480893,
+          "mc_rate": 0.02913286717374657,
+          "premature_rate": 0.5,
+          "failure_rate": 0.03883397440664561
+        },
+        "h2_elicitation": {
+          "accuracy": 0.8212243109216786,
+          "fc_rate": 0.06974999999988252,
+          "mc_rate": 0.032275689068291466,
+          "premature_rate": 0.5,
+          "failure_rate": 0.04444000000000001
+        },
+        "h7_generic_overcredit": {
+          "accuracy": 0.7385349472419729,
+          "fc_rate": 0.18337503985511777,
+          "mc_rate": 0.0013400128991123742,
+          "premature_rate": 1.3145164147381396,
+          "failure_rate": 0.027969591283175124
+        }
+      }
+    },
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "wrapup_gate": "on",
+        "classifier_prompt": "v32",
+        "tutor_prompt": "v32",
+        "vote_retry": "on"
+      },
+      "predictions": {
+        "h1_classifier_leniency": {
+          "accuracy": 0.8310682262249844,
+          "fc_rate": 0.06304890659480893,
+          "mc_rate": 0.02913286717374657,
+          "premature_rate": 0.5,
+          "failure_rate": 0.03883397440664561
+        },
+        "h2_elicitation": {
+          "accuracy": 0.8212243109216786,
+          "fc_rate": 0.06974999999988252,
+          "mc_rate": 0.032275689068291466,
+          "premature_rate": 0.65,
+          "failure_rate": 0.04444000000000001
+        },
+        "h7_generic_overcredit": {
+          "accuracy": 0.7385349472419729,
+          "fc_rate": 0.18337503985511777,
+          "mc_rate": 0.0013400128991123742,
+          "premature_rate": 1.3145164147381396,
+          "failure_rate": 0.027969591283175124
+        }
+      }
+    }
+  ]
+}

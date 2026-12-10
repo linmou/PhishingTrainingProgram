@@ -1,0 +1,15 @@
+{
+  "validated_hypotheses": [],
+  "falsified_hypotheses": [],
+  "uncertain_hypotheses": [],
+  "active_inputs": [],
+  "inactive_inputs": [],
+  "untested_inputs": [
+    "kp_version",
+    "wrapup_gate",
+    "classifier_prompt",
+    "tutor_prompt",
+    "vote_retry"
+  ],
+  "notes": []
+}

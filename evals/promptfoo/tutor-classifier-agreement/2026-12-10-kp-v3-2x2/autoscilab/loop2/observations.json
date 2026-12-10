@@ -1,0 +1,40 @@
+[
+  {
+    "id": 1,
+    "round": 1,
+    "source": "manual",
+    "inputs": {
+      "kp_version": "v2",
+      "wrapup_gate": "off",
+      "classifier_prompt": "v31",
+      "tutor_prompt": "v31",
+      "vote_retry": "off"
+    },
+    "observables": {
+      "accuracy": 0.804,
+      "fc_rate": 0.0754,
+      "mc_rate": 0.0359,
+      "premature_rate": 0.55,
+      "failure_rate": 0.1111
+    }
+  },
+  {
+    "id": 2,
+    "round": 1,
+    "source": "manual",
+    "inputs": {
+      "kp_version": "v3",
+      "wrapup_gate": "on",
+      "classifier_prompt": "v31",
+      "tutor_prompt": "v31",
+      "vote_retry": "off"
+    },
+    "observables": {
+      "accuracy": 0.8023,
+      "fc_rate": 0.0641,
+      "mc_rate": 0.0648,
+      "premature_rate": 0.5,
+      "failure_rate": 0.1111
+    }
+  }
+]

@@ -129,7 +129,9 @@ test('all loop-2 arms freeze exact prompt hashes, switches and mocked calibratio
   for (const arm of f.arms) {
     assert.equal(arm.arm.vote_retry, 'on'); assert.equal(arm.arm.tutor_gate_fallback, 'on'); assert.equal(arm.arm.wrapup_gate, 'on');
     assert.equal(arm.kp_version, 'kp-v3-2026-12-10'); assert.equal(arm.prompt_variant, 'aligned-v32');
-    if (arm.arm.classifier_mode !== 'qwen') assert.equal(arm.hybrid_thresholds.mocked, true);
+    // Dry-run thresholds are mocked until a real v3.2 calibration exists; afterwards the calibrated values are frozen.
+    const calibrated = read(path.join(sim.EXP, 'jev-thresholds-v32.json')).status === 'calibrated';
+    if (arm.arm.classifier_mode !== 'qwen') assert.equal(Boolean(arm.hybrid_thresholds.mocked), !calibrated);
   }
   for (const id of ['c2-v2-current', 'c2-l2-qwen-v32', 'c2-l2-jev-v32', 'c2-l2-hybrid-v32']) assert.ok(sim.R2_ARMS.includes(id));
   if (read(path.join(sim.EXP, 'jev-thresholds-v32.json')).status === 'blocked') await assert.rejects(sim.freeze({ 'run-id': 'test-loop2-blocked-' + crypto.randomUUID(), arms: 'l2-jev-v32' }), /calibration blocked/);

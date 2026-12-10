@@ -14,8 +14,12 @@ const hashFile = file => ({ path: path.resolve(file), sha256: sha(fs.readFileSyn
 const STATES = ['pending', 'partially_covered', 'covered'];
 function dataset({ run = path.join(ROOT, 'raw/sim/kp-v3-2x2-confirm'), arm = 'c-al-gate', goldDir = 'labels-gold', goldFreeze = 'gold-freeze.json', model }) {
   if (typeof model !== 'string' || !model.trim()) throw new Error('Explicit Jev model required');
-  const guide = path.join(run, 'blind/gold-labeling-guide-v3.txt');
-  if (!fs.readFileSync(guide, 'utf8').includes('v3.2 owner ruling')) throw new Error('Calibration requires frozen v3.2 evidence rules');
+  // v3.2 gold may come from a relabel of an export made before v3.2: then a run-level record must name the guide actually used, and its hash must still match.
+  const guide = path.join(run, 'blind/gold-labeling-guide-v3.txt'), record = path.join(run, 'evidence-rules-v3.2.json');
+  const blindOk = fs.readFileSync(guide, 'utf8').includes('v3.2 owner ruling');
+  const recordOk = fs.existsSync(record) && (() => { const r = read(record), g = path.join(ROOT, r.guide_path);
+    return r.standard === 'v3.2' && fs.readFileSync(g, 'utf8').includes('v3.2 owner ruling') && sha(fs.readFileSync(g)) === r.guide_sha256; })();
+  if (!blindOk && !recordOk) throw new Error('Calibration requires frozen v3.2 evidence rules');
   const { frozen, rows } = scorer.loadCohort(run, { standard: 'v3.2', goldDir, goldFreeze });
   const selected = frozen.arms.find(a => a.id === arm);
   if (!selected) throw new Error('Unknown calibration arm');
