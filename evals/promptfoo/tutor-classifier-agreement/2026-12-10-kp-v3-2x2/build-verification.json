@@ -1,0 +1,106 @@
+{
+  "purpose": "Record final build verification, retained intermediate failures and the zero-cost full-factorial dry run.",
+  "date": "2026-12-10",
+  "source_baseline": "978cda3e336bc857df12c46b1c9418afe5b2a21e",
+  "status": "build verified; semantic experiment and independent labels pending",
+  "new_tests": {
+    "cwd": "experiment root",
+    "command": "rtk proxy node --test *.test.cjs autoscilab/*.test.cjs",
+    "exit_code": 0,
+    "output": "tests 36; pass 36; fail 0; cancelled 0; skipped 0; todo 0",
+    "duration_ms": 2235.751459,
+    "suites": {
+      "inventory.test.cjs": 7,
+      "prompts.test.cjs": 3,
+      "simulate.test.cjs": 3,
+      "transport.test.cjs": 6,
+      "score.test.cjs": 9,
+      "audit_sim.test.cjs": 4,
+      "autoscilab/oracle.test.cjs": 4
+    },
+    "integration_evidence": [
+      "All four arm requests pass through real local production adapters with three classifier votes and injected transport.",
+      "Successful and failed session receipts resume without additional calls; interrupted successful responses are reused.",
+      "Concurrent vote repairs resume by exact request identity when completion order reverses; the audit accepts the resulting permutation once per receipt.",
+      "Blind export to A/B disagreement to adjudication to frozen-gold score to report; edits to bound evidence are rejected.",
+      "Python bridge imports unchanged Layer B score_sim.py and projects new labels onto original units for historical AND/OR sensitivity."
+    ]
+  },
+  "legacy_javascript_tests": {
+    "cwd": "../2026-12-07-kp-overlap-cooperation",
+    "command": "rtk proxy node --test replay.test.cjs simulate.test.cjs audit_sim.test.cjs merge_sim_gold.test.cjs",
+    "exit_code": 0,
+    "output": "tests 25; pass 25; fail 0; cancelled 0; skipped 0; todo 0"
+  },
+  "legacy_python_tests": {
+    "cwd": "../2026-12-07-kp-overlap-cooperation",
+    "command": "rtk proxy python3 -m unittest test_score_sim.py",
+    "exit_code": 0,
+    "output": "Ran 23 tests in 1.566s; OK"
+  },
+  "type_checks": [
+    {
+      "cwd": "experiment root",
+      "command": "rtk mypy --follow-imports=skip legacy_metrics.py",
+      "exit_code": 0,
+      "output": "mypy: No issues found"
+    },
+    {
+      "cwd": "../2026-12-07-kp-overlap-cooperation",
+      "command": "rtk mypy --follow-imports=silent score_sim.py test_score_sim.py",
+      "exit_code": 0,
+      "output": "mypy: No issues found"
+    }
+  ],
+  "autoscilab": {
+    "command": "rtk proxy /Users/admin/anaconda3/bin/python3 /Users/admin/.claude/skills/autoscilab/scripts/autoscilab_engine.py validate-env --spec-file autoscilab/environment.json",
+    "exit_code": 0,
+    "output": {"valid": true, "errors": []}
+  },
+  "dry_run": {
+    "command": "rtk proxy node simulate.cjs dry-run --run-id build-dry-run-final --num-workers 200",
+    "directory": "raw/sim/build-dry-run-final",
+    "frozen_sha256": "cb4bb89b0bf1b8f6500685221bfba4a3dca05721f365a666597a4a1ec8736496",
+    "runtime": {"node": "v25.9.0", "executable": "/opt/homebrew/Cellar/node/25.9.0_2/bin/node"},
+    "exit_code": 0,
+    "jobs": 180,
+    "sessions_per_arm": 45,
+    "errors": 0,
+    "skipped": 0,
+    "num_workers": 200,
+    "peak_provider_concurrency": 200,
+    "execution_receipt": "raw/sim/build-dry-run-final/execution-b04843b4-b749-4870-85f5-7382133f356e.json",
+    "audit": "results/build-dry-run-final-audit.json",
+    "audit_manifest_sha256": "231227bb1fd206ca2b73f04d35193d63542023dff5e8332c03561e8de289684f",
+    "audit_files": 544,
+    "audit_size_bytes": 55513887,
+    "logical_calls": 900,
+    "mocked_transport_attempts": 900,
+    "recorded_http_attempts": 0,
+    "unknown_transport_attempts": 0,
+    "blind_exports": 180,
+    "frozen_artifacts_verified": 18,
+    "runtime_source_files_verified": 35,
+    "network_control": "Dry-run replaces global fetch with a throwing tripwire and injects fabricated outputs into all production-adapter calls.",
+    "semantic_accuracy_assessed": false
+  },
+  "intermediate_findings": [
+    {"finding": "Initial runner expected prompt hashes absent from the first generated prompt bundles.", "resolution": "Added explicit variant source hashes and verified runtime tutor plus exact patches; arm request tests pass."},
+    {"finding": "Global ordinal receipt matching was unstable for parallel classifier format repairs.", "resolution": "Consume exact request-hash occurrences; audit matches exact request and result independent of ordering. Dedicated regression passes."},
+    {"finding": "Cyberbullying KP1's knowledge judgment was incorrectly retained as Behavior.", "resolution": "Reclassified to Understanding with explicit required conjunction; superseded the earlier dry run and froze the corrected inventory."},
+    {"finding": "An attempted validate-env invocation used unsupported --env.", "resolution": "Corrected documented command to --spec-file and reran successfully."},
+    {"finding": "An extra validation from the repository-root shell selected Node v22.12.0 and correctly rejected a frozen v25.9.0 run.", "resolution": "Validated again from the documented experiment directory with the frozen Node v25.9.0 runtime; all artifact and source hashes pass."}
+  ],
+  "owner_decisions": [
+    "Review v3 KP edits and explicit task-group mappings, including compound and conditional requirements.",
+    "Select independent labelers/adjudicator and calibrate evidence rules before semantic scoring.",
+    "Choose a live-run budget using current provider pricing; estimates and upper call bounds are in budget-estimate.json.",
+    "Decide whether a later experiment should add structured per-KP tutor claims; current teaching-turn coverage is explicitly limited."
+  ],
+  "evidence_limits": [
+    "Mocked tests validate harness contracts and measurement calculations, not model correctness.",
+    "Public image transcriptions are common to all four arms but differ from historical text-only Layer B inputs.",
+    "Only one coordinator process may write a run directory; resume requires the frozen runtime and source artifacts.",
+    "Independent labels, visible-action judgments, semantic results and H1-H3 conclusions are pending."
+  ]
+}

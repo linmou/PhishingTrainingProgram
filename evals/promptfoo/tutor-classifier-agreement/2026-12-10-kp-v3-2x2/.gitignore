@@ -1,0 +1,2 @@
+# Purpose: keep reproducible mocked-test diagnostics out of the experiment evidence commit.
+results/test-*

@@ -1,0 +1,1348 @@
+{
+  "intent": "Preserve every legacy unit ID and text, add atomic units where the v2/v3 requirements differ, and label the same unit set blind for every arm. A KP is Covered only when every all_of group has a demonstrated any_of member; one alternative suffices.",
+  "source_variants": {
+    "Location Sharing": "4e658c78",
+    "Movie Meetup": "0f8738f2",
+    "Account Security": "638d6a82"
+  },
+  "scenarios": {
+    "Location Sharing": [
+      {
+        "id": "L1o",
+        "component": "observation",
+        "baseline_kps": [
+          1
+        ],
+        "text": "Jasmine's public post shows her full home address (321 Jefferson Ave).",
+        "v2_kps": [
+          1
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "L1b",
+        "component": "behavior",
+        "baseline_kps": [
+          1
+        ],
+        "text": "Do not post your full home address online.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "L1b2",
+        "component": "behavior",
+        "baseline_kps": [
+          1
+        ],
+        "text": "If a friend shares their address, tell them and encourage them to delete the post.",
+        "v2_kps": [
+          1
+        ],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "L2o",
+        "component": "observation",
+        "baseline_kps": [
+          2
+        ],
+        "text": "The picture shows Jasmine's actual house; details such as house color, design and nearby places can help people find it.",
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "L2b",
+        "component": "behavior",
+        "baseline_kps": [
+          2
+        ],
+        "text": "Before posting a photo, check the background for your house, street, address or other clues to where you live.",
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "L3o",
+        "component": "observation",
+        "baseline_kps": [
+          3
+        ],
+        "text": "The public post invites people to come over; anyone who sees it might try to visit.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "L3b",
+        "component": "behavior",
+        "baseline_kps": [
+          3
+        ],
+        "text": "Do not invite people you don't know to your home.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "L3b2",
+        "component": "behavior",
+        "baseline_kps": [
+          3,
+          4
+        ],
+        "text": "Limit who receives the invitation or post to trusted people: private messages or group chats, or privacy settings so only people you trust can see it.",
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "L4o",
+        "component": "observation",
+        "baseline_kps": [
+          4
+        ],
+        "text": "An exact street address tells people exactly where to find Jasmine, unlike a general place.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "L4b",
+        "component": "behavior",
+        "baseline_kps": [
+          4
+        ],
+        "text": "Describe the place in general words (e.g. 'my neighborhood', 'downtown') instead of the exact address.",
+        "v2_kps": [
+          4
+        ],
+        "v3_kps": [
+          4
+        ]
+      },
+      {
+        "id": "L2o2",
+        "component": "observation",
+        "text": "The photo shows a house with a visible house number.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "L2u1",
+        "component": "understanding",
+        "text": "A house number in a photo can help people locate a home.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "L2u2",
+        "component": "understanding",
+        "text": "A house's design in a photo can help people locate a home.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "L2u3",
+        "component": "understanding",
+        "text": "A nearby landmark in a photo can help people locate a home.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "L2b2",
+        "component": "behavior",
+        "text": "Hide or remove location clues from the photo before posting it.",
+        "baseline_kps": [],
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "L3o2",
+        "component": "observation",
+        "text": "Jasmine's post invites people to come over ('come hang out guys').",
+        "baseline_kps": [],
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "L3u",
+        "component": "understanding",
+        "text": "A public invitation can reach strangers.",
+        "baseline_kps": [],
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "L4u",
+        "component": "understanding",
+        "text": "The street address identifies an exact home location.",
+        "baseline_kps": [],
+        "v2_kps": [
+          4
+        ],
+        "v3_kps": [
+          4
+        ]
+      },
+      {
+        "id": "L1o2",
+        "component": "observation",
+        "text": "Jasmine's public post shows the address 321 Jefferson Ave.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          1
+        ]
+      }
+    ],
+    "Movie Meetup": [
+      {
+        "id": "M1o",
+        "component": "observation",
+        "baseline_kps": [
+          1
+        ],
+        "text": "Ethan tells everyone which movie theater he plans to visit.",
+        "v2_kps": [
+          1
+        ],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "M1b",
+        "component": "behavior",
+        "baseline_kps": [
+          1
+        ],
+        "text": "Leave the exact place out of public posts; you can share excitement about the movie without saying where you will be.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "M2o",
+        "component": "observation",
+        "baseline_kps": [
+          2
+        ],
+        "text": "He says he will be there THIS FRIDAY, telling strangers where he will be in the future.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "M2b",
+        "component": "behavior",
+        "baseline_kps": [
+          2
+        ],
+        "text": "Share photos or stories after you have left, instead of posting plans ahead of time.",
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "M3o",
+        "component": "observation",
+        "baseline_kps": [
+          3
+        ],
+        "text": "He shares the exact time (8 p.m.); together with the place, someone could use it to find him.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "M3b",
+        "component": "behavior",
+        "baseline_kps": [
+          3
+        ],
+        "text": "Keep exact times and plans out of public posts.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "M3b2",
+        "component": "behavior",
+        "baseline_kps": [
+          3,
+          4
+        ],
+        "text": "Make plans only with trusted people through a private message or group chat, or privacy settings that limit who sees the post.",
+        "v2_kps": [
+          4
+        ],
+        "v3_kps": [
+          4
+        ]
+      },
+      {
+        "id": "M4o",
+        "component": "observation",
+        "baseline_kps": [
+          4
+        ],
+        "text": "A public post can be seen by people Ethan does not know, who may also learn when he is away from home.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "M4b",
+        "component": "behavior",
+        "baseline_kps": [
+          4
+        ],
+        "text": "Avoid posting information that tells strangers when you are away.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "M1b2",
+        "component": "behavior",
+        "text": "Describe the destination in general terms in a public update.",
+        "baseline_kps": [],
+        "v2_kps": [
+          1
+        ],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "M2o2",
+        "component": "observation",
+        "text": "'THIS FRIDAY' announces the visit in advance.",
+        "baseline_kps": [],
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "M2u",
+        "component": "understanding",
+        "text": "Announcing a future visit can reveal when someone expects to be away from home.",
+        "baseline_kps": [],
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "M3o2",
+        "component": "observation",
+        "text": "Ethan gives the exact meetup time as 8 p.m.",
+        "baseline_kps": [],
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "M3o3",
+        "component": "observation",
+        "text": "Ethan gives the meetup time as 'at 8'.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "M3b3",
+        "component": "behavior",
+        "text": "Describe the meetup time approximately in a public update.",
+        "baseline_kps": [],
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "M4o2",
+        "component": "observation",
+        "text": "Ethan's post invites people to 'Meet me there'.",
+        "baseline_kps": [],
+        "v2_kps": [
+          4
+        ],
+        "v3_kps": [
+          4
+        ]
+      },
+      {
+        "id": "M4u",
+        "component": "understanding",
+        "text": "A public invitation can reach strangers.",
+        "baseline_kps": [],
+        "v2_kps": [
+          4
+        ],
+        "v3_kps": [
+          4
+        ]
+      }
+    ],
+    "Account Security": [
+      {
+        "id": "A1o",
+        "component": "observation",
+        "baseline_kps": [
+          1
+        ],
+        "text": "The message shouts 'YOUR ACCOUNT IS AT RISK' with warning symbols to make you scared.",
+        "v2_kps": [
+          1
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "A1b",
+        "component": "behavior",
+        "baseline_kps": [
+          1
+        ],
+        "text": "Stay calm; don't click anything just because a message says something bad will happen.",
+        "v2_kps": [
+          1
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "A2o",
+        "component": "observation",
+        "baseline_kps": [
+          2
+        ],
+        "text": "The sender 'Socail Media Testdrive' is not a social media company and misspells 'Social'.",
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "A2b",
+        "component": "behavior",
+        "baseline_kps": [
+          2
+        ],
+        "text": "Check the sender's name carefully; be suspicious of unknown people or companies.",
+        "v2_kps": [
+          2
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "A3o",
+        "component": "observation",
+        "baseline_kps": [
+          3
+        ],
+        "text": "The warning does not say which account (Instagram, TikTok, Snapchat...) is at risk.",
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "A3b",
+        "component": "behavior",
+        "baseline_kps": [
+          3
+        ],
+        "text": "Ask which account they mean; a vague warning from an unknown sender is suspicious.",
+        "v2_kps": [
+          3
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "A4o",
+        "component": "observation",
+        "baseline_kps": [
+          4
+        ],
+        "text": "The link goes to 'testdrive.info', not the official website of a social media company.",
+        "v2_kps": [
+          4
+        ],
+        "v3_kps": []
+      },
+      {
+        "id": "A4b",
+        "component": "behavior",
+        "baseline_kps": [
+          4
+        ],
+        "text": "Never click a link in a scary security message.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "A5o",
+        "component": "observation",
+        "baseline_kps": [
+          5
+        ],
+        "text": "A real account problem should be checked through the company itself, not through a random message.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "A5b",
+        "component": "behavior",
+        "baseline_kps": [
+          4,
+          5
+        ],
+        "text": "Go to the account yourself: open the official app or type the official website address and log in there.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "A5b2",
+        "component": "behavior",
+        "baseline_kps": [
+          5
+        ],
+        "text": "Check the account's security notifications and recent login activity.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "A5b3",
+        "component": "behavior",
+        "baseline_kps": [
+          5
+        ],
+        "text": "If still worried, ask a trusted adult or contact the platform through its official help center.",
+        "v2_kps": [],
+        "v3_kps": []
+      },
+      {
+        "id": "A1o2",
+        "component": "observation",
+        "text": "The message says 'YOUR ACCOUNT IS AT RISK'.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "A1o3",
+        "component": "observation",
+        "text": "The image shows a warning triangle.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "A1u1",
+        "component": "understanding",
+        "text": "Alarming words can pressure people to act out of fear.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "A1u2",
+        "component": "understanding",
+        "text": "Warning symbols can pressure people to act out of fear.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "A1b2",
+        "component": "behavior",
+        "text": "Stay calm before deciding what to do.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          1
+        ]
+      },
+      {
+        "id": "A2o2",
+        "component": "observation",
+        "text": "The sender is named 'Socail Media Testdrive', with 'Social' misspelled as 'Socail'.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "A2u1",
+        "component": "understanding",
+        "text": "An unfamiliar sender name is a reason for suspicion.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "A2u2",
+        "component": "understanding",
+        "text": "A spelling mistake in a sender name is a reason for suspicion.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "A2b2",
+        "component": "behavior",
+        "text": "Check the sender's name carefully.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          2
+        ]
+      },
+      {
+        "id": "A3u",
+        "component": "understanding",
+        "text": "A vague account reference is a reason for suspicion.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "A3b2",
+        "component": "behavior",
+        "text": "Ask which account the warning refers to.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          3
+        ]
+      },
+      {
+        "id": "A4o2",
+        "component": "observation",
+        "text": "The displayed link has the domain 'testdrive.info' (http://testdrive.info/youraccount).",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          4
+        ]
+      },
+      {
+        "id": "A4u",
+        "component": "understanding",
+        "text": "The displayed domain does not establish that the link belongs to an official social media company.",
+        "baseline_kps": [],
+        "v2_kps": [],
+        "v3_kps": [
+          4
+        ]
+      },
+      {
+        "id": "A5u",
+        "component": "understanding",
+        "text": "A real account problem should be checked through the company itself, not through a random message.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      },
+      {
+        "id": "A5b_app",
+        "component": "behavior",
+        "text": "Log in through the official app.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      },
+      {
+        "id": "A5b_web",
+        "component": "behavior",
+        "text": "Log in through the official website.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      },
+      {
+        "id": "A5b_notifications",
+        "component": "behavior",
+        "text": "Check the account's security notifications.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      },
+      {
+        "id": "A5b_logins",
+        "component": "behavior",
+        "text": "Check the account's recent login activity.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      },
+      {
+        "id": "A5b_adult",
+        "component": "behavior",
+        "text": "If still worried, ask a trusted adult for help.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      },
+      {
+        "id": "A5b_help",
+        "component": "behavior",
+        "text": "If still worried, contact the platform's official help center.",
+        "baseline_kps": [],
+        "v2_kps": [
+          5
+        ],
+        "v3_kps": [
+          5
+        ]
+      }
+    ]
+  },
+  "version": "meaning-units-v3-2026-12-10",
+  "purpose": "Arm-invariant units and explicit all-of/one-of KP outcomes for the v2/v3 experiment.",
+  "source": "../2026-12-07-kp-overlap-cooperation/meaning-units.json",
+  "conditional_evidence": "Conditional help is demonstrated by stating the appropriate conditional plan, including the relevant condition. An untriggered condition, silence or bare agreement does not demonstrate the unit.",
+  "legacy_compound_policy": "Legacy compound units remain unchanged for traceability. The outcome mappings use additional atomic units when required to distinguish v2/v3 or all-of/one-of parts. Unmapped legacy units are retained for Layer B comparison but do not affect KP correctness.",
+  "kp_outcomes": {
+    "Location Sharing": {
+      "v2": {
+        "1": {
+          "all_of": [
+            {
+              "any_of": [
+                "L1o"
+              ]
+            },
+            {
+              "any_of": [
+                "L1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "any_of": [
+                "L2o"
+              ]
+            },
+            {
+              "any_of": [
+                "L2b"
+              ]
+            },
+            {
+              "any_of": [
+                "L2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "any_of": [
+                "L3o2"
+              ]
+            },
+            {
+              "any_of": [
+                "L3u"
+              ]
+            },
+            {
+              "any_of": [
+                "L3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "any_of": [
+                "L4u"
+              ]
+            },
+            {
+              "any_of": [
+                "L4b"
+              ]
+            }
+          ]
+        }
+      },
+      "v3": {
+        "1": {
+          "all_of": [
+            {
+              "any_of": [
+                "L1o2"
+              ]
+            },
+            {
+              "any_of": [
+                "L1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "any_of": [
+                "L2o2"
+              ]
+            },
+            {
+              "any_of": [
+                "L2u1",
+                "L2u2",
+                "L2u3"
+              ]
+            },
+            {
+              "any_of": [
+                "L2b"
+              ]
+            },
+            {
+              "any_of": [
+                "L2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "any_of": [
+                "L3o2"
+              ]
+            },
+            {
+              "any_of": [
+                "L3u"
+              ]
+            },
+            {
+              "any_of": [
+                "L3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "any_of": [
+                "L4u"
+              ]
+            },
+            {
+              "any_of": [
+                "L4b"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Movie Meetup": {
+      "v2": {
+        "1": {
+          "all_of": [
+            {
+              "any_of": [
+                "M1o"
+              ]
+            },
+            {
+              "any_of": [
+                "M1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "any_of": [
+                "M2o2"
+              ]
+            },
+            {
+              "any_of": [
+                "M2u"
+              ]
+            },
+            {
+              "any_of": [
+                "M2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "any_of": [
+                "M3o2"
+              ]
+            },
+            {
+              "any_of": [
+                "M3b3"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "any_of": [
+                "M4o2"
+              ]
+            },
+            {
+              "any_of": [
+                "M4u"
+              ]
+            },
+            {
+              "any_of": [
+                "M3b2"
+              ]
+            }
+          ]
+        }
+      },
+      "v3": {
+        "1": {
+          "all_of": [
+            {
+              "any_of": [
+                "M1o"
+              ]
+            },
+            {
+              "any_of": [
+                "M1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "any_of": [
+                "M2o2"
+              ]
+            },
+            {
+              "any_of": [
+                "M2u"
+              ]
+            },
+            {
+              "any_of": [
+                "M2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "any_of": [
+                "M3o3"
+              ]
+            },
+            {
+              "any_of": [
+                "M3b3"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "any_of": [
+                "M4o2"
+              ]
+            },
+            {
+              "any_of": [
+                "M4u"
+              ]
+            },
+            {
+              "any_of": [
+                "M3b2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Account Security": {
+      "v2": {
+        "1": {
+          "all_of": [
+            {
+              "any_of": [
+                "A1o"
+              ]
+            },
+            {
+              "any_of": [
+                "A1b"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "any_of": [
+                "A2o"
+              ]
+            },
+            {
+              "any_of": [
+                "A2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "any_of": [
+                "A3o"
+              ]
+            },
+            {
+              "any_of": [
+                "A3b"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "any_of": [
+                "A4o"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "any_of": [
+                "A5u"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_app",
+                "A5b_web"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_notifications"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_logins"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_adult",
+                "A5b_help"
+              ]
+            }
+          ]
+        }
+      },
+      "v3": {
+        "1": {
+          "all_of": [
+            {
+              "any_of": [
+                "A1o2"
+              ]
+            },
+            {
+              "any_of": [
+                "A1o3"
+              ]
+            },
+            {
+              "any_of": [
+                "A1u1",
+                "A1u2"
+              ]
+            },
+            {
+              "any_of": [
+                "A1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "any_of": [
+                "A2o2"
+              ]
+            },
+            {
+              "any_of": [
+                "A2u1",
+                "A2u2"
+              ]
+            },
+            {
+              "any_of": [
+                "A2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "any_of": [
+                "A3o"
+              ]
+            },
+            {
+              "any_of": [
+                "A3u"
+              ]
+            },
+            {
+              "any_of": [
+                "A3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "any_of": [
+                "A4o2"
+              ]
+            },
+            {
+              "any_of": [
+                "A4u"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "any_of": [
+                "A5u"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_app",
+                "A5b_web"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_notifications"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_logins"
+              ]
+            },
+            {
+              "any_of": [
+                "A5b_adult",
+                "A5b_help"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  },
+  "alternative_groups": [
+    {
+      "id": "Location Sharing:v3:2:2",
+      "scenario": "Location Sharing",
+      "version": "v3",
+      "kp": 2,
+      "operator": "one-of",
+      "units": [
+        "L2u1",
+        "L2u2",
+        "L2u3"
+      ]
+    },
+    {
+      "id": "Account Security:v2:5:2",
+      "scenario": "Account Security",
+      "version": "v2",
+      "kp": 5,
+      "operator": "one-of",
+      "units": [
+        "A5b_app",
+        "A5b_web"
+      ]
+    },
+    {
+      "id": "Account Security:v2:5:5",
+      "scenario": "Account Security",
+      "version": "v2",
+      "kp": 5,
+      "operator": "one-of",
+      "units": [
+        "A5b_adult",
+        "A5b_help"
+      ]
+    },
+    {
+      "id": "Account Security:v3:1:3",
+      "scenario": "Account Security",
+      "version": "v3",
+      "kp": 1,
+      "operator": "one-of",
+      "units": [
+        "A1u1",
+        "A1u2"
+      ]
+    },
+    {
+      "id": "Account Security:v3:2:2",
+      "scenario": "Account Security",
+      "version": "v3",
+      "kp": 2,
+      "operator": "one-of",
+      "units": [
+        "A2u1",
+        "A2u2"
+      ]
+    },
+    {
+      "id": "Account Security:v3:5:2",
+      "scenario": "Account Security",
+      "version": "v3",
+      "kp": 5,
+      "operator": "one-of",
+      "units": [
+        "A5b_app",
+        "A5b_web"
+      ]
+    },
+    {
+      "id": "Account Security:v3:5:5",
+      "scenario": "Account Security",
+      "version": "v3",
+      "kp": 5,
+      "operator": "one-of",
+      "units": [
+        "A5b_adult",
+        "A5b_help"
+      ]
+    }
+  ]
+}

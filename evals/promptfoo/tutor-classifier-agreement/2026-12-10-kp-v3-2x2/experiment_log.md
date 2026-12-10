@@ -1,0 +1,48 @@
+# KP v3 × prompt alignment preregistration
+
+Intent: register factors, hypotheses, estimands and decision rules before any model-generated experiment data exists.
+
+Updated: 2026-12-10. Source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`. Status: build and mocked verification; semantic experiment pending.
+
+## Scientific purpose and hypotheses
+
+H1: v3 improves classifier correctness and tutor completion-claim correctness, averaged over current/aligned prompts. H2: prompt alignment improves both, averaged over v2/v3. H3: tutor–classifier disagreement falls most in v3-aligned, with fewer classifier-open and gold-unsupported KPs at declared consolidation.
+
+The experimental unit is a simulated scenario/persona/repetition trajectory. Four arms each contain 45 sessions: three scenarios × five fixed Layer B personas × three stochastic repetitions. All sessions begin with a learner reaction and use the production three-vote classifier, followed by the production tutor. The fixed cap is 14 learner turns. Declared consolidation ends a session; final visible action remains a separately annotated measurement.
+
+## Factors and common changes
+
+| Factor | Levels / effect on interpretation |
+| --- | --- |
+| KP inventory | Exact v2 versus minimal v3 task/content revisions; requirements and thus KP gold outcomes can change. All seven scenarios are inventoried; three are simulated. |
+| Prompt alignment | Current tutor plus candidate08 classifier versus exact minimal additions/replacements for task types, every-task completion, echo, bare agreement and alternatives. |
+| Visible scenario input | Shared reviewed image transcription and poster names added identically to all four arms. This differs from historical Layer B text-only simulation. |
+| Gold definition | One common expanded meaning-unit set; version-specific required groups with one-of alternatives. Same owner-approved evidence rules for all arms. |
+| Tutor measurement | Structured claims when present; otherwise consolidation proxy and explicit unknowns. Reason targets remain diagnostic, not mastery judgments. |
+| Failure handling | Global actual-request cap 200, bounded 429/5xx retries, durable receipts. Terminal failures remain in all-session outcomes and primary correctness denominators. |
+
+Models, production generation settings, persona cards, progress format and stop policy are fixed. No adaptive selection occurs in the initial factorial. AutoSciLab can request extensions only after completed results; arm-only extensions do not enter paired contrasts without matched strata.
+
+## Estimands and decision rules
+
+Primary correctness: classifier per-KP three-state accuracy/macro-F1 and tutor per-KP complete/open accuracy/macro-F1, with false Covered, missed Covered, unknown coverage and errors alongside each. Primary conflict: observed tutor/classifier disagreement, agreement coverage, open KPs per declared consolidation and gold-unsupported KPs per declared consolidation. Unit coverage and number of turns describe trajectories rather than learning gains.
+
+Use matched scenario/persona/repetition bootstrap within scenario/persona strata, 10,000 resamples and 95% percentile intervals. H1 or H2 receives exploratory support only when the relevant main-effect intervals for both classifier and tutor accuracy are strictly positive, macro-F1 point estimates also improve, false-Covered rates do not increase, and tutor-claim coverage does not decline. Missing or inadequate claim coverage yields an inconclusive tutor hypothesis, not a claim that correctness was established.
+
+H3 receives exploratory support when v3-aligned has lower disagreement than each other arm (all three difference intervals strictly below zero), no loss of agreement coverage, and lower or equal open/unsupported KP point estimates. Report the factorial interaction as well; an interaction interval crossing zero does not demonstrate synergy. Contrasts and intervals remain exploratory without multiplicity adjustment. No production adoption or non-inferiority conclusion follows from a null interval; an owner-selected acceptance margin and independent holdout would be required separately.
+
+Errors are retained. Report conditional consolidation metrics beside all-session errors/truncations and visible-closure outcomes. Never replace unavailable measurements with zero. Independent A/B labels and every adjudication remain stored with input-output evidence and hashes. Final-action annotations and optional question-target annotations are independent of the arm and classifier status.
+
+## Planning budget
+
+Actual prior Layer B receipts contain 4,568 calls across 180 sessions, 11,041,531 input tokens and 571,203 output tokens. Projected per arm: 1,142 calls, 2,760,383 input and 142,801 output tokens. The 14-turn/format-repair/transport ceilings are documented in [budget-estimate.json](budget-estimate.json). Historical failures, revised content and retries can increase use; current model prices and a dollar ceiling remain owner decisions.
+
+## Build evidence and audit resolutions
+
+The build uses versioned inventories and explicit per-task group mappings. It preserves candidate08 exactly for the current classifier. Public images were inspected locally. Mocked integration verifies production request construction, three votes, progress propagation and output receipts; the blind-label pipeline is tested through comparison, adjudication, scoring and tamper rejection.
+
+An independent build check identified that ordinal-only journals fail when classifier repairs complete in a different order on resume. Receipts now match exact request hashes with occurrence consumption; the regression test reverses vote completion order. Poster input and actual tutor-source hashes are verified before freezing. Every task's remaining behavioral uncertainty is measured rather than inferred from mocked outputs.
+
+The initial 180-session `build-dry-run` passed with 900 mocked attempts and zero HTTP attempts. Final content review then reclassified Cyberbullying KP1's knowledge judgment into its Understanding task, preserving the harm and judgment with explicit AND. This changed the inventory hash, so `build-dry-run-final` freezes the corrected inventory; the earlier receipt is retained as superseded build evidence.
+
+Final build counts, environment validation and zero-cost dry-run identity are recorded in [build-verification.json](build-verification.json). The initial live factorial, independent labels, semantic accuracy assessment, owner calibration and hypothesis decisions remain pending.

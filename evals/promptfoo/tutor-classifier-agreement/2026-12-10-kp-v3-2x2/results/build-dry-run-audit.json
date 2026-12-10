@@ -1,0 +1,785 @@
+{
+  "run_id": "build-dry-run",
+  "frozen_sha256": "83c6e8179981027cc9a4e84cc842a31361bb25aaee27fed473f5d4387fa0a8c0",
+  "audited_at": "2026-12-10T09:44:05.053Z",
+  "started_at": "2026-12-10T09:42:55.756Z",
+  "completed_at": "2026-12-10T09:43:10.163Z",
+  "mode": "dry-run",
+  "transport": {
+    "logical_calls": 900,
+    "transport_attempts": 900,
+    "mocked_transport_attempts": 900,
+    "recorded_http_attempts": 0,
+    "unknown_transport_attempts": 0,
+    "retry_attempts": 0
+  },
+  "scheduled_sessions": 180,
+  "verified_sessions": 180,
+  "by_arm": {
+    "v2-current": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 45,
+      "open_kps_at_consolidation": 195,
+      "consolidations_with_open_kps": 45,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4.333333333333333
+    },
+    "v3-current": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 45,
+      "open_kps_at_consolidation": 195,
+      "consolidations_with_open_kps": 45,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4.333333333333333
+    },
+    "v2-aligned": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 45,
+      "open_kps_at_consolidation": 195,
+      "consolidations_with_open_kps": 45,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4.333333333333333
+    },
+    "v3-aligned": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 45,
+      "open_kps_at_consolidation": 195,
+      "consolidations_with_open_kps": 45,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4.333333333333333
+    }
+  },
+  "by_arm_scenario_persona": {
+    "v2-current|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-current|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-current|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-current|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-current|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-current|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-current|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-current|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-current|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-current|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-current|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-current|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-aligned|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v2-aligned|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-aligned|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-aligned|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-aligned|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v2-aligned|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-aligned|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "v3-aligned|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-aligned|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-aligned|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-aligned|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "v3-aligned|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    }
+  },
+  "terminal_failures": {},
+  "terminal_actions": null,
+  "ngram_overlap": {
+    "v2-current": {
+      "3": {
+        "matched": 0,
+        "total": 270,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 225,
+        "fraction": 0
+      }
+    },
+    "v3-current": {
+      "3": {
+        "matched": 0,
+        "total": 270,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 225,
+        "fraction": 0
+      }
+    },
+    "v2-aligned": {
+      "3": {
+        "matched": 0,
+        "total": 270,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 225,
+        "fraction": 0
+      }
+    },
+    "v3-aligned": {
+      "3": {
+        "matched": 0,
+        "total": 270,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 225,
+        "fraction": 0
+      }
+    }
+  },
+  "manifest": {
+    "path": "raw/sim/build-dry-run/audit-manifest.json",
+    "sha256": "d5ab3567399b99d133aadd71aecb38f26db201716bc7f2a34604278c898c5e7a",
+    "file_count": 544,
+    "size_bytes": 55513381
+  },
+  "interpretation": "Execution and label-free diagnostics only. Error sessions remain in the cohort. Contract violation counts may overlap. No gold-based accuracy or candidate acceptance is inferred."
+}

@@ -1,0 +1,15 @@
+{
+  "purpose": "Verify frozen current and aligned prompt variants.",
+  "current": {
+    "prompt_file_sha256": "bfb776816b237e501cbdec57ff1876a485ad952827cbb55ab2477ed2d95d82c3",
+    "classifier_source_sha256": "5a7596212b168e2a61d431e5b4c5d653b475da1f912d53c141e098b2d3c613fe",
+    "tutor_source_sha256": "8b0ca9067264b76414c452171a1c469f9dceb4d8961b0fa9ca7b37fcb6de059c",
+    "tutor_prompt_edits_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+  },
+  "aligned": {
+    "prompt_file_sha256": "eeedaaaa5f7a6a9245ecb0b047d8cb814993580f049f0ed49b2faa13dfdb3897",
+    "classifier_source_sha256": "87fae328155247bdf0b38cf743eed9358f7be85b576ec3559cd892cf14dd033f",
+    "tutor_source_sha256": "fcafb89f46934d18487668ce603dba7df5822cd23957485693c9eab03f61b908",
+    "tutor_prompt_edits_sha256": "e271ebb9bcb18d4c2892de6958aabec11656c3d575d61cb2981fbabcce6cc6ab"
+  }
+}

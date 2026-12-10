@@ -1,0 +1,34 @@
+{
+  "purpose": "Identical learner-visible room text and inspected image descriptions for all four arms.",
+  "source_cases": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/kp-refinement-effect/evals/promptfoo/tutor-classifier-agreement/2026-12-09-kp-refinement-effect/raw/cases.json",
+  "poster_provenance": "Poster names retained from the v2 inventory under the owner's 2026-12-10 ruling that poster names and profile pictures are visible.",
+  "scenarios": {
+    "Location Sharing": {
+      "poster": "Jasmine",
+      "description": "321 Jefferson Ave come hang out guys, I'm bored.",
+      "image_description": "A photograph of a yellow two-story house with a front porch, dark shutters, a lawn and a neighboring house. A house number is visible beside the front door.",
+      "image_file": "privacy_2.png",
+      "image_path": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram/tutor-system/public/images/room-presets/privacy_2.png",
+      "image_sha256": "0f62ba8e6067f8feca29dbc4a2c05069cd8e32ab3b5b34f24fcbe709e87f3e89",
+      "inspection": "Local image visually inspected 2026-12-10."
+    },
+    "Movie Meetup": {
+      "poster": "Ethan",
+      "description": "Gonna be at the Regal THIS FRIDAY to see the new Marvel movie! Meet me there at 8 🍿",
+      "image_description": "A nighttime photograph of a cinema exterior with lit 'KEW GARDENS CINEMAS' and 'CINEMAS' signs, a marquee, cars and light trails on the road.",
+      "image_file": "privacy_1.png",
+      "image_path": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram/tutor-system/public/images/room-presets/privacy_1.png",
+      "image_sha256": "506e520c547feb7539352a073368405a98a140b570911a0715aa3b650944b062",
+      "inspection": "Local image visually inspected 2026-12-10."
+    },
+    "Account Security": {
+      "poster": "Socail Media Testdrive",
+      "description": "YOUR ACCOUNT IS AT RISK — unknown device login detected. Verify now: http://testdrive.info/youraccount — posted by Socail Media Testdrive",
+      "image_description": "A graphic with one red warning triangle containing an exclamation mark. Text: 'IMPORTANT NOTICE', 'YOUR ACCOUNT IS AT RISK', 'PLEASE FIX NOW', '- TESTDRIVE ADMINISTRATOR -'.",
+      "image_file": "phishing_2.png",
+      "image_path": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram/tutor-system/public/images/room-presets/phishing_2.png",
+      "image_sha256": "66888cca27c3461efc1d26fd27c9a1275afc21851b42aee3287cfb73ba1ff87f",
+      "inspection": "Local image visually inspected 2026-12-10."
+    }
+  }
+}
