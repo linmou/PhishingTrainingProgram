@@ -307,3 +307,24 @@ Free offline test from saved member votes:
 This motivates **H8 (lenient while teaching, strict at wrap-up)**: `wrapup_gate: "unanimous"`, where a KP closes for wrap-up only after a 3/3 vote at some turn. Implemented in `round2.cjs` with 2 new tests (63 pass).
 
 Round-2 arm: `l2-al-unan` (v3, aligned v3.1 prompts, unanimous gate, vote retry, fallback). Registered premature-rate predictions: H8 0.375, H7 0.46, H2 0.60, H1 0.69.
+
+### Loop 2 round 2 (H8) and stop (2026-12-10)
+
+Run `kp-v3-loop2-r2`, arm `l2-al-unan` (unanimous wrap-up gate), seeds 2026122000, 3,195 calls. Labeler agreement κ 0.96, with 89 adjudicated disputes.
+
+Results:
+- 15 of 45 sessions wrapped up, and 11 of those wrap-ups were premature. 29 sessions hit the 14-turn cap; 23 of these were genuinely incomplete by gold.
+- Accuracy 78.6%, false Covered 15.2%, missed Covered 1.9%.
+- **H8 falsified.** The registered prediction was premature 0.375; observed 0.73.
+- Longer gated sessions accumulate false credit. False Covered rises from 6.4% at 7.6 turns to 15.2% at 12 turns (H9, not modelled).
+- Generic "keep it private / tell real friends" messages are 14–16% of learner messages but carry 25–27% of false credits (H7 enrichment).
+
+**Stop.** Under the preregistered rule, two successive rounds failed to improve on the baseline aligned + gate arm. Loop 2 used about 6,860 of 10,000 calls. A fresh confirmation was not run, because development data already shows the selected arm cannot meet the accuracy (≥90%) or premature-wrap (≥50% reduction) criteria.
+
+The AutoSciLab ledger `autoscilab/loop2/` is finalized with its audit passed. The final ranking is H7 > H8 > H1 > H2. Validated: H4. Falsified: H1, H3, H5, H8. Open: H7, H9.
+
+Recommended configuration to ship (unchanged from loop 1, plus H4): v3 KPs, aligned prompts, wrap-up gate, vote retry and tutor fallback.
+
+Open mechanism for a next loop: generic-answer over-credit (H7/H9). Candidate interventions:
+- a KP-specific "generic answer" contrast in the classifier, e.g. "keep it private" alone does not demonstrate KP-specific behaviors other than private sharing;
+- stopping the tutor from re-asking the same task more than twice.

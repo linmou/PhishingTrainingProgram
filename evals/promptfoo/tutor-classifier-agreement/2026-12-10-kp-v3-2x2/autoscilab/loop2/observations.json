@@ -74,5 +74,24 @@
       "premature_rate": 0.822,
       "failure_rate": 0.0
     }
+  },
+  {
+    "id": 5,
+    "round": 3,
+    "source": "manual",
+    "inputs": {
+      "kp_version": "v3",
+      "wrapup_gate": "unanimous",
+      "classifier_prompt": "v31",
+      "tutor_prompt": "v31",
+      "vote_retry": "on"
+    },
+    "observables": {
+      "accuracy": 0.786,
+      "fc_rate": 0.152,
+      "mc_rate": 0.019,
+      "premature_rate": 0.733,
+      "failure_rate": 0.0222
+    }
   }
 ]

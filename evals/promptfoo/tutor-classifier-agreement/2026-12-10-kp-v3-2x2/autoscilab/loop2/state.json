@@ -1,9 +1,9 @@
 {
   "budget": 12,
-  "queries_used": 4,
-  "observe_rounds": 2,
+  "queries_used": 5,
+  "observe_rounds": 3,
   "confidence_threshold": 0.9,
-  "confidence": 0.85,
+  "confidence": 0.6,
   "acquisition_mode": "disambiguate",
   "fit_settings": {
     "loss": "mse",
