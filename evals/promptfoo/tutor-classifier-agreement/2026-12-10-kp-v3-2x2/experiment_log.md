@@ -87,3 +87,35 @@ Candidate mechanisms for later rounds. The order is not a commitment; each round
 - Wording-only edits may run and may be selected.
 - Meaning changes may run as exploratory arms only, and cannot be the selected arm without owner approval.
 - Gold labels are always on meaning units, so arms with different wording remain comparable. Each round reports per-KP drift (units added, removed or regrouped) next to results.
+
+## Round 1 result and over-credit audit (2026-12-10)
+
+Run `kp-v3-2x2-r1`: 180 sessions, 16 error sessions, 5,169 provider calls. Gold from two blind labelers (98.7% agreement, κ 0.91) plus an independent adjudicator (304 disputes).
+
+| Arm | Classifier accuracy | False Covered rate | Open KPs at wrap-up | Unsupported KPs at wrap-up | Error sessions |
+|---|---:|---:|---:|---:|---:|
+| v2-current | 51.9% | 32.5% | 0.81 | 3.50 | 3 |
+| v3-current | 56.0% | 31.9% | 0.74 | 3.43 | 3 |
+| v2-aligned | 57.7% | 24.8% | 1.24 | 3.62 | 8 |
+| v3-aligned | 67.3% | 19.8% | 1.84 | 3.42 | 2 |
+
+The classifier improves with v3 and alignment together: +15.5 points, 95% interval [11.4, 19.7]. Tutor wrap-up behaviour is unchanged in every arm: 0 of 164 wrap-ups are gold-complete, after about 6 learner turns. Disagreement therefore grows as the classifier gets stricter.
+
+**Over-credit audit.** Two blind gpt-6-astra auditors judged a stratified sample of 60 false-Covered cases, 5 per arm and missing-part type. They agreed on 57 of 60. Consensus: classifier right in 29, gold right in 27, ambiguous in 1.
+
+Gold was too strict in two patterns, both covered by existing rules:
+- answers in the context of a tutor question that names a visible detail;
+- a performed check counting as the "check X" behavior.
+
+Guide v3.1 states both explicitly, and round 1 is being relabeled under it; v3.0 labels and gold are archived with a `-v3.0` suffix.
+
+Genuine classifier over-credit remains on:
+- compound "check and hide" (Location KP2);
+- a vague "the link is weird" (Account KP4);
+- not clicking without a positive "stay calm" (Account KP1);
+- an unquoted invitation (Movie KP4);
+- a substituted remedy (Location KP1 and KP4).
+
+Evidence: `raw/sim/kp-v3-2x2-r1/fc-audit/` (sample, auditor-1.json, auditor-2.json).
+
+AutoSciLab update: M3 (design and measurement strictness) is partly supported on the over-credit side. M1 and M2 remain open on tutor behaviour. The round-2 arms (wrap-up gate, hybrid, quorum) are unchanged by this finding, because they test the tutor and classifier mechanisms. They will be scored with guide v3.1.
