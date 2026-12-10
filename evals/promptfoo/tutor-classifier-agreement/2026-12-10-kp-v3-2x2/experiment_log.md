@@ -162,3 +162,43 @@ AutoSciLab results:
 The legacy Layer B metrics bridge cannot score gate-blocked consolidation events. Those historical-only metrics are therefore unavailable for round 2; primary scores are complete.
 
 Round 3: a single arm, `r3-al-hybrid-gate` (v3, aligned, hybrid, gate, quorum repair). Both surviving models predict about 0.5 unsupported KPs per wrap-up there; they disagree on failure rate. Round-2 seeds are kept for pairing. `--seed-base` was added for the fresh-seed confirmation batch.
+
+## Round 3 and confirmation (2026-12-10)
+
+**Round 3** (`kp-v3-2x2-r3`, arm `r3-al-hybrid-gate`: v3, aligned, Jev+qwen hybrid, gate, quorum repair; 2,977 calls):
+- 22 of 45 sessions wrapped up and 19 hit the 14-turn cap. By gold, 18 of those 19 were genuinely incomplete.
+- Classifier accuracy was 59%, false Covered 8.7%, missed Covered 5.1%, and unsupported KPs per wrap 1.27, versus 1.24 for gate alone.
+- The hybrid does not improve gated wrap-ups, and both surviving models (m2, m4) predicted about 0.5, so both are falsified at this point.
+- The residual over-credit is concentrated on specific compound KPs, not spread uniformly.
+- Labeler agreement was κ 0.94, with 143 adjudicated disputes.
+
+**Confirmation** (`kp-v3-2x2-confirm`): fresh seeds 2026121900+ that no earlier round used. The selected arm `c-al-gate` (v3, aligned, qwen, gate) ran against `c-v2-current`, 45 sessions each, 3,044 calls. Labeler agreement was κ 0.92, with 196 adjudicated disputes.
+
+| Metric | v2-current | aligned + gate | Difference [95% CI] |
+|---|---:|---:|---|
+| Classifier KP-state accuracy | 64.9% | 74.0% | +9.2 pts [4.0, 14.5] |
+| Classifier false Covered | 22.7% | 14.3% | −8.4 pts [−12.7, −4.2] |
+| Open KPs at wrap-up (conflict) | 0.90 | 0 | −0.90 [−1.28, −0.54] |
+| Unsupported KPs per wrap-up | 2.67 | 1.73 | −0.95 [−1.27, −0.63] |
+| Premature wrap-ups | 39/40 | 36/40 | — |
+| Learned KP fraction | 35% | 58% | +23 pts [15, 31] |
+| Error sessions | 5/45 | 5/45 | 0 [−9, +11] |
+
+**Preregistered gate:**
+
+| Criterion | Result |
+|---|---|
+| 1. Accuracy ≥ 90% with a positive interval and no rise in false Covered | **Fails.** The interval is positive and false Covered fell, but accuracy is 74%. |
+| 2. Premature wrap-ups fall ≥ 50% | **Fails.** 39/40 → 36/40, an 8% reduction. Unsupported KPs per wrap-up fell 35%. |
+| 3. Disagreement at wrap-up falls | **Passes.** Interval strictly below zero. |
+| 4. Error sessions ≤ 5% | **Fails.** 11.1% in both arms. |
+
+**Decision.** The loop stops on the budget cap: about 17,850 of 20,000 calls are used, and another arm plus labeling and a fresh confirmation would not fit. This is reported as a stop, not as success. The AutoSciLab ledger is finalized with its audit passed (`autoscilab/loop/final_result.json`).
+
+**Established:**
+- v3 KPs and aligned prompts improve the classifier.
+- The wrap-up gate removes tutor–classifier conflict and lifts learning coverage.
+
+**Remaining failures:**
+- Residual classifier over-credit on specific compound KPs passes straight through the gate (14% false Covered).
+- Session errors (11%) come from classifier invalid output and tutor empty-instruction failures; quorum repair does not address them.

@@ -3,7 +3,7 @@
   "queries_used": 9,
   "observe_rounds": 3,
   "confidence_threshold": 0.9,
-  "confidence": 0.45,
+  "confidence": 0.5,
   "acquisition_mode": "disambiguate",
   "fit_settings": {
     "loss": "mse",
