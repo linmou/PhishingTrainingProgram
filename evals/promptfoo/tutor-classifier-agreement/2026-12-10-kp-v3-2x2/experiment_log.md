@@ -67,3 +67,23 @@ The owner approved kp-v3 and the aligned prompts, and asked for full-auto iterat
 **Budget and stopping.** Hard cap 20,000 provider calls across all rounds and at most 5 rounds. Each round is about 4,600 calls at 4 arms, or less when fewer arms are run. Stop at the acceptance gate, the cap, or when two successive rounds show no improvement in the primary metrics (classifier accuracy, premature consolidation, disagreement). A budget stop is not reported as success.
 
 **Provenance.** Each round is a separate run id with frozen inputs. Results and memory are committed on `exp/kp-v3-2x2` after each round. Raw data stays local, under the ignored `raw/`.
+
+### Owner amendment, recorded after round-1 generation and before any round-1 scoring
+
+The owner widened the admissible interventions: any part of the production pipeline may be questioned and changed inside experiment arms. The acceptance gate, the confirmation-batch rule and the budget cap are unchanged. Jev calls count toward the 20,000-call cap.
+
+Candidate mechanisms for later rounds. The order is not a commitment; each round picks where the surviving hypotheses disagree most.
+
+| ID | Mechanism | Arm change | What it predicts |
+|---|---|---|---|
+| H4 | Hybrid classifier | Jev `noul` probability per KP decides confident cases (thresholds tuned on round data, frozen before confirmation). The uncertain band goes to the qwen3.8 three-vote classifier. | Fewer invalid outputs and fewer false Covered. Accuracy is at least qwen-only. |
+| H5 | Quorum repair | Two agreeing valid votes decide when the third vote is invalid. Fewer than two valid votes, or disagreement, still fails. | Error sessions fall with no change in semantic accuracy. |
+| H6 | Tutor states per-KP claims | The tutor output adds `kp_claims` (task-level done/open). | Tutor correctness becomes measurable per turn. Making claims explicit lowers premature wrap-up. |
+| H7 | Single source of truth | The tutor may wrap up only when the classifier has no open KPs, and sees task-level classifier progress. | Wrap-up disagreement falls to near zero by construction. Tutor correctness then tracks classifier correctness. |
+| H8 | Task-level classification | The classifier judges each task (Observation, Understanding, Behavior) and the server combines them under the one-of/all-of rules. | Fewer false Covered on partial KPs. The risk is the same over-credit seen in the 2026-12-07 structured experiment. |
+| H9 | Continued KP refinement | Wording fixes for KPs that the round data shows are misread. | Higher accuracy on the specific KPs changed. |
+
+**KP drift guard (H9).** Every KP edit is versioned `kp-v3.<n>`. Before use, an independent gpt-6-astra reviewer checks each edit against kp-v3 and the KP principles, and classifies it as *wording only* or *meaning change*.
+- Wording-only edits may run and may be selected.
+- Meaning changes may run as exploratory arms only, and cannot be the selected arm without owner approval.
+- Gold labels are always on meaning units, so arms with different wording remain comparable. Each round reports per-KP drift (units added, removed or regrouped) next to results.
