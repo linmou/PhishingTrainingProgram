@@ -36,5 +36,43 @@
       "premature_rate": 0.5,
       "failure_rate": 0.1111
     }
+  },
+  {
+    "id": 3,
+    "round": 2,
+    "source": "manual",
+    "inputs": {
+      "kp_version": "v3",
+      "wrapup_gate": "on",
+      "classifier_prompt": "v32",
+      "tutor_prompt": "v31",
+      "vote_retry": "on"
+    },
+    "observables": {
+      "accuracy": 0.764,
+      "fc_rate": 0.12,
+      "mc_rate": 0.033,
+      "premature_rate": 0.75,
+      "failure_rate": 0.0222
+    }
+  },
+  {
+    "id": 4,
+    "round": 2,
+    "source": "manual",
+    "inputs": {
+      "kp_version": "v3",
+      "wrapup_gate": "on",
+      "classifier_prompt": "v32",
+      "tutor_prompt": "v32",
+      "vote_retry": "on"
+    },
+    "observables": {
+      "accuracy": 0.738,
+      "fc_rate": 0.13,
+      "mc_rate": 0.049,
+      "premature_rate": 0.822,
+      "failure_rate": 0.0
+    }
   }
 ]

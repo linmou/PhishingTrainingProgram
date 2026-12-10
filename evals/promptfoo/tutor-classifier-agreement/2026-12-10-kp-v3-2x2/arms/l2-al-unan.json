@@ -1,0 +1,22 @@
+{
+  "purpose": "Loop-2 H8: aligned (v3.1) prompts, unanimous wrap-up gate, vote retry, tutor fallback.",
+  "id": "l2-al-unan",
+  "scenarios": [
+    "Location Sharing",
+    "Movie Meetup",
+    "Account Security"
+  ],
+  "kp_version": "kp-v3-2026-12-10",
+  "inventory_file": "kp-v3-2026-12-10.json",
+  "prompt_variant": "aligned",
+  "prompt_file": "prompts/aligned.json",
+  "tutor_model": "qwen3.8-flash",
+  "classifier_model": "qwen3.8-flash",
+  "simulator_model": "deepseek-v4.1-flash",
+  "progress_format": "production",
+  "wrapup_gate": "unanimous",
+  "quorum": "strict",
+  "classifier_mode": "qwen",
+  "vote_retry": "on",
+  "tutor_gate_fallback": "on"
+}

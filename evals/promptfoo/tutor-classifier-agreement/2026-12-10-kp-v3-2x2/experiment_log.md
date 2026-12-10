@@ -282,3 +282,28 @@ Both arms use the gate, vote retry and the tutor fallback. On development seeds 
 - H1: accuracy 0.83 and premature 0.50 in both arms.
 - H2: premature 0.50, rising to 0.65 with the v3.2 tutor.
 - H7: false Covered about 0.18 and premature rising.
+
+### Loop 2 round 1 result and round 2 design (2026-12-10)
+
+Run `kp-v3-loop2-r1` (seeds 2026122000, 3,320 calls). Labeler agreement was κ 0.91, with 326 adjudicated disputes. Scored under v3.2:
+
+| Arm | Accuracy | False Covered | Missed Covered | Premature wrap-ups | Error sessions | P2 false Covered |
+|---|---:|---:|---:|---:|---:|---:|
+| baseline aligned + gate (dev batch) | 80.2% | 6.4% | 6.5% | 20/40 | 5/45 | 14% |
+| v3.2 classifier prompt + aligned tutor | 76.4% | 12.0% | 3.3% | 33/44 | 1/45 | 26% |
+| v3.2 classifier + v3.2 tutor | 73.8% | 13.0% | 4.9% | 37/45 | 0/45 | 23% |
+
+Findings:
+- **H1 falsified.** The lenient classifier prompt doubles false Covered and makes gated wrap-ups worse.
+- **H7 supported.** It predicted the direction of both false Covered and premature wrap-ups.
+- **H2.** The tutor-prompt contrast is not significant: accuracy −2.6 pts [−6.5, +1.3].
+- **H4 supported.** Vote retry and the tutor fallback cut error sessions from 11% to 1%.
+- The v3.2 tutor often proposes "say friday night instead" rewrites, which gold counts as contradictions of "post after leaving".
+
+Free offline test from saved member votes:
+- Requiring 3/3 votes for Covered does not raise accuracy. It trades false for missed credit, so member errors are correlated.
+- Applied only to the wrap-up decision, it would have blocked 14 of 20 premature wrap-ups in the baseline arm, and 10 of 20 correct ones.
+
+This motivates **H8 (lenient while teaching, strict at wrap-up)**: `wrapup_gate: "unanimous"`, where a KP closes for wrap-up only after a 3/3 vote at some turn. Implemented in `round2.cjs` with 2 new tests (63 pass).
+
+Round-2 arm: `l2-al-unan` (v3, aligned v3.1 prompts, unanimous gate, vote retry, fallback). Registered premature-rate predictions: H8 0.375, H7 0.46, H2 0.60, H1 0.69.

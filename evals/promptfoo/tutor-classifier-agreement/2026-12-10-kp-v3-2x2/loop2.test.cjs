@@ -225,3 +225,22 @@ test('calibration prepares with zero calls, includes failed classifier turns, re
   await assert.rejects(calibration.calibrate({ ...options, workers: 26 }), /1..25/);
   await assert.rejects(calibration.calibrate({ ...options, model: 'changed' }), /drift/);
 });
+
+// round2.cjs unanimous gate (H8): wrap-up stays blocked until all three votes credited the item at some turn.
+test('unanimousItems requires all three valid votes to credit the item', () => {
+  const vote = ids => ({ parsed: { events: ids.map(id => ({ item_id: id, kind: 'demonstrated_understanding' })) } });
+  assert.deepEqual(adapter.unanimousItems({ calls: [vote(['a', 'b']), vote(['a']), vote(['a', 'b'])] }), ['a']);
+  assert.deepEqual(adapter.unanimousItems({ calls: [vote(['a']), vote(['a'])] }), []);
+  assert.deepEqual(adapter.unanimousItems({ calls: [vote(['a']), vote(['a']), { parsed: null }] }), []);
+  assert.deepEqual(adapter.unanimousItems(null), []);
+});
+test('unanimous gate keeps a covered-but-unconfirmed KP open at wrap-up', async () => {
+  const f = await mockFreeze(), job = legacy.jobsFor(f)[0], input = await r.tutorInput(job.scenario.source, [learner], learner);
+  const arm = { ...job.arm, arm: { ...job.arm.arm, wrapup_gate: 'unanimous', tutor_gate_fallback: 'on' } };
+  const covered = items.map(i => ({ ...i, status: 'covered' }));
+  const consolidate = async () => response({ reason: 'Mock.', decision: { guard_mode: false, instruction: 'consolidation' }, response: 'Done.' });
+  const blocked = await adapter.tutorWithGate(job.room, input, covered, arm, consolidate, {}, f.gate, null, false, new Set());
+  assert.ok(blocked.gate_events.some(e => e.type === 'gate_blocked'));
+  const allowed = await adapter.tutorWithGate(job.room, input, covered, arm, consolidate, {}, f.gate, null, false, new Set(covered.map(i => i.id)));
+  assert.equal(allowed.gate_events.length, 0); assert.equal(allowed.parsed.decision.instruction, 'consolidation');
+});

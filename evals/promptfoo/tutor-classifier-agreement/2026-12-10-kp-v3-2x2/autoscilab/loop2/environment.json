@@ -19,7 +19,8 @@
       "kind": "categorical",
       "levels": [
         "off",
-        "on"
+        "on",
+        "unanimous"
       ],
       "role": "intervention",
       "baseline": "off"

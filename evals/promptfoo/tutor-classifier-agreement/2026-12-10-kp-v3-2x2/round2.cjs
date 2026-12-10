@@ -11,7 +11,7 @@ function switches(arm) {
   const result = Object.fromEntries(Object.entries(DEFAULTS).map(([key, value]) => [key, arm[key] ?? value]));
   // Preserve legacy switch fingerprints when new switches were not configured.
   for (const key of ['vote_retry', 'tutor_gate_fallback', 'jev_rules']) if (arm[key] !== undefined) result[key] = arm[key];
-  for (const [key, choices] of Object.entries({ wrapup_gate: ['on', 'off'], quorum: ['strict', 'repair'], classifier_mode: ['qwen', 'hybrid', 'jev'],
+  for (const [key, choices] of Object.entries({ wrapup_gate: ['on', 'off', 'unanimous'], quorum: ['strict', 'repair'], classifier_mode: ['qwen', 'hybrid', 'jev'],
     vote_retry: ['on', 'off'], tutor_gate_fallback: ['on', 'off'], jev_rules: ['v3.1', 'v3.2'] })) {
     if (!(key in result)) continue;
     if (!choices.includes(result[key])) throw new Error('Invalid arm switch: ' + key);
@@ -137,9 +137,17 @@ function continuationFor(open, progress) {
     : 'Let’s continue KP' + first.number + '. ' + contained.map(t => t.task + ': ' + t.text).join(' ') + ' Which part can you explain?';
   return { kp: first.number, task: target?.task || null, task_resolution: target ? 'configured_single_task_or_explicit_missing_clause' : 'unknown_from_kp_state', instruction, response };
 }
-async function tutorWithGate(room, input, items, arm, call, evidence, gate, classifierExplanation = null, previouslyBlocked = false) {
-  const enabled = switches(arm.arm).wrapup_gate === 'on', events = [], candidates = [];
-  const open = items.map((item, i) => ({ item, number: i + 1 })).filter(({ item }) => item.status !== 'covered');
+// "unanimous" gate: an item only counts as closed for wrap-up once all three classifier votes credited it at some turn (H8: lenient while teaching, strict at wrap-up).
+function unanimousItems(classification) {
+  const votes = (classification?.calls || []).map(c => c.parsed?.events).filter(Array.isArray);
+  if (votes.length !== 3) return [];
+  const ids = new Set(votes.flatMap(v => v.filter(e => e.kind === 'demonstrated_understanding').map(e => e.item_id)));
+  return [...ids].filter(id => votes.every(v => v.some(e => e.item_id === id && e.kind === 'demonstrated_understanding')));
+}
+async function tutorWithGate(room, input, items, arm, call, evidence, gate, classifierExplanation = null, previouslyBlocked = false, confirmed = null) {
+  const mode = switches(arm.arm).wrapup_gate, enabled = mode !== 'off', events = [], candidates = [];
+  const open = items.map((item, i) => ({ item, number: i + 1 }))
+    .filter(({ item }) => item.status !== 'covered' || (mode === 'unanimous' && !(confirmed && confirmed.has(item.id))));
   const progress = taskProgress(items, evidence);
   let instruction = '';
   for (let attempt = 0; ; attempt++) {
@@ -168,7 +176,7 @@ async function tutorWithGate(room, input, items, arm, call, evidence, gate, clas
 async function simulateSession(frozen, job, invoke, log = () => {}, checkpoint = () => {}) {
   const { arm, scenario, room, persona, rep } = job;
   const source = clone(scenario.source), studentId = 'simulated-learner', tutorId = 'simulated-tutor';
-  const edge = loadProduction(arm.edge_snapshot), items = r.canonicalItems(source.room.id, studentId, room.prompt_config.detection_areas), evidence = {};
+  const edge = loadProduction(arm.edge_snapshot), items = r.canonicalItems(source.room.id, studentId, room.prompt_config.detection_areas), evidence = {}, confirmed = new Set();
   const comments = Array.isArray(source.room.pre_populated_dialogue) ? source.room.pre_populated_dialogue : source.room.pre_populated_dialogue?.posts || [];
   const post = [source.room.title, source.room.description || '', 'Comments:', ...comments.map(c => `${c.user_name || c.author || c.role || 'Participant'}: ${c.message ?? c.content ?? c.text ?? ''}`)].join('\n');
   const seed = frozen.repetition_seeds[rep - 1];
@@ -207,6 +215,7 @@ async function simulateSession(frozen, job, invoke, log = () => {}, checkpoint =
           if (transition.disposition === 'apply') Object.assign(item, transition.next);
           evidence[item.id] = { quote: event.evidence_quote, note: event.explanation };
         }
+        for (const id of unanimousItems(step.classification)) if (!confirmed.has(id)) { confirmed.add(id); session.events.push({ type: 'unanimous_confirmed', item_id: id, message_id: learner.id }); }
         if (step.classification.applied.quorum_repaired) session.events.push({ ...step.classification.applied.quorum_repaired, message_id: learner.id });
         session.events.push(...(step.classification.applied.vote_retries || []).map(event => ({ ...event, message_id: learner.id })));
       }
@@ -215,7 +224,7 @@ async function simulateSession(frozen, job, invoke, log = () => {}, checkpoint =
       phase = 'tutor';
       const input = await r.tutorInput(source, session.transcript, learner);
       const generatedTutor = await tutorWithGate(room, input, items, arm, recordedCall, evidence, frozen.gate, step.classification.applied.explanation,
-        session.events.some(event => event.type === 'gate_blocked'));
+        session.events.some(event => event.type === 'gate_blocked'), confirmed);
       session.tutors.push({ parent_message_id: learner.id, input, ...generatedTutor });
       session.events.push(...generatedTutor.gate_events.map(event => ({ ...event, message_id: learner.id }))); checkpoint(session);
       if (generatedTutor.error || !generatedTutor.parsed) throw new Error(generatedTutor.error || 'Invalid tutor output');
@@ -234,4 +243,4 @@ async function simulateSession(frozen, job, invoke, log = () => {}, checkpoint =
   session.ngram_overlap = legacy.ngramOverlap(session.transcript, legacy.unitsFor(frozen, scenario));
   session.completed = true; session.completed_at = new Date().toISOString(); checkpoint(session); return session;
 }
-module.exports = { switches, quorumSnapshot, voteRetrySnapshot, jevState, probabilityEvent, reduceEvent, taskProgress, classify, continuationFor, tutorWithGate, simulateSession };
+module.exports = { switches, quorumSnapshot, voteRetrySnapshot, jevState, probabilityEvent, reduceEvent, taskProgress, classify, continuationFor, tutorWithGate, simulateSession, unanimousItems };

@@ -1,9 +1,9 @@
 {
   "budget": 12,
-  "queries_used": 2,
-  "observe_rounds": 1,
+  "queries_used": 4,
+  "observe_rounds": 2,
   "confidence_threshold": 0.9,
-  "confidence": null,
+  "confidence": 0.85,
   "acquisition_mode": "disambiguate",
   "fit_settings": {
     "loss": "mse",
@@ -15,64 +15,39 @@
     {
       "inputs": {
         "kp_version": "v3",
-        "wrapup_gate": "on",
-        "classifier_prompt": "v32",
+        "wrapup_gate": "unanimous",
+        "classifier_prompt": "v31",
         "tutor_prompt": "v31",
         "vote_retry": "on"
       },
       "predictions": {
-        "h1_classifier_leniency": {
-          "accuracy": 0.8310682262249844,
-          "fc_rate": 0.06304890659480893,
-          "mc_rate": 0.02913286717374657,
-          "premature_rate": 0.5,
-          "failure_rate": 0.03883397440664561
+        "h7_generic_overcredit": {
+          "accuracy": 0.7876050540243564,
+          "fc_rate": 0.07199102532392408,
+          "mc_rate": 0.06175910401495172,
+          "premature_rate": 0.458710399766979,
+          "failure_rate": 0.0110999999952906
+        },
+        "h8_strict_wrapup": {
+          "accuracy": 0.7876051013659074,
+          "fc_rate": 0.07199102417505483,
+          "mc_rate": 0.06175906495401065,
+          "premature_rate": 0.3747923919226308,
+          "failure_rate": 0.011099899520665944
         },
         "h2_elicitation": {
-          "accuracy": 0.8212243109216786,
-          "fc_rate": 0.06974999999988252,
-          "mc_rate": 0.032275689068291466,
-          "premature_rate": 0.5,
-          "failure_rate": 0.04444000000000001
+          "accuracy": 0.7655540214812498,
+          "fc_rate": 0.09737500000083027,
+          "mc_rate": 0.057195978560809754,
+          "premature_rate": 0.6000000000499672,
+          "failure_rate": 0.0111
         },
-        "h7_generic_overcredit": {
-          "accuracy": 0.7385349472419729,
-          "fc_rate": 0.18337503985511777,
-          "mc_rate": 0.0013400128991123742,
-          "premature_rate": 1.3145164147381396,
-          "failure_rate": 0.027969591283175124
-        }
-      }
-    },
-    {
-      "inputs": {
-        "kp_version": "v3",
-        "wrapup_gate": "on",
-        "classifier_prompt": "v32",
-        "tutor_prompt": "v32",
-        "vote_retry": "on"
-      },
-      "predictions": {
         "h1_classifier_leniency": {
-          "accuracy": 0.8310682262249844,
-          "fc_rate": 0.06304890659480893,
-          "mc_rate": 0.02913286717374657,
-          "premature_rate": 0.5,
-          "failure_rate": 0.03883397440664561
-        },
-        "h2_elicitation": {
-          "accuracy": 0.8212243109216786,
-          "fc_rate": 0.06974999999988252,
-          "mc_rate": 0.032275689068291466,
-          "premature_rate": 0.65,
-          "failure_rate": 0.04444000000000001
-        },
-        "h7_generic_overcredit": {
-          "accuracy": 0.7385349472419729,
-          "fc_rate": 0.18337503985511777,
-          "mc_rate": 0.0013400128991123742,
-          "premature_rate": 1.3145164147381396,
-          "failure_rate": 0.027969591283175124
+          "accuracy": 0.760100146787485,
+          "fc_rate": 0.10395747080259722,
+          "mc_rate": 0.05606738248721536,
+          "premature_rate": 0.6906666666523583,
+          "failure_rate": 0.011100000000000002
         }
       }
     }
