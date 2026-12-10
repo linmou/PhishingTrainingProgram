@@ -1,0 +1,21 @@
+{
+  "purpose": "Confirmation baseline: v2-current settings as a switch arm so it shares fresh seeds with the selected arm.",
+  "id": "c-v2-current",
+  "scenarios": [
+    "Location Sharing",
+    "Movie Meetup",
+    "Account Security"
+  ],
+  "kp_version": "kp-v2-2026-12-07",
+  "inventory_file": "kp-v2-2026-12-07.json",
+  "prompt_variant": "current",
+  "prompt_file": "prompts/current.json",
+  "tutor_model": "qwen3.8-flash",
+  "classifier_model": "qwen3.8-flash",
+  "simulator_model": "deepseek-v4.1-flash",
+  "progress_format": "production",
+  "tutor_prompt_edits": [],
+  "wrapup_gate": "off",
+  "quorum": "strict",
+  "classifier_mode": "qwen"
+}

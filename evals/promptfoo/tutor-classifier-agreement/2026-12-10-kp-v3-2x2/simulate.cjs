@@ -16,7 +16,7 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const hashFile = file => r.sha(fs.readFileSync(file));
 const ARMS = ['v2-current', 'v3-current', 'v2-aligned', 'v3-aligned'];
 // Switch-based arms (rounds 2+); they share the round-2 freeze path and default seeds.
-const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum', 'r3-al-hybrid-gate'];
+const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum', 'r3-al-hybrid-gate', 'c-v2-current', 'c-al-gate', 'c-al-hybrid-gate'];
 const TITLES = ['Location Sharing', 'Movie Meetup', 'Account Security'];
 function positive(value, name) {
   const n = Number(value); if (!Number.isInteger(n) || n < 1) throw new Error(name + ' must be a positive integer'); return n;
@@ -193,8 +193,8 @@ async function run(options, invoke, log = text => process.stderr.write(text + '\
 }
 async function main() {
   const [command, ...args] = process.argv.slice(2), options = {};
-  const allowed = { freeze: ['run-id', 'arms', 'personas', 'reps', 'cases', 'num-workers'], run: ['run-id', 'num-workers', 'live'],
-    'dry-run': ['run-id', 'num-workers', 'arms', 'personas', 'reps'] };
+  const allowed = { freeze: ['run-id', 'arms', 'personas', 'reps', 'cases', 'num-workers', 'seed-base'], run: ['run-id', 'num-workers', 'live'],
+    'dry-run': ['run-id', 'num-workers', 'arms', 'personas', 'reps', 'seed-base'] };
   if (!allowed[command] || args.length % 2) throw new Error('Use freeze, run, or dry-run with --name value pairs');
   for (let i = 0; i < args.length; i += 2) {
     const name = args[i].slice(2);
