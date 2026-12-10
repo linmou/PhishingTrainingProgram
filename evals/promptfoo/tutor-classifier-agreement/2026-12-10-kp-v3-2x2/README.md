@@ -2,7 +2,7 @@
 
 Intent: make the owner-approved task and evidence rules testable through a frozen, auditable closed-loop experiment.
 
-Updated: 2026-12-10. Round-1 source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`; round-2 build baseline: `59ec102a62966b383ec9557d7a277edd1eb3499b`. Each run freezes its actual source hashes. Round-2 implementation is verified; Jev calibration is blocked.
+Updated: 2026-12-10. Round-1 source baseline: `978cda3e336bc857df12c46b1c9418afe5b2a21e`; round-2 build baseline: `59ec102a62966b383ec9557d7a277edd1eb3499b`; loop-2 build baseline: `c031085ddc8e03fbc598b21da327b17056276972`. Each run freezes its actual source hashes. Loop-2 v3.2 empirical calibration awaits relabeled gold and provider execution.
 
 ## Round 2: gate, hybrid routing and quorum repair
 
@@ -126,3 +126,79 @@ Focused tests cover arm requests/hashes, unit outcomes, retry/resume, concurrent
 Review the KP edits and task mappings, especially preserved multi-part requirements and conditional help plans. Nintendo KP5 contains only Behavior; Contact knowledge remains Understanding. Choose independent labelers/adjudicator and calibrate evidence before the live run. Approve a budget using current provider prices. Decide whether a later output-contract experiment should expose structured per-KP tutor judgments; this build leaves unknown claims explicit. Synthetic personas and three scenarios do not establish real-learner benefit or broad production acceptance.
 
 Runtime tooling: simulation, transport, scoring and legacy Python bridge, labeling, audit/report and oracle scripts. Required evidence: inventories, mappings, prompt patches, preregistration, budget and build verification. `*.test.cjs` files are mocked verification. Raw sessions, journals, label files and temporary fixtures remain local under ignored `raw/` or the system temporary directory.
+
+## Loop 2: v3.2 build and offline verification
+
+Intent: implement the second-loop preregistration under owner decision 7, with reproducible historical scoring and a separate v3.2 measurement standard.
+
+Changed factors: (1) `meaning-units-v3.2.json` groups all mapped units of each task into one `any_of` group, keeping one required `all_of` group per Observation, Understanding or Behavior task; (2) `prompts/aligned-v32.json` changes tutor and classifier evidence rules and examples; (3) `jev.cjs` selects `RULES_V32` by `jev_rules`; (4) classifier engine is qwen, Jev-only, or hybrid; (5) failed-member retry and gate fallback are enabled in each candidate. All 26 v2/v3 KP mappings in the three experimental scenarios are covered. The seven-scenario authoring inventories are not expanded into new evaluation scenarios.
+
+Every changed sentence and removed example is in the appended v3.2 section of [owner-review.diff](prompts/owner-review.diff). Exact Jev text is exported as `RULES_V32`; `RULES` remains the historical text. The four owner anchors appear in both aligned prompts and the Jev question. Learner ownership, echo credit, task boundaries and the bare-agreement rule remain explicit. Legacy prompt files remain reproducible.
+
+`score.cjs RUN OUTPUT --standard v3.2` selects the new mapping and records the standard and mapping hash. Its default is v3.1. [loop2-v31-identity.json](results/loop2-v31-identity.json) records reproduction of r1/r2/r3/confirmation, including 10,000 bootstrap resamples. New score files add `standard` and update `scoring_source_sha256`; all remaining serialized bytes are compared against the archived scores. Whole output files therefore differ in those two provenance fields. The old files themselves remain unchanged. Confirmation reproduction reads `labels-gold-v3.1` with `gold-freeze-v3.1.json`.
+
+The three `l2-*` candidates share v3 KPs, aligned-v32 prompts, gate on, strict three-member quorum, `vote_retry: on` and `tutor_gate_fallback: on`. A failed format repair gets one fresh original-request call for that member before quorum logic; each attempt records member identity and retry status. The optional existing quorum-repair switch composes after that retry. `c2-v2-current` copies the prior confirmation baseline factors. `c2-l2-qwen-v32`, `c2-l2-jev-v32` and `c2-l2-hybrid-v32` are selection placeholders, not a chosen winner.
+
+Jev-only makes one request per learner turn for all KPs and records every probability. State is Covered at `P >= T_cov`, Partial at `T_part <= P < T_cov`, and Pending below `T_part`. The event reducer derives the canonical state pair through the existing production transition function from its canonical pending pair, allowing cumulative upward and downward revisions. The hybrid uses the same calibrated thresholds: high becomes Covered, low becomes Pending, and the middle band goes to the three qwen votes. This v3.2 low-band reset is a changed factor from the historical hybrid, whose low band left prior state unchanged.
+
+Fallback after a gate block retains the raw provider attempts and emits a separate `tutor_gate_fallback` event plus a visible scaffolding response. It names the first open KP and an explicitly missing task when classifier explanation clauses supply one, or the sole configured task. A whole-KP Jev probability cannot reveal which of several tasks is missing: in that case the fixed continuation names the configured tasks and asks which remains to be explained, recording `task_resolution: unknown_from_kp_state`. This is a limitation of the available task evidence. The fallback does not substitute for malformed JSON, transport failures, or valid Guard replies.
+
+### Calibration and call budget
+
+`calibrate-jev-v32.cjs` defaults to `kp-v3-2x2-confirm`, `c-al-gate`, `labels-gold` and `gold-freeze.json`. It requires frozen v3.2 guide/gold provenance. This development dataset contains 45 sessions and 344 learner turns; all turns, including failed qwen classifications, enter calibration. Zero-learner failures have no Jev request and are counted separately. Requests, gold/baseline state pairs, source hashes, responses and resumable per-call journals live under `raw/calibration-jev-v32/`.
+
+The offline sweep enumerates every threshold pair from observed probabilities plus 0 and 1, with `0 <= T_part <= T_cov <= 1`. This covers every attainable three-state partition. It jointly maximizes KP-state accuracy subject to false-Covered count no greater than the original c-al-gate predictions on the same rows; ties choose higher T_cov, then higher T_part. Full sweep rows are written into `jev-thresholds-v32.json`. An infeasible constraint stays blocked. These are development estimates, not held-out accuracy. The checked-in placeholder is blocked until real calibration is complete; dry runs use explicitly marked synthetic thresholds.
+
+Call estimates below use the observed 344 development turns per 45-session arm. `d` is the fraction of turns with at least one middle-band KP. Estimates exclude format repairs, gate regenerations and transport retries.
+
+| Arm | Ordinary calls per turn | At 344 turns | At 630-turn cap |
+| --- | ---: | ---: | ---: |
+| l2-qwen-v32 | 5 | 1,720 | 3,150 |
+| l2-jev-v32 | 3 | 1,032 | 1,890 |
+| l2-hybrid-v32 | 3 + 3d | 1,032–2,064 | 1,890–3,780 |
+
+Calibration adds 344 ordinary Jev calls. Worst logical calls per turn, including classifier format repair/fresh retry and three tutor candidates with format repair, are 16/8/17 respectively; transport retries can multiply HTTP attempts by six. The preregistered 10,000-call budget includes Jev and confirmation. Start development with one repetition (15 sessions per arm), inspect actual usage before further rounds, and reserve confirmation capacity. Concurrency is not a budget cap.
+
+### Exact next commands
+
+Run from this directory. Connection identifiers below are copied from the existing calibrated Jev artifact; `jev.callJev` checks them against the configured provider before dispatch. Credentials use the existing transport loader.
+
+```sh
+rtk proxy node calibrate-jev-v32.cjs prepare --model jev-latest --endpoint https://api.typesafe.ai/v1/systemone
+rtk proxy node calibrate-jev-v32.cjs run --model jev-latest --endpoint https://api.typesafe.ai/v1/systemone --num-workers 25 --live true
+rtk proxy node calibrate-jev-v32.cjs run --model jev-latest --endpoint https://api.typesafe.ai/v1/systemone
+```
+
+The first command prepares requests. The second executes/resumes the approved calls. The third reuses complete receipts and selects thresholds offline; without receipts it reports incomplete and makes zero calls. A changed input requires a new `--raw-dir`; changed calibrated thresholds require a new `--output`. Finish v3.2 adjudication and its gold freeze before these commands.
+
+Development freeze/run and scoring:
+
+```sh
+rtk proxy node simulate.cjs freeze --run-id kp-v3-loop2-r1 --arms l2-qwen-v32,l2-jev-v32,l2-hybrid-v32 --reps 1 --seed-base 2026122000
+rtk proxy node simulate.cjs run --run-id kp-v3-loop2-r1 --num-workers 25 --live true
+rtk proxy node labeling.cjs export raw/sim/kp-v3-loop2-r1
+# After independent labels and adjudication:
+rtk proxy node labeling.cjs finalize raw/sim/kp-v3-loop2-r1
+rtk proxy node score.cjs raw/sim/kp-v3-loop2-r1 results/loop2-r1-v32.json --standard v3.2
+```
+
+Once development selects one candidate, set `LOOP2_CONFIRM_ARM` to its `c2-l2-*` ID. The reserved confirmation uses fresh seed base 2026122600 and runs once against the unchanged baseline:
+
+```sh
+rtk proxy node simulate.cjs freeze --run-id kp-v3-loop2-confirm --arms "c2-v2-current,${LOOP2_CONFIRM_ARM:?Set the selected c2-l2-* arm}" --reps 3 --seed-base 2026122600
+rtk proxy node simulate.cjs run --run-id kp-v3-loop2-confirm --num-workers 25 --live true
+```
+
+Offline build commands and evidence:
+
+```sh
+rtk proxy node --test *.test.cjs
+rtk proxy python3 -m unittest discover -s ../2026-12-07-kp-overlap-cooperation -p 'test_score*.py'
+rtk proxy /Users/admin/anaconda3/bin/python3 -m mypy --follow-imports=silent legacy_metrics.py
+rtk proxy node verify-v31.cjs
+rtk proxy node simulate.cjs dry-run --run-id kp-v3-loop2-build-dry --arms l2-qwen-v32,l2-jev-v32,l2-hybrid-v32 --num-workers 25 --reps 1
+rtk proxy node labeling.cjs export raw/sim/kp-v3-loop2-build-dry
+rtk proxy node audit_sim.cjs raw/sim/kp-v3-loop2-build-dry
+```
+
+`loop2.test.cjs` covers mocked handler/reducer integration, threshold boundaries and downward revisions, retry exhaustion/quorum ordering, fallback activation and exclusions, calibration failure/prepare/resume/drift, and frozen arm/prompt identity. The dry run spans all three scenarios and five personas, 15 sessions per arm. Its fixed mock probabilities deliberately leave Jev and hybrid KPs open through the cap. See [loop2-build-verification.json](results/loop2-build-verification.json) for observed checks and [the dry-run audit](results/kp-v3-loop2-build-dry-audit.json) for receipt-level zero-HTTP evidence. Mocked verification does not measure model accuracy or establish the acceptance gate.

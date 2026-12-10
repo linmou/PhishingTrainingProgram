@@ -53,3 +53,77 @@
 -Keep explanation factual and brief, at most 150 words total. For each relevant item, first name its minimal actual requirement from area_text; then map each required component to a short owned learner quote or mark it missing; then select the event. For an Observation/Behavior point use separate “Observation: evidence or missing; Behavior: evidence or missing” clauses, including all required actions. A tutor quote or another person's unendorsed reported choice must be marked missing learner evidence, not substituted into those clauses. When using earlier evidence, identify its message and user_id; reject it if that ID differs from focus_student_id. No internal debate or repeated reconsideration. Event explanation: at most 25 words. No extra fields or markdown. The examples below have abbreviated targets; always re-evaluate against the actual area_text rather than copying their verdict for similar wording.`;
  
  // Real learner wording; abbreviated targets and corrected judgments are teaching examples,
+
+
+# Loop 2: aligned → aligned-v32 (2026-12-10)
+# Exact replaced text, added anchors, and every removed teaching-example sentence.
+@@ classifier @@
+-One named alternative in an "or" list suffices; every part joined by "and" is required.
++One named alternative in an "or" list suffices. Every TASK is required; within a task, a vague or loose expression of its core idea counts, and implied steps or parts joined by "and" need not be stated separately. Leniency never crosses tasks.
+@@ classifier @@
+-A specific intended action can fully demonstrate an action task.
++An intended action expressing the task’s core idea, even loosely, can fully demonstrate an action task.
+@@ classifier @@
+-An item requiring Observation and Behavior needs both, with every mandatory part; alternatives remain alternatives.
++An item requiring Observation and Behavior needs both tasks; the core idea suffices within each task and alternatives remain alternatives.
+@@ classifier @@
+-If the point has two required actions, one action is incomplete. A vague intention, question about how to do something, or related but different action is not a demonstrated component.
++A clearly different action is not a demonstrated task. Parts within one task are satisfied by its core idea; a question counts only if it expresses that idea.
+@@ classifier @@
+-- Target: “Inspect a report's publisher and publication date.” Learner: “I'd look at who published it.” An initial_signal from pending: the publisher check is a real component, while the date check is missing. “I'd investigate properly” demonstrates neither specific component.
++- Target: “Behavior: Inspect a report's publisher and publication date.” Learner: “I'd look at who published it.” Complete Behavior: the core idea of checking the source is expressed; implied checks inside this task need not be listed.
+@@ classifier @@
+-- Target: “Remove a private file from public sharing AND tell its owner.” Learner only removes it. Partial: telling the owner is missing. If the target explicitly permits removal OR notifying the owner, either is sufficient.
++- Target: “Behavior: Remove a private file from public sharing AND tell its owner.” Learner: “Take it down.” Complete Behavior: the task’s core idea is expressed; the implied notification is not separately required.
+@@ classifier @@
+-including every required part.
++covering each task’s core idea without requiring every word or implied step.
+@@ classifier @@
+-An actual correct component with another requirement still missing, from pending → initial_signal. The missing requirement must be in area_text.
++An actual correct task with another task still missing, from pending → initial_signal. The missing task must be in area_text.
+@@ classifier @@
+-then map each required component to a short owned learner quote or mark it missing
++then map each required task to a short owned learner quote or mark it missing
+@@ classifier example removed @@
+-  {
+-    target: 'Recognize that Emma Garcia is not affiliated with Apple or iTunes.',
+-    status: 'partially_covered',
+-    tutor_question: 'Does this name match an official Apple or iTunes account?',
+-    learner: 'Oh i see, the poster is suspiscous',
+-    output: { explanation: 'Suspicion does not explicitly establish lack of affiliation. Additional partial evidence cannot advance an already partial point.', events: [] },
+-  },
+
+@@ classifier example removed @@
+-  {
+-    target: 'Rewrite the post to coordinate safely without exposing a home address or identifying location details.',
+-    status: 'partially_covered',
+-    tutor_question: 'Which details in a photo could give away where someone lives?',
+-    learner: 'oh , house numbers and street signs !',
+-    output: { explanation: 'The learner names location clues but supplies no safe rewrite. Recognizing the problem does not perform the required action.', events: [] },
+-  },
+
+@@ classifier example removed @@
+-  {
+-    target: 'Acknowledge the targeted person’s feelings and offer a concrete supportive response.',
+-    status: 'pending',
+-    tutor_question: 'How might the person being bullied feel?',
+-    learner: 'sad',
+-    output: { explanation: 'The learner identifies a feeling but has not offered support. This is a correct component, not full understanding.', events: [{
+-      item_id: 'example-item', kind: 'initial_signal', evidence_type: 'recognition',
+-      evidence_message_id: 'example-message', evidence_quote: 'sad',
+-      explanation: 'Identifies the feeling; the supportive response is still missing.',
+-    }] },
+-  },
+
+@@ classifier anchors @@
+
++Owner anchors: "the link is weird" completes Account KP4 domain Observation; "i wouldnt click, id check the app" completes Account KP1 stay-calm Behavior; "after is better", answering before or after leaving, completes Movie KP2 publish-after-leaving Behavior; "take it down", even referring to the address line, completes Location KP1 remove-post Behavior. Each completes only the named task; another missing task still needs learner evidence.
+@@ tutor @@
+-For listed alternatives joined by "or", one named alternative suffices; parts joined by "and" are each required.
++For listed alternatives joined by "or", one named alternative suffices. Every TASK is required; parts inside one task are satisfied by its core idea, even vaguely expressed, and implied steps need not be stated. Leniency never crosses tasks. Owner anchors: "the link is weird" completes Account KP4 domain Observation; "i wouldnt click, id check the app" completes Account KP1 stay-calm Behavior; "after is better", answering before or after leaving, completes Movie KP2 publish-after-leaving Behavior; "take it down", even referring to the address line, completes Location KP1 remove-post Behavior. Each completes only the named task; another missing task still needs learner evidence.
+@@ tutor @@
+-Never call correct partial knowledge wrong; missing detail in a correct partial answer needs further teaching, not correction of an invented misconception.
++Never call correct partial knowledge wrong. Once a task’s core idea is expressed, move on to another missing task; do not teach or retest implied detail inside that completed task.
+@@ tutor @@
+-One answer may satisfy several tasks of a point when their meanings overlap, and demonstrated meaning counts for every overlapping point.
++One answer may satisfy several tasks or points only when the learner’s words express each task’s core idea; never infer a missing task from another task.

@@ -16,7 +16,8 @@ const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const hashFile = file => r.sha(fs.readFileSync(file));
 const ARMS = ['v2-current', 'v3-current', 'v2-aligned', 'v3-aligned'];
 // Switch-based arms (rounds 2+); they share the round-2 freeze path and default seeds.
-const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum', 'r3-al-hybrid-gate', 'c-v2-current', 'c-al-gate', 'c-al-hybrid-gate'];
+const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum', 'r3-al-hybrid-gate', 'c-v2-current', 'c-al-gate', 'c-al-hybrid-gate',
+  'l2-qwen-v32', 'l2-jev-v32', 'l2-hybrid-v32', 'c2-v2-current', 'c2-l2-qwen-v32', 'c2-l2-jev-v32', 'c2-l2-hybrid-v32'];
 const TITLES = ['Location Sharing', 'Movie Meetup', 'Account Security'];
 function positive(value, name) {
   const n = Number(value); if (!Number.isInteger(n) || n < 1) throw new Error(name + ' must be a positive integer'); return n;
@@ -56,7 +57,7 @@ async function freeze(options) {
       public_image: visible };
   });
   const snapshot = r.edgeSnapshot(), arms = [], artifacts = [personasFile, casesFile, inputFile, publicFile,
-    path.join(EXP, 'meaning-units-v3.json'), __filename, path.join(EXP, 'transport.cjs'),
+    path.join(EXP, 'meaning-units-v3.json'), path.join(EXP, 'meaning-units-v3.2.json'), __filename, path.join(EXP, 'transport.cjs'),
     path.join(EXP, 'round2.cjs'), path.join(EXP, 'jev.cjs'), ...scenarios.map(s => s.public_image.image_path)];
   for (const id of selectedArms) {
     const armFile = path.join(EXP, 'arms', id + '.json'), arm = read(armFile);
@@ -81,16 +82,21 @@ async function freeze(options) {
     if (!classifier || r.sha(prompt.classifier_source) !== prompt.classifier_source_sha256) throw new Error('Invalid classifier bundle');
     classifier.content = prompt.classifier_source;
     if (arm.quorum === 'repair') edge = round2.quorumSnapshot(edge);
+    if (arm.vote_retry === 'on') edge = round2.voteRetrySnapshot(edge);
     let thresholds = null;
-    if (arm.classifier_mode === 'hybrid') {
-      const thresholdFile = path.join(EXP, 'hybrid-thresholds.json');
+    if (arm.classifier_mode === 'hybrid' || arm.classifier_mode === 'jev') {
+      const v32 = arm.jev_rules === 'v3.2';
+      const thresholdFile = path.join(EXP, v32 ? 'jev-thresholds-v32.json' : 'hybrid-thresholds.json');
       thresholds = read(thresholdFile); artifacts.push(thresholdFile);
       if (thresholds.status === 'blocked') {
         if (options.mode !== 'dry-run') throw new Error('Hybrid calibration blocked: ' + thresholds.blocker);
-        thresholds = { purpose: 'Synthetic thresholds for zero-cost transport verification only.', T_high: 0.9, T_low: 0.1,
+        thresholds = { purpose: 'Synthetic thresholds for zero-cost transport verification only.', T_high: 0.9, T_low: 0.1, T_cov: 0.9, T_part: 0.1,
           jev_model_version: 'mock-jev', endpoint: 'https://mock.invalid/v1/systemone', mocked: true };
       }
-      if (!(thresholds.T_low >= 0 && thresholds.T_low < thresholds.T_high && thresholds.T_high <= 1)) throw new Error('Invalid frozen hybrid thresholds');
+      if (v32) {
+        round2.jevState(0, thresholds);
+        if (!thresholds.mocked && (thresholds.standard !== 'v3.2' || thresholds.status !== 'calibrated')) throw new Error('Uncalibrated v3.2 thresholds');
+      } else if (!(thresholds.T_low >= 0 && thresholds.T_low < thresholds.T_high && thresholds.T_high <= 1)) throw new Error('Invalid frozen hybrid thresholds');
     }
     const settings = r.mirroredSettings(arm);
     if (settings.classifier.trials !== 3 || arm.tutor_model !== 'qwen3.8-flash' || arm.classifier_model !== 'qwen3.8-flash') throw new Error('Model or three-vote contract drift');
@@ -114,7 +120,8 @@ async function freeze(options) {
     settings: { endpoint: r.endpoint(), max_learner_turns: 14, blind_seed: 20261210,
       simulator: { model: 'deepseek-v4.1-flash', temperature: 0.9, max_tokens: 300, enable_thinking: false },
       transport: { transport_attempts: 1, timeout_ms: 90000 }, retry: { max_attempts: 6, base_ms: 1000, cap_ms: 30000, jitter: 'uniform half-to-full' } },
-    scenarios, arms, edge_snapshot: snapshot, meaning_units: read(path.join(EXP, 'meaning-units-v3.json')),
+    scenarios, arms, edge_snapshot: snapshot, meaning_units: { ...read(path.join(EXP, 'meaning-units-v3.json')),
+      ...read(path.join(EXP, 'meaning-units-v3.2.json')) },
     sources: r.sourceManifest(snapshot), artifacts: [...new Set(artifacts)].map(file => ({ path: file, sha256: hashFile(file) })),
     stop_policy: isRound2 ? 'Stop on accepted consolidation or 14 learner turns. Gate-on blocks open-KP consolidation, regenerates at most twice, then records continuation; retain visible final response for independent annotation.'
       : 'Stop on declared consolidation; retain exact final visible response and require independent visible-action annotation.' };

@@ -1,0 +1,9 @@
+{
+  "purpose": "Block live v3.2 Jev and hybrid freezes until calibration on adjudicated v3.2 development gold succeeds.",
+  "standard": "v3.2",
+  "status": "blocked",
+  "blocker": "Awaiting v3.2 confirmation relabel and explicitly authorized Jev calibration. No empirical thresholds have been measured.",
+  "T_cov": null,
+  "T_part": null,
+  "sweep": []
+}

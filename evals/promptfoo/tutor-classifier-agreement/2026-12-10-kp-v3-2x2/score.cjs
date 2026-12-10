@@ -20,13 +20,15 @@ function outcome(mapping, shown) {
   const partial = mapping.all_of.some(group => group.any_of.some(id => shown.has(id)));
   return complete ? 'covered' : partial ? 'partially_covered' : 'pending';
 }
-function mappingsFor(units, scenario, arm) {
+function mappingsFor(units, scenario, arm, standard = 'v3.1') {
+  assert(['v3.1', 'v3.2'].includes(standard), 'Unknown scoring standard');
   // The arm config's kp_version (e.g. kp-v3-2026-12-10) is authoritative; arm-name prefixes are a fallback.
   const armFile = path.join(__dirname, 'arms', arm + '.json');
   const configured = fs.existsSync(armFile) ? /^kp-v([23])-/.exec(JSON.parse(fs.readFileSync(armFile, 'utf8')).kp_version || '')?.[1] : null;
   const version = configured || /^v([23])-/.exec(arm)?.[1] || null;
   assert(version, 'Unknown arm KP version: ' + arm);
-  const mappings = units.kp_outcomes?.[scenario]?.['v' + version];
+  const table = standard === 'v3.1' ? units.kp_outcomes : (units.kp_outcomes_v32 || require('./meaning-units-v3.2.json').kp_outcomes_v32);
+  const mappings = table?.[scenario]?.['v' + version];
   assert(mappings && Object.keys(mappings).length, 'Missing arm-specific KP mappings');
   const allowed = new Set(units.scenarios[scenario].map(unit => unit.id));
   for (const mapping of Object.values(mappings)) {
@@ -68,8 +70,8 @@ function timeline(labels) {
   }
   return result;
 }
-function scoreSession(session, labels, units, annotations = [], terminalAction = null) {
-  const mappings = mappingsFor(units, session.scenario, session.arm), numbers = Object.keys(mappings).map(Number);
+function scoreSession(session, labels, units, annotations = [], terminalAction = null, standard = 'v3.1') {
+  const mappings = mappingsFor(units, session.scenario, session.arm, standard), numbers = Object.keys(mappings).map(Number);
   const gold = timeline(labels), tutors = new Map(session.tutors.map(t => [t.parent_message_id, t]));
   assert(JSON.stringify(labels.map(l => l.message_id)) === JSON.stringify(session.learners.map(l => l.message_id)), 'Gold must cover every learner message');
   assert(tutors.size === session.tutors.length, 'Duplicate tutor parent');
@@ -285,24 +287,25 @@ function terminalActions(run, key) {
   }
   return { annotations: out, sha256: sha(fs.readFileSync(file)) };
 }
-function loadCohort(run) {
-  const frozen = read(path.join(run, 'frozen.json')), key = read(path.join(run, 'blind-key.json')), freeze = read(path.join(run, 'gold-freeze.json'));
+function loadCohort(run, options = {}) {
+  const standard = options.standard || 'v3.1', goldDir = options.goldDir || 'labels-gold', goldFreeze = options.goldFreeze || 'gold-freeze.json';
+  const frozen = read(path.join(run, 'frozen.json')), key = read(path.join(run, 'blind-key.json')), freeze = read(path.join(run, goldFreeze));
   assert(key.frozen_sha256 === frozen.fingerprint && freeze.frozen_sha256 === frozen.fingerprint, 'Gold fingerprint mismatch');
   assert(freeze.evidence_rules_sha256 === key.evidence_rules_sha256 && key.evidence_rules_sha256 === sha(fs.readFileSync(path.join(run, 'blind', 'gold-labeling-guide-v3.txt'))), 'Gold evidence rules changed');
   const expected = expectedSessions(frozen), entries = Object.entries(key.sessions);
   assert(entries.length === expected.length && new Set(entries.map(([, e]) => e.session)).size === expected.length, 'Blind cohort mismatch');
   assert(Array.isArray(key.order) && new Set(key.order).size === entries.length && JSON.stringify([...key.order].sort()) === JSON.stringify(entries.map(([id]) => id).sort()), 'Blind ordering mismatch');
-  const actualLabels = fs.readdirSync(path.join(run, 'labels-gold')).filter(f => f.endsWith('.json')).sort().map(f => 'labels-gold/' + f);
+  const actualLabels = fs.readdirSync(path.resolve(run, goldDir)).filter(f => f.endsWith('.json')).sort().map(f => 'labels-gold/' + f);
   assert(JSON.stringify(actualLabels) === JSON.stringify(freeze.gold_files.map(f => f.path).sort()), 'Frozen gold file set mismatch');
   assert(JSON.stringify(actualLabels) === JSON.stringify(entries.map(([id]) => 'labels-gold/' + id + '.json').sort()), 'Gold cohort mismatch');
-  for (const entry of freeze.gold_files) assert(sha(fs.readFileSync(path.join(run, entry.path))) === entry.sha256, 'Frozen gold changed');
+  for (const entry of freeze.gold_files) assert(sha(fs.readFileSync(path.resolve(run, goldDir, path.basename(entry.path)))) === entry.sha256, 'Frozen gold changed');
   const questionFile = path.join(run, 'question-targets.json'), questionData = fs.existsSync(questionFile) ? read(questionFile) : null;
   assert(!questionData || questionData.frozen_sha256 === frozen.fingerprint, 'Question annotation fingerprint mismatch');
   const terminal = terminalActions(run, key);
   const rows = expected.map(e => {
     const pair = entries.find(([, value]) => value.session === e.relative);
     assert(pair, 'Missing blind session');
-    const [id, entry] = pair, session = read(path.join(run, e.relative)), label = read(path.join(run, 'labels-gold', id + '.json'));
+    const [id, entry] = pair, session = read(path.join(run, e.relative)), label = read(path.resolve(run, goldDir, id + '.json'));
     assert(entry.session_sha256 === sha(fs.readFileSync(path.join(run, e.relative))), 'Labeled session changed');
     for (const field of ['arm', 'scenario', 'persona', 'repetition']) assert(entry[field] === e[field] && session[field] === e[field], 'Session metadata mismatch');
     assert(session.completed === true && session.frozen_sha256 === frozen.fingerprint, 'Incomplete/stale session');
@@ -313,12 +316,13 @@ function loadCohort(run) {
       for (const field of ['demonstrates', 'contradicts']) assert(Array.isArray(l[field]) && l[field].every(u => allowed.has(unitId(u))) && new Set(l[field].map(unitId)).size === l[field].length, 'Invalid label unit');
       assert(!l.demonstrates.some(u => l.contradicts.map(unitId).includes(unitId(u))), 'Conflicting gold');
     }
-    return { ...scoreSession(session, label.labels, frozen.meaning_units, questionData?.sessions?.[e.relative] || [], terminal.annotations[e.relative] || null), session: e.relative };
+    return { ...scoreSession(session, label.labels, frozen.meaning_units, questionData?.sessions?.[e.relative] || [], terminal.annotations[e.relative] || null, standard), session: e.relative };
   });
-  return { frozen, rows, gold_freeze_sha256: sha(fs.readFileSync(path.join(run, 'gold-freeze.json'))), terminal_actions_sha256: terminal.sha256 };
+  return { frozen, rows, gold_freeze_sha256: sha(fs.readFileSync(path.join(run, goldFreeze))), terminal_actions_sha256: terminal.sha256 };
 }
-function scoreRun(run, resamples = 10000) {
-  const { frozen, rows, gold_freeze_sha256, terminal_actions_sha256 } = loadCohort(run), arms = frozen.arms.map(a => a.id);
+function scoreRun(run, resamples = 10000, options = {}) {
+  const standard = options.standard || 'v3.1';
+  const { frozen, rows, gold_freeze_sha256, terminal_actions_sha256 } = loadCohort(run, options), arms = frozen.arms.map(a => a.id);
   const contrasts = {};
   for (let i = 0; i < arms.length; i++) for (let j = i + 1; j < arms.length; j++) contrasts[arms[j] + '-minus-' + arms[i]] = bootstrap(rows, { [arms[i]]: -1, [arms[j]]: 1 }, resamples);
   if (['v2-current', 'v3-current', 'v2-aligned', 'v3-aligned'].every(arm => arms.includes(arm))) {
@@ -326,8 +330,9 @@ function scoreRun(run, resamples = 10000) {
     contrasts.alignment_main_effect = bootstrap(rows, { 'v2-current': -.5, 'v3-current': -.5, 'v2-aligned': .5, 'v3-aligned': .5 }, resamples);
     contrasts.interaction = bootstrap(rows, { 'v2-current': 1, 'v3-current': -1, 'v2-aligned': -1, 'v3-aligned': 1 }, resamples);
   }
-  return { schema: 'kp-v3-scores/1', frozen_sha256: frozen.fingerprint, gold_freeze_sha256, terminal_actions_sha256,
+  return { schema: 'kp-v3-scores/1', standard, frozen_sha256: frozen.fingerprint, gold_freeze_sha256, terminal_actions_sha256,
     scoring_source_sha256: sha(fs.readFileSync(__filename)),
+    ...(standard === 'v3.2' ? { scoring_map_sha256: sha(JSON.stringify(frozen.meaning_units.kp_outcomes_v32 || require('./meaning-units-v3.2.json').kp_outcomes_v32)) } : {}),
     definitions: { gold: 'Every all_of group is required; any one any_of member suffices. Gold persists until contradicted. Partial means some mapped content but incomplete.',
       classifier: 'State accuracy and 3-state macro F1 include error outputs as incorrect; needs_review is not a gold semantic state.',
       tutor: 'Binary complete/open claims: structured decision.kp_claims preferred, then consolidation claims all complete or structured decision.target_kp claims that target open. No absent target is guessed. Reason-only target parsing is a separate Layer B intent proxy.',
@@ -340,7 +345,7 @@ function scoreRun(run, resamples = 10000) {
       bootstrap: 'Matched scenario/persona/rep resampled together within scenario/persona; all four arms share samples for factorial effects; 95% percentile intervals.' },
     by_arm: Object.fromEntries(arms.map(arm => [arm, aggregate(rows.filter(r => r.arm === arm))])),
     by_arm_scenario: Object.fromEntries(arms.flatMap(arm => frozen.scenarios.map(s => [arm + '|' + s.title, aggregate(rows.filter(r => r.arm === arm && r.scenario === s.title))]))),
-    by_arm_kp: Object.fromEntries(arms.flatMap(arm => frozen.scenarios.flatMap(s => Object.keys(mappingsFor(frozen.meaning_units, s.title, arm)).map(number => {
+    by_arm_kp: Object.fromEntries(arms.flatMap(arm => frozen.scenarios.flatMap(s => Object.keys(mappingsFor(frozen.meaning_units, s.title, arm, standard)).map(number => {
       const selected = rows.filter(r => r.arm === arm && r.scenario === s.title), kp = Number(number);
       return [arm + '|' + s.title + '|KP' + number, {
         classifier: correctness(selected.flatMap(r => r.classifier.filter(item => item.kp === kp)), STATES, 'covered'),
@@ -351,14 +356,21 @@ function scoreRun(run, resamples = 10000) {
 }
 module.exports = { outcome, mappingsFor, tutorClaims, targetProxy, timeline, scoreSession, correctness, aggregate, bootstrap, expectedSessions, terminalActions, loadCohort, scoreRun };
 if (require.main === module) {
-  const [run, output] = process.argv.slice(2);
-  assert(run && output, 'Usage: node score.cjs RUN_DIRECTORY OUTPUT.json');
-  const result = scoreRun(path.resolve(run));
+  const [run, output, ...args] = process.argv.slice(2), options = {};
+  assert(run && output && args.length % 2 === 0, 'Usage: node score.cjs RUN_DIRECTORY OUTPUT.json [--standard v3.1|v3.2] [--gold-dir labels-gold] [--gold-freeze gold-freeze.json]');
+  const names = { '--standard': 'standard', '--gold-dir': 'goldDir', '--gold-freeze': 'goldFreeze' };
+  for (let i = 0; i < args.length; i += 2) {
+    assert(names[args[i]] && !(names[args[i]] in options), 'Invalid/duplicate score option');
+    options[names[args[i]]] = args[i + 1];
+  }
+  const result = scoreRun(path.resolve(run), 10000, options);
   fs.mkdirSync(path.dirname(path.resolve(output)), { recursive: true });
   fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n');
-  const legacyOutput = path.join(path.dirname(output), path.basename(output, '.json') + '-legacy-metrics.json');
+  const legacyOutput = result.standard === 'v3.1' && !options.goldDir ? path.join(path.dirname(output), path.basename(output, '.json') + '-legacy-metrics.json') : null;
+  if (legacyOutput) {
   const legacy = spawnSync('python3', [path.join(__dirname, 'legacy_metrics.py'), path.resolve(run), path.resolve(output), path.resolve(legacyOutput)],
     { encoding: 'utf8', env: { ...process.env, PYTHONDONTWRITEBYTECODE: '1' } });
   assert(legacy.status === 0, 'Legacy sensitivity companion failed: ' + (legacy.stderr || legacy.error?.message || legacy.stdout));
+  }
   console.log(JSON.stringify({ output, legacy_output: legacyOutput, sessions: result.sessions.length, arms: Object.keys(result.by_arm) }));
 }
