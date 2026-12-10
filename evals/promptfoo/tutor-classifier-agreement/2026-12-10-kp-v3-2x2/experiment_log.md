@@ -46,3 +46,24 @@ An independent build check identified that ordinal-only journals fail when class
 The initial 180-session `build-dry-run` passed with 900 mocked attempts and zero HTTP attempts. Final content review then reclassified Cyberbullying KP1's knowledge judgment into its Understanding task, preserving the harm and judgment with explicit AND. This changed the inventory hash, so `build-dry-run-final` freezes the corrected inventory; the earlier receipt is retained as superseded build evidence.
 
 Final build counts, environment validation and zero-cost dry-run identity are recorded in [build-verification.json](build-verification.json). The initial live factorial, independent labels, semantic accuracy assessment, owner calibration and hypothesis decisions remain pending.
+
+## Autonomous AutoSciLab loop (owner-authorized 2026-12-10)
+
+The owner approved kp-v3 and the aligned prompts, and asked for full-auto iteration: propose hypotheses, run the most discriminating experiment, revise, and repeat until the issues are solved. These rules are fixed before round-1 data exists.
+
+**"Issues solved" (acceptance gate).** This gate is evaluated once, on a fresh confirmation batch: new repetition seeds, never used for selecting or tuning. The selected arm must meet all of the following against `v2-current` on the same batch:
+1. Classifier KP-state accuracy ≥ 90%, with false Covered no higher than baseline. The difference interval for accuracy must be strictly positive.
+2. Tutor premature consolidation, meaning a wrap-up while gold-open KPs remain, falls by ≥ 50%, with an interval strictly below zero.
+3. Tutor–classifier disagreement at declared consolidation falls, with an interval strictly below zero.
+4. Error sessions are ≤ 5% of the arm.
+
+**Loop.** After each round: label (two blind gpt-6-astra labelers plus an adjudicator), score, then write AutoSciLab memory.
+- Falsified hypotheses are recorded with the observations that refute them.
+- At least two structurally distinct follow-up mechanisms are written per round.
+- The next round's arms are the 1–4 configurations where the surviving hypotheses disagree most.
+
+**Admissible interventions.** Experiment-arm configuration only: prompt text, KP wording consistent with the KP principles, tutor output format, and three-vote handling. Runtime source, deployed prompts and hosted data are never changed. Any KP wording change keeps `kp-v3` meaning and is versioned (`kp-v3.x`).
+
+**Budget and stopping.** Hard cap 20,000 provider calls across all rounds and at most 5 rounds. Each round is about 4,600 calls at 4 arms, or less when fewer arms are run. Stop at the acceptance gate, the cap, or when two successive rounds show no improvement in the primary metrics (classifier accuracy, premature consolidation, disagreement). A budget stop is not reported as success.
+
+**Provenance.** Each round is a separate run id with frozen inputs. Results and memory are committed on `exp/kp-v3-2x2` after each round. Raw data stays local, under the ignored `raw/`.
