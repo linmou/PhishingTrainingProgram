@@ -10,6 +10,7 @@ type ParameterOverrides = DynamicParameterOverrides;
 
 interface AISuggestionBoxProps {
     suggestion: string;
+    supervisorReason?: string;
     onCopy: (text: string) => void;
     onReject: () => void;
     onRegenerate?: (parameters: ParameterOverrides) => void;
@@ -28,6 +29,7 @@ interface AISuggestionBoxProps {
 
 const AISuggestionBox: React.FC<AISuggestionBoxProps> = ({
     suggestion,
+    supervisorReason,
     onCopy,
     onReject,
     onRegenerate,
@@ -292,6 +294,13 @@ const AISuggestionBox: React.FC<AISuggestionBoxProps> = ({
                     <p>{suggestion}</p>
                 )}
             </div>
+
+            {supervisorReason && !isRegenerating && (
+                <div className="ai-suggestion-context" aria-label="Draft reason">
+                    <div className="ai-context-label">Draft reason</div>
+                    <p>{supervisorReason}</p>
+                </div>
+            )}
             
             <div className="ai-suggestion-actions">
                 <button

@@ -7,7 +7,7 @@ import { resolve } from 'path';
 import { SCENARIO_TEMPLATES } from '../detectionTemplates';
 
 describe('Detection Templates', () => {
-  it('exactly matches the latest database template seed without normalization', () => {
+  it('matches the approved template data update and unchanged database seed inventories', () => {
     const supabase = resolve(__dirname, '../../../supabase');
     const seeds = ['migrations', 'archived_migrations'].flatMap(directory => {
       const folder = resolve(supabase, directory);
@@ -22,7 +22,17 @@ describe('Detection Templates', () => {
     expect(entries.map(entry => entry.scenario).sort()).toEqual(
       Object.keys(SCENARIO_TEMPLATES).filter(name => name !== 'General Scam Indicators').sort()
     );
-    entries.forEach(entry => {
+    const update = readFileSync(resolve(__dirname, '../../../scripts/database/2026-12-11-generous-credit-templates.sql'), 'utf8');
+    const approved: typeof entries = JSON.parse(update.split('$catalog$')[1]);
+    expect(approved).toHaveLength(3);
+    const source = JSON.parse(readFileSync(resolve(__dirname,
+      '../../../../evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/kp-v3-2026-12-10.json'), 'utf8'));
+    approved.forEach(entry => {
+      const scenario = source.scenarios.find((item: { name: string }) => item.name === entry.scenario);
+      expect(entry.points).toEqual(scenario.points.map((point: { text: string }) => point.text));
+      expect(SCENARIO_TEMPLATES[entry.scenario].detection_areas).toEqual(entry.points);
+    });
+    entries.filter(entry => !approved.some(updated => updated.scenario === entry.scenario)).forEach(entry => {
       expect(entry.points).toEqual(SCENARIO_TEMPLATES[entry.scenario].detection_areas);
     });
   });

@@ -317,10 +317,11 @@ async function analyzeMessage(
   const provider = providerConfig(deps);
   const allowedKinds = new Set(['initial_signal', 'demonstrated_understanding', 'post_repair_signal', 'spontaneous_transfer', 'contradiction']);
   const allowedEvidenceTypes = new Set(['action', 'recognition', 'explanation']);
-  const outcomes = await Promise.allSettled(Array.from({ length: 3 }, async () => {
+  const voteRetries: any[] = [];
+  const outcomes = await Promise.allSettled(Array.from({ length: 3 }, async (_, member) => {
 
     const auditRequestId = crypto.randomUUID();
-    const attemptLimit = 2;
+    const attemptLimit = 3;
     let previousAttemptResponse: unknown = null;
     for (let ordinal = 1; ordinal <= attemptLimit; ordinal += 1) {
     const requestPayload = {
@@ -334,7 +335,7 @@ async function analyzeMessage(
               applyLearningEvent(item, kind as LearningEventKind).disposition === 'apply') })),
             dialogue_history: history.slice(0, focusIndex + 1),
             eligible_event_kinds: [],
-          }, ordinal > 1 ? { previous_response: previousAttemptResponse } : undefined),
+          }, ordinal === 2 ? { previous_response: previousAttemptResponse } : undefined),
           temperature: 0,
           max_tokens: 2400,
           enable_thinking: false,
@@ -400,7 +401,8 @@ async function analyzeMessage(
     } catch (error) {
       errorCode = error instanceof Error ? error.message : 'AI_PROVIDER_ERROR';
       if (errorCode === 'AI_OUTPUT_INVALID' && ordinal < attemptLimit) {
-        previousAttemptResponse = rawResponse;
+        if (ordinal === 2) voteRetries.push({ type: 'vote_retry', member: member + 1, after_ordinal: ordinal, error: errorCode });
+        previousAttemptResponse = ordinal === 2 ? null : rawResponse;
         continue;
       }
       throw error;
@@ -410,7 +412,7 @@ async function analyzeMessage(
         p_checklist_id: scope.checklist_id, p_focus_student_message_id: messageId,
         p_attempt_ordinal: ordinal, p_provider_base_url: provider.baseUrl, p_provider_model: provider.model,
         p_max_tokens: 2400, p_request_hash: await sha256(JSON.stringify(requestPayload)),
-        p_request_payload: { operation: 'analyze_message', analysis_request_id: requestId, provider_request: requestPayload },
+        p_request_payload: { operation: 'analyze_message', analysis_request_id: requestId, provider_request: requestPayload, member: member + 1, vote_retry: ordinal === 3 },
         p_raw_response: rawResponse, p_finish_reason: finishReason,
         p_validation_outcome: errorCode ? 'invalid' : 'valid', p_error_code: errorCode,
       });
@@ -425,6 +427,7 @@ async function analyzeMessage(
   }>).value);
 
   const analysis = {
+    vote_retries: voteRetries,
     events: selectMajorityLearningEvents(analyses),
     rejected_events: analyses.flatMap((result) => result.rejected_events),
     explanation: analyses.map((result) => result.explanation).join(' '),

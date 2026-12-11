@@ -115,7 +115,11 @@ describe('Guard Mode AI decision contract', () => {
         const { generateTutorSuggestion } = await import('../aiService');
         const { ChecklistService } = await import('../checklistService');
         (ChecklistService.getChecklistByRoom as jest.Mock).mockResolvedValueOnce({
-            detection_areas: [{ area_text: 'Recognize urgent pressure', status: 'covered' }],
+            detection_areas: [{ id: 'kp-1', area_text: 'Recognize urgent pressure', status: 'covered', coverage_evidence: [
+                { id: 'old', analysis: 'Observation: missing', detection_method: 'ai_analysis', timestamp: new Date('2026-04-01') },
+                { id: 'new', analysis: 'Observation: expressed', detection_method: 'ai_analysis', timestamp: new Date('2026-04-02') },
+                { id: 'manual', analysis: 'Manual edit', detection_method: 'tutor_manual', timestamp: new Date('2026-04-03') }
+            ] }],
             verification_steps: [{ area_text: 'Open the official app', status: 'pending' }]
         });
         const result = await generateTutorSuggestion(
@@ -145,6 +149,12 @@ describe('Guard Mode AI decision contract', () => {
         expect(request.messages[0].content).toContain('\n\nCURRENT LEARNING PROGRESS\n');
         expect(request.messages[0].content).toContain('Open the official app');
         expect(request.messages[0].content).toContain('pending');
+        const { TUTOR_WRAPUP_GATE } = await import('../ecologicalTutorCall');
+        const progress = JSON.parse(request.messages[0].content.split(TUTOR_WRAPUP_GATE.progress_instruction + '\n')[1]);
+        expect(progress.latest_classifier_explanation).toBeNull();
+        expect(progress.per_kp[0]).toMatchObject({ status: 'covered', latest_explanation: 'Observation: expressed',
+            task_clauses: [{ task: 'observation', explanation: 'expressed' }] });
+        expect(progress.per_kp[1].latest_explanation).toBeNull();
         expect(request.messages[0].content).not.toContain('VERIFIED ASSESSMENT STATE');
         const {buildAIContextFromExistingData}=await import('../simplifiedAIContext');
         expect(buildAIContextFromExistingData).toHaveBeenCalledWith('room-guard',['saved-result'],undefined,
@@ -266,4 +276,97 @@ describe('Guard Mode AI decision contract', () => {
             .toContain('Return exactly one valid JSON object');
     });
 
+});
+
+// File: aiService.ts / ecologicalTutorCall.ts. Verify gate orchestration with mocked provider envelopes, not semantic judgments.
+describe('final generous tutor wrap-up gate', () => {
+    const item = { id: 'kp-1', area_text: 'Point one\nObservation task: visible detail\nBehavior task: safe action', status: 'pending' as const };
+    const config = {
+        id: 'config', room_id: 'room', model_name: 'qwen3.8-flash', system_prompt: 'Room instructions',
+        prompt_config: null, temperature: 0.3, max_tokens: 600, is_active: true,
+        created_at: '2026-12-11', updated_at: '2026-12-11'
+    };
+    const draft = (instruction: string | null, guard_mode = false) => ({
+        reason: 'Fixture reason', decision: { guard_mode, instruction }, response: 'Fixture response'
+    });
+    async function run(responses: unknown[], items = [item] as Array<{ id: string; area_text: string; status: 'pending' | 'covered' | 'needs_review' | 'partially_covered' }>, evidence = {}) {
+        const { supabase } = await import('../supabase');
+        const invoke = supabase.functions.invoke as jest.Mock;
+        invoke.mockReset();
+        responses.forEach(response => invoke.mockResolvedValueOnce({ data: { content: JSON.stringify(response), finish_reason: 'stop' }, error: null }));
+        const { TutorSuggestionService } = await import('../aiService');
+        const result = await TutorSuggestionService.generateSuggestion(
+            [{ role: 'user', content: 'Learner turn', timestamp: 1 }], config,
+            { learningProgress: { items, evidence, latest_classifier_explanation: null } }
+        );
+        return { result, requests: invoke.mock.calls.map(call => call[1].body) };
+    }
+
+    it('returns consolidation unchanged when all KPs are covered', async () => {
+        const { result, requests } = await run([draft('consolidation')], [{ ...item, status: 'covered' }]);
+        expect(requests).toHaveLength(1);
+        expect(result.decision?.instruction).toBe('consolidation');
+        expect(result.gate).toMatchObject({ gate_events: [], gate_continuation: false });
+    });
+
+    it.each(['pending', 'partially_covered', 'needs_review'] as const)('blocks %s and places the regeneration note after the conversation', async status => {
+        const { result, requests } = await run([draft('consolidation'), draft('scaffolding')], [{ ...item, status }]);
+        const { TUTOR_WRAPUP_GATE } = await import('../ecologicalTutorCall');
+        const note = TUTOR_WRAPUP_GATE.regeneration_instruction.replace('{open_kps}', 'KP1 (Point one)');
+        expect(requests).toHaveLength(2);
+        expect(requests[1].messages).toEqual([...requests[0].messages, { role: 'system', content: note }]);
+        expect(result.gate).toMatchObject({ gate_events: [{ type: 'gate_blocked', candidate: 0, open_kps: [1], disposition: 'regenerate' }], gate_continuation: false });
+        expect(result.decision?.guard_reason.length).toBeGreaterThan(draft('scaffolding').reason.length);
+        expect(result.suggestion).toBe('Fixture response');
+    });
+
+    it('returns the final draft marked as continuation after exactly two regenerations', async () => {
+        const { result, requests } = await run([draft('consolidation'), draft('consolidation'), draft('consolidation')]);
+        expect(requests).toHaveLength(3);
+        expect(result.success).toBe(true);
+        expect(result.decision?.instruction).toBe('consolidation');
+        expect(result.gate?.gate_continuation).toBe(true);
+        expect(result.gate?.gate_events.map(event => event.type === 'gate_blocked' && event.disposition)).toEqual(['regenerate', 'regenerate', 'continuation']);
+        expect(requests[2].messages).toEqual(requests[1].messages);
+    });
+
+    it.each([null, '', '  '])('uses scripted fallback after bounded JSON repair for empty instruction %p', async instruction => {
+        const { result, requests } = await run([draft('consolidation'), draft(instruction), draft(instruction)], [item], {
+            'kp-1': { note: 'Observation: expressed; Behavior: missing safe action' }
+        });
+        expect(requests).toHaveLength(3);
+        expect(result).toMatchObject({ success: true, decision: { guard_mode: false, instruction: 'scaffolding' }, gate: { gate_continuation: true } });
+        expect(requests[2].messages[2]).toEqual(requests[1].messages[2]);
+        expect(requests[2].messages[1].role).toBe('user');
+        const { TUTOR_DECISION_REPAIR_INSTRUCTION } = await import('../aiService');
+        expect(requests[2].messages[1].content).toBe(requests[1].messages[1].content + '\n\n' + TUTOR_DECISION_REPAIR_INSTRUCTION);
+        expect(result.gate?.gate_events[1]).toMatchObject({ type: 'tutor_gate_fallback', candidate: 1, kp: 1, task: 'Behavior', original_instruction: instruction });
+        const { continuationFor, taskProgress } = await import('../ecologicalTutorCall');
+        const fallback = continuationFor([{ item, number: 1 }], taskProgress([item], { 'kp-1': { note: 'Observation: expressed; Behavior: missing safe action' } }));
+        expect(result.suggestion).toBe(fallback.response);
+    });
+
+    it('does not use fallback before a blocked consolidation', async () => {
+        const { result, requests } = await run([draft(null), draft(null)]);
+        expect(requests).toHaveLength(2);
+        expect(result.success).toBe(false);
+    });
+
+    it('preserves Guard after a blocked consolidation', async () => {
+        const { result, requests } = await run([draft('consolidation'), draft(null, true)]);
+        expect(requests).toHaveLength(2);
+        expect(result.decision).toMatchObject({ guard_mode: true, instruction: null });
+        expect(result.gate?.gate_events).toHaveLength(1);
+        expect(result.gate?.gate_continuation).toBe(false);
+    });
+
+    it('keeps fallback task unresolved when KP state does not identify the missing task', async () => {
+        const { result } = await run([draft('consolidation'), draft(null), draft(null)]);
+        expect(result.gate?.gate_events[1]).toMatchObject({ type: 'tutor_gate_fallback', task: null, task_resolution: 'unknown_from_kp_state' });
+    });
+
+    it('reports missing configured task text instead of inventing fallback content', async () => {
+        const { result } = await run([draft('consolidation'), draft(null), draft(null)], [{ ...item, area_text: 'Legacy plain target' }]);
+        expect(result).toMatchObject({ success: false, error: 'Fallback requires configured task text' });
+    });
 });

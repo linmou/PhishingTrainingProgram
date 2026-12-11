@@ -1,6 +1,6 @@
 # aiService.ts - AI Assistant Functionality
 
-<!-- Intent: explain the supported AI request boundary and its configuration/context contracts. Updated: 2026-11-12. Learning-target baseline commit: d8e1b1d. -->
+<!-- Intent: explain the supported AI request boundary and its configuration/context contracts. Updated: 2026-12-11. Final-generous port baseline commit: 840556e73288f74a1d9ad29f04adb68c9364df60. -->
 
 ## Assessment dialogue revision
 
@@ -18,14 +18,14 @@ Comprehensive AI integration service providing intelligent tutoring suggestions,
 
 ## Update Metadata
 
-- Updated: 2026-10-15
-- Baseline commit: 2f63749
+- Updated: 2026-12-11
+- Baseline commit: 840556e73288f74a1d9ad29f04adb68c9364df60
 
-The selected tutor policy is full candidate11, including the approved Guard response pattern and its evaluated base-prompt composition. Tutor requests use temperature0.3, max_tokens600 and enable_thinkingfalse, including the bounded JSON repair attempt. These settings override stored room temperature/token values; `appliedConfig` reports the settings actually sent. Room role, style and target inventories still configure the generated base prompt. The user explicitly selected release despite the recorded benchmark failures.
+The local candidate uses the owner-approved `aligned-generous-v33` tutor source from the `f-generous` experiment arm. Every contained task needs learner evidence; wording within a task receives generous credit under specification rules 1–5. Tutor requests use temperature0.3, max_tokens600 and enable_thinkingfalse, including the bounded JSON repair attempt. These settings override stored room temperature/token values; `appliedConfig` reports the generation settings. Room role, style and target inventories still configure the generated base prompt. See the [final-generous release record](doc_update_record/documentation_update_record_v2026_12_11_generous_credit_release.md) for artifact hashes and acceptance status.
 
 `OAI_MODEL` is required server configuration for both `ai-api` and `assessment-api`, including message analysis and audit provenance. Set it in each project’s Supabase Edge secrets. No provider model is pinned in source. Frontend npm commands load `OAI_MODEL` from the environment or CRA `.env` files and expose only the model name as `REACT_APP_OAI_MODEL`. Rebuild after changing it; keep its value aligned with the target server. Provider credentials remain server-only. Missing or blank model configuration fails before provider calls; frontend commands also reject missing model configuration.
 
-The learning-progress analyzer uses the candidate02 policy with target-text evidence rules at temperature0, max_tokens600 and enable_thinkingfalse. The current unified-target revision is tracked in the [unified release record](doc_update_record/documentation_update_record_v2026_10_15_unified_learning_targets.md). The earlier candidate selection and its observed semantic errors are recorded in [candidate release evidence](doc_update_record/documentation_update_record_v2026_10_15_selected_ai_candidates.md). Assessment-question generation remains a separate call with its existing settings.
+The learning-progress analyzer imports `learningAnalysisPrompt.ts` directly from `assessment-api`; its source matches the `aligned-generous-v33` bundle. It uses temperature0, max_tokens2400 and enable_thinkingfalse, with three concurrent members and strict quorum. An invalid response gets a format-repair attempt containing `previous_response`; a second `AI_OUTPUT_INVALID` gets one fresh third attempt without that field. The persisted analysis includes `vote_retries`, and provider audits include the member number and retry flag. A failed member still fails the analysis. Assessment-question generation remains a separate call with its existing settings.
 
 Assessment grading creates deterministic backend result messages. `generateTutorSuggestion` receives the focused learner identity and expected result-message IDs; history assembly includes public questions/options, learner selections and attributed saved results. Trusted readiness recovers pending processing and blocks incomplete authority before the provider call, including after transfer learning is disabled. Common static instructions preserve retry privacy, cancellation handling, backend grading and the human tutor-feedback gate. The private review payload is excluded from the tutor prompt.
 
@@ -144,7 +144,7 @@ Production prompt behavior now emphasizes direct tutoring: teach one concrete po
 ## AI Response Services
 
 ### Guard Mode Action Contract
-Every usable production tutor suggestion is parsed as a strict JSON object with non-empty `mode`, `mode_reason`, and `suggested_response` fields. `mode` is exactly `tutoring` or `guard`; malformed JSON, missing fields, empty fields, and invalid modes become visible generation errors. The parser does not infer mode from wording or silently default malformed output to tutoring. The debug-only dummy path returns an explicit tutoring decision for local development.
+The provider returns the v3 object `{reason, decision: {guard_mode, instruction}, response}`. The strict parser maps this to the UI's `guard_mode`, `instruction`, `guard_reason` and `suggested_response` fields. Malformed envelopes become visible generation errors after bounded repair, except for the explicitly scoped post-gate fallback below. The debug-only dummy path returns an explicit tutoring decision for local development.
 
 The ecological structured-decision request sends `response_format: { type:
 'json_object' }` and the prompt explicitly requires JSON. If the provider returns
@@ -154,6 +154,14 @@ is bounded at two total attempts and applies only to response-format errors;
 HTTP and network failures remain visible provider errors.
 
 The ecological prompt includes semantic Guard activation, persistence, exit, and tone-safety rules. The production UI consumes `decision.suggested_response`; the raw decision and final tutor edits are persisted through the Guard review flow.
+
+### Classifier-progress wrap-up gate
+
+`generateTutorSuggestion` loads the focused learner's checklist through `ChecklistService`, including existing `coverage_evidence`. The newest `ai_analysis` note per item is projected into per-KP status and Observation/Understanding/Behavior explanation clauses. These clauses are notes, not independently measured task states. The existing API does not return the aggregate classifier explanation; `latest_classifier_explanation` is `null`.
+
+`TutorSuggestionService` appends the frozen progress instruction and JSON to the first system message. With any non-covered KP, a declared `consolidation` triggers at most two regenerations. Each regeneration adds the frozen gate note as a separate final system message after the conversation. Each candidate retains its own bounded JSON repair.
+
+After a blocked candidate, an otherwise populated response with `guard_mode: false` and null/blank instruction uses the harness's scripted continuation. It selects an explicitly missing task from the evidence note, or the sole configured task; otherwise task identity stays unresolved. Missing task text produces a visible error. After the final allowed regeneration, a remaining consolidation draft is returned with `gate_continuation: true`, matching the harness. This is a bounded retry gate, not a guarantee that the final model draft avoids wrap-up. Gate events are returned in `gate` metadata and summarized in the supervisor-facing `guard_reason`. `RoomPagePost` passes that reason to the suggestion card's Draft reason display for owner review before sending. Copy to Input selects only the learner-facing draft response.
 
 ### `QwenService` Class
 **Purpose**: Production Qwen3.8 Flash API integration

@@ -1143,6 +1143,7 @@ const RoomPagePost: React.FC = () => {
                 {user?.current_role === 'tutor' && canUseAI && aiSuggestion && !transferDraft && (
                         <AISuggestionBox
                         suggestion={aiSuggestion}
+                        supervisorReason={currentSuggestionContext?.rawDecision?.guard_reason}
                         onCopy={handleCopyAISuggestion}
                         onReject={handleRejectAISuggestion}
                         onRegenerate={regenerateAIResponse}

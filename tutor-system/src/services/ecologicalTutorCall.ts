@@ -7,6 +7,8 @@
 // @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
 import type { ConversationMessage, InteractionMode, PrePopulatedMessage } from '../types/index.ts';
 // @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
+import type { ChecklistItem } from '../types/checklist.ts';
+// @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
 import { ACTIVE_TUTOR_AGENT_PROMPT, ASSESSMENT_RULES } from './prompts/activeTutorAgentPrompt.ts';
 
 export interface EcologicalCaseVars {
@@ -21,6 +23,72 @@ export interface EcologicalCaseVars {
 export interface EcologicalChatMessage {
   role: 'system' | 'user' | 'assistant';
   content: string;
+}
+
+/** Frozen f-generous gate instructions; source: 2026-12-10-kp-v3-2x2/prompts/gate.json. */
+export const TUTOR_WRAPUP_GATE = {
+  progress_instruction: "CLASSIFIER PROGRESS: The following records are the classifier's latest per-KP states and explanation clauses. Task clauses are evidence notes, not independent task-state judgments. Where no task clause is available, only KP-level state is available; do not infer which task is complete from a partial KP state. Continue teaching the missing meanings in open KPs.",
+  regeneration_instruction: 'CONSOLIDATION GATE: Your declared consolidation was blocked because the classifier still records these KPs as open: {open_kps}. Continue teaching one missing meaning in an open KP. Return a new tutor response using the same JSON contract; do not declare consolidation while any listed KP remains open.',
+  max_regenerations_per_turn: 2
+} as const;
+
+export type TutorGateItem = Pick<ChecklistItem, 'id' | 'area_text' | 'status'>;
+export type TutorGateEvidence = Record<string, { note: string }>;
+export interface TutorGateContext {
+  items: TutorGateItem[];
+  evidence: TutorGateEvidence;
+  latest_classifier_explanation: string | null;
+}
+
+/** Reuse the analyzer notes already returned with learner-owned checklist data. */
+export function tutorGateContext(items: ChecklistItem[]): TutorGateContext {
+  const evidence: TutorGateEvidence = {};
+  for (const item of items) {
+    const latest = [...(item.coverage_evidence || [])]
+      .filter(row => row.detection_method === 'ai_analysis')
+      .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime() || b.id.localeCompare(a.id))[0];
+    if (latest) evidence[item.id] = { note: latest.analysis };
+  }
+  // read_learning_evidence exposes per-item notes, not the aggregate classifier explanation.
+  return { items, evidence, latest_classifier_explanation: null };
+}
+
+/** Same per-KP explanation-clause projection as round2.cjs taskProgress. */
+export function taskProgress(items: TutorGateItem[], evidence: TutorGateEvidence) {
+  return items.map((item, index) => {
+    const note = evidence[item.id]?.note || '';
+    const clauses = Array.from(note.matchAll(/(?:^|[;\n.])\s*(Observation|Understanding|Behavior):\s*([^;\n]+)/gi))
+      .map(match => ({ task: match[1].toLowerCase(), explanation: match[2].trim() }));
+    return { kp: index + 1, heading: item.area_text.split('\n')[0], status: item.status,
+      granularity: clauses.length ? 'kp_state_with_task_explanation_clauses' : 'kp_state_only',
+      task_clauses: clauses, latest_explanation: note || null };
+  });
+}
+
+/** Scripted continuation from the approved harness, used only after a blocked draft. */
+export function continuationFor(open: Array<{ item: TutorGateItem; number: number }>, progress: ReturnType<typeof taskProgress>) {
+  const first = open[0], notes = progress[first.number - 1].task_clauses;
+  const areaText: string = first.item.area_text;
+  const contained = Array.from(areaText.matchAll(/(?:^|\n)\s*(Observation task|Understanding task|What to understand|Behavior task):\s*([^\n]+)/gi))
+    .map(m => ({ task: m[1].replace(/ task$/i, '').replace(/What to understand/i, 'Understanding'), text: m[2].trim() }));
+  if (!contained.length) throw new Error('Fallback requires configured task text');
+  const missing = contained.find(t => notes.some(n => n.task === t.task.toLowerCase() && /^missing\b/i.test(n.explanation)));
+  const target = missing || (contained.length === 1 ? contained[0] : null);
+  const instruction = target ? 'Continue KP' + first.number + '. Its still-missing ' + target.task + ' task is: ' + target.text
+    : 'Continue KP' + first.number + '. Identify and teach its still-missing task among: ' + contained.map(t => t.task + ': ' + t.text).join('; ');
+  const response = target ? 'Let’s continue KP' + first.number + '. ' + target.task + ': ' + target.text + ' What would you say?'
+    : 'Let’s continue KP' + first.number + '. ' + contained.map(t => t.task + ': ' + t.text).join(' ') + ' Which part can you explain?';
+  return { kp: first.number, task: target?.task || null, task_resolution: target ? 'configured_single_task_or_explicit_missing_clause' : 'unknown_from_kp_state', instruction, response };
+}
+
+export type TutorGateEvent =
+  | { type: 'gate_blocked'; candidate: number; open_kps: number[]; instruction: string; disposition: 'regenerate' | 'continuation' }
+  | ({ type: 'tutor_gate_fallback'; candidate: number; original_instruction: string | null } & ReturnType<typeof continuationFor>);
+
+export interface TutorGateMetadata {
+  gate_events: TutorGateEvent[];
+  classifier_progress: ReturnType<typeof taskProgress>;
+  gate_continuation: boolean;
 }
 
 /** Assessment rules for the legacy phase-0 comparison format; the active policy contains the same text. */
