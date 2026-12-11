@@ -63,7 +63,8 @@ BEGIN
     IF jsonb_typeof(config) IS DISTINCT FROM 'object'
        OR jsonb_typeof(config->'prompt_config') IS DISTINCT FROM 'object'
        OR config->>'scenario' IS DISTINCT FROM entry->>'scenario'
-       OR config->'prompt_config'->>'scenario' IS DISTINCT FROM entry->>'scenario'
+       -- Hosted rows (staging and production, checked 2026-12-11) store no prompt_config.scenario.
+       OR (config->'prompt_config' ? 'scenario' AND config->'prompt_config'->>'scenario' IS DISTINCT FROM entry->>'scenario')
        OR jsonb_typeof(config->'system_prompt') IS DISTINCT FROM 'string'
        OR jsonb_typeof(config->'prompt_config'->'detection_areas') IS DISTINCT FROM 'array'
        OR config->'prompt_config'->'verification_steps' IS DISTINCT FROM '[]'::jsonb THEN
