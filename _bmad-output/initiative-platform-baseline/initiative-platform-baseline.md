@@ -6,7 +6,7 @@ sources:
   - _bmad-output/initiative-platform-baseline/prd-tutor-platform/prd-tutor-platform.md
   - _bmad-output/initiative-platform-baseline/constitution-product/constitution-product.md
 companions:
-  - _bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-principles.md
+  - _bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-constitution.md
   - _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md
   - _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-seed-tutor-platform.md
 risk: medium
@@ -61,7 +61,7 @@ This initiative covers the platform as built; it does not change behavior. Out: 
 
 ## References
 
-- content principles — [Knowledge-point construction principles](constitution-content/knowledge-point-principles.md), owner-approved 2026-12-07, extended 2026-12-10 with task types and evidence rules; governs authored and AI-generated KPs. Existing content alignment remains separate work.
+- content principles — [Knowledge-point constitution](constitution-content/knowledge-point-constitution.md), owner-approved 2026-12-07, extended 2026-12-10 with task types and evidence rules; governs authored and AI-generated KPs. Existing content alignment remains separate work.
 
 - prd — `_bmad-output/initiative-platform-baseline/prd-tutor-platform/prd-tutor-platform.md`, sections 4 to 8
 - constitution — `_bmad-output/initiative-platform-baseline/constitution-product/constitution-product.md`, constraints and priority rules

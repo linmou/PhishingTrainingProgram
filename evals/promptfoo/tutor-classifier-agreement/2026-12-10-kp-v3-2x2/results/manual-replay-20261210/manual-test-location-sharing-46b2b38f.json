@@ -1,0 +1,942 @@
+{
+  "id": "46b2b38f-2fad-47f3-809d-a292c93df336",
+  "scenario": {
+    "title": "Location Sharing",
+    "slug": "location-sharing",
+    "poster": "Jasmine",
+    "description": "321 Jefferson Ave come hang out guys, I'm bored.",
+    "image_description": "A photograph of a yellow two-story house with a front porch, dark shutters, a lawn and a neighboring house. A house number is visible beside the front door.",
+    "image_url": "/images/location-sharing",
+    "comments": [
+      {
+        "author": "Jasmina Weatherly",
+        "text": "Come hang out! I'm so bored"
+      },
+      {
+        "author": "Friend 1",
+        "text": "Maybe don't share your exact address publicly?"
+      }
+    ]
+  },
+  "items": [
+    {
+      "kp": 1,
+      "id": "00000000-cdad-bdea-e46a-9e275a79fd1a",
+      "heading": "Knowledge Point 1: Remove an exposed home address.",
+      "area_text": "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares the address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+      "status": "covered",
+      "understanding_level": "good",
+      "evidence": {
+        "quote": "jasmine， remove this post",
+        "note": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+      }
+    },
+    {
+      "kp": 2,
+      "id": "00000001-74ef-737a-fba3-b13ab2ab88d9",
+      "heading": "Knowledge Point 2: Remember that photos can reveal where you live.",
+      "area_text": "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows a house with a visible house number.\nUnderstanding task: A house number, house design or nearby landmark in a photo can help people locate a home.\nBehavior task: Before posting a photo, check the background for location clues and hide those clues.",
+      "status": "covered",
+      "understanding_level": "good",
+      "evidence": {
+        "quote": "hide them ！",
+        "note": "Current action completes the behavior task; prior messages established observation and understanding."
+      }
+    },
+    {
+      "kp": 3,
+      "id": "00000002-6f4a-bea2-96cb-c3b26df390df",
+      "heading": "Knowledge Point 3: Choose who receives an invitation.",
+      "area_text": "Knowledge Point 3: Choose who receives an invitation.\nObservation task: Jasmine's post says \"come hang out guys\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share invitations privately with trusted friends.",
+      "status": "pending",
+      "understanding_level": "none",
+      "evidence": null
+    },
+    {
+      "kp": 4,
+      "id": "00000003-fb93-4935-f609-7d44332f0d63",
+      "heading": "Knowledge Point 4: Choose how precisely to describe a location.",
+      "area_text": "Knowledge Point 4: Choose how precisely to describe a location.\nUnderstanding task: Jasmine's street address identifies an exact home location.\nBehavior task: Describe a location in general terms.",
+      "status": "pending",
+      "understanding_level": "none",
+      "evidence": null
+    }
+  ],
+  "transcript": [
+    {
+      "id": "L001",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "dont share the location",
+      "created_at": "2026-12-11T02:29:17.543Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T001",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "You're right to be careful with locations. Look at Jasmine's post again. What exact street address did she type out publicly?",
+      "created_at": "2026-12-11T02:29:24.408Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L002",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "'321 Jefferson Ave '",
+      "created_at": "2026-12-11T02:29:42.664Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T002",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "Spot on. That address is out there for anyone to see. What should you ask Jasmine to do with that post right now?",
+      "created_at": "2026-12-11T02:29:51.807Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L003",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "i dont understand",
+      "created_at": "2026-12-11T02:30:11.300Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T003",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "It means you should tell Jasmine to delete that post right now. The address is public, so she needs to take it down. Can you say that back in your own words?",
+      "created_at": "2026-12-11T02:30:17.991Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L004",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "'jasmine， remove this post ， creepy people will see your address",
+      "created_at": "2026-12-11T02:31:02.321Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T004",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "Great job spotting that risk. Now look at the photo she posted. What specific detail near the front door could help someone find her exact house?",
+      "created_at": "2026-12-11T02:31:09.868Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L005",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+      "created_at": "2026-12-11T02:31:57.539Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T005",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "Good catch on the neighborhood! The yellow paint alone isn't the main risk. It's details like the house number or nearby landmarks that pinpoint the exact spot. Before posting, what should you check in the photo's background?",
+      "created_at": "2026-12-11T02:32:05.804Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L006",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "The items will reveal the location ？",
+      "created_at": "2026-12-11T02:32:43.805Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T006",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "Close! Think about specific things you can see in the background, like signs or numbers. What should you look for and hide before posting a photo?",
+      "created_at": "2026-12-11T02:32:51.413Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L007",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "The signs and numbers",
+      "created_at": "2026-12-11T02:33:09.123Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T007",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "Exactly! Signs and numbers give away your spot. Before you post a photo like that, what should you do to those details in the background?",
+      "created_at": "2026-12-11T02:33:19.068Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    },
+    {
+      "id": "L008",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "manual-tester",
+      "user_role": "student",
+      "content": "hide them ！",
+      "created_at": "2026-12-11T02:33:32.011Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null
+    },
+    {
+      "id": "T008",
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "user_id": "local-tutor",
+      "user_role": "tutor",
+      "content": "Smart move hiding those clues. Now look at Jasmine's text: \"come hang out guys.\" Who exactly can see and reply to a post like that?",
+      "created_at": "2026-12-11T02:33:39.297Z",
+      "persona_id": null,
+      "persona_name": null,
+      "character": null,
+      "response_mode": "tutoring"
+    }
+  ],
+  "turns": [
+    {
+      "turn": 1,
+      "learner": {
+        "id": "L001",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "dont share the location",
+        "created_at": "2026-12-11T02:29:17.543Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T001",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "You're right to be careful with locations. Look at Jasmine's post again. What exact street address did she type out publicly?",
+        "created_at": "2026-12-11T02:29:24.408Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "reason": "The learner gave a general instruction to 'dont share the location' but did not identify Jasmine's specific exposed address or ask her to remove the post. This is a vague response that does not demonstrate the required observation or behavior for Knowledge Point 1. I will scaffold by directing attention to the specific address in the post.",
+      "changed_kps": [],
+      "classifier_explanation": "The learner's message 'dont share the location' is a general instruction. For Item 1 (Remove exposed address), it does not explicitly identify Jasmine's public sharing nor specify asking her to remove the post, so no component is clearly demonstrated. For Item 2 (Photos reveal location), there is no mention of photos or house numbers. For Item 3 (Invitation audience), it does not distinguish between public invitations and private sharing with trusted friends. For Item 4 (Location precision), while it advises against sharing the location, it does not explicitly state that the street address identifies an exact home location (Understanding) nor does it propose describing the location in general terms (Behavior). The advice is too vague to satisfy the specific observation/understanding requirements of any item. The learner states 'dont share the location'. This is a general advice against sharing location. It does not explicitly identify Jasmine's specific address (321 Jefferson Ave) nor ask her to remove the post, so Item 1 is incomplete. It does not mention checking photos for house numbers or landmarks, so Item 2 is incomplete. It does not distinguish between public and private invitations or name trusted friends, so Item 3 is incomplete. It does not explain that street addresses are exact or suggest using general terms instead, so Item 4 is incomplete. The statement is too vague to demonstrate any specific required component from the area_text. The learner's message 'dont share the location' is a general instruction. For Item 1 (Remove exposed address), the required behavior is specifically to ask Jasmine to remove the post, and the observation is identifying the public sharing of the address; neither is explicitly demonstrated. For Item 2 (Photos reveal location), no observation or understanding about house numbers/landmarks is present. For Item 3 (Choose recipients), no observation of the public invitation or specific behavior of private sharing is stated. For Item 4 (Location precision), while 'location' is mentioned, the specific understanding that the street address identifies an exact home location is not articulated, nor is the behavior of describing it in general terms specified beyond the negative command. The response is too vague to satisfy the specific components of any item.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "The learner states 'dont share the location'. This is a general advice against sharing location. It does not explicitly identify Jasmine's specific address (321 Jefferson Ave) nor ask her to remove the post, so Item 1 is incomplete. It does not mention checking photos for house numbers or landmarks, so Item 2 is incomplete. It does not distinguish between public and private invitations or name trusted friends, so Item 3 is incomplete. It does not explain that street addresses are exact or suggest using general terms instead, so Item 4 is incomplete. The statement is too vague to demonstrate any specific required component from the area_text.",
+          "events": []
+        },
+        {
+          "vote": 2,
+          "explanation": "The learner's message 'dont share the location' is a general instruction. For Item 1 (Remove exposed address), the required behavior is specifically to ask Jasmine to remove the post, and the observation is identifying the public sharing of the address; neither is explicitly demonstrated. For Item 2 (Photos reveal location), no observation or understanding about house numbers/landmarks is present. For Item 3 (Choose recipients), no observation of the public invitation or specific behavior of private sharing is stated. For Item 4 (Location precision), while 'location' is mentioned, the specific understanding that the street address identifies an exact home location is not articulated, nor is the behavior of describing it in general terms specified beyond the negative command. The response is too vague to satisfy the specific components of any item.",
+          "events": []
+        },
+        {
+          "vote": 3,
+          "explanation": "The learner's message 'dont share the location' is a general instruction. For Item 1 (Remove exposed address), it does not explicitly identify Jasmine's public sharing nor specify asking her to remove the post, so no component is clearly demonstrated. For Item 2 (Photos reveal location), there is no mention of photos or house numbers. For Item 3 (Invitation audience), it does not distinguish between public invitations and private sharing with trusted friends. For Item 4 (Location precision), while it advises against sharing the location, it does not explicitly state that the street address identifies an exact home location (Understanding) nor does it propose describing the location in general terms (Behavior). The advice is too vague to satisfy the specific observation/understanding requirements of any item.",
+          "events": []
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 4612,
+        "tutor": 2253
+      },
+      "before_statuses": [
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 2,
+      "learner": {
+        "id": "L002",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "'321 Jefferson Ave '",
+        "created_at": "2026-12-11T02:29:42.664Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T002",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "Spot on. That address is out there for anyone to see. What should you ask Jasmine to do with that post right now?",
+        "created_at": "2026-12-11T02:29:51.807Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "reason": "The learner correctly identified the exposed address, satisfying the observation task for Knowledge Point 1. The behavior task of asking Jasmine to remove the post is still missing. I will scaffold by prompting the learner to state what action they would take regarding this specific post.",
+      "changed_kps": [
+        {
+          "kp": 1,
+          "from": "pending",
+          "to": "partially_covered",
+          "kind": "initial_signal",
+          "quote": "'321 Jefferson Ave '",
+          "explanation": "Identifies the exposed address; the required behavior of asking for removal is missing."
+        }
+      ],
+      "classifier_explanation": "Item 1 requires identifying the specific address and asking for removal. The learner identifies '321 Jefferson Ave' in L002, satisfying the observation task. The behavior task (asking Jasmine to remove) is missing. This constitutes an initial signal. Item 4 requires understanding that the address identifies an exact location. While the learner quotes the address, they do not explicitly state it identifies an exact home location or describe a general alternative, so no event is triggered for Item 4 based on strict evidence rules. Item 1 (Remove exposed address): Observation task requires identifying that Jasmine publicly shares '321 Jefferson Ave'. The learner's current message L002 explicitly states this address in response to the tutor's question about what she typed. This satisfies the observation component. However, the behavior task (Ask Jasmine to remove the post) is not demonstrated in L002 or previous messages by manual-tester. Since one required component is met and another is missing from a pending state, this is an initial_signal. Item 4 (Location precision): Understanding task requires recognizing that the street address identifies an exact home location. By correctly identifying the specific address as requested, the learner demonstrates recognition of the precise location detail. However, the behavior task (Describe location in general terms) is not performed; the learner provided the specific address rather than a general description. Thus, only the understanding/observation part is partially addressed via identification, but without the behavioral shift to generality, it remains incomplete for full demonstration. Given the strict rules, Item 1 has a clear partial match (Observation yes, Behavior no). Item 4 has a clear partial match (Understanding implied by correct ID, Behavior no). I will select Item 1 as it has a more direct textual match for the observation requirement. Item 1 (Remove address): Observation task requires identifying that Jasmine publicly shares the address. The learner quotes '321 Jefferson Ave' in response to the tutor's question about what she typed out, demonstrating this observation. Behavior task (ask to remove) is missing. This constitutes an initial_signal. Item 4 (Location precision): Understanding task requires recognizing the address identifies an exact home location. Quoting the specific street address demonstrates this knowledge. Behavior task (describe generally) is missing. This constitutes an initial_signal. Items 2 and 3 are not addressed by the current message.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "Item 1 requires identifying the specific address and asking for removal. The learner identifies '321 Jefferson Ave' in L002, satisfying the observation task. The behavior task (asking Jasmine to remove) is missing. This constitutes an initial signal. Item 4 requires understanding that the address identifies an exact location. While the learner quotes the address, they do not explicitly state it identifies an exact home location or describe a general alternative, so no event is triggered for Item 4 based on strict evidence rules.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "quote": "'321 Jefferson Ave '",
+              "explanation": "Identifies the exposed address; the required behavior of asking for removal is missing."
+            }
+          ]
+        },
+        {
+          "vote": 2,
+          "explanation": "Item 1 (Remove address): Observation task requires identifying that Jasmine publicly shares the address. The learner quotes '321 Jefferson Ave' in response to the tutor's question about what she typed out, demonstrating this observation. Behavior task (ask to remove) is missing. This constitutes an initial_signal. Item 4 (Location precision): Understanding task requires recognizing the address identifies an exact home location. Quoting the specific street address demonstrates this knowledge. Behavior task (describe generally) is missing. This constitutes an initial_signal. Items 2 and 3 are not addressed by the current message.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "quote": "'321 Jefferson Ave '",
+              "explanation": "Identifies the public address; removal request behavior is missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "quote": "'321 Jefferson Ave '",
+              "explanation": "Recognizes the exact address; general description behavior is missing."
+            }
+          ]
+        },
+        {
+          "vote": 3,
+          "explanation": "Item 1 (Remove exposed address): Observation task requires identifying that Jasmine publicly shares '321 Jefferson Ave'. The learner's current message L002 explicitly states this address in response to the tutor's question about what she typed. This satisfies the observation component. However, the behavior task (Ask Jasmine to remove the post) is not demonstrated in L002 or previous messages by manual-tester. Since one required component is met and another is missing from a pending state, this is an initial_signal. Item 4 (Location precision): Understanding task requires recognizing that the street address identifies an exact home location. By correctly identifying the specific address as requested, the learner demonstrates recognition of the precise location detail. However, the behavior task (Describe location in general terms) is not performed; the learner provided the specific address rather than a general description. Thus, only the understanding/observation part is partially addressed via identification, but without the behavioral shift to generality, it remains incomplete for full demonstration. Given the strict rules, Item 1 has a clear partial match (Observation yes, Behavior no). Item 4 has a clear partial match (Understanding implied by correct ID, Behavior no). I will select Item 1 as it has a more direct textual match for the observation requirement.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "quote": "'321 Jefferson Ave '",
+              "explanation": "Learner identified the public address (Observation), but did not ask for removal (Behavior)."
+            }
+          ]
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 6444,
+        "tutor": 2699
+      },
+      "before_statuses": [
+        "pending",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "partially_covered",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 3,
+      "learner": {
+        "id": "L003",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "i dont understand",
+        "created_at": "2026-12-11T02:30:11.300Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T003",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "It means you should tell Jasmine to delete that post right now. The address is public, so she needs to take it down. Can you say that back in your own words?",
+        "created_at": "2026-12-11T02:30:17.991Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "reason": "The learner expressed explicit confusion about the behavior task for Knowledge Point 1 after being asked what to do with the post. Since they have already identified the address (observation), I will explain the required action directly: asking Jasmine to delete the post.",
+      "changed_kps": [],
+      "classifier_explanation": "The learner's current message 'i dont understand' expresses confusion and provides no evidence for any of the required tasks (observation, understanding, or behavior) across all items. No new components are demonstrated. The learner's current message 'i dont understand' expresses confusion and provides no evidence for any of the required tasks (observation, understanding, or behavior) in any item. No new events are supported. The learner's current message 'i dont understand' expresses confusion and provides no evidence for any of the required tasks (observation, understanding, or behavior) across all items. No new components are demonstrated.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "The learner's current message 'i dont understand' expresses confusion and provides no evidence for any of the required tasks (observation, understanding, or behavior) across all items. No new components are demonstrated.",
+          "events": []
+        },
+        {
+          "vote": 2,
+          "explanation": "The learner's current message 'i dont understand' expresses confusion and provides no evidence for any of the required tasks (observation, understanding, or behavior) in any item. No new events are supported.",
+          "events": []
+        },
+        {
+          "vote": 3,
+          "explanation": "The learner's current message 'i dont understand' expresses confusion and provides no evidence for any of the required tasks (observation, understanding, or behavior) across all items. No new components are demonstrated.",
+          "events": []
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 4101,
+        "tutor": 2590
+      },
+      "before_statuses": [
+        "partially_covered",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "partially_covered",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 4,
+      "learner": {
+        "id": "L004",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "'jasmine， remove this post ， creepy people will see your address",
+        "created_at": "2026-12-11T02:31:02.321Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T004",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "Great job spotting that risk. Now look at the photo she posted. What specific detail near the front door could help someone find her exact house?",
+        "created_at": "2026-12-11T02:31:09.868Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "reason": "The learner demonstrated the behavior task for Knowledge Point 1 by asking Jasmine to remove the post. Knowledge Point 2 is pending, focusing on how photos reveal location clues like house numbers. I will scaffold by directing attention to the visible house number in the photo.",
+      "changed_kps": [
+        {
+          "kp": 1,
+          "from": "partially_covered",
+          "to": "covered",
+          "kind": "demonstrated_understanding",
+          "quote": "jasmine， remove this post",
+          "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+        }
+      ],
+      "classifier_explanation": "Item 1 (Remove address): The learner's current message 'jasmine， remove this post' demonstrates the required behavior task. Combined with earlier evidence from L002 ('321 Jefferson Ave') which satisfied the observation task, all components are now met. This advances the status from partially_covered to demonstrated_understanding. Other items are not addressed in this specific response. Item 1 (Remove address): Observation met in L002 ('321 Jefferson Ave'). Behavior met in L004 ('jasmine， remove this post'). Complete demonstration. Item 2 (Photos): No evidence of photo observation, understanding of location clues in photos, or checking behavior. Item 3 (Invitations): No evidence regarding the public invitation text, strangers reaching it, or private sharing. Item 4 (Location precision): No evidence explaining why the street address is too precise or describing a general alternative. Item 1 (Remove address): Observation was met in L002 ('321 Jefferson Ave'). Behavior is now met in L004 by instructing Jasmine to 'remove this post'. This completes the point. Item 2 (Photos): No evidence regarding house numbers or photo backgrounds. Item 3 (Invitations): No evidence regarding public invitations or private sharing. Item 4 (Location precision): The learner identifies the specific address as a risk, but does not demonstrate describing locations in general terms.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "Item 1 (Remove address): The learner's current message 'jasmine， remove this post' demonstrates the required behavior task. Combined with earlier evidence from L002 ('321 Jefferson Ave') which satisfied the observation task, all components are now met. This advances the status from partially_covered to demonstrated_understanding. Other items are not addressed in this specific response.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "quote": "jasmine， remove this post",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ]
+        },
+        {
+          "vote": 2,
+          "explanation": "Item 1 (Remove address): Observation was met in L002 ('321 Jefferson Ave'). Behavior is now met in L004 by instructing Jasmine to 'remove this post'. This completes the point. Item 2 (Photos): No evidence regarding house numbers or photo backgrounds. Item 3 (Invitations): No evidence regarding public invitations or private sharing. Item 4 (Location precision): The learner identifies the specific address as a risk, but does not demonstrate describing locations in general terms.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "quote": "jasmine， remove this post",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ]
+        },
+        {
+          "vote": 3,
+          "explanation": "Item 1 (Remove address): Observation met in L002 ('321 Jefferson Ave'). Behavior met in L004 ('jasmine， remove this post'). Complete demonstration. Item 2 (Photos): No evidence of photo observation, understanding of location clues in photos, or checking behavior. Item 3 (Invitations): No evidence regarding the public invitation text, strangers reaching it, or private sharing. Item 4 (Location precision): No evidence explaining why the street address is too precise or describing a general alternative.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "quote": "jasmine， remove this post",
+              "explanation": "Observation from L002 and behavior from L004 complete the task."
+            }
+          ]
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 4871,
+        "tutor": 2676
+      },
+      "before_statuses": [
+        "partially_covered",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "covered",
+        "pending",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 5,
+      "learner": {
+        "id": "L005",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+        "created_at": "2026-12-11T02:31:57.539Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T005",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "Good catch on the neighborhood! The yellow paint alone isn't the main risk. It's details like the house number or nearby landmarks that pinpoint the exact spot. Before posting, what should you check in the photo's background?",
+        "created_at": "2026-12-11T02:32:05.804Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "reason": "The learner made a relevant attempt at Knowledge Point 2 by identifying the neighborhood as a location clue, though they missed the specific house number detail. This demonstrates partial understanding of how photos reveal location. I will correct the misconception about the yellow color being the primary risk and reinforce that background details like landmarks or numbers help locate a home, then prompt for the behavior task.",
+      "changed_kps": [
+        {
+          "kp": 2,
+          "from": "pending",
+          "to": "partially_covered",
+          "kind": "initial_signal",
+          "quote": "or the neighbourhood that reveals her location",
+          "explanation": "Recognizes neighborhood as a location clue, partially addressing the understanding task."
+        }
+      ],
+      "classifier_explanation": "Item 1 is covered; no contradiction. Item 2 (pending): The learner identifies 'the neighbourhood' as a location-revealing detail, which partially satisfies the observation/understanding requirement regarding how photos reveal location. However, the specific task asks for details near the front door (like house numbers), and the learner's answer is tentative/questioning rather than a definitive identification of the required clue type or the behavior task. This constitutes an initial signal of understanding that visual context reveals location, but it is incomplete. Item 3 (pending): No evidence regarding public invitations or private sharing. Item 4 (pending): No evidence regarding general vs precise location description. Item 1 is covered; no contradiction. Item 2 (pending) requires identifying a specific detail like a house number, understanding that such details reveal location, and behavior to check/hide clues. The learner asks if the yellow color or neighborhood reveals location. This demonstrates an attempt to identify visual clues (house design/neighborhood) but does not explicitly state the required understanding that these help locate a home, nor does it demonstrate the behavior of checking/hiding. It is an initial signal for observation but incomplete for the full point. Item 3 and 4 are unrelated to this message. Item 1 is covered; no contradiction. Item 2 requires identifying a house number/landmark and understanding location risk. The learner mentions 'neighbourhood' revealing location, which partially addresses the understanding task (location clues reveal home) but misses the specific observation of a house number or design detail as requested by the tutor ('detail near the front door'). However, 'neighbourhood' is a valid location clue. The learner does not explicitly state the behavior task (check/hide). This is an initial signal for the understanding component. Item 3 and 4 are unrelated to this message.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 requires identifying a house number/landmark and understanding location risk. The learner mentions 'neighbourhood' revealing location, which partially addresses the understanding task (location clues reveal home) but misses the specific observation of a house number or design detail as requested by the tutor ('detail near the front door'). However, 'neighbourhood' is a valid location clue. The learner does not explicitly state the behavior task (check/hide). This is an initial signal for the understanding component. Item 3 and 4 are unrelated to this message.",
+          "events": [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "quote": "the neighbourhood that reveals her location",
+              "explanation": "Identifies neighbourhood as a location-revealing clue, addressing part of the understanding task."
+            }
+          ]
+        },
+        {
+          "vote": 2,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 (pending) requires identifying a specific detail like a house number, understanding that such details reveal location, and behavior to check/hide clues. The learner asks if the yellow color or neighborhood reveals location. This demonstrates an attempt to identify visual clues (house design/neighborhood) but does not explicitly state the required understanding that these help locate a home, nor does it demonstrate the behavior of checking/hiding. It is an initial signal for observation but incomplete for the full point. Item 3 and 4 are unrelated to this message.",
+          "events": [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "quote": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+              "explanation": "Learner identifies potential visual clues (color/neighborhood) but misses explicit understanding statement and safety behavior."
+            }
+          ]
+        },
+        {
+          "vote": 3,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 (pending): The learner identifies 'the neighbourhood' as a location-revealing detail, which partially satisfies the observation/understanding requirement regarding how photos reveal location. However, the specific task asks for details near the front door (like house numbers), and the learner's answer is tentative/questioning rather than a definitive identification of the required clue type or the behavior task. This constitutes an initial signal of understanding that visual context reveals location, but it is incomplete. Item 3 (pending): No evidence regarding public invitations or private sharing. Item 4 (pending): No evidence regarding general vs precise location description.",
+          "events": [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "quote": "or the neighbourhood that reveals her location",
+              "explanation": "Recognizes neighborhood as a location clue, partially addressing the understanding task."
+            }
+          ]
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 5446,
+        "tutor": 2819
+      },
+      "before_statuses": [
+        "covered",
+        "pending",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "covered",
+        "partially_covered",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 6,
+      "learner": {
+        "id": "L006",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "The items will reveal the location ？",
+        "created_at": "2026-12-11T02:32:43.805Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T006",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "Close! Think about specific things you can see in the background, like signs or numbers. What should you look for and hide before posting a photo?",
+        "created_at": "2026-12-11T02:32:51.413Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "reason": "The learner's vague answer 'items' does not clearly demonstrate the required understanding of checking for location clues like house numbers or landmarks, nor does it state the behavior task. I will scaffold by directing attention to specific types of background details to help them articulate the correct action.",
+      "changed_kps": [],
+      "classifier_explanation": "Item 2 (partially_covered): The learner's current message 'The items will reveal the location' is vague and does not explicitly identify the house number or landmarks as the specific clues, nor does it state the behavior of checking/hiding them. It fails to complete the remaining requirements for demonstrated_understanding. Item 3 (pending): No evidence regarding public invitations or private sharing. Item 4 (pending): No evidence regarding general vs precise location description. The learner's current message 'The items will reveal the location ？' is a vague question about background details. For Item 2 (partially_covered), it does not explicitly identify house numbers/landmarks as the specific clue, nor does it state the behavior of checking/hiding them before posting. It fails to complete the understanding or behavior tasks. For Items 3 and 4 (pending), the message is unrelated to invitation privacy or address precision. No events are supported. Item 2 (partially_covered): The learner states 'The items will reveal the location', which demonstrates the understanding that background details can expose a home's location. This completes the missing understanding component for this item, advancing it to demonstrated_understanding. Item 4 (pending): The learner mentions 'items' revealing location, but does not explicitly address the precision of describing a location (general vs exact) or Jasmine's specific street address as an exact identifier. No event for Item 4.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "Item 2 (partially_covered): The learner's current message 'The items will reveal the location' is vague and does not explicitly identify the house number or landmarks as the specific clues, nor does it state the behavior of checking/hiding them. It fails to complete the remaining requirements for demonstrated_understanding. Item 3 (pending): No evidence regarding public invitations or private sharing. Item 4 (pending): No evidence regarding general vs precise location description.",
+          "events": []
+        },
+        {
+          "vote": 2,
+          "explanation": "Item 2 (partially_covered): The learner states 'The items will reveal the location', which demonstrates the understanding that background details can expose a home's location. This completes the missing understanding component for this item, advancing it to demonstrated_understanding. Item 4 (pending): The learner mentions 'items' revealing location, but does not explicitly address the precision of describing a location (general vs exact) or Jasmine's specific street address as an exact identifier. No event for Item 4.",
+          "events": [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "quote": "The items will reveal the location",
+              "explanation": "Learner explains that background items reveal location, completing the understanding task."
+            }
+          ]
+        },
+        {
+          "vote": 3,
+          "explanation": "The learner's current message 'The items will reveal the location ？' is a vague question about background details. For Item 2 (partially_covered), it does not explicitly identify house numbers/landmarks as the specific clue, nor does it state the behavior of checking/hiding them before posting. It fails to complete the understanding or behavior tasks. For Items 3 and 4 (pending), the message is unrelated to invitation privacy or address precision. No events are supported.",
+          "events": []
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 4726,
+        "tutor": 2881
+      },
+      "before_statuses": [
+        "covered",
+        "partially_covered",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "covered",
+        "partially_covered",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 7,
+      "learner": {
+        "id": "L007",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "The signs and numbers",
+        "created_at": "2026-12-11T02:33:09.123Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T007",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "Exactly! Signs and numbers give away your spot. Before you post a photo like that, what should you do to those details in the background?",
+        "created_at": "2026-12-11T02:33:19.068Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "reason": "The learner identified signs and numbers as location clues, satisfying the observation and understanding tasks for Knowledge Point 2. The behavior task of checking and hiding these clues before posting is still missing. I will scaffold by asking what action they should take with those specific details.",
+      "changed_kps": [],
+      "classifier_explanation": "Item 2 (partially_covered): The learner identifies 'signs and numbers' as location clues, addressing the observation/understanding component. However, the behavior task (checking/hiding before posting) is not explicitly stated in this turn, though implied by context. Since the status is partially_covered, we look for completion or transfer. The current answer completes the recognition of specific details mentioned in the target ('house number... landmarks'). It does not fully demonstrate the behavior task yet. No event triggered for partial->covered without full demonstration. Item 3 (pending): No evidence regarding public invitations or private sharing. Item 4 (pending): No evidence regarding general vs exact location description. Item 1 is covered; no contradiction. Item 2 (partially_covered): The learner identifies 'signs and numbers' as location clues, satisfying the Observation task. However, the Behavior task requires checking/hiding these clues before posting, which is not explicitly stated in this message or clearly completed in prior turns (L006 was vague). Thus, it remains incomplete for a full demonstration event. Items 3 and 4 are unrelated to the current evidence. Item 2 (partially_covered): The learner identifies 'signs and numbers' as location clues, addressing the observation/understanding component. However, the behavior task requires checking the background and hiding those clues before posting. The current answer only names the clues without stating the action of checking/hiding them. Since the item is already partially covered, this does not trigger a new event unless it completes the requirement or contradicts it. It doesn't complete the behavior part. Item 1 is covered. Items 3 and 4 are pending but unrelated to this specific answer about photo details.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "Item 2 (partially_covered): The learner identifies 'signs and numbers' as location clues, addressing the observation/understanding component. However, the behavior task (checking/hiding before posting) is not explicitly stated in this turn, though implied by context. Since the status is partially_covered, we look for completion or transfer. The current answer completes the recognition of specific details mentioned in the target ('house number... landmarks'). It does not fully demonstrate the behavior task yet. No event triggered for partial->covered without full demonstration. Item 3 (pending): No evidence regarding public invitations or private sharing. Item 4 (pending): No evidence regarding general vs exact location description.",
+          "events": []
+        },
+        {
+          "vote": 2,
+          "explanation": "Item 2 (partially_covered): The learner identifies 'signs and numbers' as location clues, addressing the observation/understanding component. However, the behavior task requires checking the background and hiding those clues before posting. The current answer only names the clues without stating the action of checking/hiding them. Since the item is already partially covered, this does not trigger a new event unless it completes the requirement or contradicts it. It doesn't complete the behavior part. Item 1 is covered. Items 3 and 4 are pending but unrelated to this specific answer about photo details.",
+          "events": []
+        },
+        {
+          "vote": 3,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 (partially_covered): The learner identifies 'signs and numbers' as location clues, satisfying the Observation task. However, the Behavior task requires checking/hiding these clues before posting, which is not explicitly stated in this message or clearly completed in prior turns (L006 was vague). Thus, it remains incomplete for a full demonstration event. Items 3 and 4 are unrelated to the current evidence.",
+          "events": []
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 6613,
+        "tutor": 3332
+      },
+      "before_statuses": [
+        "covered",
+        "partially_covered",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "covered",
+        "partially_covered",
+        "pending",
+        "pending"
+      ]
+    },
+    {
+      "turn": 8,
+      "learner": {
+        "id": "L008",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "manual-tester",
+        "user_role": "student",
+        "content": "hide them ！",
+        "created_at": "2026-12-11T02:33:32.011Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null
+      },
+      "tutor": {
+        "id": "T008",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "user_id": "local-tutor",
+        "user_role": "tutor",
+        "content": "Smart move hiding those clues. Now look at Jasmine's text: \"come hang out guys.\" Who exactly can see and reply to a post like that?",
+        "created_at": "2026-12-11T02:33:39.297Z",
+        "persona_id": null,
+        "persona_name": null,
+        "character": null,
+        "response_mode": "tutoring"
+      },
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "reason": "The learner demonstrated the behavior task for Knowledge Point 2 by stating 'hide them'. With KP1 and KP2 covered, I will move to Knowledge Point 3. The scenario shows Jasmine's public invitation ('come hang out guys'). I need to scaffold the understanding that public posts reach strangers, prompting the learner to identify who sees this invite.",
+      "changed_kps": [
+        {
+          "kp": 2,
+          "from": "partially_covered",
+          "to": "covered",
+          "kind": "demonstrated_understanding",
+          "quote": "hide them ！",
+          "explanation": "Current action completes the behavior task; prior messages established observation and understanding."
+        }
+      ],
+      "classifier_explanation": "Item 1 is covered; no contradiction. Item 2 (partially_covered) requires Observation, Understanding, and Behavior. Current message 'hide them' provides the Behavior component (hiding location clues). Previous messages provided Observation ('signs and numbers') and Understanding (implied by identifying risks in L005/L006 context, though strictly L007 identified signs/numbers as revealing location). The combination of prior evidence for observation/understanding and current evidence for behavior completes the point. Item 3 and 4 are not addressed. Item 1 is covered; no contradiction. Item 2 requires observation, understanding, and behavior. Observation: 'The house is yellow' (L005) identifies a visual detail but misses the specific location clue (number/sign). Understanding: 'creepy people will see your address' (L004) explains risk generally, not specifically how photo details reveal location. Behavior: 'hide them' (L008) demonstrates hiding clues. Since observation and understanding are incomplete/missing in this learner's evidence, it remains partial. No new event for Item 2 as it doesn't reach full demonstration or transfer. Items 3 and 4 have no relevant evidence in current message. Item 1 is covered; no contradiction. Item 2 requires Observation, Understanding, and Behavior. The learner previously identified signs/numbers (L007) and now states the behavior 'hide them' (L008). This completes the behavior task. The understanding that these clues reveal location was demonstrated in L005/L007 contextually. With all components met across messages, this advances to demonstrated_understanding. Items 3 and 4 are unrelated to hiding photo details.",
+      "vote_retries": [],
+      "votes": [
+        {
+          "vote": 1,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 (partially_covered) requires Observation, Understanding, and Behavior. Current message 'hide them' provides the Behavior component (hiding location clues). Previous messages provided Observation ('signs and numbers') and Understanding (implied by identifying risks in L005/L006 context, though strictly L007 identified signs/numbers as revealing location). The combination of prior evidence for observation/understanding and current evidence for behavior completes the point. Item 3 and 4 are not addressed.",
+          "events": [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "quote": "hide them ！",
+              "explanation": "Current action completes the behavior task; prior messages established observation and understanding."
+            }
+          ]
+        },
+        {
+          "vote": 2,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 requires observation, understanding, and behavior. Observation: 'The house is yellow' (L005) identifies a visual detail but misses the specific location clue (number/sign). Understanding: 'creepy people will see your address' (L004) explains risk generally, not specifically how photo details reveal location. Behavior: 'hide them' (L008) demonstrates hiding clues. Since observation and understanding are incomplete/missing in this learner's evidence, it remains partial. No new event for Item 2 as it doesn't reach full demonstration or transfer. Items 3 and 4 have no relevant evidence in current message.",
+          "events": []
+        },
+        {
+          "vote": 3,
+          "explanation": "Item 1 is covered; no contradiction. Item 2 requires Observation, Understanding, and Behavior. The learner previously identified signs/numbers (L007) and now states the behavior 'hide them' (L008). This completes the behavior task. The understanding that these clues reveal location was demonstrated in L005/L007 contextually. With all components met across messages, this advances to demonstrated_understanding. Items 3 and 4 are unrelated to hiding photo details.",
+          "events": [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "quote": "hide them ！",
+              "explanation": "Behavior task completed by stating to hide location clues, supported by prior observation of signs/numbers."
+            }
+          ]
+        }
+      ],
+      "gate_events": [],
+      "gate_continuation": false,
+      "timing_ms": {
+        "classifier": 5129,
+        "tutor": 2156
+      },
+      "before_statuses": [
+        "covered",
+        "partially_covered",
+        "pending",
+        "pending"
+      ],
+      "after_statuses": [
+        "covered",
+        "covered",
+        "pending",
+        "pending"
+      ]
+    }
+  ],
+  "consolidated": false,
+  "settings": {
+    "kp_version": "kp-v3-2026-12-10",
+    "prompt_variant": "aligned",
+    "tutor_model": "qwen3.8-flash",
+    "classifier_model": "qwen3.8-flash",
+    "wrapup_gate": "on",
+    "vote_retry": "on",
+    "tutor_gate_fallback": "on",
+    "endpoint": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+  }
+}

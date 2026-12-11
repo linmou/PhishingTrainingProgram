@@ -244,3 +244,31 @@ test('unanimous gate keeps a covered-but-unconfirmed KP open at wrap-up', async 
   const allowed = await adapter.tutorWithGate(job.room, input, covered, arm, consolidate, {}, f.gate, null, false, new Set(covered.map(i => i.id)));
   assert.equal(allowed.gate_events.length, 0); assert.equal(allowed.parsed.decision.instruction, 'consolidation');
 });
+
+// round2.cjs gate_note: the CONSOLIDATION GATE note goes either into the system prompt (frozen default) or as a final system message after the conversation.
+test('gate_note places the regeneration note at the configured position', async () => {
+  const f = await mockFreeze(), job = legacy.jobsFor(f)[0], input = await r.tutorInput(job.scenario.source, [learner], learner);
+  const open = items.map((i, n) => ({ ...i, status: n ? 'pending' : 'covered' }));
+  const run = async gate_note => {
+    const seen = [];
+    const consolidate = async messages => { seen.push(messages); return response({ reason: 'Mock.', decision: { guard_mode: false, instruction: 'consolidation' }, response: 'Done.' }); };
+    const arm = { ...job.arm, arm: { ...job.arm.arm, wrapup_gate: 'on', tutor_gate_fallback: 'off', ...(gate_note ? { gate_note } : {}) } };
+    await adapter.tutorWithGate(job.room, input, open, arm, consolidate, {}, f.gate, null, false, null);
+    return seen;
+  };
+  const last = await run('final_system_message');
+  assert.equal(last.length, 3);
+  assert.ok(!last[0].some(m => m.content.includes('CONSOLIDATION GATE')), 'first draft has no gate note');
+  for (const messages of last.slice(1)) {
+    assert.deepEqual(messages.at(-1).role, 'system');
+    assert.match(messages.at(-1).content, /^CONSOLIDATION GATE/);
+    assert.ok(!messages[0].content.includes('CONSOLIDATION GATE'), 'note not duplicated in the system prompt');
+    assert.equal(messages.length, last[0].length + 1);
+  }
+  const frozen = await run(undefined);
+  for (const messages of frozen.slice(1)) {
+    assert.ok(messages[0].content.includes('CONSOLIDATION GATE'));
+    assert.equal(messages.length, frozen[0].length);
+  }
+  assert.throws(() => adapter.switches({ gate_note: 'user_message' }), /Invalid arm switch: gate_note/);
+});

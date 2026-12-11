@@ -1,0 +1,1306 @@
+{
+  "export": "/Users/admin/Downloads/manual-test-location-sharing-46b2b38f.json",
+  "prompt_variant": "aligned-generous-v33",
+  "repeats": 5,
+  "reps": [
+    [
+      {
+        "id": "L001",
+        "text": "dont share the location",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Demonstrates the behavior task of avoiding precise location sharing; understanding task is missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "pending",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L002",
+        "text": "'321 Jefferson Ave '",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          }
+        ],
+        "votes": [
+          [],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Learner identifies the specific address shared by Jasmine, satisfying the observation task."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation: Learner names the exposed address. Behavior: Missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding: Identifies exact location via address. Behavior: Missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L003",
+        "text": "i dont understand",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          []
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L004",
+        "text": "'jasmine， remove this post ， creepy people will see your address",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "demonstrated_understanding",
+            "quote": "jasmine， remove this post"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside the earlier observation."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L005",
+        "text": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "initial_signal",
+            "quote": "the neighbourhood that reveals her location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that background elements like the neighborhood reveal location, satisfying the Understanding task."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that visual context (neighbourhood) reveals location, satisfying part of the Understanding task."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Identifies house color as observation and neighborhood/location link as understanding; behavior task missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L006",
+        "text": "The items will reveal the location ？",
+        "applied": [],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner states that photo items reveal location, completing the understanding task."
+            }
+          ],
+          [],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L007",
+        "text": "The signs and numbers",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "demonstrated_understanding",
+            "quote": "The signs and numbers"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Current answer demonstrates hiding behavior; prior messages showed observation and understanding."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Identifies specific background clues to check/hide, completing the behavior task and confirming understanding of location risks."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Answering what to look for/hide with 'signs and numbers' completes the Behavior task and aligns with Observation requirements."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L008",
+        "text": "hide them ！",
+        "applied": [],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues, building on prior observation/understanding."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues after identifying them."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "pending"
+        ]
+      }
+    ],
+    [
+      {
+        "id": "L001",
+        "text": "dont share the location",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Behavior task met by advising against sharing; Understanding task missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "pending",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L002",
+        "text": "'321 Jefferson Ave '",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation met by naming the address; Behavior (ask to remove) missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding met by identifying exact address; Behavior (general terms) missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Learner identifies the exposed address (Observation), but has not yet stated the action to ask for removal (Behavior)."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Learner identifies the exposed address, satisfying Observation; Behavior is missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L003",
+        "text": "i dont understand",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          []
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L004",
+        "text": "'jasmine， remove this post ， creepy people will see your address",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "demonstrated_understanding",
+            "quote": "jasmine， remove this post"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L005",
+        "text": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "initial_signal",
+            "quote": "The house is yellow ？ or the neighbourhood that reveals her location ？"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Identifies visual detail and its risk, but omits the behavior of checking/hiding."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Observation: Learner identifies neighbourhood as revealing location. Understanding: Missing explicit statement on how clues locate homes. Behavior: Missing check/hide action."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Demonstrates understanding that photo details reveal location; misses specific house number observation and behavior."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L006",
+        "text": "The items will reveal the location ？",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that photo details reveal location, partially addressing KP2 understanding."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L007",
+        "text": "The signs and numbers",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "demonstrated_understanding",
+            "quote": "The signs and numbers"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Identifies signs/numbers as background clues to check, completing the behavior and observation tasks alongside prior understanding."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Answering what to check/hide with specific clues completes the behavior task."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Current answer completes the Behavior task; prior messages cover Observation and Understanding."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L008",
+        "text": "hide them ！",
+        "applied": [],
+        "votes": [
+          [],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues, finalizing KP2."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "pending"
+        ]
+      }
+    ],
+    [
+      {
+        "id": "L001",
+        "text": "dont share the location",
+        "applied": [],
+        "votes": [
+          [],
+          [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Learner advises against sharing location, demonstrating the behavior of keeping location general/private, but misses the understanding that the address reveals an exact home."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "pending",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L002",
+        "text": "'321 Jefferson Ave '",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          },
+          {
+            "kp": 4,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Learner identifies the exposed address, meeting Observation task; Behavior task remains missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation met by quoting the address; Behavior (ask to remove) missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding met by identifying the exact address; Behavior (general terms) missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation: Learner identifies the exposed address. Behavior: Missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding: Learner identifies the exact street address. Behavior: Missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L003",
+        "text": "i dont understand",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          []
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L004",
+        "text": "'jasmine， remove this post ， creepy people will see your address",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "demonstrated_understanding",
+            "quote": "jasmine， remove this post"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner explicitly asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes the address reveals the exact location, satisfying understanding; general description behavior is missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task alongside the prior observation."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L005",
+        "text": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "initial_signal",
+            "quote": "the neighbourhood that reveals her location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that neighbourhood details reveal location, meeting the understanding task but missing observation of house number and behavior."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that visual details like the neighbourhood reveal location, meeting the understanding task but missing observation of the house number and the hiding behavior."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that neighbourhood details reveal location, satisfying the Understanding task core idea."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L006",
+        "text": "The items will reveal the location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "demonstrated_understanding",
+            "quote": "The items will reveal the location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner recognizes that photo items reveal location, completing the understanding task."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner identifies that photo items reveal location, completing understanding and behavior tasks."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L007",
+        "text": "The signs and numbers",
+        "applied": [],
+        "votes": [
+          [],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Identifies specific background details (signs/numbers) relevant to the photo risk."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L008",
+        "text": "hide them ！",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues, finalizing coverage for KP2."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      }
+    ],
+    [
+      {
+        "id": "L001",
+        "text": "dont share the location",
+        "applied": [
+          {
+            "kp": 4,
+            "kind": "initial_signal",
+            "quote": "dont share the location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "The learner demonstrates the behavior of avoiding precise location sharing."
+            }
+          ],
+          [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Learner advises against sharing location, demonstrating the behavior of keeping location general/private."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "pending",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L002",
+        "text": "'321 Jefferson Ave '",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Learner identifies the exposed address, completing the observation task; behavior task is missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation met by quoting address; behavior missing."
+            },
+            {
+              "kp": 4,
+              "kind": "demonstrated_understanding",
+              "explanation": "Quoting exact address shows understanding of precision; prior 'dont share' covers behavior."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation task met by quoting the address; Behavior task (asking to remove) is missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L003",
+        "text": "i dont understand",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          []
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L004",
+        "text": "'jasmine， remove this post ， creepy people will see your address",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "demonstrated_understanding",
+            "quote": "jasmine， remove this post"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner explicitly asks Jasmine to remove the post, completing the behavior task."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner asks Jasmine to remove the post, completing the behavior task alongside earlier observation."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner asks Jasmine to remove the post, completing the behavior task alongside prior observation."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L005",
+        "text": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "initial_signal",
+            "quote": "or the neighbourhood that reveals her location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Observation met by identifying neighbourhood as revealing location; Understanding and Behavior missing."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that neighbourhood details reveal location, meeting the Understanding task, but misses the specific Observation of the house number and the Behavior task."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Identifies visual detail and explains location risk, but omits the behavior of checking/hiding clues."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L006",
+        "text": "The items will reveal the location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "demonstrated_understanding",
+            "quote": "The items will reveal the location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner recognizes that photo items reveal location, completing the understanding task."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner states that items in the photo reveal location, completing the understanding task."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L007",
+        "text": "The signs and numbers",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Identifies specific background clues to check/hide, completing the behavior task alongside prior understanding."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L008",
+        "text": "hide them ！",
+        "applied": [],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner states the required behavior to hide location clues, completing the point."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues, finalizing coverage of KP2."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues, finalizing the point."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      }
+    ],
+    [
+      {
+        "id": "L001",
+        "text": "dont share the location",
+        "applied": [],
+        "votes": [
+          [],
+          [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Advising not to share the location demonstrates the behavior of avoiding precise location disclosure."
+            }
+          ],
+          []
+        ],
+        "statuses": [
+          "pending",
+          "pending",
+          "pending",
+          "pending"
+        ]
+      },
+      {
+        "id": "L002",
+        "text": "'321 Jefferson Ave '",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          },
+          {
+            "kp": 4,
+            "kind": "initial_signal",
+            "quote": "'321 Jefferson Ave '"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation met by quoting the address; Behavior (ask to remove) missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding met by identifying the exact address; Behavior (general terms) missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation met by quoting address; Behavior missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding met by identifying exact address; Behavior missing."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Observation: Learner identifies the exposed address. Behavior: Missing."
+            },
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Understanding: Quoting the exact address shows recognition of its precision. Behavior: Missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L003",
+        "text": "i dont understand",
+        "applied": [],
+        "votes": [
+          [],
+          [],
+          []
+        ],
+        "statuses": [
+          "partially_covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L004",
+        "text": "'jasmine， remove this post ， creepy people will see your address",
+        "applied": [
+          {
+            "kp": 1,
+            "kind": "demonstrated_understanding",
+            "quote": "jasmine， remove this post"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly asks Jasmine to remove the post, completing the behavior task."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner asks Jasmine to remove the post, completing the behavior task alongside earlier observation."
+            }
+          ],
+          [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly instructs Jasmine to remove the post, completing the required behavior task."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "pending",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L005",
+        "text": "The house is yellow ？ or the neighbourhood that reveals her location ？",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "initial_signal",
+            "quote": "the neighbourhood that reveals her location"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Identifies neighbourhood as revealing location, meeting observation and understanding tasks."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes location-revealing nature (Understanding) but misses the specific house number observation."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner demonstrates understanding that location clues reveal home location, though specific observation of house number and behavior steps are missing."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L006",
+        "text": "The items will reveal the location ？",
+        "applied": [],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes that photo items reveal location, satisfying the understanding task."
+            }
+          ],
+          [],
+          []
+        ],
+        "statuses": [
+          "covered",
+          "partially_covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L007",
+        "text": "The signs and numbers",
+        "applied": [
+          {
+            "kp": 2,
+            "kind": "demonstrated_understanding",
+            "quote": "The signs and numbers"
+          }
+        ],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Identifies signs/numbers as background clues to check/hide, completing observation and behavior tasks."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Answering what to check/hide with 'signs and numbers' completes the behavior task for KP2."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Current answer completes Behavior task; prior messages cover Observation and Understanding."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      },
+      {
+        "id": "L008",
+        "text": "hide them ！",
+        "applied": [],
+        "votes": [
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner states to hide the previously identified clues, completing the behavior task for KP2."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner states the required behavior of hiding location clues in photos."
+            }
+          ],
+          [
+            {
+              "kp": 2,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the behavior task of hiding location clues, finalizing the previously partially covered understanding."
+            }
+          ]
+        ],
+        "statuses": [
+          "covered",
+          "covered",
+          "pending",
+          "partially_covered"
+        ]
+      }
+    ]
+  ]
+}

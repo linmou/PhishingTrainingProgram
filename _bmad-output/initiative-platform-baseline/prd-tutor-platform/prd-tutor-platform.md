@@ -2,7 +2,7 @@
 title: Online Safety Tutor Platform
 status: final
 created: 2026-10-22
-updated: 2026-11-18
+updated: 2026-12-11
 ---
 
 <!-- Scope updated: 2026-11-12. Source baseline commit: 878ed46. -->
@@ -20,7 +20,7 @@ This PRD states the system contracts of the deployed tutor platform: what the sy
 
 Companion documents cited, not restated:
 
-- [Knowledge-point construction principles](../constitution-content/knowledge-point-principles.md) — universal content principles for human-authored and AI-generated KPs. Scenario formats and AI generation requirements derive from this shared source; it does not replace the missing learning-target-generation behavior specification in §7.
+- [Knowledge-point constitution](../constitution-content/knowledge-point-constitution.md) — universal content principles for human-authored and AI-generated KPs. Scenario formats and AI generation requirements derive from this shared source; it does not replace the missing learning-target-generation behavior specification in §7.
 
 - `tutor-system/docs/ai-behaviors/constitution.md` — the tutoring constitution (phishing only).
 - `tutor-system/docs/ai-behaviors/tutor-behavior-specification.md` — tutor behavior requirements T01–T09.6 and G01–G03.
@@ -40,6 +40,8 @@ The goal is the learner's own understanding and judgment, not compliance or volu
 Two practice types share one platform. In phishing rooms the tutor guides the learner through a suspicious post with AI suggestions. In cyberbullying rooms the tutor supervises AI role-play characters reacting to the learner's messages. Both share rooms, identity, conversation, learning progress, Guard, ratings and exports, which is why changes to one practice type must be checked against the other.
 
 The platform currently runs as a small-scale pilot: students use it under close adult supervision, and ease of use takes priority over authentication. Rooms are single-use and are kept afterwards as pilot data.
+
+Each learner works through several phishing and privacy rooms. Related knowledge points recur across these rooms, and learners often address several connected points in one reply, so learning coverage builds across rooms rather than depending on any single room (decision of 2026-12-11, §11).
 
 ## 2. Target Users
 
@@ -748,6 +750,8 @@ Open: none.
 Exit assessment decisions of 2026-10-29 and 2026-10-30 are recorded in `addendum.md` §G.
 
 Questions OQ-1 to OQ-15 were all resolved on 2026-10-22. Each decision is built into the requirements; the list is in `addendum.md` §E.
+
+**2026-12-11 — Learning coverage across rooms.** Owner decision, with the owner's reasons: learning is prioritised over engagement, which means coverage over fatigue. A learner experiences multiple phishing and privacy rooms, which gives a second level of coverage beyond any single room. The knowledge points are connected, and real learners often touch several of them in one response. Coverage is therefore the easier goal, and design effort goes to avoiding repetition once coverage is reached. Consequence: the learning-progress analyzer credits basic knowledge points generously within each task (evidence rule 5 in [the tutor behavior specification](../../../tutor-system/docs/ai-behaviors/tutor-behavior-specification.md)). Revisit if learners stop taking several rooms or the knowledge points become advanced and independent. Grounding: P1, P5. The P4 tension, that a generous judge records more false credit, is accepted by the owner on these reasons.
 
 ## 12. Assumptions Index
 

@@ -328,3 +328,41 @@ Recommended configuration to ship (unchanged from loop 1, plus H4): v3 KPs, alig
 Open mechanism for a next loop: generic-answer over-credit (H7/H9). Candidate interventions:
 - a KP-specific "generic answer" contrast in the classifier, e.g. "keep it private" alone does not demonstrate KP-specific behaviors other than private sharing;
 - stopping the tutor from re-asking the same task more than twice.
+
+## Owner ruling: generous credit (v3.3) and manual-session replay (2026-12-10)
+
+Owner feedback from a manual session (`~/Downloads/manual-test-location-sharing-46b2b38f.json`, strict `aligned` prompt): KP2 took three rounds from partial to covered, and the tutor's question contained the answer ("look for and hide" → "hide them"). Owner ruling: these KPs are basic and memory-level, so credit generously.
+
+Changed factors: classifier prompt only for the credit test (`prompts/classifier-generous-v33.ts`, edited from `aligned-v32cls`: keyword-level, tentative/question-form and tutor-question-context answers count; one phrase may cover two tasks; a task shown once stays shown; "when in doubt, credit"). The bundle `prompts/aligned-generous-v33.json` (built by `build-generous-bundle.cjs`) also makes tutor edit 3 generous and forbids questions that contain their answer. Every task still needs some owned learner wording; bare agreement still counts for nothing.
+
+Next step (deferred by owner as too complex for now): bring back in-session assessment as the learning gate, where generous credit triggers the assessment and a failure triggers re-teaching and a different re-assessment. Open questions recorded in the conversation: the fail→status transition, Observation not testable by transfer MCQ, interruption timing, owner review before send, and first-attempt pass.
+
+### Manual-session replay, strict vs generous (2026-12-10)
+
+Frozen learner and tutor turns from the owner's session, classifier only, items evolving from each replay's own events. Inputs, per-vote outputs and the replay script: `results/manual-replay-20261210/`. Ideal (owner rule, every task expressed): KP1 Covered at L004; KP2 Covered at L007 ("signs and numbers" answering "what should you look for and hide"); KP4 not Covered.
+
+| Prompt | Reps | KP2 Covered at | KP4 |
+|---|---|---|---|
+| strict `aligned` | 3 | L006 ×1, L008 ×2 | pending |
+| generous v1 ("when in doubt, credit") | 3 | L006 ×3 | partial ×3, Covered ×1 from "321 Jefferson Ave" alone |
+| generous v2 (+ generosity only within a task) | 3 | L006 ×2, L007 ×1 | partial ×1 |
+| generous v3 (+ demonstrated_understanding means every task) | 5 | L007 ×3, L006 ×2 | partial ×3, never Covered |
+
+Residual error: some votes write "completing the Understanding task" and emit `demonstrated_understanding`, a name collision between the event kind and the Understanding task (also seen once under strict).
+
+### Gate note position (2026-12-10)
+
+Owner session `manual-test-location-sharing-6807dbbc.json`: at L009 the gate blocked wrap-up three times (KP2 open) and the third consolidation draft was still shown. A stub check confirmed the note reached the tutor, but only as a suffix of the long system prompt, before the whole conversation.
+
+Change: new optional arm switch `gate_note` in `round2.cjs` (`system_suffix` = frozen behavior when unset; `final_system_message` = the note is sent as a separate system message after the conversation). Earlier runs are unaffected because their arms do not set it. Test: `loop2.test.cjs` "gate_note places the regeneration note at the configured position" (all harness test files pass). The local tester sets `final_system_message` and can rebuild an export (`POST /api/restore`, `?session=` URL).
+
+Single live check (n=1, not an estimate): the session rebuilt to turn 8 and L009 resent → one gate block, then the tutor asked an open KP2 question ("Why does seeing that house number in a picture make it risky for strangers?") instead of wrapping up. Output: `results/manual-gate-note-20261210/l009-check.json`.
+
+### Tutor edit revised (2026-12-11)
+
+The generous bundle's tutor edit 3 had also said "never split one task across several questions". This was the agent's own inference, not an owner rule; the owner rejected it as too strict. It is removed. Bundle file sha256 prefix: 4d4e6ffc0fca (used in owner sessions 6807dbbc and the gate-note check) → 5ffbfe012ba0.
+
+### Tutor fatigue limit (2026-12-11)
+
+Owner decision (option A with a limit): after an explanation the tutor asks at most one application question, not a near-copy of the explanation; once the learner answers, even loosely, the task is not asked again. Added to tutor spec T02.2 and to the generous bundle's tutor edit 3. Bundle sha256 prefix 5ffbfe012ba0 → 4994073e0b81.
+Withdrawn the same day: the owner limited this work to aligning specs with the latest prompts, with no new tutor behavior. The fatigue limit is removed from the spec and the bundle (sha256 prefix back to 5ffbfe012ba0).

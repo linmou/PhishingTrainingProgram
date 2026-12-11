@@ -7,7 +7,7 @@ Prepared: 2026-09-07
 Updated: 2026-11-15. Source baseline: `8cf3259`.
 Behavior specification snapshot: [tutor-behavior-specification.md](tutor-behavior-specification.md), SHA-256 `79d9c8673b7a7dd493e8c571e84ae4b3904a422f7c83f919e721b15bee9fd5dd`; pinned again at freeze.
 Response contract snapshot: [tutor-response-contract.md](tutor-response-contract.md); pinned at freeze.
-Constitution: human-adopted `phishing_tutor_constitution 1.1`, SHA-256 `93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259` (1.0: `33ddd10ba3d0c949dbe308d67b9320b6be934f8af09ce07129b02a21dee2dec4`). Frozen packages keep their own constitution hashes.
+Constitution: human-adopted `phishing_tutor_constitution 1.2`, SHA-256 `a0a8ab349577d81ce3cb98cd50fb4e86834a2bb0c1c262e1406225d29b1be287` (scope widened to learning tracing; no principle, constraint or rule changed; 1.1: `93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259`; 1.0: `33ddd10ba3d0c949dbe308d67b9320b6be934f8af09ce07129b02a21dee2dec4`). Frozen packages keep their own constitution hashes.
 Shared rules: [evaluation contract](../../../.agents/skills/ai-behavior-design-eval/references/evaluation-contract.md).
 Results: executed runs are reported only in run records: [candidate 11 refinement record](tutor-behavior-refinement-record.md), [historical evaluation evidence](tutor-behavior-evaluation-record.md), and the report in each experiment directory listed under [Focused increments](#focused-increments).
 

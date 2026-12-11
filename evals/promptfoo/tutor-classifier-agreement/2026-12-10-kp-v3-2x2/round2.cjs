@@ -10,9 +10,10 @@ const DEFAULTS = { wrapup_gate: 'off', quorum: 'strict', classifier_mode: 'qwen'
 function switches(arm) {
   const result = Object.fromEntries(Object.entries(DEFAULTS).map(([key, value]) => [key, arm[key] ?? value]));
   // Preserve legacy switch fingerprints when new switches were not configured.
-  for (const key of ['vote_retry', 'tutor_gate_fallback', 'jev_rules']) if (arm[key] !== undefined) result[key] = arm[key];
+  // gate_note: where the CONSOLIDATION GATE note goes; unset keeps the frozen behavior (appended to the system prompt).
+  for (const key of ['vote_retry', 'tutor_gate_fallback', 'jev_rules', 'gate_note']) if (arm[key] !== undefined) result[key] = arm[key];
   for (const [key, choices] of Object.entries({ wrapup_gate: ['on', 'off', 'unanimous'], quorum: ['strict', 'repair'], classifier_mode: ['qwen', 'hybrid', 'jev'],
-    vote_retry: ['on', 'off'], tutor_gate_fallback: ['on', 'off'], jev_rules: ['v3.1', 'v3.2'] })) {
+    vote_retry: ['on', 'off'], tutor_gate_fallback: ['on', 'off'], jev_rules: ['v3.1', 'v3.2'], gate_note: ['system_suffix', 'final_system_message'] })) {
     if (!(key in result)) continue;
     if (!choices.includes(result[key])) throw new Error('Invalid arm switch: ' + key);
   }
@@ -146,13 +147,18 @@ function unanimousItems(classification) {
 }
 async function tutorWithGate(room, input, items, arm, call, evidence, gate, classifierExplanation = null, previouslyBlocked = false, confirmed = null) {
   const mode = switches(arm.arm).wrapup_gate, enabled = mode !== 'off', events = [], candidates = [];
+  const noteLast = switches(arm.arm).gate_note === 'final_system_message';
   const open = items.map((item, i) => ({ item, number: i + 1 }))
     .filter(({ item }) => item.status !== 'covered' || (mode === 'unanimous' && !(confirmed && confirmed.has(item.id))));
   const progress = taskProgress(items, evidence);
   let instruction = '';
   for (let attempt = 0; ; attempt++) {
-    const inject = async (messages, kind, settings) => call(enabled ? messages.map((m, i) => i === 0 ? { ...m,
-      content: m.content + '\n\n' + gate.progress_instruction + '\n' + JSON.stringify({ per_kp: progress, latest_classifier_explanation: classifierExplanation }) + (instruction ? '\n\n' + instruction : '') } : m) : messages, kind, settings);
+    const inject = async (messages, kind, settings) => {
+      if (!enabled) return call(messages, kind, settings);
+      const withProgress = messages.map((m, i) => i === 0 ? { ...m,
+        content: m.content + '\n\n' + gate.progress_instruction + '\n' + JSON.stringify({ per_kp: progress, latest_classifier_explanation: classifierExplanation }) + (instruction && !noteLast ? '\n\n' + instruction : '') } : m);
+      return call(instruction && noteLast ? [...withProgress, { role: 'system', content: instruction }] : withProgress, kind, settings);
+    };
     const generated = await r.tutor(room, input, items, arm, inject, evidence);
     candidates.push(generated);
     let raw = null;
