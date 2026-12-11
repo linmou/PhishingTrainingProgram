@@ -9,6 +9,14 @@ import '@testing-library/jest-dom';
 import AISuggestionBox from '../AISuggestionBox';
 
 describe('AISuggestionBox Guard Mode display', () => {
+    // Covers AISuggestionBox.tsx: owner sees gate provenance, while copying still selects only the learner draft.
+    it('shows supervisor provenance separately from the copyable draft', () => {
+        const onCopy = jest.fn();
+        render(<AISuggestionBox suggestion="Fixture draft" supervisorReason="Fixture gate record" onCopy={onCopy} onReject={jest.fn()} isVisible />);
+        expect(within(screen.getByLabelText('Draft reason')).getByText('Fixture gate record')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: 'Copy to Input' }));
+        expect(onCopy).toHaveBeenCalledWith('Fixture draft');
+    });
     const renderSuggestion = () => render(
         <AISuggestionBox
             suggestion="Stop and verify the destination."

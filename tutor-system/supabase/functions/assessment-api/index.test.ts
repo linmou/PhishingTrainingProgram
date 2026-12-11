@@ -261,7 +261,7 @@ Deno.test('Cyberbullying settles all five target analyses before applying progre
   assert(audits.every(audit => audit.p_provider_model === 'configured-test-model'));
 });
 
-// Covers analyzer format repair: invalid evidence is never applied and both attempts retain their audit identity.
+// Covers assessment-api/index.ts: invalid evidence is never applied and all attempts retain their audit identity.
 for (const practiceType of ['cyberbullying', 'phishing']) {
 for (const repairFails of [false, true]) {
 Deno.test(`${practiceType} bounds evidence quote repair and applies only valid progress: repairFails=${repairFails}`, async () => {
@@ -294,10 +294,10 @@ Deno.test(`${practiceType} bounds evidence quote repair and applies only valid p
   });
   const response = await handler(request('analyze_message', { room_id: 'room-1', message_id: 'focus-1' }));
   assertEquals(response.status, repairFails ? 502 : 200);
-  assertEquals(providerCalls, repairFails ? 6 : 4);
+  assertEquals(providerCalls, repairFails ? 9 : 4);
   assertEquals(applications, repairFails ? 0 : 1);
   assertEquals(audits.length, providerCalls);
-  assertEquals(audits.filter(audit => audit.p_validation_outcome === 'invalid').length, repairFails ? 6 : 1);
+  assertEquals(audits.filter(audit => audit.p_validation_outcome === 'invalid').length, repairFails ? 9 : 1);
   assert(audits.some(audit => audit.p_attempt_ordinal === 2));
   assertEquals(audits[0].p_error_code, 'AI_OUTPUT_INVALID');
   for (const audit of audits.filter(audit => audit.p_attempt_ordinal === 2)) {
@@ -317,6 +317,61 @@ Deno.test(`${practiceType} bounds evidence quote repair and applies only valid p
   assertEquals(repair.evidence_message, message);
 });
 }
+}
+
+// Covers assessment-api/index.ts: the third vote attempt starts fresh, is audited, and never weakens strict quorum.
+for (const thirdOutcome of ['valid', 'invalid', 'truncated', 'provider-error']) {
+  Deno.test(`fresh classifier vote retry preserves strict quorum: ${thirdOutcome}`, async () => {
+    const audits: Record<string, any>[] = [];
+    const requests: Record<string, any>[] = [];
+    const applications: Record<string, any>[] = [];
+    const message = { id: 'focus-1', room_id: 'room-1', user_id: 'learner-1', user_role: 'student', content: 'A controlled answer.' };
+    const valid = { choices: [{ finish_reason: 'stop', message: { content: JSON.stringify({
+      events: [{ item_id: 'item-1', kind: 'demonstrated_understanding', evidence_type: 'action',
+        evidence_message_id: message.id, evidence_quote: message.content, explanation: 'Controlled evidence.' }],
+      explanation: 'Controlled analysis.',
+    }) } }] };
+    const invalid = { choices: [{ finish_reason: 'stop', message: { content: '{}' } }] };
+    const handler = createAssessmentApiHandler({
+      ...dependencies(),
+      env: name => ({ OAI_API_KEY: 'test', OAI_BASE_URL: 'https://provider.invalid/v1', OAI_MODEL: 'configured-test-model' } as Record<string, string>)[name],
+      fetch: async (_input, init) => {
+        requests.push(JSON.parse(String(init?.body)));
+        const ordinal = requests.length;
+        if (ordinal === 1 || ordinal === 4) return new Response(JSON.stringify(invalid));
+        if (ordinal === 5 && thirdOutcome === 'provider-error') return new Response('{}', { status: 503 });
+        if (ordinal === 5 && thirdOutcome === 'truncated') return new Response(JSON.stringify({ choices: [{ finish_reason: 'length' }] }));
+        return new Response(JSON.stringify(ordinal === 5 && thirdOutcome === 'invalid' ? invalid : valid));
+      },
+      rpc: async (name, args) => {
+        if (name === 'get_transfer_message_analysis_context_v1') return { data: {
+          room_id: 'room-1', student_id: 'learner-1', checklist_id: 'checklist-1', message, dialogue_history: [message],
+          items: [{ id: 'item-1', area_text: 'Fixture target', status: 'pending', understanding_level: 'none' }],
+        }, error: null };
+        if (name === 'record_transfer_provider_attempt_v1') { audits.push(args); return { data: 'audit', error: null }; }
+        if (name === 'apply_transfer_message_analysis_v1') { applications.push(args); return { data: args.p_analysis, error: null }; }
+        throw new Error('Unexpected RPC ' + name);
+      },
+    });
+    const response = await handler(request('analyze_message', { room_id: 'room-1', message_id: message.id }));
+    assertEquals(response.status, thirdOutcome === 'valid' ? 200 : 502);
+    assertEquals(requests.length, 5);
+    assertEquals(audits.length, 5);
+    const retried = audits.filter(audit => audit.p_request_payload.member === 1);
+    assertEquals(retried.map(audit => audit.p_attempt_ordinal), [1, 2, 3]);
+    assertEquals(new Set(retried.map(audit => audit.p_request_id)).size, 1);
+    assertEquals(retried.map(audit => audit.p_request_payload.vote_retry), [false, false, true]);
+    const providerRequests = retried.map(audit => audit.p_request_payload.provider_request);
+    assertEquals(providerRequests[2], providerRequests[0]);
+    assertEquals(JSON.parse(providerRequests[1].messages[1].content).previous_response, invalid);
+    assertEquals(Object.hasOwn(JSON.parse(providerRequests[2].messages[1].content), 'previous_response'), false);
+    assertEquals(retried.slice(0, 2).map(audit => audit.p_error_code), ['AI_OUTPUT_INVALID', 'AI_OUTPUT_INVALID']);
+    assertEquals(applications.length, thirdOutcome === 'valid' ? 1 : 0);
+    if (thirdOutcome === 'valid') {
+      assertEquals(applications[0].p_analysis.vote_retries, [{ type: 'vote_retry', member: 1, after_ordinal: 2, error: 'AI_OUTPUT_INVALID' }]);
+      assertEquals(applications[0].p_analysis.events.length, 1);
+    }
+  });
 }
 
 Deno.test('missing saved result refuses duplicate processing before any provider call',async () => {
@@ -828,7 +883,8 @@ Deno.test('accepts direct understanding evidence for the current learner message
   assertEquals(response.status, 200);
   assertEquals(payload.data.applied[0].status, 'covered');
   assertEquals((stored as unknown as { events: Array<{ kind: string }> }).events[0].kind, 'demonstrated_understanding');
-  assertEquals(Object.keys(stored!).sort(), ['events', 'explanation', 'rejected_events']);
+  assertEquals(Object.keys(stored!).sort(), ['events', 'explanation', 'rejected_events', 'vote_retries']);
+  assertEquals((stored as unknown as { vote_retries: unknown[] }).vote_retries, []);
 });
 
 

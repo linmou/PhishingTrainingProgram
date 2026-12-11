@@ -47,11 +47,13 @@ jest.mock('../../components/CommentInput', () => function MockCommentInput() {
 });
 jest.mock('../../components/AISuggestionBox', () => function MockAISuggestionBox(props: {
   suggestion: string;
+  supervisorReason?: string;
   onCopy: (suggestion: string) => void;
   onReject: () => void;
 }) {
   return <div data-testid="ai-suggestion-box">
     <span>{props.suggestion}</span>
+    <span>{props.supervisorReason}</span>
     <button onClick={() => props.onCopy(props.suggestion)}>Use response</button>
     <button onClick={props.onReject}>Discard</button>
   </div>;
@@ -166,9 +168,12 @@ describe('RoomPagePost structured decision consumption', () => {
   });
 
   it('keeps the copy-only suggestion path for a room with no transfer candidate', () => {
-    mount({ aiSuggestion: 'Try asking about the sender address.' });
+    mount({ aiSuggestion: 'Try asking about the sender address.', currentSuggestionContext: {
+      rawDecision: { guard_reason: 'Fixture wrap-up gate event' }
+    } });
 
     expect(screen.getByTestId('ai-suggestion-box')).toBeInTheDocument();
+    expect(screen.getByTestId('ai-suggestion-box')).toHaveTextContent('Fixture wrap-up gate event');
     expect(screen.queryByText('Review transfer assessment')).not.toBeInTheDocument();
   });
 

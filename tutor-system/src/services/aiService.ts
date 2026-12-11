@@ -17,7 +17,9 @@ import {
     buildPhase0ChatCompletionMessages,
     buildEcologicalChatCompletionMessages,
     conversationMessagesToHistoryText,
-    formatRoomScenarioContext
+    formatRoomScenarioContext,
+    TUTOR_WRAPUP_GATE, taskProgress, continuationFor, tutorGateContext,
+    type TutorGateContext, type TutorGateEvent, type TutorGateMetadata
 } from './ecologicalTutorCall';
 import { AI_MODELS, OAI_MODEL, type AIModelName } from './aiModels';
 import { parseTutorDecision } from './tutorDecisionContract';
@@ -652,8 +654,9 @@ export class TutorSuggestionService {
             focusStudentMessage?: string;
             scenarioContext?: string;
             priorMode?: boolean | 'unknown';
+            learningProgress?: TutorGateContext;
         }
-    ): Promise<{ suggestion: string; decision?: TutorActionDecision; success: boolean; error?: string }> {
+    ): Promise<{ suggestion: string; decision?: TutorActionDecision; success: boolean; error?: string; gate?: TutorGateMetadata }> {
         try {
             const systemPrompt = config.system_prompt ||
                 'You are a helpful AI assistant in an educational tutoring session. Provide clear, educational responses to help students learn. Be encouraging, patient, and focus on building understanding.';
@@ -689,42 +692,81 @@ export class TutorSuggestionService {
                     interaction_mode: interactionMode
                 });
 
-            let requestMessages = messages;
-            let lastError: unknown;
+            const context = options?.learningProgress;
+            const progress = context ? taskProgress(context.items, context.evidence) : [];
+            const open = (context?.items || []).map((item, index) => ({ item, number: index + 1 }))
+                .filter(({ item }) => item.status !== 'covered');
+            const withProgress = context ? messages.map((message, index) => index === 0 ? {
+                ...message,
+                content: message.content + '\n\n' + TUTOR_WRAPUP_GATE.progress_instruction + '\n' + JSON.stringify({
+                    per_kp: progress, latest_classifier_explanation: context.latest_classifier_explanation
+                })
+            } : message) : messages;
+            const events: TutorGateEvent[] = [];
+            let gateInstruction = '';
 
-            for (let attempt = 0; attempt < MAX_TUTOR_DECISION_ATTEMPTS; attempt += 1) {
-                try {
-                    const data = await invokeAiApi({
-                        messages: requestMessages,
-                        ...TUTOR_GENERATION_SETTINGS,
-                        response_format: TUTOR_DECISION_RESPONSE_FORMAT
-                    });
-                    if (data.finish_reason === 'length') {
-                        // A truncated decision is unparsable; retry rather than presenting a partial envelope.
-                        throw new Error('AI response was truncated before the tutor decision JSON was complete');
+            for (let candidate = 0; ; candidate += 1) {
+                // Each regeneration starts from the same conversation. The gate note is last.
+                let requestMessages = withProgress;
+                let decision: TutorActionDecision | undefined;
+                let raw: any = null;
+                let lastError: unknown;
+                for (let attempt = 0; attempt < MAX_TUTOR_DECISION_ATTEMPTS; attempt += 1) {
+                    try {
+                        raw = null;
+                        const data = await invokeAiApi({
+                            messages: gateInstruction
+                                ? [...requestMessages, { role: 'system' as const, content: gateInstruction }]
+                                : requestMessages,
+                            ...TUTOR_GENERATION_SETTINGS,
+                            response_format: TUTOR_DECISION_RESPONSE_FORMAT
+                        });
+                        try { raw = JSON.parse(data.content); } catch { /* Strict parser reports format errors below. */ }
+                        if (data.finish_reason === 'length') {
+                            throw new Error('AI response was truncated before the tutor decision JSON was complete');
+                        }
+                        decision = parseTutorActionDecision(data.content || '');
+                        break;
+                    } catch (error) {
+                        lastError = error;
+                        if (!isTutorDecisionFormatError(error)) throw error;
+                        if (attempt < MAX_TUTOR_DECISION_ATTEMPTS - 1) {
+                            requestMessages = appendTutorDecisionRepairInstruction(requestMessages);
+                        }
                     }
-                    const decision = parseTutorActionDecision(data.content || '');
-
-                    return {
-                        suggestion: decision.suggested_response,
-                        decision,
-                        success: true
-                    };
-                } catch (error) {
-                    lastError = error;
-                    const canRetry = attempt < MAX_TUTOR_DECISION_ATTEMPTS - 1 && isTutorDecisionFormatError(error);
-                    if (!canRetry) {
-                        throw error;
-                    }
-
-                    requestMessages = appendTutorDecisionRepairInstruction(
-                        requestMessages,
-                        TUTOR_DECISION_REPAIR_INSTRUCTION
-                    );
                 }
-            }
 
-            throw lastError instanceof Error ? lastError : new Error('AI tutor decision generation failed');
+                let gateContinuation = false;
+                if (open.length && events.length && raw?.decision?.guard_mode === false &&
+                    (raw.decision.instruction === null || (typeof raw.decision.instruction === 'string' && !raw.decision.instruction.trim())) &&
+                    typeof raw.reason === 'string' && raw.reason.trim() && typeof raw.response === 'string' && raw.response.trim()) {
+                    const fallback = continuationFor(open, progress);
+                    events.push({ type: 'tutor_gate_fallback', ...fallback, candidate, original_instruction: raw.decision.instruction });
+                    decision = { guard_mode: false, instruction: 'scaffolding', guard_reason: fallback.instruction, suggested_response: fallback.response };
+                    gateContinuation = true;
+                }
+                if (!decision) throw lastError instanceof Error ? lastError : new Error('AI tutor decision generation failed');
+
+                if (open.length && decision.instruction === 'consolidation') {
+                    gateInstruction = TUTOR_WRAPUP_GATE.regeneration_instruction.replace('{open_kps}',
+                        open.map(({ item, number }) => 'KP' + number + ' (' + item.area_text.split('\n')[0] + ')').join('; '));
+                    events.push({ type: 'gate_blocked', candidate, open_kps: open.map(({ number }) => number), instruction: gateInstruction,
+                        disposition: candidate < TUTOR_WRAPUP_GATE.max_regenerations_per_turn ? 'regenerate' : 'continuation' });
+                    if (candidate < TUTOR_WRAPUP_GATE.max_regenerations_per_turn) continue;
+                    gateContinuation = true;
+                }
+                if (events.length) {
+                    const gateReason = events.map(event => event.type === 'gate_blocked'
+                        ? `Draft ${event.candidate + 1}: wrap-up blocked for KP ${event.open_kps.join(', ')}; ${event.disposition === 'regenerate' ? 'requested another draft' : 'retry limit reached'}.`
+                        : `Draft ${event.candidate + 1}: used scripted continuation for KP ${event.kp}.`).join(' ');
+                    decision = { ...decision, guard_reason: decision.guard_reason + '\n\nCONSOLIDATION GATE: ' + gateReason +
+                        (gateContinuation ? ' This draft is marked as continuation; review the open points before sending.' : '') };
+                }
+                return {
+                    suggestion: decision.suggested_response, decision, success: true,
+                    ...(context ? { gate: { gate_events: events, classifier_progress: progress, gate_continuation: gateContinuation } } : {})
+                };
+            }
 
         } catch (error) {
             return {
@@ -871,6 +913,7 @@ export const generateTutorSuggestion = async (
     contextMessages: string[];
     appliedConfig?: AppliedConfigSnapshot;
     cyberbullyingDraft?: CyberbullyingSuggestion;
+    gate?: TutorGateMetadata;
 }> => {
     try {
         // One room snapshot owns configuration, scenario and prior mode for this
@@ -903,12 +946,14 @@ export const generateTutorSuggestion = async (
         const transferChecklist = options?.focusStudentId
             ? await ChecklistService.getChecklistForStudent(roomId, options.focusStudentId)
             : await ChecklistService.getActiveTransferChecklistForRoom(roomId);
+        let learningProgress: TutorGateContext | undefined;
         try {
             const checklist = transferChecklist ?? (options?.focusStudentId
                 ? null
                 : await ChecklistService.getChecklistByRoom(roomId));
             if (checklist) {
                 const items = [...checklist.detection_areas, ...checklist.verification_steps];
+                learningProgress = tutorGateContext(items);
                 const progress = items.map(item => `- ${item.area_text}: ${item.status}`).join('\n');
                 aiConfig = {
                     ...aiConfig,
@@ -938,7 +983,8 @@ export const generateTutorSuggestion = async (
             {
                 focusStudentMessage: options?.focusStudentMessage,
                 scenarioContext,
-                priorMode: resolveTutorPriorMode(roomData)
+                priorMode: resolveTutorPriorMode(roomData),
+                learningProgress
             }
         );
         
@@ -1002,12 +1048,14 @@ async function generateSuggestionWithService(
         focusStudentMessage?: string;
         scenarioContext?: string;
         priorMode?: boolean | 'unknown';
+        learningProgress?: TutorGateContext;
     }
 ): Promise<{
     suggestion: string;
     decision?: TutorActionDecision;
     success: boolean;
     error?: string;
+    gate?: TutorGateMetadata;
 }> {
     const lastMessage = conversationHistory[conversationHistory.length - 1];
     const category = lastMessage ? DummyAIService.determineResponseCategory(lastMessage.content) : 'educational';

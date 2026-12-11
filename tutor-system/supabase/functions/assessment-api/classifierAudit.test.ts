@@ -91,8 +91,8 @@ for (const practiceType of ['phishing', 'cyberbullying']) {
       const body = await response.json();
       equal(response.ok, failure === 'none');
       const repairs = failure === 'malformed' || failure === 'primitive';
-      equal(sent.length, repairs ? 6 : 3);
-      equal(audits.length, repairs ? 6 : 3);
+      equal(sent.length, repairs ? 9 : 3);
+      equal(audits.length, repairs ? 9 : 3);
       equal(new Set(audits.map(audit => audit.p_request_id)).size, 3);
       equal(applied, failure === 'none' ? 1 : 0);
       equal(JSON.stringify(audits).includes('test-provider-secret'), false);
@@ -111,14 +111,14 @@ for (const practiceType of ['phishing', 'cyberbullying']) {
         equal(audit.p_validation_outcome, expectedError ? 'invalid' : 'valid');
         equal(audit.p_provider_model, 'configured-test-model');
         equal(audit.p_max_tokens, 2400);
-        equal([1, ...(repairs ? [2] : [])].includes(Number(audit.p_attempt_ordinal)), true);
+        equal([1, ...(repairs ? [2, 3] : [])].includes(Number(audit.p_attempt_ordinal)), true);
         equal(audit.p_focus_student_message_id, message.id);
         equal(payload.operation, 'analyze_message');
         equal(payload.analysis_request_id, '00000000-0000-4000-8000-000000000001');
       }
       if (repairs) {
         for (const requestId of new Set(audits.map(audit => audit.p_request_id))) {
-          equal(audits.filter(audit => audit.p_request_id === requestId).map(audit => audit.p_attempt_ordinal), [1, 2]);
+          equal(audits.filter(audit => audit.p_request_id === requestId).map(audit => audit.p_attempt_ordinal), [1, 2, 3]);
         }
       }
       if (failure === 'audit') equal(body.error.code, 'PERSISTENCE_FAILED');

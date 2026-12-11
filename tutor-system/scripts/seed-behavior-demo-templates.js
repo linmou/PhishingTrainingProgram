@@ -7,6 +7,8 @@
  * Usage (from tutor-system/):
  *   node scripts/seed-behavior-demo-templates.js
  *   node scripts/seed-behavior-demo-templates.js --case-id=<case_id>
+ * Existing KP v3 rows: apply reviewed database/2026-12-11-generous-credit-templates.sql
+ * through the coordinated release process; this seeder consumes the same canonical inventory.
  */
 
 const fs = require('fs');
@@ -44,7 +46,6 @@ process.env.REACT_APP_OAI_MODEL = process.env.OAI_MODEL.trim();
 const {
   getDemoRoomTemplateSeeds,
   getPrivacyTeachingTemplateSeeds,
-  getMultiAgentTestRoomTemplateSeeds,
   getPromptComparisonTemplateSeeds,
   toRoomTemplateInsertRow,
   GLOBAL_TEMPLATE_TUTOR_ID
@@ -61,7 +62,6 @@ async function main() {
   const allSeeds = [
     ...getDemoRoomTemplateSeeds(),
     ...getPrivacyTeachingTemplateSeeds(),
-    ...getMultiAgentTestRoomTemplateSeeds(),
     ...getPromptComparisonTemplateSeeds()
   ];
   const privacyTemplateNames = new Set(getPrivacyTeachingTemplateSeeds().map((seed) => seed.template_name));
@@ -97,7 +97,7 @@ async function main() {
       if (privacyTemplateNames.has(seed.template_name)) {
         if (existing.ai_config_template !== null &&
             !isDeepStrictEqual(existing.ai_config_template, row.ai_config_template)) {
-          throw new Error(`Existing privacy AI configuration differs for ${seed.template_name}; use the scoped knowledge migration.`);
+          throw new Error(`Existing privacy AI configuration differs for ${seed.template_name}; use the reviewed scoped template data update.`);
         }
         const { error } = await supabase.from('room_templates').update({
           ai_config_template: row.ai_config_template,

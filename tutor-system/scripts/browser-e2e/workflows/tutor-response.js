@@ -12,6 +12,8 @@ module.exports = async function tutorResponse(ctx) {
   const priorMessages = new Set((await query(client, 'messages', 'id', 'room_id', room.id)).map((row) => row.id));
   const priorAudits = new Set((await query(client, 'ai_suggestion_feedback', 'id', 'room_id', room.id)).map((row) => row.id));
   await openRoom(studentPage, appUrl, room.id);
+  // Direct links open read-only; enrollment is an explicit learner action (as in assessment-fixture.js).
+  await studentPage.getByRole('button', { name: 'Join as learner', exact: true }).click();
   await sendStudentMessage(studentPage, 'This warning claims my account will close soon. Should I use its link?');
   await waitForMatch(() => query(client, 'messages', 'id,content', 'room_id', room.id),
     (rows) => rows.some((row) => !priorMessages.has(row.id)), 'new learner message');
