@@ -144,6 +144,8 @@ Integrated release commit: `2340e49c` (PR #141 merged into `no_sign_up`). Merge 
 | Template SQL | Rollback dry run passed; applied (sql sha256 814f38bc…). All three global templates start with the kp-v3 KP1 text; point counts 4/4/5. |
 | Frontend (Render, auto-deploy from `no_sign_up`) | `https://phishingtrainingprogram.onrender.com` serves `main.4e213e6c.js`, which contains the gate (`CONSOLIDATION GATE`, `CLASSIFIER PROGRESS`) and the generous tutor prompt. |
 | Edge logs after deploy | No `assessment-api` requests yet, so no errors and no live usage evidence. |
-| Production browser journeys | **Blocked.** `tutor-response` and `assessment-delivery` stopped at their fixture guard: the production fixture rooms `3630671f-…` and `286de02f-…` do not exist in production. Nothing was created or changed. |
+| Production browser journeys | First attempt blocked: the production fixture rooms did not exist. On owner instruction they were restored from their staging copies (same IDs and owner, one active AI config each) with `tutor-system/scripts/restore-production-e2e-templates.js`. The first restore left `in_room_assessment_enabled` at its new-room default (true) for `3630671f-…`, so `tutor-response` failed with TARGET_SETUP_REQUIRED; the flag was set to the staging value (false) and the script now copies it. |
+| `assessment-delivery` (production) | **Pass** (`production-template-20261211114059-b56c8d1b`); the tutoring request includes the gate's `CLASSIFIER PROGRESS` block. |
+| `tutor-response` (production) | **Pass** (`production-template-20261211114330-07aa5644`); fixture cleanup passed. |
 
-Production acceptance remains **open**: the affected live journey has not run in production. Options: recreate the production browser-fixture rooms (a production data change), or verify with the first real room created from an updated template.
+Production acceptance: **closed** for the selected journeys. Deployments were made from the local machine (no GitHub Actions deploy), per owner direction.
