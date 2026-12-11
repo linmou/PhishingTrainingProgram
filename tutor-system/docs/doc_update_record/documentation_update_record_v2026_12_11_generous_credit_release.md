@@ -133,3 +133,17 @@ Release owner: Claude (this session). The `Deploy Assessment API` workflow (run 
 | `assessment-delivery` | Pass (evidence `staging-template-20261211110636-cf97fc82`); the tutoring request in this checklist room includes the gate's `CLASSIFIER PROGRESS` block. Gate regeneration and fallback paths are covered by deterministic unit tests. |
 
 An earlier attempt hit another worktree's dev server on port 3100 (pointed at production); the runner's project-traffic assertion aborted it before creating any fixture. Reruns used port 3117.
+
+## Production evidence (2026-12-11, project zgbufaxooqxeabewktzd)
+
+Integrated release commit: `2340e49c` (PR #141 merged into `no_sign_up`). Merge gate: `verify-edge-source.js` shows the staging-tested `assessment-api` bundle equals the merge-commit source (11 of 11 files); the template SQL hash is unchanged (814f38bc…).
+
+| Step | Result |
+| --- | --- |
+| `assessment-api` deploy | version 29 → 30 from `2340e49c` (`--use-api`); production bundle equals the release commit source (11 of 11 files, bundle aef9c23e…). `ai-api` unchanged. |
+| Template SQL | Rollback dry run passed; applied (sql sha256 814f38bc…). All three global templates start with the kp-v3 KP1 text; point counts 4/4/5. |
+| Frontend (Render, auto-deploy from `no_sign_up`) | `https://phishingtrainingprogram.onrender.com` serves `main.4e213e6c.js`, which contains the gate (`CONSOLIDATION GATE`, `CLASSIFIER PROGRESS`) and the generous tutor prompt. |
+| Edge logs after deploy | No `assessment-api` requests yet, so no errors and no live usage evidence. |
+| Production browser journeys | **Blocked.** `tutor-response` and `assessment-delivery` stopped at their fixture guard: the production fixture rooms `3630671f-…` and `286de02f-…` do not exist in production. Nothing was created or changed. |
+
+Production acceptance remains **open**: the affected live journey has not run in production. Options: recreate the production browser-fixture rooms (a production data change), or verify with the first real room created from an updated template.
