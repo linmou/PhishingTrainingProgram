@@ -119,3 +119,17 @@ feat(ai): port final generous tutor and classifier configuration
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ```
+
+## Staging evidence (2026-12-11, project ciubrzggdqesgvfkpolj)
+
+Release owner: Claude (this session). The `Deploy Assessment API` workflow (run 48768493748, commit 172748dd) took the staging lease but stopped at "Check required secrets": the repository's deploy secrets are not configured, so it deployed nothing. The owner took over its retained lease and deployed from the release worktree with the same command (`supabase functions deploy assessment-api --no-verify-jwt --use-api`, no Docker). Leases: 172748dd (run 48768493748), then 99ee9097 and 76fa72b8 (local), each released after use.
+
+| Step | Result |
+| --- | --- |
+| `assessment-api` deploy | version 90 → 91. `scripts/verify-edge-source.js` against the release source: all 11 bundled files match (`learningAnalysisPrompt.ts` d9c906fc…, `index.ts` c7362967…, `activeTutorAgentPrompt.ts` 5c3fbf3d…). `ai-api` unchanged: it imports none of the changed files. |
+| Template SQL | First run aborted (`TEMPLATE_CONFIG_MISMATCH`): hosted rows have no `prompt_config.scenario`. Guard fixed (99ee9097), rollback dry run passed, then applied (sql sha256 814f38bc…). All three templates now start with the kp-v3 KP1 text; point counts 4/4/5 unchanged. |
+| `transfer-status-events` | Deterministic parts pass for both steps (message persisted, event applied, cites the current learner message; `vote_retries: []` recorded). The run stopped at a semantic expectation: "I notice the link says testdrive.info, but I'm not sure whether that is the real social media website" now receives `demonstrated_understanding` (fixture expects `initial_signal`). This follows the generous rule that tentative answers count; recorded as a model observation, not a release gate (release workflow, Verification Scope). |
+| `tutor-response` | Pass (evidence `staging-template-20261211110546-a529762c`) after fixing the workflow to click "Join as learner" (76fa72b8; pre-existing breakage since enrollment became explicit). The fixture room has no learning checklist, so the gate is correctly inactive there; the generous tutor prompt is present in the request. |
+| `assessment-delivery` | Pass (evidence `staging-template-20261211110636-cf97fc82`); the tutoring request in this checklist room includes the gate's `CLASSIFIER PROGRESS` block. Gate regeneration and fallback paths are covered by deterministic unit tests. |
+
+An earlier attempt hit another worktree's dev server on port 3100 (pointed at production); the runner's project-traffic assertion aborted it before creating any fixture. Reruns used port 3117.
