@@ -1,0 +1,15 @@
+# Explicit learner requirements in the classifier input
+
+Intent: test whether task labels cause the classifier to treat observation requirements as background, using the best retained attribution prompt.
+
+Updated: 2026-12-09. Source baseline: `08efde3`; successor02 uncommitted evidence retained separately.
+
+Saved movie votes repeatedly enumerate only the behavior even though actual area_text contains Observation task and Behavior task. Structured output and consistency instructions failed to correct this reliably. This run changes only target display labels, replacing line-initial `Observation task:` with `Required learner demonstration — observation:` and `Behavior task:` with `Required learner demonstration — behavior:`. All text after the labels, complete inventories, histories, reference judgments, inference settings and attribution-only prompt remain identical. No particular KP or answer is selected for the classifier or tutor. Labels are generic across every item. Canonical KP content and runtime remain untouched.
+
+Use the same6case27judgment screen, actual3votes, qwen3.8-flash temp0/max2400/thinkingoff/two format attempts.18initial requests,max36including repairs. Run with --num-workers100 per the user's instruction; six cases permit18 simultaneous member calls. Concurrency differs from the historical two-worker run and can change provider load/timing; record provider failures separately. Compare against saved attribution-only query2 (27/27,1individualfalse) in paired report; also retain query5 (27/27,2individualfalse) to show temporal variance. Historical comparison is not concurrent randomization. Main metric individual false-credit rate; strict screen27/27correct,zeroindividualfalse,zeroerrors/controlregression. Failedcalls stay indenominator. No structured fields required: this returns to the previous plain explanation/event schema.
+
+The new labels strengthen mandatory learner-demand salience. Although task bodies are byte-preserved, the framing can change the model's interpretation; that is the intervention under test, not a guaranteed semantic equivalence.
+
+AutoSciLab input explicit_labels=0/1. Historical pooled baseline3/162false votes costs0calls; newcondition atmost36calls. Three preregistered parameter-free predictions: unchanged at3/162, complete repair at0, or regression to6/81. These are narrow screen predictions, not laws. Use relative loss floor1/81 andnoise floor0.05, no claim that two observations calibrate confidence. The engine receives immutable measurements via manual import; provenance is real-provider saved receipts. Freeze before dispatch and independently audit. Root owns runtime work and eventual release; full acceptance and staging/production remain required.
+
+If this input-only change passes, next verify it on the full existing production panel and ordinary cases before runtime integration. If it fails, preserve the exact component-selection mistake for a distinct repair; no automatic promotion of the best average. Continue the overall product task within bounded successors. The HTML progress page includes this result once recorded.

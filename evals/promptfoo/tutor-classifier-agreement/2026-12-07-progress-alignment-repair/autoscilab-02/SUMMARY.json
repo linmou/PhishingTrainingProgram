@@ -1,0 +1,49 @@
+{
+  "status": "Completed bounded successor screen. Neither new candidate passed; the product issue remains unfixed and undeployed.",
+  "conditions": [
+    {
+      "name": "Attribution only (historical, 2 repeats)",
+      "correct": 54,
+      "total": 54,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "member_false_credit": "3/162",
+      "schema_valid": "not tested",
+      "schema_total": "not tested",
+      "calls": "0 new",
+      "tokens": "0 new"
+    },
+    {
+      "name": "Structured evidence",
+      "correct": 25,
+      "total": 27,
+      "false_covered": 1,
+      "missed_covered": 0,
+      "member_false_credit": "4/81",
+      "schema_valid": 3,
+      "schema_total": 18,
+      "calls": 18,
+      "tokens": 86955
+    },
+    {
+      "name": "Structured plus consistency",
+      "correct": 24,
+      "total": 27,
+      "false_covered": 1,
+      "missed_covered": 1,
+      "member_false_credit": "4/81",
+      "schema_valid": 6,
+      "schema_total": 18,
+      "calls": 18,
+      "tokens": 89074
+    }
+  ],
+  "conclusion": "Structured fields and an added consistency instruction did not eliminate false credit. The engine audit passed, but its null-model ranking is relative among three predictions that all missed the new observed rates. No prompt was approved for adoption.",
+  "limitations": [
+    "The attribution-only reference comes from earlier calls, not a simultaneous control.",
+    "All six turns were exposed development cases.",
+    "Output representation also changed instruction length and attention demands.",
+    "Valid evidence fields check declared structure, not semantic component truth."
+  ],
+  "next_step": "Continue the attribution-only prompt line; test explicit learner-requirement labels in the full knowledge-point input while retaining its task content. Full independent and hosted acceptance is still required."
+}

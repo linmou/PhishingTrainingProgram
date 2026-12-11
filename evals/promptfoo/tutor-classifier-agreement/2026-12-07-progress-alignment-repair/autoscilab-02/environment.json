@@ -1,0 +1,9 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Determine whether structured evidence records or an added semantic consistency instruction eliminate residual classifier false credit while retaining correct majority decisions.",
+  "description": "Measurements imported from frozen real-provider six-case screens. Format0 is the historical pooled attribution-only reference, zero new calls. Format1 is structured evidence output; format2 adds semantic consistency instruction. Complete inventories and dialogues, revised KPs, classifier settings and existing LLM-selected event handler are fixed. Numeric values are observed error/adherence rates, not simulated outcomes. Output representation and instruction packaging are confounded; exposed development cases do not prove generalization.",
+  "budget": 3,
+  "inputs": [{"name":"format","kind":"integer","bounds":[0,2],"role":"intervention","baseline":0}],
+  "observables": [{"name":"member_false_credit_rate"},{"name":"majority_error_rate"},{"name":"handler_invalid_rate"},{"name":"schema_invalid_rate"}],
+  "target": {"representation":"bounded repair comparison","output_format":"JSON with selected_format, supported_result, unresolved_uncertainty, development_gate_passed, production_ready=false and evidence_paths. Protocol completion does not confer acceptance."}
+}

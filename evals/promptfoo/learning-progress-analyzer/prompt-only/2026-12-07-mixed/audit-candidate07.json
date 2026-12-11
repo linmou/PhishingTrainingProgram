@@ -1,0 +1,27 @@
+{
+  "intent": "Independently audit candidate07's final completeness reminder before measuring it on the frozen mixed sample.",
+  "auditor": "/root/mixed_audit",
+  "date": "2026-12-07",
+  "candidate_source_sha256": "d390e48f49ca41ae478ef80c78ce219beaa7afad1f1c1042bf8b6cdc8641c7cd",
+  "candidate_prompt_literal_sha256": "424607dea3adbaac97d1a6797a35d7898c84cdd03e8fffc603103997d2ac9fa8",
+  "compared_to_commit": "7b5e747",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "verdict": "clear",
+  "verdict_scope": "Semantic grounding and refinement integrity permit sampled execution; improvement and generalization remain empirical questions.",
+  "inspected_artifacts": [
+    "tutor-system/src/services/learningAnalysisPrompt.ts diff against 7b5e747",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md TA01-TA04",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/audit-candidate06.json",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/audit-sampling.json"
+  ],
+  "checks": [
+    {"check": "Isolation", "result": "pass", "evidence": "Only one paragraph is added inside the system-prompt literal; no target data, examples array, output schema, handler or settings change."},
+    {"check": "Evidence ownership", "result": "pass", "evidence": "Partial status is not evidence of a specific component; tutor observations and reported third-party first-person choices do not substitute for learner evidence. These are general TA01 attribution requirements."},
+    {"check": "Scope-limited causal completeness", "result": "pass", "evidence": "The causal condition explicitly activates only when area_text asks how something causes a specified outcome. A learner describing an earlier step while disclaiming the requested outcome has not completed that target. The clause explicitly adds no explanation requirement to recognition/action-only targets, preserving TA02 scope."},
+    {"check": "Completeness versus pending", "result": "pass", "evidence": "Pending alone cannot force initial_signal when the actual task is fully demonstrated, consistent with TA02. Existing transfer/repair priority remains stated above."},
+    {"check": "Shortcut review", "result": "pass", "evidence": "The paragraph contains no case IDs, exact evaluation answers, vocabulary-based classification or named exceptions. Its conditions refer to required meaning and attributed evidence, not superficial cues."}
+  ],
+  "findings": [],
+  "limits": "Source review cannot establish that this repeated instruction improves compliance. Causal completeness must be measured alongside recognition-only and action-only normal controls; the predeclared mixed sample and final holdouts provide that test. The auditor did not author the prompt or inspect private holdouts and made no model calls."
+}

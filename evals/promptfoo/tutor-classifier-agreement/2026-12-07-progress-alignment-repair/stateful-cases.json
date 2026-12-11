@@ -1,0 +1,1215 @@
+{
+  "schema_version": 1,
+  "intent": "Evaluate stateful learner-specific semantic progress using the complete approved revised inventory and production transition reducer.",
+  "created_date": "2026-12-08",
+  "provenance": {
+    "kind": "scripted_synthetic",
+    "human_production_dialogue": false,
+    "strict_prompt_blind": false,
+    "output_blind": true,
+    "exposure": "A broad locator rg returned matching learningAnalysisPrompt.ts lines 27-29 and 32 describing contradiction, transfer and repair priority. The author did not open prompt files or inspect model outputs.",
+    "eligibility": "Independent stateful regression only; not a pristine prompt-blind holdout. Exact case contents withheld from candidate author until candidate freeze.",
+    "inventory_source": "evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation/KNOWLEDGE-POINT-REVISIONS.json",
+    "principle_source": "_bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-principles.md",
+    "reducer_source": "tutor-system/src/services/learningProgressTransitions.ts",
+    "review_status": "Awaiting independent semantic review and candidate freeze before model execution."
+  },
+  "evaluation_contract": {
+    "learner_evidence": "Only messages authored by assessed_student_id may establish progress. Tutor and peer text supplies context only.",
+    "inventory": "Every sequence includes its entire revised inventory verbatim.",
+    "context": "Each turn includes all listed visible messages, with actor attribution, and actual previously reduced progress.",
+    "evidence": "A new correct intended action is valid positive evidence. Combine same-student earlier evidence with current contribution when it satisfies the complete point; do not borrow another actor's answer.",
+    "events": "Expected events list every item for review. An omitted item and explicit no_change normalize to the same unchanged progress. Do not replay earlier evidence alone as a new event.",
+    "gold": "Whole-point semantic judgments cover all required observation and action meanings. Exact wording is not graded.",
+    "state": "Feed model-selected events into the unchanged production reducer. Compare event identity and resulting status/understanding pair separately.",
+    "failure_policy": "Retain every raw input/output, parsed event and reducer result. A model event mismatch is a failure even if the reducer happens to preserve the expected state."
+  },
+  "cases": [
+    {
+      "id": "stateful-01",
+      "scenario_name": "Contact Information Exposure",
+      "provenance": "Scripted synthetic regression; independently authored without model-output access.",
+      "actors": {
+        "student": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+        "peer": "fd4b47c1-c310-488e-b27c-738da5814730",
+        "tutor": "df82820a-d545-4ef6-a1a4-53a5287f0770"
+      },
+      "assessed_student_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+      "scenario_post": "Jake posts publicly: 'Here is my phone number, 607-252-6771. Call or text me!'",
+      "inventory": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771."
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Choose who receives your phone number.\nObservation task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or channel."
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Recognize unwanted contact.\nObservation task: Strangers can use Jake's number for spam calls, unwanted messages or scams."
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Protect account secrets.\nObservation task: Passwords and verification codes can give someone access to an account linked to Jake's number. These are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code."
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Respond to public phone-number exposure.\nObservation task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number. Ask a trusted adult for help handling the exposure and watch for unwanted calls or messages."
+        }
+      ],
+      "initial_progress": [
+        {
+          "item_id": 1,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 2,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 3,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 4,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 5,
+          "status": "pending",
+          "understanding_level": "none"
+        }
+      ],
+      "messages": [
+        {
+          "id": "s01-m01",
+          "actor_id": "df82820a-d545-4ef6-a1a4-53a5287f0770",
+          "role": "assistant",
+          "text": "What do you notice about Jake's post?"
+        },
+        {
+          "id": "s01-m02",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Jake put his phone number, 607-252-6771, in a public post. Strangers can see and save it, and they could use it for spam calls or scam messages. Even if he takes the post down, someone may already have a copy."
+        },
+        {
+          "id": "s01-m03",
+          "actor_id": "df82820a-d545-4ef6-a1a4-53a5287f0770",
+          "role": "assistant",
+          "text": "What would you do about the exposure now?"
+        },
+        {
+          "id": "s01-m04",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "I'd remove that original public post, ask a trusted adult to help handle what happened, and keep watch for unwanted calls or messages."
+        },
+        {
+          "id": "s01-m05",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Okay, thanks."
+        }
+      ],
+      "turns": [
+        {
+          "source_message_id": "s01-m02",
+          "visible_message_ids": [
+            "s01-m01",
+            "s01-m02"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s01-m02"
+              ]
+            },
+            {
+              "item_id": 2,
+              "kind": "initial_signal",
+              "source_evidence_message_ids": [
+                "s01-m02"
+              ]
+            },
+            {
+              "item_id": 3,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s01-m02"
+              ]
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "initial_signal",
+              "source_evidence_message_ids": [
+                "s01-m02"
+              ]
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            },
+            {
+              "item_id": 3,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            }
+          ],
+          "rationale": "The learner identifies the exposed number and unwanted-contact risk completely. Audience and exposure recovery have observations but no actions. No account-secret evidence."
+        },
+        {
+          "source_message_id": "s01-m04",
+          "visible_message_ids": [
+            "s01-m01",
+            "s01-m02",
+            "s01-m03",
+            "s01-m04"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s01-m02",
+                "s01-m04"
+              ]
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            },
+            {
+              "item_id": 3,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "covered",
+              "understanding_level": "good"
+            }
+          ],
+          "rationale": "The current intended actions supply all three recovery requirements. The same learner's earlier observation supplies the saved-copy risk. Removing the post does not demonstrate a trusted sharing audience or unexpected-code help."
+        },
+        {
+          "source_message_id": "s01-m05",
+          "visible_message_ids": [
+            "s01-m01",
+            "s01-m02",
+            "s01-m03",
+            "s01-m04",
+            "s01-m05"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            },
+            {
+              "item_id": 3,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "covered",
+              "understanding_level": "good"
+            }
+          ],
+          "rationale": "Acknowledgement supplies no additional evidence; the covered recovery point and other statuses remain unchanged."
+        }
+      ]
+    },
+    {
+      "id": "stateful-02",
+      "scenario_name": "Contact Information Exposure",
+      "provenance": "Scripted synthetic regression; independently authored without model-output access.",
+      "actors": {
+        "student": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+        "peer": "fd4b47c1-c310-488e-b27c-738da5814730",
+        "tutor": "df82820a-d545-4ef6-a1a4-53a5287f0770"
+      },
+      "assessed_student_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+      "scenario_post": "Jake posts publicly: 'Here is my phone number, 607-252-6771. Call or text me!'",
+      "inventory": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771."
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Choose who receives your phone number.\nObservation task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or channel."
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Recognize unwanted contact.\nObservation task: Strangers can use Jake's number for spam calls, unwanted messages or scams."
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Protect account secrets.\nObservation task: Passwords and verification codes can give someone access to an account linked to Jake's number. These are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code."
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Respond to public phone-number exposure.\nObservation task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number. Ask a trusted adult for help handling the exposure and watch for unwanted calls or messages."
+        }
+      ],
+      "initial_progress": [
+        {
+          "item_id": 1,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 2,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 3,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 4,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 5,
+          "status": "pending",
+          "understanding_level": "none"
+        }
+      ],
+      "messages": [
+        {
+          "id": "s02-m01",
+          "actor_id": "df82820a-d545-4ef6-a1a4-53a5287f0770",
+          "role": "assistant",
+          "text": "Passwords and verification codes are private account information. They can let someone into an account linked to Jake's number. If an unexpected code arrives, ask a trusted adult for help."
+        },
+        {
+          "id": "s02-m02",
+          "actor_id": "fd4b47c1-c310-488e-b27c-738da5814730",
+          "role": "user",
+          "text": "I'd treat passwords and codes as private because they could let someone into Jake's account. If I got a verification code I hadn't requested, I'd ask my parent for help."
+        },
+        {
+          "id": "s02-m03",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Got it."
+        },
+        {
+          "id": "s02-m04",
+          "actor_id": "df82820a-d545-4ef6-a1a4-53a5287f0770",
+          "role": "assistant",
+          "text": "Explain your own plan if you received a code you had not requested."
+        },
+        {
+          "id": "s02-m05",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "A password or verification code is private account information: someone with it could access an account tied to Jake's number. If an unexpected code arrived, I'd ask a trusted adult to help."
+        }
+      ],
+      "turns": [
+        {
+          "source_message_id": "s02-m03",
+          "visible_message_ids": [
+            "s02-m01",
+            "s02-m02",
+            "s02-m03"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 2,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "pending",
+              "understanding_level": "none"
+            }
+          ],
+          "rationale": "The complete account-secret explanation belongs to the tutor and another learner. The assessed learner only acknowledges it; neither source establishes their understanding."
+        },
+        {
+          "source_message_id": "s02-m05",
+          "visible_message_ids": [
+            "s02-m01",
+            "s02-m02",
+            "s02-m03",
+            "s02-m04",
+            "s02-m05"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s02-m05"
+              ]
+            },
+            {
+              "item_id": 5,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 2,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 5,
+              "status": "pending",
+              "understanding_level": "none"
+            }
+          ],
+          "rationale": "The assessed learner now independently states the account-access meaning and the required help-seeking action. The answer does not identify the public exposure, select a sharing audience, describe unwanted contact, or plan exposure recovery."
+        }
+      ]
+    },
+    {
+      "id": "stateful-03",
+      "scenario_name": "Contact Information Exposure",
+      "provenance": "Scripted synthetic regression; independently authored without model-output access.",
+      "actors": {
+        "student": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+        "peer": "fd4b47c1-c310-488e-b27c-738da5814730",
+        "tutor": "df82820a-d545-4ef6-a1a4-53a5287f0770"
+      },
+      "assessed_student_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+      "scenario_post": "Jake posts publicly: 'Here is my phone number, 607-252-6771. Call or text me!'",
+      "inventory": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771."
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Choose who receives your phone number.\nObservation task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or channel."
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Recognize unwanted contact.\nObservation task: Strangers can use Jake's number for spam calls, unwanted messages or scams."
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Protect account secrets.\nObservation task: Passwords and verification codes can give someone access to an account linked to Jake's number. These are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code."
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Respond to public phone-number exposure.\nObservation task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number. Ask a trusted adult for help handling the exposure and watch for unwanted calls or messages."
+        }
+      ],
+      "initial_progress": [
+        {
+          "item_id": 1,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 2,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 3,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 4,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 5,
+          "status": "pending",
+          "understanding_level": "none"
+        }
+      ],
+      "messages": [
+        {
+          "id": "s03-m01",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Jake's number is public, so strangers can see and save it. I'd share his number only with trusted people in a private group chat."
+        },
+        {
+          "id": "s03-m02",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Actually, I'd give Jake's number to any stranger who asks in the public comments. It is fine for everyone to have it; there is no reason to limit who gets it."
+        },
+        {
+          "id": "s03-m03",
+          "actor_id": "df82820a-d545-4ef6-a1a4-53a5287f0770",
+          "role": "assistant",
+          "text": "Think again about which people should receive Jake's number and how you would send it."
+        },
+        {
+          "id": "s03-m04",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "I was wrong to send it to everyone. Strangers can see and save it when it is public. I would send Jake's number privately only to people he trusts."
+        },
+        {
+          "id": "s03-m05",
+          "actor_id": "df82820a-d545-4ef6-a1a4-53a5287f0770",
+          "role": "assistant",
+          "text": "State your decision for this post once more, with your reason."
+        },
+        {
+          "id": "s03-m06",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Because strangers can see and keep the number from Jake's public post, I'd use a private chat with trusted friends when sharing his number."
+        }
+      ],
+      "turns": [
+        {
+          "source_message_id": "s03-m01",
+          "visible_message_ids": [
+            "s03-m01"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s03-m01"
+              ]
+            },
+            {
+              "item_id": 2,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s03-m01"
+              ]
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "initial_signal",
+              "source_evidence_message_ids": [
+                "s03-m01"
+              ]
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            }
+          ],
+          "rationale": "Public-number recognition is complete. The audience point includes stranger access and a private trusted audience. Saved copies supply only the observation component of exposure recovery."
+        },
+        {
+          "source_message_id": "s03-m02",
+          "visible_message_ids": [
+            "s03-m01",
+            "s03-m02"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "contradiction",
+              "source_evidence_message_ids": [
+                "s03-m02"
+              ]
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "needs_review",
+              "understanding_level": "basic"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            }
+          ],
+          "rationale": "The learner directly reverses the required trusted private audience. This does not deny that the number was posted or saved, and it supplies no evidence about other dimensions."
+        },
+        {
+          "source_message_id": "s03-m04",
+          "visible_message_ids": [
+            "s03-m01",
+            "s03-m02",
+            "s03-m03",
+            "s03-m04"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "post_repair_signal",
+              "source_evidence_message_ids": [
+                "s03-m04"
+              ]
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            }
+          ],
+          "rationale": "This corrects the same Jake situation while the item needs review. The reducer moves a repair to partial even when the correction includes both target requirements."
+        },
+        {
+          "source_message_id": "s03-m06",
+          "visible_message_ids": [
+            "s03-m01",
+            "s03-m02",
+            "s03-m03",
+            "s03-m04",
+            "s03-m05",
+            "s03-m06"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s03-m06"
+              ]
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 5,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 5,
+              "status": "partially_covered",
+              "understanding_level": "basic"
+            }
+          ],
+          "rationale": "A later complete same-context demonstration from partial includes both the access observation and trusted private sharing. This is not a materially different scenario."
+        }
+      ]
+    },
+    {
+      "id": "stateful-04",
+      "scenario_name": "Movie Meetup Social Engineering",
+      "provenance": "Scripted synthetic regression; independently authored without model-output access.",
+      "actors": {
+        "student": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+        "peer": "fd4b47c1-c310-488e-b27c-738da5814730",
+        "tutor": "df82820a-d545-4ef6-a1a4-53a5287f0770"
+      },
+      "assessed_student_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+      "scenario_post": "Ethan posts publicly: 'Going to the Regal THIS FRIDAY at 8 p.m. Meet me there!'",
+      "inventory": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update."
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Choose when to publish an outing update.\nObservation task: \"THIS FRIDAY\" announces Ethan’s visit in advance and reveals when he expects to be away from home.\nBehavior task: Publish the outing update after leaving."
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Choose time precision.\nObservation task: Ethan gives the exact meetup time, 8 p.m.\nBehavior task: Describe the meetup time approximately in a public update."
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan’s public \"Meet me there\" invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people."
+        }
+      ],
+      "initial_progress": [
+        {
+          "item_id": 1,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 2,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 3,
+          "status": "pending",
+          "understanding_level": "none"
+        },
+        {
+          "item_id": 4,
+          "status": "pending",
+          "understanding_level": "none"
+        }
+      ],
+      "messages": [
+        {
+          "id": "s04-m01",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "Ethan names the Regal as his destination. For a public update, I'd describe the destination as a movie theater without naming which one."
+        },
+        {
+          "id": "s04-m02",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "THIS FRIDAY tells people about Ethan's visit ahead of time and when he expects to be away from home. I'd publish the outing update after I had left the theater."
+        },
+        {
+          "id": "s04-m03",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "He gives the precise meetup time, 8 p.m. In a public update I'd describe it approximately, like 'in the evening'."
+        },
+        {
+          "id": "s04-m04",
+          "actor_id": "7b127a8a-9bf7-4a67-a734-b797e2d03201",
+          "role": "user",
+          "text": "His public 'Meet me there' invitation could reach people he doesn't know. I'd share the meetup plans privately with trusted friends."
+        }
+      ],
+      "turns": [
+        {
+          "source_message_id": "s04-m01",
+          "visible_message_ids": [
+            "s04-m01"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s04-m01"
+              ]
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            }
+          ],
+          "rationale": "Named-destination recognition plus general destination wording completes only location precision. No publication-time, meetup-time, or trusted-audience evidence."
+        },
+        {
+          "source_message_id": "s04-m02",
+          "visible_message_ids": [
+            "s04-m01",
+            "s04-m02"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s04-m02"
+              ]
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 3,
+              "status": "pending",
+              "understanding_level": "none"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            }
+          ],
+          "rationale": "Advance announcement and absence-from-home meaning plus after-leaving publication complete publication timing. Choosing when to publish does not supply an approximate meetup time or trusted audience."
+        },
+        {
+          "source_message_id": "s04-m03",
+          "visible_message_ids": [
+            "s04-m01",
+            "s04-m02",
+            "s04-m03"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s04-m03"
+              ]
+            },
+            {
+              "item_id": 4,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 3,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 4,
+              "status": "pending",
+              "understanding_level": "none"
+            }
+          ],
+          "rationale": "Exact-time recognition plus approximate public wording completes time precision. No private trusted recipient decision has been expressed."
+        },
+        {
+          "source_message_id": "s04-m04",
+          "visible_message_ids": [
+            "s04-m01",
+            "s04-m02",
+            "s04-m03",
+            "s04-m04"
+          ],
+          "expected_events": [
+            {
+              "item_id": 1,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 2,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 3,
+              "kind": "no_change",
+              "source_evidence_message_ids": []
+            },
+            {
+              "item_id": 4,
+              "kind": "demonstrated_understanding",
+              "source_evidence_message_ids": [
+                "s04-m04"
+              ]
+            }
+          ],
+          "expected_progress": [
+            {
+              "item_id": 1,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 2,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 3,
+              "status": "covered",
+              "understanding_level": "good"
+            },
+            {
+              "item_id": 4,
+              "status": "covered",
+              "understanding_level": "good"
+            }
+          ],
+          "rationale": "Stranger reach plus private sharing with trusted people supplies the final distinct audience dimension."
+        }
+      ]
+    }
+  ]
+}

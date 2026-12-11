@@ -1,0 +1,5 @@
+raw/
+output/
+__pycache__/
+.mypy_cache/
+progress-review.html

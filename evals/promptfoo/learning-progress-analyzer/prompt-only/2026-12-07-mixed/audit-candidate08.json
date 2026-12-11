@@ -1,0 +1,29 @@
+{
+  "intent": "Independently review candidate08's explicit evidence mapping and resolve attribution ambiguity before execution.",
+  "auditor": "/root/mixed_audit",
+  "date": "2026-12-07",
+  "candidate_source_sha256": "5a7596212b168e2a61d431e5b4c5d653b475da1f912d53c141e098b2d3c613fe",
+  "candidate_prompt_literal_sha256": "72f961a5278ec5e31f7a244509cd26a321c146d481af0f1b68434d20527d87b1",
+  "superseded_unexecuted_source_sha256": "5f62cdb2eff1c14580d2c60ae6378105d41cd5b5ee2a0dd85d22a53f7aadb568",
+  "compared_to_commit": "249201a",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "verdict": "clear",
+  "verdict_scope": "Revised candidate satisfies source-level grounding and refinement-integrity review; measured benefit remains unproven.",
+  "inspected_artifacts": [
+    "tutor-system/src/services/learningAnalysisPrompt.ts diff against 249201a and revised source",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md TA01-TA04",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/audit-candidate06.json",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/audit-candidate07.json"
+  ],
+  "checks": [
+    {"check": "Changed factor", "result": "pass", "evidence": "Removes candidate07's extra paragraph and changes only the explanation instruction relative to candidate06. System-prompt literal is the sole runtime change."},
+    {"check": "General semantic requirement", "result": "pass", "evidence": "Mapping each actual area_text requirement to owned learner evidence or missing implements TA01 attribution and TA02 completeness. Separate observation/behavior clauses expose omissions without deriving coverage in runtime code."},
+    {"check": "Scope restraint", "result": "pass", "evidence": "The mapping starts with the minimal actual requirement, preserves semantic paraphrases in earlier instructions, includes required action conjuncts, and adds no generic explanation demand to recognition/action-only targets."},
+    {"check": "No evaluation shortcut", "result": "pass", "evidence": "No case identifier, exact test answer, lexical trigger, name exception or score lookup is added. The instruction is applicable to any target with required components."}
+  ],
+  "findings": [
+    {"id": "C08-01", "status": "resolved_before_execution", "initial_concern": "The initial output instruction unconditionally marked another person's reported choice as missing, contradicting the earlier exception for learner endorsement.", "requested_resolution": "Restrict the exclusion to an unendorsed reported choice.", "verified_resolution": "Revised source explicitly says another person's unendorsed reported choice. Final exact source hash is recorded above; the executor reports the superseded freeze produced no calls."}
+  ],
+  "limits": "The unchanged 150-word global explanation limit may constrain multi-target evidence mapping, so output validity and omissions remain measured risks. More explicit mapping is not itself proof of more accurate decisions. Auditor did not author prompt text or inspect private holdouts and made no model calls."
+}
