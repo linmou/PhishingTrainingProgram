@@ -1,0 +1,256 @@
+{
+  "purpose": "Loop-2 build verification: offline integration checks, historical reproduction, dry-run audit and owner handoff.",
+  "date": "2026-12-10",
+  "source_baseline": "c031085ddc8e03fbc598b21da327b17056276972",
+  "status": "offline_build_verified_with_documented_limits",
+  "files": [
+    {
+      "path": "score.cjs",
+      "sha256": "1abd45f8762524a8ffa1774772a0755c45dc9265b1f7d56e99581be0fea94db9"
+    },
+    {
+      "path": "jev.cjs",
+      "sha256": "6722145d132d65ff5d973e7ecc52768dd2585888482ebdd71a14d079f721f1cf"
+    },
+    {
+      "path": "round2.cjs",
+      "sha256": "1e8378b5edc6180c0ecb70afe4996b45231e76d3e4bdc0fdf6d1e7a83e355fea"
+    },
+    {
+      "path": "simulate.cjs",
+      "sha256": "0758f107e42db4d892bfd9908f15274067f6d5e7af1cb18a2f202afc03f99136"
+    },
+    {
+      "path": "calibrate-jev-v32.cjs",
+      "sha256": "4e8b70219c98716f6df35e287ae53fe2272f43db5df6f34d29f4af900a9ce174"
+    },
+    {
+      "path": "verify-v31.cjs",
+      "sha256": "6044ec07cb5b79b844cce32d39ea33fda57a90e1aa2886a6130eda81ba8d5e14"
+    },
+    {
+      "path": "loop2.test.cjs",
+      "sha256": "0e14d35eece2458c2fafbd01d1550058ac23d64321a607d977a82c1f2236d73b"
+    },
+    {
+      "path": "meaning-units-v3.2.json",
+      "sha256": "7fa1dae698f7d893ff89523621ac010e7dfca23ea1e4b99d59236c2e792d2aca"
+    },
+    {
+      "path": "jev-thresholds-v32.json",
+      "sha256": "471d744cc2b56f6184d433f8a6454f4da71fcd16313b84629ae7322526d39668"
+    },
+    {
+      "path": "prompts/aligned-v32.json",
+      "sha256": "3ce7ca7bf795e94e050c01fa2314032477f6b0ec2e86a01d1e480a45ac60bf90"
+    },
+    {
+      "path": "prompts/owner-review.diff",
+      "sha256": "aeaae6b98b88c23e7eeddfa39156c6345506c7a88c17e59b5a1a458c9e0ea98a"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fb64654e7e6f3f1f55b40eda6ee6908f515fdf28ffa0937b2af87c3644fc20dc"
+    },
+    {
+      "path": "experiment_log.md",
+      "sha256": "1352369a41659d52ac83199ef2bdc2a796e98a0fa8967dea023278b4f994f8f6"
+    },
+    {
+      "path": "arms/c2-l2-hybrid-v32.json",
+      "sha256": "93eeb2589ebf6555be4abd9469935966c5f1442575199766134027a4cf73094c"
+    },
+    {
+      "path": "arms/c2-l2-jev-v32.json",
+      "sha256": "dea3887338a81a87165be2ba9326bdbc28fa2dcc80936bfd4796e5e50f5dc74e"
+    },
+    {
+      "path": "arms/c2-l2-qwen-v32.json",
+      "sha256": "275e0d04946b62c6322d729da6f946f287ba7bc9915ca4d6cd083bb9c3a6a441"
+    },
+    {
+      "path": "arms/c2-v2-current.json",
+      "sha256": "e009dbd2cf205cf4c4470a274111da9ab3acd82cc238d76f5522ce29119461f9"
+    },
+    {
+      "path": "arms/l2-hybrid-v32.json",
+      "sha256": "65ff79d15ca902f152df08923289d18ec9d6ff5d8fb396354932658afb5dd1ae"
+    },
+    {
+      "path": "arms/l2-jev-v32.json",
+      "sha256": "9a414f0e91f40d4aeef0c4e116c0193359d1b1c8e75bc7b8f5fc5b290ba01899"
+    },
+    {
+      "path": "arms/l2-qwen-v32.json",
+      "sha256": "aaa90a97c7a18a83295f2eb609d58d71ca2d13c966c92eaca4e78d20666e0a36"
+    }
+  ],
+  "tests": [
+    {
+      "command": "rtk proxy node --test --test-reporter=spec evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/*.test.cjs",
+      "exit_code": 0,
+      "output": "tests 61; pass 61; fail 0; cancelled 0; skipped 0; todo 0",
+      "new_loop2_tests": 11
+    },
+    {
+      "command": "rtk proxy python3 -m unittest discover -s evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation -p 'test_score*.py'",
+      "exit_code": 0,
+      "output": "Ran 23 tests in 0.963s; OK"
+    },
+    {
+      "command": "rtk proxy /Users/admin/anaconda3/bin/python3 -m mypy --follow-imports=silent evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/legacy_metrics.py",
+      "exit_code": 0,
+      "output": "Success: no issues found in 1 source file",
+      "note": "No Python changes. System Python lacked mypy; installed Anaconda interpreter used."
+    },
+    {
+      "command": "rtk git diff --check",
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "historical_reproduction": {
+    "command": "rtk proxy node verify-v31.cjs",
+    "exit_code": 0,
+    "evidence": "results/loop2-v31-identity.json",
+    "purpose": "Check historical score bytes, including 10000-resample confidence intervals, without changing archived scores or gold.",
+    "normalization": "New output adds standard and changes scoring_source_sha256. Remove standard and restore only the archived source hash before comparing entire serialized files. Original files remain byte-identical on disk.",
+    "checks": [
+      {
+        "run": "r1",
+        "standard": "v3.1",
+        "sessions": 180,
+        "reference": "results/r1-scores-v3.1.json",
+        "output": "raw/loop2-v31/r1-scores.json",
+        "reference_sha256": "149ac8ddf0b7343b247b7fa90b28a26f3a5f58f7d6c10b06ebfb32b6a20cf11b",
+        "new_output_sha256": "a2bb29768567b6d32a9ee0a66d79ba578b7cd182b20350de7bd2f40decacbe0a",
+        "normalized_sha256": "149ac8ddf0b7343b247b7fa90b28a26f3a5f58f7d6c10b06ebfb32b6a20cf11b",
+        "score_bytes_identical_after_provenance_normalization": true,
+        "reference_unchanged": true,
+        "differing_fields": []
+      },
+      {
+        "run": "r2",
+        "standard": "v3.1",
+        "sessions": 180,
+        "reference": "results/kp-v3-2x2-r2-scores.json",
+        "output": "raw/loop2-v31/r2-scores.json",
+        "reference_sha256": "d50b164f47eee2c532f8e0b6259c2c1e0d660d35076092630a20a571dac306fb",
+        "new_output_sha256": "f154bd23e4482eab812b42288504ee56ff052440006254efcdd5e4042f0edb26",
+        "normalized_sha256": "d50b164f47eee2c532f8e0b6259c2c1e0d660d35076092630a20a571dac306fb",
+        "score_bytes_identical_after_provenance_normalization": true,
+        "reference_unchanged": true,
+        "differing_fields": []
+      },
+      {
+        "run": "r3",
+        "standard": "v3.1",
+        "sessions": 45,
+        "reference": "results/kp-v3-2x2-r3-scores.json",
+        "output": "raw/loop2-v31/r3-scores.json",
+        "reference_sha256": "10c8b003daf34bf9e6f5e61a0d5f91c2b98db055b6c5514c4280c4f1b7d37ecf",
+        "new_output_sha256": "9481d424c478bd97759b16ff820926cf6e8606a3cd0782eab0ecd38cb9d58c5e",
+        "normalized_sha256": "10c8b003daf34bf9e6f5e61a0d5f91c2b98db055b6c5514c4280c4f1b7d37ecf",
+        "score_bytes_identical_after_provenance_normalization": true,
+        "reference_unchanged": true,
+        "differing_fields": []
+      },
+      {
+        "run": "confirm",
+        "standard": "v3.1",
+        "sessions": 90,
+        "reference": "results/kp-v3-2x2-confirm-scores.json",
+        "output": "raw/loop2-v31/confirm-scores.json",
+        "reference_sha256": "ec0b9b233066903a5160ba846a22e80d3cb5772158dde1e53ec6e8f2365ea6fe",
+        "new_output_sha256": "66c0205b5f1c99b0391f140817130162ecf4373ec09db286b9d85aa6fdbe7983",
+        "normalized_sha256": "ec0b9b233066903a5160ba846a22e80d3cb5772158dde1e53ec6e8f2365ea6fe",
+        "score_bytes_identical_after_provenance_normalization": true,
+        "reference_unchanged": true,
+        "differing_fields": []
+      }
+    ]
+  },
+  "dry_run": {
+    "command": "rtk proxy node simulate.cjs dry-run --run-id kp-v3-loop2-build-dry --arms l2-qwen-v32,l2-jev-v32,l2-hybrid-v32 --num-workers 25 --reps 1",
+    "exit_code": 0,
+    "frozen_sha256": "a467ccf2f3653e5f21677d751d2edb1c48f76ded0fd38349da420e61a1320a1d",
+    "sessions": 45,
+    "transport": {
+      "logical_calls": 2910,
+      "transport_attempts": 2910,
+      "mocked_transport_attempts": 2910,
+      "recorded_http_attempts": 0,
+      "unknown_transport_attempts": 0,
+      "retry_attempts": 0
+    },
+    "by_arm": {
+      "l2-qwen-v32": {
+        "sessions": 15,
+        "consolidation": 15,
+        "learner_turns": 30,
+        "open_kps_at_consolidation": 0,
+        "truncation": 0,
+        "error": 0,
+        "consolidations_with_open_kps": 0,
+        "mean_learner_turns_all_sessions": 2,
+        "d1_open_kps_per_consolidation": 0
+      },
+      "l2-jev-v32": {
+        "sessions": 15,
+        "truncation": 15,
+        "learner_turns": 210,
+        "consolidation": 0,
+        "error": 0,
+        "consolidations_with_open_kps": 0,
+        "open_kps_at_consolidation": 0,
+        "mean_learner_turns_all_sessions": 14,
+        "d1_open_kps_per_consolidation": null
+      },
+      "l2-hybrid-v32": {
+        "sessions": 15,
+        "truncation": 15,
+        "learner_turns": 210,
+        "consolidation": 0,
+        "error": 0,
+        "consolidations_with_open_kps": 0,
+        "open_kps_at_consolidation": 0,
+        "mean_learner_turns_all_sessions": 14,
+        "d1_open_kps_per_consolidation": null
+      }
+    },
+    "failures": {},
+    "manifest": {
+      "path": "raw/sim/kp-v3-loop2-build-dry/audit-manifest.json",
+      "sha256": "1abf8a1509d23310e289d0b557fc6b49728ce984f59b08a000adfeecc2b03bf3",
+      "file_count": 139,
+      "size_bytes": 201338154
+    },
+    "evidence": "results/kp-v3-loop2-build-dry-audit.json",
+    "jev_only": {
+      "learner_turns": 210,
+      "jev_calls": 210,
+      "qwen_classifier_calls": 0
+    },
+    "interpretation": "Mocked execution only. Fixed low/mid probabilities deliberately cause Jev/hybrid truncation; no model accuracy measured."
+  },
+  "calibration": {
+    "status": "blocked_pending_gold_and_empirical_calls",
+    "gold_freeze_exists": false,
+    "requests": 344,
+    "sessions": 45,
+    "threshold_output": "jev-thresholds-v32.json",
+    "selection": "Joint maximum 3-state accuracy across every observed-probability/endpoints threshold pair, constrained to baseline false-Covered count on the same turn/KP rows.",
+    "mocked_pipeline_verified": true
+  },
+  "limitations": [
+    "Adding standard and updating scoring_source_sha256 changes complete regenerated score files. Every other serialized byte, including all confidence intervals, matches; archived score files remain unchanged.",
+    "Jev's whole-KP probability does not identify a missing task. Fallback names an explicit missing task when available, otherwise records unresolved task identity and asks about configured tasks.",
+    "26 KP mappings cover the three experimental scenarios; remaining authoring scenarios have no evaluation meaning-unit inventory.",
+    "Empirical calibration, v3.2 model accuracy and fresh confirmation acceptance remain unmeasured."
+  ],
+  "owner_next": [
+    "Finish v3.2 adjudication and freeze its gold/evidence-rule hashes.",
+    "Run the documented 344-request Jev calibration when ready, then freeze the development arms.",
+    "Assess the fallback's unresolved-task behavior for scalar Jev output; select one c2-l2 candidate after development scoring within the 10000-call budget."
+  ]
+}

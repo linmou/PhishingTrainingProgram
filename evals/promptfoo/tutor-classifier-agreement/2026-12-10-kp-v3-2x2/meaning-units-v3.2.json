@@ -1,0 +1,510 @@
+{
+  "purpose": "v3.2 task completeness: every task is required; any mapped unit of that task suffices. Source: owner decision 7, 2026-12-10.",
+  "kp_outcomes_v32": {
+    "Location Sharing": {
+      "v2": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L1o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L2o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L2b",
+                "L2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L3o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "L3u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "L4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L4b"
+              ]
+            }
+          ]
+        }
+      },
+      "v3": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L1o2"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "L2u1",
+                "L2u2",
+                "L2u3"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L2b",
+                "L2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L3o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "L3u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "L4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L4b"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Movie Meetup": {
+      "v2": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M1o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "M2u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M3o2"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M3b3"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M4o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "M4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M3b2"
+              ]
+            }
+          ]
+        }
+      },
+      "v3": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M1o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "M2u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M3o3"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M3b3"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M4o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "M4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M3b2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "Account Security": {
+      "v2": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A1o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A1b"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A2o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A3o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A3b"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A4o"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "A5u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A5b_app",
+                "A5b_web",
+                "A5b_notifications",
+                "A5b_logins",
+                "A5b_adult",
+                "A5b_help"
+              ]
+            }
+          ]
+        }
+      },
+      "v3": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A1o2",
+                "A1o3"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A1u1",
+                "A1u2"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A2u1",
+                "A2u2"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A3o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A3u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A4o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A4u"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "A5u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "A5b_app",
+                "A5b_web",
+                "A5b_notifications",
+                "A5b_logins",
+                "A5b_adult",
+                "A5b_help"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  }
+}

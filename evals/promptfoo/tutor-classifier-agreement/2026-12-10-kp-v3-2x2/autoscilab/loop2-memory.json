@@ -1,0 +1,52 @@
+{
+ "validated_hypotheses": [
+  {
+   "hypothesis": "h4_format_fragility",
+   "evidence": "obs 3-5: error sessions 1/45, 0/45, 1/45 with vote retry and tutor fallback, vs 5/45 in obs 1-2"
+  }
+ ],
+ "falsified_hypotheses": [
+  {
+   "hypothesis": "h1_classifier_leniency",
+   "evidence": "obs 3-4: predicted fc 0.063 and premature 0.50; observed fc 0.120/0.130 and premature 0.75/0.82"
+  },
+  {
+   "hypothesis": "h3_jev_engine",
+   "evidence": "offline calibration on 1,497 v3.2 rows: Jev best in-sample 78.6% vs qwen 80.2%"
+  },
+  {
+   "hypothesis": "h5_gold_ceiling",
+   "evidence": "each labeler matches adjudicated gold on 93-99% of KP states"
+  },
+  {
+   "hypothesis": "h8_strict_wrapup",
+   "evidence": "obs 5: predicted premature 0.375; observed 11/15 wrap-ups premature (0.73), 29/45 sessions capped (23 genuinely incomplete), fc rose to 0.152"
+  }
+ ],
+ "uncertain_hypotheses": [
+  {
+   "hypothesis": "h7_generic_overcredit",
+   "evidence": "predicted the sign of obs 3-4; generic keep-it-private / tell-real-friends messages are 14-16% of learner messages but carry 25-27% of false credits"
+  },
+  {
+   "hypothesis": "h9_gate_pressure_goodhart",
+   "evidence": "not modelled: longer gated sessions (obs 5, 12 turns) raise fc from 0.064 to 0.152, consistent with repeated re-asking eliciting restated generic answers that eventually get credited"
+  },
+  {
+   "hypothesis": "h2_elicitation",
+   "evidence": "tutor-prompt contrast obs 3 vs 4 not significant (accuracy -2.6 pts [-6.5, +1.3])"
+  }
+ ],
+ "active_inputs": [
+  "wrapup_gate",
+  "classifier_prompt",
+  "vote_retry"
+ ],
+ "inactive_inputs": [
+  "tutor_prompt"
+ ],
+ "untested_inputs": [],
+ "notes": [
+  "Preregistered stop: two successive rounds (obs 3-4, obs 5) failed to improve the primary metrics over the baseline aligned+gate (obs 2). About 3,140 of 10,000 calls left unspent; a confirmation of the baseline-plus-H4 arm cannot meet the accuracy or premature-wrap criteria on dev evidence, so it was not run."
+ ]
+}

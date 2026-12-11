@@ -1,0 +1,81 @@
+{
+  "status": "completed",
+  "queries_used": 5,
+  "budget": 12,
+  "goal": "Under the owner's v3.2 standard (every task required, lenient wording within a task), find which mechanism limits classifier accuracy and correct wrap-ups, and which arm passes the acceptance gate.",
+  "target": {
+    "representation": "mechanism set",
+    "output_format": "Named mechanisms with the switches that move each observable, effect sizes, and the selected arm."
+  },
+  "final_mechanism": "Under the owner v3.2 standard: (1) remaining classifier error (~20%) is split between over- and under-credit; a lenient classifier prompt doubles false Covered (6.4% -> 12-13%) because generic all-purpose answers get credited to several KPs (H7). (2) Tighter wrap-up rules (unanimous votes, Jev hybrid) stall and lengthen sessions, and longer sessions accumulate more false credit (H9, unmodelled). (3) Vote retry plus a tutor fallback cuts error sessions from 11% to about 1% (H4). Selected configuration: kp-v3, aligned v3.1 prompts, qwen three-vote classifier with vote retry, wrap-up gate on, tutor gate fallback. Acceptance gate not met: accuracy about 80% (< 90%) and premature wrap-ups not halved.",
+  "rationale": "Best-ranked surviving model; loop stopped by the preregistered no-improvement rule after two rounds.",
+  "model": {
+    "id": "h7_generic_overcredit",
+    "structure": "mc=m0*(1+mg*g)*(1-a*c); fc=f0*(1+h*c); acc=1-e0-fc-mc; prem=(1-g)*p0+g*s*fc; fail=r0*(1-q*vr)",
+    "predicts": [
+      "accuracy",
+      "fc_rate",
+      "mc_rate",
+      "premature_rate",
+      "failure_rate"
+    ],
+    "params": {
+      "m0": 0.03383980375725553,
+      "mg": 0.2401091157651609,
+      "a": 2.05680398015871e-23,
+      "f0": 0.09598116743875375,
+      "h": 0.3461259315980392,
+      "e0": 0.07153020411931679,
+      "p0": 0.55,
+      "s": 6.204253998986463,
+      "r0": 0.11109999999920887,
+      "q": 0.8667866786312819
+    },
+    "loss": "mse",
+    "loss_value": 0.4902647149711325,
+    "bic": 14.368513270764613,
+    "source": "#!/usr/bin/env python3\n# H7: the v3.2 classifier leniency also credits generic all-purpose answers, so false Covered rises with the v3.2 classifier prompt and gated wrap-ups get worse.\nimport numpy as np,sys,os; sys.path.insert(0,os.path.dirname(__file__)); from _c import f\nSTRUCTURE=\"mc=m0*(1+mg*g)*(1-a*c); fc=f0*(1+h*c); acc=1-e0-fc-mc; prem=(1-g)*p0+g*s*fc; fail=r0*(1-q*vr)\"\nPREDICTS=[\"accuracy\",\"fc_rate\",\"mc_rate\",\"premature_rate\",\"failure_rate\"]\nPARAMETERS={\"m0\":{\"bounds\":[0,0.3]},\"mg\":{\"bounds\":[0,3],\"init\":0.8},\"a\":{\"bounds\":[0,1],\"init\":0.6},\"f0\":{\"bounds\":[0,0.3]},\"h\":{\"bounds\":[0,3],\"init\":0.8},\"e0\":{\"bounds\":[0,0.3]},\"p0\":{\"bounds\":[0,1]},\"s\":{\"bounds\":[0,20],\"init\":7},\"r0\":{\"bounds\":[0,0.5]},\"q\":{\"bounds\":[0,1],\"init\":0.6}}\ndef predict(i,p):\n    v3,g,c,t,vr=f(i); mc=p[\"m0\"]*(1+p[\"mg\"]*g)*(1-p[\"a\"]*c); fc=p[\"f0\"]*(1+p[\"h\"]*c)+0*v3\n    return {\"mc_rate\":mc,\"fc_rate\":fc,\"accuracy\":1-p[\"e0\"]-fc-mc,\"premature_rate\":(1-g)*p[\"p0\"]+g*p[\"s\"]*fc,\"failure_rate\":p[\"r0\"]*(1-p[\"q\"]*vr)+0*t}\n"
+  },
+  "audit": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "budget_respected",
+        "passed": true,
+        "detail": "5 used of 12; 5 recorded (0 oracle, 5 manual)"
+      },
+      {
+        "check": "ledger_matches_observations",
+        "passed": true,
+        "detail": "every observation matches the hash logged when it was recorded"
+      },
+      {
+        "check": "multiple_observe_rounds",
+        "passed": true,
+        "detail": "3 observe rounds"
+      },
+      {
+        "check": "competing_hypotheses_fitted",
+        "passed": true,
+        "detail": "4 fit rounds compared at least two distinct structures"
+      },
+      {
+        "check": "hypothesis_conditioned_experiments",
+        "passed": true,
+        "detail": "at least one observe followed an acquire"
+      },
+      {
+        "check": "memory_updated",
+        "passed": true,
+        "detail": "1 memory updates"
+      },
+      {
+        "check": "final_model_was_fitted",
+        "passed": true,
+        "detail": "model 'h7_generic_overcredit' appears in a fit round"
+      }
+    ]
+  },
+  "errors": [],
+  "finalized_at": "2026-12-10T20:47:56.296693+00:00"
+}

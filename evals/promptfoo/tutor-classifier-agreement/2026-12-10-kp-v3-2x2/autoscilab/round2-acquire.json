@@ -1,0 +1,132 @@
+{
+  "mode": "disambiguate",
+  "n_candidates_scored": 4,
+  "selected": [
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "aligned",
+        "classifier_mode": "qwen",
+        "wrapup_gate": "on",
+        "quorum": "strict"
+      },
+      "score": 0.9563778911498636,
+      "origin": "explicit point",
+      "predictions_by_hypothesis": {
+        "m3_design": {
+          "fc_rate": 0.1478442691612264,
+          "unsupported_per_wrap": 1.0075594743425236,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.11109999922306502
+        },
+        "m2_gap": {
+          "fc_rate": 0.11968740790442034,
+          "unsupported_per_wrap": 0.5984370395221017,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.11109826763643495
+        },
+        "m1_independent": {
+          "fc_rate": 0.11675000003653412,
+          "unsupported_per_wrap": 1.7817881749482671,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.11110042655461992
+        }
+      }
+    },
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "current",
+        "classifier_mode": "qwen",
+        "wrapup_gate": "on",
+        "quorum": "strict"
+      },
+      "score": 0.5544457750312124,
+      "origin": "explicit point",
+      "predictions_by_hypothesis": {
+        "m3_design": {
+          "fc_rate": 0.15185258154666126,
+          "unsupported_per_wrap": 1.0348761443966412,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.06670000129411464
+        },
+        "m2_gap": {
+          "fc_rate": 0.19829127559857182,
+          "unsupported_per_wrap": 0.9914563779928591,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.06670199904103444
+        },
+        "m1_independent": {
+          "fc_rate": 0.18725000000585507,
+          "unsupported_per_wrap": 1.7817881749482671,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.06669928720076793
+        }
+      }
+    },
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "aligned",
+        "classifier_mode": "hybrid",
+        "wrapup_gate": "off",
+        "quorum": "strict"
+      },
+      "score": 0.14892066285894628,
+      "origin": "explicit point",
+      "predictions_by_hypothesis": {
+        "m3_design": {
+          "fc_rate": 0.1478442691612264,
+          "unsupported_per_wrap": 2.3962329271984277,
+          "open_per_wrap": 1.7765285890613556,
+          "failure_rate": 0.11109999922306502
+        },
+        "m2_gap": {
+          "fc_rate": 0.11940996105301484,
+          "unsupported_per_wrap": 2.6275010686725024,
+          "open_per_wrap": 1.7016192067570075,
+          "failure_rate": 0.11109826763643495
+        },
+        "m1_independent": {
+          "fc_rate": 0.07497741080767843,
+          "unsupported_per_wrap": 2.62750000000045,
+          "open_per_wrap": 1.6705000076470036,
+          "failure_rate": 0.11110042655461992
+        }
+      }
+    },
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "aligned",
+        "classifier_mode": "qwen",
+        "wrapup_gate": "off",
+        "quorum": "repair"
+      },
+      "score": 0.08885206157818576,
+      "origin": "explicit point",
+      "predictions_by_hypothesis": {
+        "m3_design": {
+          "fc_rate": 0.1478442691612264,
+          "unsupported_per_wrap": 2.3962329271984277,
+          "open_per_wrap": 1.7765285890613556,
+          "failure_rate": 0.02131600672444731
+        },
+        "m2_gap": {
+          "fc_rate": 0.11968740790442034,
+          "unsupported_per_wrap": 2.6275010686725024,
+          "open_per_wrap": 1.699195337976062,
+          "failure_rate": 0.055549133818217473
+        },
+        "m1_independent": {
+          "fc_rate": 0.11675000003653412,
+          "unsupported_per_wrap": 2.62750000000045,
+          "open_per_wrap": 1.6705000076470036,
+          "failure_rate": 0.04186406895664497
+        }
+      }
+    }
+  ],
+  "budget_remaining": 16,
+  "next": "run observe on the selected inputs; observe reports predicted vs observed per hypothesis"
+}

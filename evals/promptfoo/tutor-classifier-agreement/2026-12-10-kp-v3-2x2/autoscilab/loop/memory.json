@@ -1,0 +1,42 @@
+{
+  "validated_hypotheses": [],
+  "falsified_hypotheses": [
+    {
+      "hypothesis": "m1_independent",
+      "evidence": "obs 5-6 (see round 2)"
+    },
+    {
+      "hypothesis": "m3_design",
+      "evidence": "obs 7 (see round 2)"
+    },
+    {
+      "hypothesis": "m4_gate_inherits",
+      "evidence": "obs 9: predicted unsupported_per_wrap 0.55 for hybrid+gate, observed 1.27 with fc 0.087; the linear fc scaling does not hold across classifier modes"
+    },
+    {
+      "hypothesis": "m2_gap",
+      "evidence": "obs 9: predicted unsupported_per_wrap 0.49, observed 1.27"
+    }
+  ],
+  "uncertain_hypotheses": [
+    {
+      "hypothesis": "residual_kp_specific_overcredit",
+      "evidence": "not yet modelled: under the gate, unsupported KPs at wrap stay ~1.25 regardless of overall fc (obs 5 vs 9), consistent with over-credit concentrated on specific compound KPs (Location KP2 check-and-hide, Account KP1/KP4, Movie KP4) that both qwen and the hybrid uncertain band accept"
+    }
+  ],
+  "active_inputs": [
+    "kp_version",
+    "prompt_alignment",
+    "wrapup_gate",
+    "classifier_mode"
+  ],
+  "inactive_inputs": [
+    "quorum"
+  ],
+  "untested_inputs": [],
+  "notes": [
+    "round 3 hybrid+gate: 19/45 sessions hit the 14-turn cap; 18 of those 19 were genuinely incomplete by gold, so the gate correctly withheld wrap-up rather than Jev under-crediting",
+    "hybrid+gate lowers classifier accuracy (59%) through missed Covered and does not improve wrap-up correctness; aligned+gate remains the selected arm",
+    "selected for confirmation: v3/aligned/qwen/gate/strict vs c-v2-current on fresh seeds 2026121900+ (preregistered gate)"
+  ]
+}

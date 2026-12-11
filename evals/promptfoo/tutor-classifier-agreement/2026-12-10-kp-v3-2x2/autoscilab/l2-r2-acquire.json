@@ -1,0 +1,49 @@
+{
+  "mode": "disambiguate",
+  "n_candidates_scored": 1,
+  "selected": [
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "wrapup_gate": "unanimous",
+        "classifier_prompt": "v31",
+        "tutor_prompt": "v31",
+        "vote_retry": "on"
+      },
+      "score": 0.26934646379625116,
+      "origin": "explicit point",
+      "predictions_by_hypothesis": {
+        "h7_generic_overcredit": {
+          "accuracy": 0.7876050540243564,
+          "fc_rate": 0.07199102532392408,
+          "mc_rate": 0.06175910401495172,
+          "premature_rate": 0.458710399766979,
+          "failure_rate": 0.0110999999952906
+        },
+        "h8_strict_wrapup": {
+          "accuracy": 0.7876051013659074,
+          "fc_rate": 0.07199102417505483,
+          "mc_rate": 0.06175906495401065,
+          "premature_rate": 0.3747923919226308,
+          "failure_rate": 0.011099899520665944
+        },
+        "h2_elicitation": {
+          "accuracy": 0.7655540214812498,
+          "fc_rate": 0.09737500000083027,
+          "mc_rate": 0.057195978560809754,
+          "premature_rate": 0.6000000000499672,
+          "failure_rate": 0.0111
+        },
+        "h1_classifier_leniency": {
+          "accuracy": 0.760100146787485,
+          "fc_rate": 0.10395747080259722,
+          "mc_rate": 0.05606738248721536,
+          "premature_rate": 0.6906666666523583,
+          "failure_rate": 0.011100000000000002
+        }
+      }
+    }
+  ],
+  "budget_remaining": 8,
+  "next": "run observe on the selected inputs; observe reports predicted vs observed per hypothesis"
+}

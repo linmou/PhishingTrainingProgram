@@ -1,0 +1,89 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Under the owner's v3.2 standard (every task required, lenient wording within a task), find which mechanism limits classifier accuracy and correct wrap-ups, and which arm passes the acceptance gate.",
+  "description": "Each query is one simulated arm (3 scenarios x 5 personas x 3 reps), scored against v3.2 adjudicated gold. Inputs are arm switches. The v3.2 development baseline is the relabeled kp-v3-2x2-confirm batch.",
+  "budget": 12,
+  "inputs": [
+    {
+      "name": "kp_version",
+      "kind": "categorical",
+      "levels": [
+        "v2",
+        "v3"
+      ],
+      "role": "intervention",
+      "baseline": "v2"
+    },
+    {
+      "name": "wrapup_gate",
+      "kind": "categorical",
+      "levels": [
+        "off",
+        "on",
+        "unanimous"
+      ],
+      "role": "intervention",
+      "baseline": "off"
+    },
+    {
+      "name": "classifier_prompt",
+      "kind": "categorical",
+      "levels": [
+        "v31",
+        "v32"
+      ],
+      "role": "intervention",
+      "baseline": "v31"
+    },
+    {
+      "name": "tutor_prompt",
+      "kind": "categorical",
+      "levels": [
+        "v31",
+        "v32"
+      ],
+      "role": "intervention",
+      "baseline": "v31"
+    },
+    {
+      "name": "vote_retry",
+      "kind": "categorical",
+      "levels": [
+        "off",
+        "on"
+      ],
+      "role": "intervention",
+      "baseline": "off"
+    }
+  ],
+  "observables": [
+    {
+      "name": "accuracy",
+      "unit": "fraction",
+      "description": "classifier 3-state KP accuracy vs v3.2 gold"
+    },
+    {
+      "name": "fc_rate",
+      "unit": "fraction",
+      "description": "false Covered"
+    },
+    {
+      "name": "mc_rate",
+      "unit": "fraction",
+      "description": "missed Covered"
+    },
+    {
+      "name": "premature_rate",
+      "unit": "fraction of wrap-ups",
+      "description": "wrap-ups with any gold-incomplete KP"
+    },
+    {
+      "name": "failure_rate",
+      "unit": "fraction of sessions"
+    }
+  ],
+  "target": {
+    "representation": "mechanism set",
+    "output_format": "Named mechanisms with the switches that move each observable, effect sizes, and the selected arm."
+  }
+}

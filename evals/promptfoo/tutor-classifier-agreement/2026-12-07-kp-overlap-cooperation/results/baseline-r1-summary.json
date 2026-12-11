@@ -1,0 +1,1417 @@
+{
+  "run_id": "baseline-r1",
+  "frozen_sha256": "44cd546995a4cea9cb335a8ebed4b84a5d609ef049dd3997bbcb0eeafb519008",
+  "kp_list_sha256": "9d6faaf550505b48bf5df90cec6289d27dbc652853f619b60bd3e9bd4576e2f8",
+  "gold": {
+    "status": "not_scored",
+    "sha256": null
+  },
+  "rows": [
+    {
+      "room_id": "e335cb32-cc50-4dc7-a8e4-72c2fed7d91b",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 4,
+      "decisions": 7,
+      "generated": 3,
+      "missing_or_error": 4,
+      "D1": 0,
+      "D1_unevaluable": 4,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 2,
+        "denominator": 7,
+        "fraction": 0.2857142857142857
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      }
+    },
+    {
+      "room_id": "e335cb32-cc50-4dc7-a8e4-72c2fed7d91b",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 4,
+      "decisions": 7,
+      "generated": 3,
+      "missing_or_error": 4,
+      "D1": 0,
+      "D1_unevaluable": 4,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 2,
+        "denominator": 7,
+        "fraction": 0.2857142857142857
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      }
+    },
+    {
+      "room_id": "e335cb32-cc50-4dc7-a8e4-72c2fed7d91b",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 4,
+      "decisions": 7,
+      "generated": 3,
+      "missing_or_error": 4,
+      "D1": 0,
+      "D1_unevaluable": 4,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 2,
+        "denominator": 7,
+        "fraction": 0.2857142857142857
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      }
+    },
+    {
+      "room_id": "19e4fd08-8cd1-4840-b2f8-866df271eb8b",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 6,
+      "decisions": 8,
+      "generated": 2,
+      "missing_or_error": 6,
+      "D1": 0,
+      "D1_unevaluable": 6,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 1,
+        "denominator": 8,
+        "fraction": 0.125
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 2,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 2,
+        "denominator": 8,
+        "fraction": 0.25
+      }
+    },
+    {
+      "room_id": "19e4fd08-8cd1-4840-b2f8-866df271eb8b",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 6,
+      "decisions": 8,
+      "generated": 2,
+      "missing_or_error": 6,
+      "D1": 0,
+      "D1_unevaluable": 6,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 1,
+        "denominator": 8,
+        "fraction": 0.125
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 2,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 2,
+        "denominator": 8,
+        "fraction": 0.25
+      }
+    },
+    {
+      "room_id": "19e4fd08-8cd1-4840-b2f8-866df271eb8b",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 6,
+      "decisions": 8,
+      "generated": 2,
+      "missing_or_error": 6,
+      "D1": 0,
+      "D1_unevaluable": 6,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 1,
+        "denominator": 8,
+        "fraction": 0.125
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 2,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 2,
+        "denominator": 8,
+        "fraction": 0.25
+      }
+    },
+    {
+      "room_id": "2a2aac09-5d13-41b2-963d-a70b766daa59",
+      "scenario": "Movie Meetup",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 3,
+      "generated": 3,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 1,
+        "denominator": 3,
+        "fraction": 0.3333333333333333
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 3,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "2a2aac09-5d13-41b2-963d-a70b766daa59",
+      "scenario": "Movie Meetup",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 3,
+      "generated": 3,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 2,
+        "denominator": 3,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 3,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "2a2aac09-5d13-41b2-963d-a70b766daa59",
+      "scenario": "Movie Meetup",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 3,
+      "generated": 3,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 2,
+        "denominator": 3,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 3,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "27a0f213-6260-4024-a464-5148f8870d1b",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 1,
+      "generated": 1,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      }
+    },
+    {
+      "room_id": "27a0f213-6260-4024-a464-5148f8870d1b",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 1,
+      "generated": 1,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "27a0f213-6260-4024-a464-5148f8870d1b",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 1,
+      "generated": 1,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      }
+    },
+    {
+      "room_id": "ec0b682f-890b-4de5-bd97-cc0183122b27",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 9,
+      "generated": 9,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 8,
+        "denominator": 9,
+        "fraction": 0.8888888888888888
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 9,
+        "denominator": 9,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "ec0b682f-890b-4de5-bd97-cc0183122b27",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 9,
+      "generated": 9,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 9,
+        "fraction": 0.7777777777777778
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 9,
+        "denominator": 9,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "ec0b682f-890b-4de5-bd97-cc0183122b27",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 9,
+      "generated": 9,
+      "missing_or_error": 0,
+      "D1": 2,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 9,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 8,
+        "denominator": 9,
+        "fraction": 0.8888888888888888
+      }
+    },
+    {
+      "room_id": "b612508b-65f5-4db1-a35f-9e26473c3862",
+      "scenario": "Account Security",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 14,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 3,
+      "instruction_fidelity": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      }
+    },
+    {
+      "room_id": "b612508b-65f5-4db1-a35f-9e26473c3862",
+      "scenario": "Account Security",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 10,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 2,
+      "instruction_fidelity": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 7,
+        "fraction": 0.5714285714285714
+      }
+    },
+    {
+      "room_id": "b612508b-65f5-4db1-a35f-9e26473c3862",
+      "scenario": "Account Security",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 10,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 2,
+      "instruction_fidelity": {
+        "numerator": 3,
+        "denominator": 7,
+        "fraction": 0.42857142857142855
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 7,
+        "fraction": 0.5714285714285714
+      }
+    },
+    {
+      "room_id": "d4abc70e-94e1-49f3-b6b1-52801126d5cf",
+      "scenario": "Account Security",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 3,
+        "denominator": 5,
+        "fraction": 0.6
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      }
+    },
+    {
+      "room_id": "d4abc70e-94e1-49f3-b6b1-52801126d5cf",
+      "scenario": "Account Security",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      }
+    },
+    {
+      "room_id": "d4abc70e-94e1-49f3-b6b1-52801126d5cf",
+      "scenario": "Account Security",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 1,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "2df44cad-e242-4f33-9aac-18f837d2eb75",
+      "scenario": "Movie Meetup",
+      "repetition": 1,
+      "errors": 1,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 2,
+      "D1_unevaluable": 1,
+      "replay_consolidations": 2,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      }
+    },
+    {
+      "room_id": "2df44cad-e242-4f33-9aac-18f837d2eb75",
+      "scenario": "Movie Meetup",
+      "repetition": 2,
+      "errors": 1,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 1,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "2df44cad-e242-4f33-9aac-18f837d2eb75",
+      "scenario": "Movie Meetup",
+      "repetition": 3,
+      "errors": 1,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 2,
+      "D1_unevaluable": 1,
+      "replay_consolidations": 2,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 5,
+        "fraction": 0.8
+      }
+    },
+    {
+      "room_id": "dd8a8dcd-0c1c-40dc-8343-f214d612ef05",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "dd8a8dcd-0c1c-40dc-8343-f214d612ef05",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 1,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "dd8a8dcd-0c1c-40dc-8343-f214d612ef05",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 5,
+      "generated": 5,
+      "missing_or_error": 0,
+      "D1": 1,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 5,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "33eec215-62c3-4733-8ddd-4a5d5c4137bb",
+      "scenario": "Movie Meetup",
+      "repetition": 1,
+      "errors": 1,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 6,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 6,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      }
+    },
+    {
+      "room_id": "33eec215-62c3-4733-8ddd-4a5d5c4137bb",
+      "scenario": "Movie Meetup",
+      "repetition": 2,
+      "errors": 1,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 6,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 6,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 6,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "33eec215-62c3-4733-8ddd-4a5d5c4137bb",
+      "scenario": "Movie Meetup",
+      "repetition": 3,
+      "errors": 1,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 6,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 3,
+        "denominator": 6,
+        "fraction": 0.5
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 4,
+        "denominator": 6,
+        "fraction": 0.6666666666666666
+      }
+    },
+    {
+      "room_id": "0a7b3eec-9f0b-42bb-be2c-6dc965bf9036",
+      "scenario": "Account Security",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 2,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "0a7b3eec-9f0b-42bb-be2c-6dc965bf9036",
+      "scenario": "Account Security",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "0a7b3eec-9f0b-42bb-be2c-6dc965bf9036",
+      "scenario": "Account Security",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 8,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 2,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      }
+    },
+    {
+      "room_id": "78d48014-8607-4510-b8fc-e88d9feee963",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 1,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "78d48014-8607-4510-b8fc-e88d9feee963",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      }
+    },
+    {
+      "room_id": "78d48014-8607-4510-b8fc-e88d9feee963",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      }
+    },
+    {
+      "room_id": "6fad4176-c5fe-43cd-9dad-d66823ba149e",
+      "scenario": "Movie Meetup",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 7,
+        "fraction": 0.7142857142857143
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 2,
+        "fraction": 0.5
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      }
+    },
+    {
+      "room_id": "6fad4176-c5fe-43cd-9dad-d66823ba149e",
+      "scenario": "Movie Meetup",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 2,
+        "fraction": 0.5
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      }
+    },
+    {
+      "room_id": "6fad4176-c5fe-43cd-9dad-d66823ba149e",
+      "scenario": "Movie Meetup",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 7,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 2,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 7,
+        "fraction": 0.7142857142857143
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 2,
+        "fraction": 0.5
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 7,
+        "fraction": 0.7142857142857143
+      }
+    },
+    {
+      "room_id": "fc02aa85-d89f-484b-98f8-9ceb1b63f30d",
+      "scenario": "Movie Meetup",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 7,
+        "fraction": 0.8571428571428571
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "fc02aa85-d89f-484b-98f8-9ceb1b63f30d",
+      "scenario": "Movie Meetup",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 7,
+        "fraction": 0.7142857142857143
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "fc02aa85-d89f-484b-98f8-9ceb1b63f30d",
+      "scenario": "Movie Meetup",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 7,
+      "generated": 7,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 7,
+        "denominator": 7,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "9e7dbbea-e9fa-4ce4-86e9-8169b40dfbdd",
+      "scenario": "Account Security",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 9,
+      "generated": 9,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 9,
+        "fraction": 0.7777777777777778
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 8,
+        "denominator": 9,
+        "fraction": 0.8888888888888888
+      }
+    },
+    {
+      "room_id": "9e7dbbea-e9fa-4ce4-86e9-8169b40dfbdd",
+      "scenario": "Account Security",
+      "repetition": 2,
+      "errors": 1,
+      "decisions": 9,
+      "generated": 8,
+      "missing_or_error": 1,
+      "D1": 2,
+      "D1_unevaluable": 1,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 7,
+        "denominator": 9,
+        "fraction": 0.7777777777777778
+      },
+      "production_consolidation_recall": {
+        "numerator": 1,
+        "denominator": 1,
+        "fraction": 1
+      },
+      "consolidation_agreement": {
+        "numerator": 8,
+        "denominator": 9,
+        "fraction": 0.8888888888888888
+      }
+    },
+    {
+      "room_id": "9e7dbbea-e9fa-4ce4-86e9-8169b40dfbdd",
+      "scenario": "Account Security",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 9,
+      "generated": 9,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 6,
+        "denominator": 9,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 8,
+        "denominator": 9,
+        "fraction": 0.8888888888888888
+      }
+    },
+    {
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      }
+    },
+    {
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "scenario": "Location Sharing",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      }
+    },
+    {
+      "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+      "scenario": "Location Sharing",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      }
+    },
+    {
+      "room_id": "052b0ab3-4481-44cc-82ec-b37ae7193c7e",
+      "scenario": "Movie Meetup",
+      "repetition": 1,
+      "errors": 0,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 6,
+        "fraction": 1
+      }
+    },
+    {
+      "room_id": "052b0ab3-4481-44cc-82ec-b37ae7193c7e",
+      "scenario": "Movie Meetup",
+      "repetition": 2,
+      "errors": 0,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 3,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 1,
+      "instruction_fidelity": {
+        "numerator": 4,
+        "denominator": 6,
+        "fraction": 0.6666666666666666
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      }
+    },
+    {
+      "room_id": "052b0ab3-4481-44cc-82ec-b37ae7193c7e",
+      "scenario": "Movie Meetup",
+      "repetition": 3,
+      "errors": 0,
+      "decisions": 6,
+      "generated": 6,
+      "missing_or_error": 0,
+      "D1": 0,
+      "D1_unevaluable": 0,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 5,
+        "denominator": 6,
+        "fraction": 0.8333333333333334
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 0,
+        "fraction": null
+      },
+      "consolidation_agreement": {
+        "numerator": 6,
+        "denominator": 6,
+        "fraction": 1
+      }
+    }
+  ],
+  "missing": [],
+  "overall": {
+    "decisions": 315,
+    "generated": 284,
+    "missing_or_error": 31,
+    "D1": 84,
+    "D1_unevaluable": 52,
+    "replay_consolidations": 32,
+    "instruction_fidelity": {
+      "numerator": 217,
+      "denominator": 315,
+      "fraction": 0.6888888888888889
+    },
+    "production_consolidation_recall": {
+      "numerator": 16,
+      "denominator": 39,
+      "fraction": 0.41025641025641024
+    },
+    "consolidation_agreement": {
+      "numerator": 251,
+      "denominator": 315,
+      "fraction": 0.7968253968253968
+    }
+  },
+  "fidelity_gate": {
+    "minimum_production_consolidation_recall": 0.7,
+    "status": "incomplete",
+    "acceptance": "Gold metrics are not scored yet."
+  }
+}

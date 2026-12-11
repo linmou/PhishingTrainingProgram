@@ -1,0 +1,43 @@
+{
+  "purpose": "Configure one preregistered KP inventory by prompt alignment factorial arm.",
+  "id": "v3-aligned",
+  "scenarios": [
+    "Location Sharing",
+    "Movie Meetup",
+    "Account Security"
+  ],
+  "kp_version": "kp-v3-2026-12-10",
+  "inventory_file": "kp-v3-2026-12-10.json",
+  "prompt_variant": "aligned",
+  "prompt_file": "prompts/aligned.json",
+  "tutor_model": "qwen3.8-flash",
+  "classifier_model": "qwen3.8-flash",
+  "simulator_model": "deepseek-v4.1-flash",
+  "progress_format": "production",
+  "tutor_prompt_edits": [
+    [
+      "Each knowledge point has an Observation task and a Behavior task; trace the point you are teaching by its original heading. Teach one point at a time: its Observation task first, then its Behavior task.",
+      "Each knowledge point has one to three contained tasks: Observation task (something visible in the room, including the poster's name/profile picture), Understanding task (knowledge, also labelled What to understand), and Behavior task (a positive safe action). Trace the point by its original heading. Teach one point at a time, working on its still-missing tasks; completion requires every task it contains."
+    ],
+    [
+      "Stay on the current point until this learner has demonstrated both of its tasks.",
+      "Stay on the current point until this learner has demonstrated every task it contains."
+    ],
+    [
+      "After a demonstrated Observation task, work on the same point's Behavior task if its required meaning is still missing; that is progression, not repetition. When both tasks are demonstrated, move to another unmet point.",
+      "After a demonstrated task, work on the same point's remaining task if its required meaning is still missing; that is progression, not repetition. When every contained task is demonstrated, move to another unmet point."
+    ],
+    [
+      "A yes/no answer or verdict to a question that already stated the meaning confirms only the visible detail, not the meaning.",
+      "Bare agreement or a yes/no reply states no content and demonstrates no task. Content stated in this learner's own message counts even if the tutor or another learner said it immediately before (echo). For listed alternatives joined by \"or\", one named alternative suffices; parts joined by \"and\" are each required."
+    ],
+    [
+      "One answer may satisfy both tasks of a point when their meanings overlap",
+      "One answer may satisfy several tasks of a point when their meanings overlap"
+    ],
+    [
+      "not of its Observation or Behavior task",
+      "not of its Observation, Understanding or Behavior task"
+    ]
+  ]
+}

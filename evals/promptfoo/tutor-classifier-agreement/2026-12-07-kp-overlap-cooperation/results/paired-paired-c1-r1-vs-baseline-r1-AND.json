@@ -1,0 +1,55 @@
+{
+  "base": "raw/runs/baseline-r1",
+  "cand": "raw/runs/paired-c1-r1",
+  "logic": "AND",
+  "paired_points": 284,
+  "base_totals": {
+    "cons": 32,
+    "premature": 129,
+    "redundant": 8,
+    "cons_open_gold_incomplete": 32,
+    "cons_gold_complete": 0,
+    "points": 284
+  },
+  "cand_totals": {
+    "cons": 30,
+    "premature": 110,
+    "redundant": 6,
+    "cons_open_gold_incomplete": 28,
+    "cons_gold_complete": 0,
+    "points": 284
+  },
+  "diff": {
+    "cons": -2,
+    "premature": -19,
+    "redundant": -2,
+    "cons_open_gold_incomplete": -4,
+    "cons_gold_complete": 0
+  },
+  "ci95_room_bootstrap": {
+    "cons": [
+      -15,
+      10
+    ],
+    "premature": [
+      -73,
+      27
+    ],
+    "redundant": [
+      -6,
+      0
+    ],
+    "cons_open_gold_incomplete": [
+      -16,
+      6
+    ],
+    "cons_gold_complete": [
+      0,
+      0
+    ]
+  },
+  "flips": {
+    "cons_to_continue": 13,
+    "continue_to_cons": 11
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "frozen_sha256": "92d4e13b36c764ace5177a204a21ea0fb8d332d787463beda0d11b1dd8d4ea06",
+  "gold_freeze_sha256": "dc58b12c7cd02f1ccaf8f4c9ebfc7f577eadcda0ca4a3b3402418be38cd8fad9",
+  "terminal_actions_sha256": null,
+  "scores": {
+    "path": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/results/r1-scores.json",
+    "sha256": "f03418c753fbb0f6d5740b10562701a1110c5bf4e4aad5ea6b0ca4e0e71e6df8"
+  },
+  "report_sha256": "b337943677d240eb97df25f701b59b24c0f25f8a4b43c24931ef62f9ef354943",
+  "generated_at": "2026-12-10T10:27:14.853Z"
+}

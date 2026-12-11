@@ -1,0 +1,18 @@
+{
+  "purpose": "Configure one preregistered KP inventory by prompt alignment factorial arm.",
+  "id": "v2-current",
+  "scenarios": [
+    "Location Sharing",
+    "Movie Meetup",
+    "Account Security"
+  ],
+  "kp_version": "kp-v2-2026-12-07",
+  "inventory_file": "kp-v2-2026-12-07.json",
+  "prompt_variant": "current",
+  "prompt_file": "prompts/current.json",
+  "tutor_model": "qwen3.8-flash",
+  "classifier_model": "qwen3.8-flash",
+  "simulator_model": "deepseek-v4.1-flash",
+  "progress_format": "production",
+  "tutor_prompt_edits": []
+}

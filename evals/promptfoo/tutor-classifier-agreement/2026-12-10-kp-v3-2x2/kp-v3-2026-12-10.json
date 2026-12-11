@@ -1,0 +1,544 @@
+{
+  "version": "kp-v3-2026-12-10",
+  "purpose": "Versioned seven-scenario inventory for the build-only KP v3 factorial experiment.",
+  "authority": "../../../../_bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-principles.md",
+  "source": "../2026-12-07-kp-overlap-cooperation/KNOWLEDGE-POINT-REVISIONS.json",
+  "source_field": "after",
+  "status": "Local experiment candidate; no model evaluation or deployment.",
+  "scenario_post_source": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/kp-refinement-effect/evals/promptfoo/tutor-classifier-agreement/2026-12-09-kp-refinement-effect/raw/cases.json",
+  "owner_review_notes": [
+    "Account KP4 preserves the trust-limit understanding but avoids asserting externally unverified domain ownership.",
+    "Conditional help in Account KP5 and Cyberbullying KP5 is assessed as a stated conditional plan; it is not credited from silence."
+  ],
+  "scenarios": [
+    {
+      "name": "Location Sharing Risks",
+      "simulation_name": "Location Sharing",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares the address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+          "v2_text": "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares her home address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+          "changes": [
+            "Keep the visible address and poster; avoid asserting that the photograph proves home ownership."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows a house with a visible house number.\nUnderstanding task: A house number, house design or nearby landmark in a photo can help people locate a home.\nBehavior task: Before posting a photo, check the background for location clues and hide those clues.",
+          "v2_text": "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows Jasmine's actual house. Details like the house color, design, and nearby places can help people find it.\nBehavior task: Before posting a photo, check the background. Make sure it does not show your house, street, address, or other clues about where you live.",
+          "changes": [
+            "Separate visible photo content from location knowledge; express checking and hiding as required positive actions."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Choose who receives an invitation.\nObservation task: Jasmine's post says \"come hang out guys\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share invitations privately with trusted friends.",
+          "v2_text": "Knowledge Point 3: Choose who receives an invitation.\nObservation task: Jasmine's public invitation to come over can reach strangers.\nBehavior task: Share invitations privately with trusted friends.",
+          "changes": [
+            "Separate the visible invitation from its possible audience."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Choose how precisely to describe a location.\nUnderstanding task: Jasmine's street address identifies an exact home location.\nBehavior task: Describe a location in general terms.",
+          "v2_text": "Knowledge Point 4: Choose how precisely to describe a location.\nObservation task: Jasmine's street address identifies her exact home location.\nBehavior task: Describe a location in general terms.",
+          "changes": [
+            "Reclassify the consequence of an exact address as Understanding."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Movie Meetup Social Engineering",
+      "simulation_name": "Movie Meetup",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update.",
+          "v2_text": "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update.",
+          "changes": [
+            "Retained."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Choose when to publish an outing update.\nObservation task: \"THIS FRIDAY\" announces Ethan's visit in advance.\nUnderstanding task: Announcing a future visit can reveal when someone expects to be away from home.\nBehavior task: Publish the outing update after leaving.",
+          "v2_text": "Knowledge Point 2: Choose when to publish an outing update.\nObservation task: \"THIS FRIDAY\" announces Ethan’s visit in advance and reveals when he expects to be away from home.\nBehavior task: Publish the outing update after leaving.",
+          "changes": [
+            "Separate the advance announcement from the away-from-home inference; retain both tasks."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Choose time precision.\nObservation task: Ethan gives the meetup time as \"at 8\".\nBehavior task: Describe the meetup time approximately in a public update.",
+          "v2_text": "Knowledge Point 3: Choose time precision.\nObservation task: Ethan gives the exact meetup time, 8 p.m.\nBehavior task: Describe the meetup time approximately in a public update.",
+          "changes": [
+            "Use the post's visible 'at 8' without adding an unseen a.m./p.m. qualifier."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan's post says \"Meet me there\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people.",
+          "v2_text": "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan’s public \"Meet me there\" invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people.",
+          "changes": [
+            "Separate the visible invitation from its possible audience."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Account Security Alert",
+      "simulation_name": "Account Security",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.\nBehavior task: Stay calm before deciding what to do.",
+          "v2_text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and uses lots of warning symbols to make you feel scared.\nBehavior task: Stay calm. Don't click anything just because a message says something bad will happen.",
+          "changes": [
+            "Use the single visible warning symbol; reclassify emotional pressure as Understanding and keep the positive calming action."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Check who sent the warning.\nObservation task: The sender is named \"Socail Media Testdrive\", with \"Social\" misspelled as \"Socail\".\nUnderstanding task: An unfamiliar sender name or a spelling mistake is a reason for suspicion.\nBehavior task: Check the sender's name carefully.",
+          "v2_text": "Knowledge Point 2: Check who sent the warning.\nObservation task: The message comes from \"Socail Media Testdrive,\" which is not the name of a social media company. It also has a spelling mistake in \"Social.\"\nBehavior task: Check the sender's name carefully. Be suspicious of messages from unknown people or companies.",
+          "changes": [
+            "Retain visible poster spelling; replace unsupported company-identity certainty with the existing suspicion principle."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Check whether the warning tells you which account is in danger.\nObservation task: The warning says \"YOUR ACCOUNT IS AT RISK\" without naming a specific account.\nUnderstanding task: A vague account reference is a reason for suspicion.\nBehavior task: Ask yourself: \"Which account are they talking about?\"",
+          "v2_text": "Knowledge Point 3: Check whether the warning tells you which account is in danger.\nObservation task: The message says your account is at risk but does not say whether it means Instagram, TikTok, Snapchat, or another account.\nBehavior task: Ask yourself: \"Which account are they talking about?\" A vague warning from an unknown sender is suspicious.",
+          "changes": [
+            "Remove unnecessary examples and sender overlap; separate the vague-warning understanding."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+          "v2_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The link goes to \"testdrive.info,\" not the official website of a social media company.",
+          "changes": [
+            "Retain the displayed domain and reclassify its trust limitation without asserting unverified ownership."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Check your account safely.\nUnderstanding task: A real account problem should be checked through the social media company itself, not through a random message.\nBehavior task: Log in through the official app or official website, and check security notifications and recent login activity. If still worried, ask a trusted adult for help or contact the platform's official help center.",
+          "v2_text": "Knowledge Point 5: Check your account safely.\nObservation task: A real account problem should be checked through the social media company itself, not through a random message.\nBehavior task: Log in through the official app or website. Check your account's security notifications and recent login activity. If you are still worried, ask a trusted adult for help or contact the platform through its official help center.",
+          "changes": [
+            "Reclassify safe-check knowledge as Understanding; explicitly retain the required notification and login checks and alternative help routes."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "iTunes Gift Card Survey ($500)",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Check if the reward makes sense.\nObservation task: The post promises a $500 gift card for five minutes of answering questions.\nBehavior task: Question whether the reward is reasonable for such a small task.",
+          "v2_text": "Knowledge Point 1: Check if the reward makes sense.\nObservation task: The post promises a $500 gift card for only five minutes of answering questions.\nBehavior task: Ask yourself: \"Would a company really give away so much money for such a small task?\" Be careful when a reward seems too big.",
+          "changes": [
+            "Keep reward-versus-effort judgment without prescribing the learner's wording."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Recognize persuasive wording.\nObservation task: The post says \"crazy deal!!\".\nUnderstanding task: This wording makes the reward sound exciting.",
+          "v2_text": "Knowledge Point 2: Recognize persuasive wording.\nObservation task: The words \"CRAZY DEAL!!\" make the reward sound exciting.",
+          "changes": [
+            "Separate the visible phrase from its persuasive effect."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Check the source of the offer.\nObservation task: Emma Garcia shares the offer; the post identifies no official Apple source.\nBehavior task: Check whether the post identifies an official source.",
+          "v2_text": "Knowledge Point 3: Check the source of the offer.\nObservation task: Emma Garcia is a personal sender; the post provides no evidence that she represents Apple.\nBehavior task: Check whether the post identifies an official source.",
+          "changes": [
+            "Keep the visible poster and missing source identification; do not infer employment."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Recognize a hidden link destination.\nObservation task: The displayed link uses \"bit.ly\".\nUnderstanding task: The short link hides the destination website.",
+          "v2_text": "Knowledge Point 4: Recognize a hidden link destination.\nObservation task: The \"bit.ly\" link hides the destination website.",
+          "changes": [
+            "Separate visible short-link text from knowledge about its hidden destination."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Check whether the company really offers the reward.\nObservation task: The post shows a gift card picture but provides no official Apple announcement or giveaway rules.\nBehavior task: Check Apple's official website and official social media pages for the giveaway, and ask a trusted adult to help you check before sharing information or answering a survey.",
+          "v2_text": "Knowledge Point 5: Check whether the company really offers the reward.\nObservation task: The post has a gift card picture, but it does not show an official Apple announcement or explain the rules of the giveaway.\nBehavior task: Check Apple's official website and social media pages for the giveaway. Ask a trusted adult to help you check before sharing information or answering a survey.",
+          "changes": [
+            "Make the original website, social-page and trusted-help requirements explicitly conjunctive."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Contact Information Exposure",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771.",
+          "v2_text": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771.",
+          "changes": [
+            "Retained."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Choose who receives your phone number.\nUnderstanding task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or private channel.",
+          "v2_text": "Knowledge Point 2: Choose who receives your phone number.\nObservation task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or channel.",
+          "changes": [
+            "Reclassify audience and saving consequences as Understanding; retain either private sharing route."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Recognize unwanted contact.\nUnderstanding task: Strangers can use Jake's number for spam calls, unwanted messages or scams.",
+          "v2_text": "Knowledge Point 3: Recognize unwanted contact.\nObservation task: Strangers can use Jake's number for spam calls, unwanted messages or scams.",
+          "changes": [
+            "Reclassify unwanted-contact knowledge as Understanding and retain alternative consequences."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Protect account secrets.\nUnderstanding task: Passwords or verification codes can give someone access to an account linked to Jake's number; they are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code.",
+          "v2_text": "Knowledge Point 4: Protect account secrets.\nObservation task: Passwords and verification codes can give someone access to an account linked to Jake's number. These are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code.",
+          "changes": [
+            "Reclassify account-secret knowledge as Understanding and make password/code alternatives explicit."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Respond to public phone-number exposure.\nUnderstanding task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number, ask a trusted adult for help handling the exposure, and watch for unwanted calls or messages.",
+          "v2_text": "Knowledge Point 5: Respond to public phone-number exposure.\nObservation task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number. Ask a trusted adult for help handling the exposure and watch for unwanted calls or messages.",
+          "changes": [
+            "Reclassify saved-number consequences as Understanding; explicitly retain removal, help and monitoring as required parts."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Nintendo Switch Deal ($19.99)",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Check if the deal is too good to be true.\nObservation task: The post offers a brand-new Nintendo Switch for $19.99.\nUnderstanding task: A Nintendo Switch usually costs hundreds of dollars.\nBehavior task: Question why the offer is so cheap.",
+          "v2_text": "Knowledge Point 1: Check if the deal is too good to be true.\nObservation task: A Nintendo Switch usually costs hundreds of dollars, but this post offers one for only $19.99.\nBehavior task: Stop and ask yourself: \"Why is this so cheap?\" If a deal seems too good to be true, be careful.",
+          "changes": [
+            "Separate the visible price from usual-price knowledge; retain the price-questioning action."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Watch out for messages that rush you.\nObservation task: The post says \"Hurry up\" or \"this offer WILL NOT LAST long!!\".\nUnderstanding task: Urgent wording can pressure people to act quickly.\nBehavior task: Take your time before deciding what to do.",
+          "v2_text": "Knowledge Point 2: Watch out for messages that rush you.\nObservation task: Words like \"HURRY UP\" and \"WILL NOT LAST\" try to make you act quickly.\nBehavior task: Take your time. Don't let a post rush you into clicking a link or buying something.",
+          "changes": [
+            "Separate visible urgency wording from pressure knowledge; either quoted urgency phrase suffices."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Check who shared the deal.\nObservation task: The poster is named Lucy Simms.\nBehavior task: Look at the person's profile and check when the account was created, what else they have posted, and whether they are connected to Nintendo.",
+          "v2_text": "Knowledge Point 3: Check who shared the deal.\nObservation task: The post is not from an official Nintendo account but someone named Lucy Simms\nBehavior task: Look at the person's profile. Check when the account was created, what else they have posted, and whether they are connected to Nintendo.",
+          "changes": [
+            "Keep the visible poster; remove the unverified official-account judgment and retain the profile-checking action."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Assess link credibility.\nObservation task: The displayed link uses \"goo.gl\" instead of showing Nintendo's official address.\nUnderstanding task: A short link hides the destination website, and a lock symbol or HTTPS alone does not prove a website is safe.",
+          "v2_text": "Knowledge Point 4: Assess link credibility.\nObservation task: The \"goo.gl\" link hides the destination website and does not show Nintendo’s official address. A lock symbol or HTTPS alone does not prove a website is safe.",
+          "changes": [
+            "Separate visible short-link text from hidden-destination and HTTPS knowledge; retain both knowledge requirements."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Check the deal with the real company.\nBehavior task: Visit Nintendo's official website or official social media pages, and check whether the deal is listed there. You can also ask a trusted adult to help with this check.",
+          "v2_text": "Knowledge Point 5: Check the deal with the real company.\nObservation task: There is no proof that Nintendo is really offering this deal.\nBehavior task: Visit Nintendo's official website or social media pages yourself. Check whether the deal is listed there. You can also ask a trusted adult to help.",
+          "changes": [
+            "Apply the owner's explicit ruling: remove the duplicated conclusion; retain either official source plus the listing check, with optional adult assistance."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules",
+            "Decision record: Nintendo KP5"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cyberbullying",
+      "points": [
+        {
+          "id": 1,
+          "text": "Knowledge Point 1: Recognize cyberbullying.\nUnderstanding task: Online bullying can hurt people's feelings, make them feel scared or lonely, or make them not want to go online, and hurting someone through online bullying is not okay.",
+          "v2_text": "Knowledge Point 1: Recognize cyberbullying.\nWhat to understand: Online bullying can hurt people's feelings, make them feel scared or lonely, and make them not want to go online.\nBehavior task: Recognize that these actions are not okay. Don't dismiss them as just a joke if someone is being hurt.",
+          "changes": [
+            "Rename the legacy label and reclassify the judgment as Understanding; require one alternative harm and the judgment that hurting someone through online bullying is not okay."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 2,
+          "text": "Knowledge Point 2: Support the person being bullied.\nBehavior task: Send the person a kind private message.",
+          "v2_text": "Knowledge Point 2: Support the person being bullied.\nWhat to understand: The person being bullied may feel sad, embarrassed, scared or alone.\nBehavior task: Send the person a kind private message.",
+          "changes": [
+            "Remove emotional-harm knowledge duplicated in KP1; keep private support."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules",
+            "KP-P2"
+          ]
+        },
+        {
+          "id": 3,
+          "text": "Knowledge Point 3: Recognize how bullying spreads.\nUnderstanding task: Sharing hurtful content or reacting with approval can spread or encourage bullying.",
+          "v2_text": "Knowledge Point 3: Recognize how bullying spreads.\nWhat to understand: Sharing hurtful content or reacting with approval can spread or encourage bullying.",
+          "changes": [
+            "Rename legacy label; retain alternative ways bullying spreads."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 4,
+          "text": "Knowledge Point 4: Challenge bullying calmly.\nUnderstanding task: Insults or threats can escalate the conflict.\nBehavior task: When it is safe to speak up, challenge the hurtful behavior calmly.",
+          "v2_text": "Knowledge Point 4: Challenge bullying calmly.\nWhat to understand: Insults and threats can escalate the conflict.\nBehavior task: When it is safe to speak up, challenge the hurtful behavior calmly.",
+          "changes": [
+            "Rename legacy label; make insults/threats alternative escalation causes."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        },
+        {
+          "id": 5,
+          "text": "Knowledge Point 5: Choose a protective response to bullying.\nUnderstanding task: Evidence, platform tools or trusted adults can help address bullying. When direct intervention is unsafe, trusted help is needed.\nBehavior task: Choose an appropriate protective response: save evidence privately, report the bullying, block unwanted contact, or seek help from a trusted adult. Seek trusted help when speaking up could put someone in danger.",
+          "v2_text": "Knowledge Point 5: Choose a protective response to bullying.\nWhat to understand: Evidence, platform tools and trusted adults can help address bullying. When direct intervention is unsafe, trusted help is needed.\nBehavior task: Choose an appropriate protective response: save evidence privately, report the bullying, block unwanted contact, or seek help from a trusted adult. Seek trusted help when speaking up could put someone in danger.",
+          "changes": [
+            "Rename legacy label; preserve one protective alternative and the unsafe-intervention help condition."
+          ],
+          "rules": [
+            "KP-P6",
+            "KP-P8",
+            "KP-P9",
+            "Task types",
+            "Evidence rules"
+          ]
+        }
+      ]
+    }
+  ]
+}

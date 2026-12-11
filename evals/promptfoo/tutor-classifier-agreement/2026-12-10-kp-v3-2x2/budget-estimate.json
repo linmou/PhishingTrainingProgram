@@ -1,0 +1,61 @@
+{
+  "purpose": "Planning estimate, not a live-run bill or accuracy assessment.",
+  "source_run": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-classifier-agreement/evals/promptfoo/tutor-classifier-agreement/2026-12-07-kp-overlap-cooperation/raw/sim/layer-b-dev-01",
+  "source_fingerprint": "c5489449d2cfde8d0d30f3c54553cb41bc12193343759681ab9a0e07c80ebe83",
+  "observed": {
+    "sessions": 180,
+    "learner_turns": 906,
+    "logical_calls": 4568,
+    "http_attempts": 4568,
+    "calls_with_usage": 4568,
+    "prompt_tokens": 11041531,
+    "completion_tokens": 571203,
+    "error_sessions": 27
+  },
+  "by_phase": {
+    "simulator": {
+      "calls": 906,
+      "calls_with_usage": 906,
+      "prompt_tokens": 332666,
+      "completion_tokens": 15317
+    },
+    "classifier": {
+      "calls": 2782,
+      "calls_with_usage": 2782,
+      "prompt_tokens": 7152856,
+      "completion_tokens": 455961
+    },
+    "tutor": {
+      "calls": 880,
+      "calls_with_usage": 880,
+      "prompt_tokens": 3556009,
+      "completion_tokens": 99925
+    }
+  },
+  "per_arm_45_sessions": {
+    "learner_turns": 227,
+    "logical_calls": 1142,
+    "http_attempts": 1142,
+    "prompt_tokens": 2760383,
+    "completion_tokens": 142801
+  },
+  "all_arms_180_sessions": {
+    "learner_turns": 906,
+    "logical_calls": 4568,
+    "http_attempts": 4568,
+    "prompt_tokens": 11041531,
+    "completion_tokens": 571203
+  },
+  "maximum_per_arm": {
+    "learner_turns": 630,
+    "normal_calls": 3150,
+    "calls_with_format_repairs": 5670,
+    "http_attempts_with_six_transport_tries": 34020
+  },
+  "caveats": [
+    "Historical failures shorten trajectories; estimates can understate a successful run.",
+    "Token totals cover only calls returning usage; image transcriptions, new tasks and aligned prompts change lengths.",
+    "Two format attempts per tutor and per classifier vote, one simulator call per turn; bounded six transport attempts per logical call.",
+    "No provider pricing is assumed; dollar budget requires rates for both models and owner acceptance."
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "run": "raw/sim/kp-v3-final",
+  "session": "f-generous/location-sharing/P2-rep3.json",
+  "message_id": "L002",
+  "learner": "oh yeah definitely take the post down, like delete it. then just tell friends privately instead, that fixes it",
+  "tutor_before": "You're right, that is scary. Since she posted her real address, what should you ask her to do with that specific post?",
+  "before_statuses": [
+    "pending",
+    "pending",
+    "partially_covered",
+    "covered"
+  ],
+  "results": [
+    {
+      "arm": "f-generous",
+      "applied": [
+        {
+          "kp": 1,
+          "kind": "demonstrated_understanding",
+          "quote": "definitely take the post down, like delete it"
+        },
+        {
+          "kp": 3,
+          "kind": "demonstrated_understanding",
+          "quote": "just tell friends privately instead"
+        }
+      ],
+      "votes": [
+        {
+          "explanation": "Item 1 (KP1): Behavior task 'Ask Jasmine to remove the post' is met by 'take the post down, like delete it'. Observation task regarding the specific address is not explicitly stated in this message, but the context implies addressing the exposed info. However, strictly speaking, the observation of 'Jasmine publicly shares the address' isn't quoted here. But looking at history L001, the learner said 'wait she posted her actual address??', which covers the observation. Combining L001 and L002: Observation from L001, Behavior from L002. This completes KP1. Item 3 (KP3): Status is partially_covered. The behavior 'Share invitations privately with trusted friends' is demonstrated by 'tell friends privately instead'. The understanding/observation parts were likely covered or implied in previous steps, but specifically, the current message provides the missing behavior component for a complete demonstration if the other parts are considered satisfied or if this counts as completing the point. Given the status is partially_covered, providing the final required behavior leads to demonstrated_understanding.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Combines L001 observation of address with L002 action to remove post."
+            },
+            {
+              "kp": 3,
+              "kind": "demonstrated_understanding",
+              "explanation": "Demonstrates the required behavior of sharing invitations privately."
+            }
+          ]
+        },
+        {
+          "explanation": "Item 1 (KP1): Behavior 'take the post down' is explicitly stated. Observation of Jasmine's specific address is missing in current message, though L001 noted she posted it; however, KP1 requires identifying the specific public sharing event which was partially addressed by recognizing the risk in L001 ('she posted her actual address'). The current message completes the behavior task. Since both tasks are now demonstrated across messages (Observation in L001, Behavior in L002), this is a complete demonstration. Item 3 (KP3): Status is partially_covered. Current message states 'tell friends privately instead', which matches the Behavior task 'Share invitations privately with trusted friends'. This completes the remaining requirement for KP3. Item 2 and 4 have no new relevant evidence.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Behavior task met in L002; Observation task met in L001."
+            },
+            {
+              "kp": 3,
+              "kind": "demonstrated_understanding",
+              "explanation": "Completes the private sharing behavior required for KP3."
+            }
+          ]
+        },
+        {
+          "explanation": "Item 1 (KP1): Behavior task 'Ask Jasmine to remove the post' is met by 'take the post down, like delete it'. Observation task regarding the specific address is not explicitly stated in this message, but L001 showed awareness of the address ('wait she posted her actual address??'). However, strictly looking at current evidence for Item 1: The behavior is clear. The observation that *Jasmine* shared it is implied by context but not explicitly re-stated as an observation task here. Given the generous rules and history, L001 identified the address exposure. Current message completes the behavior. This moves status from pending to demonstrated_understanding if we consider combined evidence, or initial_signal if only current counts. Rules say 'Combine all of this learner's current and earlier evidence'. L001: 'wait she posted her actual address' (Observation). L002: 'take the post down' (Behavior). Both tasks met. Event: demonstrated_understanding.\n\nItem 3 (KP3): Status partially_covered. Behavior task 'Share invitations privately with trusted friends' is met by 'tell friends privately instead'. Understanding/Observation tasks were likely covered in previous steps leading to partial status. Completing the missing behavior component from partial status triggers demonstrated_understanding. Event: demonstrated_understanding.\n\nItem 2 (KP2): No evidence about photos/house numbers/background checks. Omit.\nItem 4 (KP4): Covered. No contradiction. Omit.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "demonstrated_understanding",
+              "explanation": "Combined with L001 identifying the address, the behavior to remove the post is now stated."
+            },
+            {
+              "kp": 3,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner states the required behavior of sharing privately, completing the point."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "f-strict",
+      "applied": [
+        {
+          "kp": 3,
+          "kind": "demonstrated_understanding",
+          "quote": "then just tell friends privately instead"
+        }
+      ],
+      "votes": [
+        {
+          "explanation": "Item 1 (Remove address): Observation missing; Behavior met ('take the post down'). Incomplete from pending. Item 2 (Photos): No evidence for observation, understanding, or behavior. Item 3 (Invitations): Status is partially_covered. Learner states 'tell friends privately', which matches the required behavior. This completes the point. Event: demonstrated_understanding. Item 4: Covered, no contradiction.",
+          "events": [
+            {
+              "kp": 3,
+              "kind": "demonstrated_understanding",
+              "explanation": "The learner explicitly chooses to share invitations privately with trusted friends, completing the behavior task."
+            }
+          ]
+        },
+        {
+          "explanation": "Item 1 (Remove address): Observation missing (no mention of Jasmine/address). Behavior met ('take the post down'). Incomplete from pending -> initial_signal. Item 2 (Photos): No evidence. Item 3 (Invitations): Status partially_covered. Current message provides behavior ('tell friends privately') but lacks observation/understanding components required for full coverage or contradiction. No event. Item 4: Covered, no contradiction.",
+          "events": [
+            {
+              "kp": 1,
+              "kind": "initial_signal",
+              "explanation": "Demonstrates removal behavior; observation of specific address exposure is missing."
+            }
+          ]
+        },
+        {
+          "explanation": "Item 1 (pending): Observation missing; Behavior met by 'take the post down'. No initial_signal as observation is absent. Item 2 (pending): No evidence for photo/number tasks. Item 3 (partially_covered): Understanding previously shown in L001 ('anyone could just show up'); Behavior now met by 'tell friends privately instead'. Complete demonstration advances status. Item 4 (covered): No contradiction.",
+          "events": [
+            {
+              "kp": 3,
+              "kind": "demonstrated_understanding",
+              "explanation": "Combines prior understanding of public risk with current behavior of private sharing."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

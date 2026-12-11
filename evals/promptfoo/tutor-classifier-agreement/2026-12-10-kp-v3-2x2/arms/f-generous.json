@@ -1,0 +1,23 @@
+{
+  "purpose": "Final overall test (2026-12-11): generous v3.3 classifier and tutor bundle, wrap-up gate with the gate note as a final system message, vote retry, tutor fallback.",
+  "id": "f-generous",
+  "scenarios": [
+    "Location Sharing",
+    "Movie Meetup",
+    "Account Security"
+  ],
+  "kp_version": "kp-v3-2026-12-10",
+  "inventory_file": "kp-v3-2026-12-10.json",
+  "prompt_variant": "aligned-generous-v33",
+  "prompt_file": "prompts/aligned-generous-v33.json",
+  "tutor_model": "qwen3.8-flash",
+  "classifier_model": "qwen3.8-flash",
+  "simulator_model": "deepseek-v4.1-flash",
+  "progress_format": "production",
+  "wrapup_gate": "on",
+  "quorum": "strict",
+  "classifier_mode": "qwen",
+  "vote_retry": "on",
+  "tutor_gate_fallback": "on",
+  "gate_note": "final_system_message"
+}

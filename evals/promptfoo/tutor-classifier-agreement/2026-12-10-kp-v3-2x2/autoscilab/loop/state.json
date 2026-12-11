@@ -1,0 +1,62 @@
+{
+  "budget": 20,
+  "queries_used": 9,
+  "observe_rounds": 3,
+  "confidence_threshold": 0.9,
+  "confidence": 0.5,
+  "acquisition_mode": "disambiguate",
+  "fit_settings": {
+    "loss": "mse",
+    "noise_floor": 0.01,
+    "relative_floor": 1e-12,
+    "observable_weights": {}
+  },
+  "pending_predictions": [
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "current",
+        "classifier_mode": "hybrid",
+        "wrapup_gate": "on",
+        "quorum": "repair"
+      },
+      "predictions": {
+        "m4_gate_inherits": {
+          "fc_rate": 0.08836617880370917,
+          "unsupported_per_wrap": 0.9333220369588124,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.14856666671587845
+        },
+        "m2_gap": {
+          "fc_rate": 0.0788506228572936,
+          "unsupported_per_wrap": 0.8198538829515005,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.048854364479617204
+        }
+      }
+    },
+    {
+      "inputs": {
+        "kp_version": "v3",
+        "prompt_alignment": "aligned",
+        "classifier_mode": "hybrid",
+        "wrapup_gate": "on",
+        "quorum": "repair"
+      },
+      "predictions": {
+        "m4_gate_inherits": {
+          "fc_rate": 0.052000000000000005,
+          "unsupported_per_wrap": 0.5492230916725018,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.1559999999999912
+        },
+        "m2_gap": {
+          "fc_rate": 0.04682355988717801,
+          "unsupported_per_wrap": 0.4868506550238889,
+          "open_per_wrap": 0.0,
+          "failure_rate": 0.06669999999999672
+        }
+      }
+    }
+  ]
+}

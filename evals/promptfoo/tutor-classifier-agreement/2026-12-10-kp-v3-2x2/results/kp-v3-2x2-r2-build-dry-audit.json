@@ -1,0 +1,785 @@
+{
+  "run_id": "kp-v3-2x2-r2-build-dry",
+  "frozen_sha256": "588df981d12aabfe8da0d2498675d70710f742beb20e2b48999127d3773c1394",
+  "audited_at": "2026-12-10T10:49:05.402Z",
+  "started_at": "2026-12-10T10:48:02.322Z",
+  "completed_at": "2026-12-10T10:48:25.031Z",
+  "mode": "dry-run",
+  "transport": {
+    "logical_calls": 1575,
+    "transport_attempts": 1575,
+    "mocked_transport_attempts": 1575,
+    "recorded_http_attempts": 0,
+    "unknown_transport_attempts": 0,
+    "retry_attempts": 0
+  },
+  "scheduled_sessions": 180,
+  "verified_sessions": 180,
+  "by_arm": {
+    "r2-al-gate": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 90,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 90,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-hybrid": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 45,
+      "open_kps_at_consolidation": 105,
+      "consolidations_with_open_kps": 45,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2.3333333333333335
+    },
+    "r2-al-quorum": {
+      "sessions": 45,
+      "consolidation": 45,
+      "learner_turns": 45,
+      "open_kps_at_consolidation": 195,
+      "consolidations_with_open_kps": 45,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4.333333333333333
+    }
+  },
+  "by_arm_scenario_persona": {
+    "r2-al-gate|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-gate|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-cur-gate|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 6,
+      "open_kps_at_consolidation": 0,
+      "truncation": 0,
+      "error": 0,
+      "consolidations_with_open_kps": 0,
+      "mean_learner_turns_all_sessions": 2,
+      "d1_open_kps_per_consolidation": 0
+    },
+    "r2-al-hybrid|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 6,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 2
+    },
+    "r2-al-hybrid|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 9,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 3
+    },
+    "r2-al-hybrid|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 9,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 3
+    },
+    "r2-al-hybrid|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 9,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 3
+    },
+    "r2-al-hybrid|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 9,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 3
+    },
+    "r2-al-hybrid|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 9,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 3
+    },
+    "r2-al-quorum|Location Sharing|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Location Sharing|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Location Sharing|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Location Sharing|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Location Sharing|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Movie Meetup|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Movie Meetup|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Movie Meetup|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Movie Meetup|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Movie Meetup|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 12,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 4
+    },
+    "r2-al-quorum|Account Security|P1": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "r2-al-quorum|Account Security|P2": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "r2-al-quorum|Account Security|P3": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "r2-al-quorum|Account Security|P4": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    },
+    "r2-al-quorum|Account Security|P5": {
+      "sessions": 3,
+      "consolidation": 3,
+      "learner_turns": 3,
+      "open_kps_at_consolidation": 15,
+      "consolidations_with_open_kps": 3,
+      "truncation": 0,
+      "error": 0,
+      "mean_learner_turns_all_sessions": 1,
+      "d1_open_kps_per_consolidation": 5
+    }
+  },
+  "terminal_failures": {},
+  "terminal_actions": null,
+  "ngram_overlap": {
+    "r2-al-gate": {
+      "3": {
+        "matched": 0,
+        "total": 450,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 360,
+        "fraction": 0
+      }
+    },
+    "r2-cur-gate": {
+      "3": {
+        "matched": 0,
+        "total": 450,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 360,
+        "fraction": 0
+      }
+    },
+    "r2-al-hybrid": {
+      "3": {
+        "matched": 0,
+        "total": 270,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 225,
+        "fraction": 0
+      }
+    },
+    "r2-al-quorum": {
+      "3": {
+        "matched": 0,
+        "total": 270,
+        "fraction": 0
+      },
+      "4": {
+        "matched": 0,
+        "total": 225,
+        "fraction": 0
+      }
+    }
+  },
+  "manifest": {
+    "path": "raw/sim/kp-v3-2x2-r2-build-dry/audit-manifest.json",
+    "sha256": "fb6801572c18f299b8632752d957f05d657bac0b601f1581234377998a867f18",
+    "file_count": 544,
+    "size_bytes": 109450108
+  },
+  "interpretation": "Execution and label-free diagnostics only. Error sessions remain in the cohort. Contract violation counts may overlap. No gold-based accuracy or candidate acceptance is inferred."
+}

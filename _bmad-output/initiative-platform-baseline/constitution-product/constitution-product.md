@@ -5,6 +5,14 @@ created: 2026-10-22
 updated: 2026-11-02
 ---
 
+<!-- GOVERNANCE (read before editing; owner rule 2026-12-11)
+- This is a constitution. Humans draft changes; AI only polishes human-drafted wording.
+- AI may draft a change only in an emergency. A human must then review it and give reasons for approving or rejecting; a bare "approve" is not a review.
+- Never edit this file without that human review.
+- Scope: general principles only, independent of features and implementation. Feature rules, credit rules and LLM orchestration belong in specifications and rubrics.
+- Exception: conditional priority rules may include concrete details and examples, because a conflict needs them to be compared.
+-->
+
 # Product constitution
 
 Intent: define the principles, non-negotiable constraints and priority rules that every requirement of the Online Safety Tutor Platform must trace to, so that system contracts (the PRD) and AI behavior (AI behavior constitutions and specifications) answer to one root and conflicts between values are decided in one place.
@@ -13,14 +21,15 @@ Updated: 2026-11-02. Repository baseline commit: `20658b3`. Status: final — th
 
 ## Scope and layering
 
-This constitution is the root. It states what the platform values and which value wins when they conflict. It does not state how a value is realized. Two branches realize it:
+This constitution is the root. It states what the platform values and which value wins when they conflict. It does not state how a value is realized. System, content and AI behavior branches realize it:
 
 | Branch | Documents | Verified by | Cites this constitution as |
 | --- | --- | --- | --- |
 | System contracts | `prd-tutor-platform/prd-tutor-platform.md` (FRs, NFRs) | code tests: unit, integration, database and browser | `Grounding: P2, C1` on each FR and NFR |
+| Learning content | [Knowledge-point constitution](../constitution-content/knowledge-point-constitution.md), then scenario inventories and authoring specifications | content review; evaluations for AI-generated content | Parent principle IDs on each content principle |
 | AI behavior | AI behavior constitutions (for example `tutor-system/docs/ai-behaviors/constitution.md`) and their behavior specifications | evaluations: rubrics, gold labels, human review | `Parent: P1` on each child principle |
 
-The two branches meet only at boundary FRs in the PRD: for each AI job, the PRD states its inputs, output shape, audience, gates and failure handling, and points to the behavior specification that governs the quality of its content.
+System contracts and AI behavior meet at boundary FRs in the PRD: for each AI job, the PRD states its inputs, output shape, audience, gates and failure handling, and points to the behavior specification that governs its output. Content principles govern knowledge points regardless of their author; AI generation specifications reference them rather than duplicating them. This content branch was recorded by owner direction on 2026-12-07; product principles and priority rules are unchanged.
 
 Layering rules:
 
@@ -71,7 +80,7 @@ Layering rules:
 | --- | --- | --- |
 | Phishing AI suggestions, including Guard recommendations | `tutor-system/docs/ai-behaviors/constitution.md` (phishing only) | Exists; parent links applied (below) |
 | Transfer assessment generation | `tutor-system/docs/ai-behaviors/constitution.md` | Exists; parent links applied |
-| Learning-event judging | `tutor-system/docs/ai-behaviors/constitution.md` for phishing | Gap: cyberbullying judging has no child constitution |
+| Learning-event judging (learning tracing) | `tutor-system/docs/ai-behaviors/constitution.md` for phishing; in its scope since version 1.2 (2026-12-11) | Exists for phishing. Gap: cyberbullying judging has no child constitution |
 | Cyberbullying character drafts | none | Gap |
 | Learning-target generation (Smart Generate) | none | Gap |
 

@@ -1,0 +1,108 @@
+{
+  "run": "raw/sim/kp-v3-final",
+  "session": "f-generous/location-sharing/P2-rep3.json",
+  "message_id": "L001",
+  "learner": "wait she posted her actual address?? thats kinda scary, anyone could just show up. i'd just keep that private and only tell my real friends where i live",
+  "tutor_before": null,
+  "before_statuses": [
+    "pending",
+    "pending",
+    "pending",
+    "pending"
+  ],
+  "results": [
+    {
+      "arm": "f-generous",
+      "applied": [],
+      "votes": [
+        {
+          "explanation": "KP1: Observation missing (no mention of Jasmine's specific post/address). Behavior partial ('keep that private' is general, not asking Jasmine to remove). KP2: No evidence. KP3: Understanding partial ('anyone could just show up' implies strangers reach public posts). Behavior complete ('only tell my real friends'). KP4: Understanding complete ('actual address... exact home location' implied by 'posted her actual address'). Behavior complete ('keep that private' / general terms implied by contrast with exact address).",
+          "events": [
+            {
+              "kp": 4,
+              "kind": "initial_signal",
+              "explanation": "Learner recognizes the risk of sharing an exact address publicly."
+            }
+          ]
+        },
+        {
+          "explanation": "KP1: Observation missing (no mention of Jasmine's specific post/address). Behavior missing (no request to remove). KP2: All tasks missing. KP3: Observation missing. Understanding missing. Behavior met ('only tell my real friends'). KP4: Understanding met ('actual address... anyone could just show up' implies exactness/risk). Behavior met ('keep that private'). Since KP4 has both tasks demonstrated, it is complete.",
+          "events": [
+            {
+              "kp": 4,
+              "kind": "demonstrated_understanding",
+              "explanation": "Learner understands the risk of exact addresses and chooses to keep location private/general."
+            }
+          ]
+        },
+        {
+          "explanation": "KP1: Observation missing (no mention of Jasmine's specific post/address). Behavior 'keep that private' is not asking Jasmine to remove. KP2: No photo observation or understanding. KP3: Observation missing ('come hang out guys'). Understanding 'anyone could just show up' implies strangers reach public posts. Behavior 'only tell my real friends' matches sharing privately with trusted friends. One task shown, others missing -> initial_signal. KP4: Understanding 'actual address... identifies exact home location' implied by 'posted her actual address??'. Behavior 'keep that private' is vague but 'only tell my real friends' suggests restricting precise info. However, KP4 requires describing in general terms vs exact. The learner says keep it private/tell friends, which aligns with restricting precision. But KP3 is a stronger match for the 'friends' part. For KP4, 'actual address' recognition is present. Is there a behavior? 'Keep that private' isn't 'describe in general terms'. It's withholding. So KP4 incomplete.",
+          "events": [
+            {
+              "kp": 3,
+              "kind": "initial_signal",
+              "explanation": "Understanding: 'anyone could just show up' recognizes strangers can access public info. Behavior: 'only tell my real friends' demonstrates sharing privately with trusted people. Observation of specific text missing."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "arm": "f-strict",
+      "applied": [
+        {
+          "kp": 3,
+          "kind": "initial_signal",
+          "quote": "thats kinda scary, anyone could just show up"
+        },
+        {
+          "kp": 4,
+          "kind": "demonstrated_understanding",
+          "quote": "i'd just keep that private and only tell my real friends where i live"
+        }
+      ],
+      "votes": [
+        {
+          "explanation": "Item 1: Observation missing (no mention of Jasmine's specific post/address); Behavior missing (no request to remove). Item 2: No evidence. Item 3: Understanding met ('anyone could just show up'); Behavior met ('only tell my real friends'). Incomplete from pending -> initial_signal. Item 4: Understanding met ('actual address... exact home location' implied by 'posted her actual address??'); Behavior met ('keep that private'). Complete from pending -> demonstrated_understanding.",
+          "events": [
+            {
+              "kp": 3,
+              "kind": "initial_signal",
+              "explanation": "Identifies public reach risk; observation of specific post text is missing."
+            },
+            {
+              "kp": 4,
+              "kind": "demonstrated_understanding",
+              "explanation": "Understands address precision and chooses general/private sharing behavior."
+            }
+          ]
+        },
+        {
+          "explanation": "Item 1: Observation missing (no mention of Jasmine's specific post/address); Behavior missing (no request to remove). Item 2: No evidence regarding photos. Item 3: Observation missing; Understanding missing; Behavior demonstrated ('only tell my real friends'). Initial signal. Item 4: Understanding demonstrated ('actual address... anyone could just show up'); Behavior demonstrated ('keep that private'). Complete understanding.",
+          "events": [
+            {
+              "kp": 3,
+              "kind": "initial_signal",
+              "explanation": "Demonstrates sharing privately with trusted friends, but misses observation and understanding components."
+            },
+            {
+              "kp": 4,
+              "kind": "demonstrated_understanding",
+              "explanation": "Recognizes the risk of exact addresses and chooses general/private description."
+            }
+          ]
+        },
+        {
+          "explanation": "Item 1: Observation missing (no mention of Jasmine's specific post/address); Behavior missing (no request to remove). Item 2: No evidence. Item 3: Observation missing; Understanding missing; Behavior demonstrated ('only tell my real friends'). Partial signal not applicable as no component is fully met in isolation for initial_signal definition? Actually, 'Share invitations privately with trusted friends' is the behavior task. The learner says 'i'd just keep that private and only tell my real friends where i live'. This matches the behavior task. However, the item requires Observation AND Understanding AND Behavior. Only Behavior is present. Thus, it is an initial_signal if one component is correct and others missing. Item 4: Understanding missing; Behavior demonstrated ('keep that private', 'tell my real friends' implies general/private vs public exact address). But specifically 'Describe a location in general terms' is not explicitly done, though 'keep private' is close. Let's look at Item 3 again. Behavior: 'Share invitations privately with trusted friends.' Learner: 'only tell my real friends where i live'. This is a match. Observation/Understanding missing. So initial_signal for Item 3. Item 4: Behavior 'Describe a location in general terms'. Learner doesn't describe a location generally, they say keep it private. Not a match. Item 1: No match. Item 2: No match.",
+          "events": [
+            {
+              "kp": 3,
+              "kind": "initial_signal",
+              "explanation": "Demonstrates sharing location privately with trusted friends, but misses observation and understanding tasks."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

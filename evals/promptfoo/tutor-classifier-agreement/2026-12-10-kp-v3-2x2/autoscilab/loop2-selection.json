@@ -1,0 +1,5 @@
+{
+ "model": "h7_generic_overcredit",
+ "mechanism": "Under the owner v3.2 standard: (1) remaining classifier error (~20%) is split between over- and under-credit; a lenient classifier prompt doubles false Covered (6.4% -> 12-13%) because generic all-purpose answers get credited to several KPs (H7). (2) Tighter wrap-up rules (unanimous votes, Jev hybrid) stall and lengthen sessions, and longer sessions accumulate more false credit (H9, unmodelled). (3) Vote retry plus a tutor fallback cuts error sessions from 11% to about 1% (H4). Selected configuration: kp-v3, aligned v3.1 prompts, qwen three-vote classifier with vote retry, wrap-up gate on, tutor gate fallback. Acceptance gate not met: accuracy about 80% (< 90%) and premature wrap-ups not halved.",
+ "rationale": "Best-ranked surviving model; loop stopped by the preregistered no-improvement rule after two rounds."
+}

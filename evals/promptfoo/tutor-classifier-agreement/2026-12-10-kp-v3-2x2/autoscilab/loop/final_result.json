@@ -1,0 +1,83 @@
+{
+  "status": "completed",
+  "queries_used": 9,
+  "budget": 20,
+  "goal": "Find which mechanisms produce wrong learning credit and tutor-classifier conflicts in simulated tutoring sessions, and which arm configuration removes them.",
+  "target": {
+    "representation": "mechanism set with effect sizes",
+    "output_format": "Named mechanisms, each with the observables it drives, the arm switches that change it and fitted effect sizes, plus the selected arm configuration."
+  },
+  "final_mechanism": "Mechanisms: (1) Tutor wrap-up is progress-blind without a gate (unsupported KPs per wrap ~2.3-3.0, insensitive to KP version or prompt). (2) A wrap-up gate removes tutor-classifier conflict by construction (open KPs at wrap 0) and makes wrap-up correctness inherit classifier over-credit: unsupported KPs per wrap rise with false-Covered rate (aligned+gate 1.24 at fc 0.108; current+gate 2.12 at fc 0.219). (3) v3 KPs and aligned prompts lower classifier over-credit (fc 0.236 -> 0.106 under v3.1 gold). (4) The Jev+qwen hybrid lowers overall fc (0.052) but raises missed Covered and does not lower unsupported KPs at gated wrap-ups (1.27), so residual over-credit is concentrated on specific compound KPs rather than uniform; the linear fc model (m4) is therefore falsified at the hybrid point. (5) Quorum repair rescues turns but does not reduce failed sessions. Selected configuration: kp-v3, aligned prompts, qwen three-vote classifier, wrap-up gate on, strict quorum. Confirmation on fresh seeds vs v2-current: classifier accuracy +9.2 pts [4.0, 14.5] to 74.0%, false Covered 22.7% -> 14.3%, open KPs at wrap 0.90 -> 0 [-1.28, -0.54], unsupported KPs per wrap 2.67 -> 1.73 [-1.27, -0.63], learned KPs 35% -> 58%; preregistered acceptance gate not met (accuracy < 90%, premature wrap-up rate 39/40 -> 36/40, error sessions 11%).",
+  "rationale": "Best-ranked surviving family on rounds 1-2; falsified at the round-3 hybrid point and kept only as the best description of gate behavior under qwen; residual KP-specific over-credit is the open mechanism. Stopped by budget (about 17,850 of 20,000 calls used), not by acceptance.",
+  "model": {
+    "id": "m4_gate_inherits",
+    "structure": "fc=f0*(1-akp*v3-aal*al)*(1-h*hy); unsup=(1-g)*(u0+ukp*v3)+g*k*fc; open=(1-g)*(o0+oal*al+ohy*hy); fail=p0*(1+pal*al+phy*hy)",
+    "predicts": [
+      "fc_rate",
+      "unsupported_per_wrap",
+      "open_per_wrap",
+      "failure_rate"
+    ],
+    "params": {
+      "f0": 0.2514631151478635,
+      "akp": 0.2245841097906613,
+      "aal": 0.31784474729223366,
+      "h": 0.23722746771438188,
+      "u0": 2.8549999999645377,
+      "ukp": -0.4424999999569605,
+      "k": 11.32097575408971,
+      "o0": 0.7739999999930323,
+      "oal": 0.7593333333411614,
+      "ohy": 0.9166666666658067,
+      "p0": 0.0814666665022529,
+      "pal": 0.09124386686729914,
+      "phy": 0.4118248751276977
+    },
+    "loss": "mse",
+    "loss_value": 0.2556175469700245,
+    "bic": -2.5208785139042504,
+    "source": "#!/usr/bin/env python3\n# M4: with the gate on, the tutor inherits classifier over-credit (unsupported KPs scale with fc); without it the tutor wraps up on its own lenient schedule. Hybrid cuts fc; quorum does not change failures.\nimport numpy as np, sys, os\nsys.path.insert(0, os.path.dirname(__file__))\nfrom _common import flags\nSTRUCTURE = \"fc=f0*(1-akp*v3-aal*al)*(1-h*hy); unsup=(1-g)*(u0+ukp*v3)+g*k*fc; open=(1-g)*(o0+oal*al+ohy*hy); fail=p0*(1+pal*al+phy*hy)\"\nPREDICTS = [\"fc_rate\", \"unsupported_per_wrap\", \"open_per_wrap\", \"failure_rate\"]\nPARAMETERS = {\n    \"f0\": {\"bounds\": [0.0, 1.0]}, \"akp\": {\"bounds\": [-1.0, 1.0], \"init\": 0.0}, \"aal\": {\"bounds\": [-1.0, 1.0], \"init\": 0.0},\n    \"h\": {\"bounds\": [0.0, 1.0], \"init\": 0.5}, \"u0\": {\"bounds\": [0.0, 6.0]}, \"ukp\": {\"bounds\": [-3.0, 3.0], \"init\": 0.0},\n    \"k\": {\"bounds\": [0.0, 40.0], \"init\": 10.0}, \"o0\": {\"bounds\": [0.0, 4.0]}, \"oal\": {\"bounds\": [-2.0, 4.0], \"init\": 0.0},\n    \"ohy\": {\"bounds\": [-2.0, 4.0], \"init\": 0.0}, \"p0\": {\"bounds\": [0.0, 1.0]}, \"pal\": {\"bounds\": [-1.0, 4.0], \"init\": 0.0},\n    \"phy\": {\"bounds\": [-1.0, 6.0], \"init\": 0.0},\n}\ndef predict(inputs, p):\n    v3, al, hy, g, q = flags(inputs)\n    fc = p[\"f0\"] * (1 - p[\"akp\"] * v3 - p[\"aal\"] * al) * (1 - p[\"h\"] * hy)\n    return {\"fc_rate\": fc,\n            \"unsupported_per_wrap\": (1 - g) * (p[\"u0\"] + p[\"ukp\"] * v3) + g * p[\"k\"] * fc,\n            \"open_per_wrap\": (1 - g) * (p[\"o0\"] + p[\"oal\"] * al + p[\"ohy\"] * hy),\n            \"failure_rate\": p[\"p0\"] * (1 + p[\"pal\"] * al + p[\"phy\"] * hy) + 0 * q}\n"
+  },
+  "audit": {
+    "passed": true,
+    "checks": [
+      {
+        "check": "budget_respected",
+        "passed": true,
+        "detail": "9 used of 20; 9 recorded (0 oracle, 9 manual)"
+      },
+      {
+        "check": "ledger_matches_observations",
+        "passed": true,
+        "detail": "every observation matches the hash logged when it was recorded"
+      },
+      {
+        "check": "multiple_observe_rounds",
+        "passed": true,
+        "detail": "3 observe rounds"
+      },
+      {
+        "check": "competing_hypotheses_fitted",
+        "passed": true,
+        "detail": "3 fit rounds compared at least two distinct structures"
+      },
+      {
+        "check": "hypothesis_conditioned_experiments",
+        "passed": true,
+        "detail": "at least one observe followed an acquire"
+      },
+      {
+        "check": "memory_updated",
+        "passed": true,
+        "detail": "2 memory updates"
+      },
+      {
+        "check": "final_model_was_fitted",
+        "passed": true,
+        "detail": "model 'm4_gate_inherits' appears in a fit round"
+      }
+    ]
+  },
+  "errors": [],
+  "finalized_at": "2026-12-10T14:47:29.832069+00:00"
+}

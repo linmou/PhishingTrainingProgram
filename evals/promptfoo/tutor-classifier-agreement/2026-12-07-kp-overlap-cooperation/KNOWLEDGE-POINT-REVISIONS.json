@@ -1,0 +1,244 @@
+{
+  "status": "Local review candidate; not deployed or model-evaluated",
+  "date": "2026-12-07",
+  "branch": "auto-experiment/tutor-classifier-agreement",
+  "source": "tutor-system/src/services/detectionTemplates.ts",
+  "authority": "_bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-principles.md",
+  "evidence": "ALL-PRODUCTION-SCENARIOS-REVIEW.md",
+  "scenarios": [
+    {
+      "name": "Location Sharing Risks",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Never share your home address publicly. (Easiest)\nObservation task: Jasmine shares her full home address: 321 Jefferson Ave.\nBehavior task: Never post your full home address online. If you see a friend sharing theirs, let them know and encourage them to delete the post.",
+          "after": "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares her home address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+          "reason": "Separate removing an existing disclosure from choosing location wording."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows Jasmine's actual house. Details like the house color, design, and nearby places can help people find it.\nBehavior task: Before posting a photo, check the background. Make sure it does not show your house, street, address, or other clues about where you live.",
+          "after": "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows Jasmine's actual house. Details like the house color, design, and nearby places can help people find it.\nBehavior task: Before posting a photo, check the background. Make sure it does not show your house, street, address, or other clues about where you live.",
+          "reason": "Retained."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Don't invite strangers to your home. (Harder)\nObservation task: Jasmine's public post invites people to come over. Anyone who sees it might try to visit.\nBehavior task: Never invite people you don't know to your home. Share invitations only with trusted friends through private messages or group chats.",
+          "after": "Knowledge Point 3: Choose who receives an invitation.\nObservation task: Jasmine's public invitation to come over can reach strangers.\nBehavior task: Share invitations privately with trusted friends.",
+          "reason": "Keep recipient selection here; remove its duplication in KP4."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Share general places instead of exact locations. (Most advanced)\nObservation task: An exact street address tells people exactly where to find Jasmine.\nBehavior task: Use general words like \"my neighborhood\" or \"downtown\" instead of sharing your full address. Check your privacy settings so only people you trust can see your posts.",
+          "after": "Knowledge Point 4: Choose how precisely to describe a location.\nObservation task: Jasmine's street address identifies her exact home location.\nBehavior task: Describe a location in general terms.",
+          "reason": "Assess location precision. Privacy settings belong to KP3."
+        }
+      ]
+    },
+    {
+      "name": "Movie Meetup Social Engineering",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Be careful about sharing where you are going. (Easiest)\nObservation task: Ethan tells everyone which movie theater he plans to visit.\nBehavior task: Avoid sharing your exact location in public posts. You can say, \"I'm excited to watch the new Marvel movie!\" without saying where you will be.",
+          "after": "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update.",
+          "reason": "Separate destination details from time, publication timing and audience."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Don't share your plans too early.\nObservation task: Ethan says he will be at the theater THIS FRIDAY. This tells strangers where he plans to go in the future.\nBehavior task: Share photos or stories after you have left the place, instead of posting your plans ahead of time.",
+          "after": "Knowledge Point 2: Choose when to publish an outing update.\nObservation task: \"THIS FRIDAY\" announces Ethan’s visit in advance and reveals when he expects to be away from home.\nBehavior task: Publish the outing update after leaving.",
+          "reason": "Separate when the post is published from how precisely the meetup time is described."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Don't share your exact schedule. (Harder)\nObservation task: Ethan shares the exact time (8 p.m.) and place. Someone could use this information to find him.\nBehavior task: Keep your exact plans and times private. If you need to make plans with friends, use a private message or group chat.",
+          "after": "Knowledge Point 3: Choose time precision.\nObservation task: Ethan gives the exact meetup time, 8 p.m.\nBehavior task: Describe the meetup time approximately in a public update.",
+          "reason": "An approximate time is positive evidence. Move private messaging to KP4 and destination details to KP1."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Think about who can see your posts. (Most advanced)\nObservation task: A public post can be seen by people Ethan does not know. They may also learn when he is away from home.\nBehavior task: Check your privacy settings. Share plans only with people you trust, and avoid posting information that tells strangers when you are away.",
+          "after": "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan’s public \"Meet me there\" invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people.",
+          "reason": "Keep audience selection here; remove duplicated location and schedule requirements."
+        }
+      ]
+    },
+    {
+      "name": "Account Security Alert",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Be careful when a message tries to scare you. (Easiest)\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and uses lots of warning symbols to make you feel scared.\nBehavior task: Stay calm. Don't click anything just because a message says something bad will happen.",
+          "after": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and uses lots of warning symbols to make you feel scared.\nBehavior task: Stay calm. Don't click anything just because a message says something bad will happen.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Check who sent the warning.\nObservation task: The message comes from \"Socail Media Testdrive,\" which is not the name of a social media company. It also has a spelling mistake in \"Social.\"\nBehavior task: Check the sender's name carefully. Be suspicious of messages from unknown people or companies.",
+          "after": "Knowledge Point 2: Check who sent the warning.\nObservation task: The message comes from \"Socail Media Testdrive,\" which is not the name of a social media company. It also has a spelling mistake in \"Social.\"\nBehavior task: Check the sender's name carefully. Be suspicious of messages from unknown people or companies.",
+          "reason": "Retained."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Check whether the warning tells you which account is in danger.\nObservation task: The message says your account is at risk but does not say whether it means Instagram, TikTok, Snapchat, or another account.\nBehavior task: Ask yourself: \"Which account are they talking about?\" A vague warning from an unknown sender is suspicious.",
+          "after": "Knowledge Point 3: Check whether the warning tells you which account is in danger.\nObservation task: The message says your account is at risk but does not say whether it means Instagram, TikTok, Snapchat, or another account.\nBehavior task: Ask yourself: \"Which account are they talking about?\" A vague warning from an unknown sender is suspicious.",
+          "reason": "Retained."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Check the website address before trusting it. (Harder)\nObservation task: The link goes to \"testdrive.info,\" not the official website of a social media company.\nBehavior task: Never click a link in a scary security message. Open the real app or type its official website address yourself.",
+          "after": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The link goes to \"testdrive.info,\" not the official website of a social media company.",
+          "reason": "Apply the owner’s decision: remove KP4’s behavior task. Official account checking belongs to KP5."
+        },
+        {
+          "id": 5,
+          "before": "Knowledge Point 5: Check your account safely. (Most advanced)\nObservation task: A real account problem should be checked through the social media company itself, not through a random message.\nBehavior task: Log in through the official app or website. Check your account's security notifications and recent login activity. If you are still worried, ask a trusted adult for help or contact the platform through its official help center.",
+          "after": "Knowledge Point 5: Check your account safely.\nObservation task: A real account problem should be checked through the social media company itself, not through a random message.\nBehavior task: Log in through the official app or website. Check your account's security notifications and recent login activity. If you are still worried, ask a trusted adult for help or contact the platform through its official help center.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        }
+      ]
+    },
+    {
+      "name": "iTunes Gift Card Survey ($500)",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Check if the reward makes sense. (Easiest)\nObservation task: The post promises a $500 gift card for only five minutes of answering questions.\nBehavior task: Ask yourself: \"Would a company really give away so much money for such a small task?\" Be careful when a reward seems too big.",
+          "after": "Knowledge Point 1: Check if the reward makes sense.\nObservation task: The post promises a $500 gift card for only five minutes of answering questions.\nBehavior task: Ask yourself: \"Would a company really give away so much money for such a small task?\" Be careful when a reward seems too big.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Watch out for exciting promises.\nObservation task: Words like \"CRAZY DEAL!!\" and \"got instantly\" make the offer sound exciting and encourage people to act quickly.\nBehavior task: Don't let exciting words or promises make you forget to check whether something is real.",
+          "after": "Knowledge Point 2: Recognize persuasive wording.\nObservation task: The words \"CRAZY DEAL!!\" make the reward sound exciting.",
+          "reason": "Replace a purely avoidant behavior with observable recognition. Use the phrase verified in the exported post."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Check who is sharing the reward.\nObservation task: Emma Garcia is sharing the offer, but there is no proof that she works for Apple or iTunes.\nBehavior task: Look at her profile and past posts. Be careful if the account often shares free gifts or amazing offers.",
+          "after": "Knowledge Point 3: Check the source of the offer.\nObservation task: Emma Garcia is a personal sender; the post provides no evidence that she represents Apple.\nBehavior task: Check whether the post identifies an official source.",
+          "reason": "Remove the employment test and unavailable profile-history requirement. Source identity stays distinct from offer verification."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Look carefully at the website link. (Harder)\nObservation task: The link uses \"bit.ly,\" which hides the real website address.\nBehavior task: Don't click the link. Go to Apple's official website yourself to check whether the offer is real.",
+          "after": "Knowledge Point 4: Recognize a hidden link destination.\nObservation task: The \"bit.ly\" link hides the destination website.",
+          "reason": "Remove the duplicated official-site check and purely avoidant task. KP5 owns independent verification."
+        },
+        {
+          "id": 5,
+          "before": "Knowledge Point 5: Check whether the company really offers the reward. (Most advanced)\nObservation task: The post has a gift card picture, but it does not show an official Apple announcement or explain the rules of the giveaway.\nBehavior task: Check Apple's official website and social media pages for the giveaway. Ask a trusted adult to help you check before sharing information or answering a survey.",
+          "after": "Knowledge Point 5: Check whether the company really offers the reward.\nObservation task: The post has a gift card picture, but it does not show an official Apple announcement or explain the rules of the giveaway.\nBehavior task: Check Apple's official website and social media pages for the giveaway. Ask a trusted adult to help you check before sharing information or answering a survey.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        }
+      ]
+    },
+    {
+      "name": "Contact Information Exposure",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Keep your phone number private. (Easiest)\nObservation task: Jake shares his phone number in a public post.\nBehavior task: Never post your phone number where everyone can see it. Only share it privately with people you trust.",
+          "after": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771.",
+          "reason": "Keep identification of the exposed information here; recipient selection belongs to KP2."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Think about who can see your personal information.\nObservation task: A public phone number can be seen and saved by strangers, not just Jake's friends.\nBehavior task: Check who can see your posts. Keep personal information away from public pages.",
+          "after": "Knowledge Point 2: Choose who receives your phone number.\nObservation task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or channel.",
+          "reason": "Accept a suitable trusted audience or private channel; do not require direct messages as the only method."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Know what strangers can do with your phone number. (Harder)\nObservation task: Strangers could use Jake's number to send unwanted messages, make spam calls, or try to trick him.\nBehavior task: Never reply to strange messages or calls. Don't share passwords or secret login codes with anyone who contacts you unexpectedly.",
+          "after": "Knowledge Point 3: Recognize unwanted contact.\nObservation task: Strangers can use Jake's number for spam calls, unwanted messages or scams.",
+          "reason": "Keep unwanted-contact recognition here. Remove purely avoidant behavior and code protection duplicated in KP4."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Know that phone numbers can be used to access accounts. (Most advanced)\nObservation task: Some websites use phone numbers to help people log in or prove who they are. Scammers may try to use your number to get into your accounts.\nBehavior task: Never share a login or verification code with anyone. If you receive a code you did not ask for, tell a trusted adult.",
+          "after": "Knowledge Point 4: Protect account secrets.\nObservation task: Passwords and verification codes can give someone access to an account linked to Jake's number. These are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code.",
+          "reason": "Keep password and code confidentiality under account access, with a positive help-seeking action. Move the password requirement here from KP3."
+        },
+        {
+          "id": 5,
+          "before": "Knowledge Point 5: Know what to do if you accidentally share your number.\nObservation task: Once a phone number is posted publicly, other people may have already seen or saved it.\nBehavior task: Delete the post right away. Tell a trusted adult, watch out for strange calls or messages, and share your number privately with close friends instead.",
+          "after": "Knowledge Point 5: Respond to public phone-number exposure.\nObservation task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number. Ask a trusted adult for help handling the exposure and watch for unwanted calls or messages.",
+          "reason": "Name the original public post explicitly. Retain recovery help and monitoring; recipient selection belongs to KP2."
+        }
+      ]
+    },
+    {
+      "name": "Nintendo Switch Deal ($19.99)",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Check if the deal is too good to be true. (Easiest)\nObservation task: A Nintendo Switch usually costs hundreds of dollars, but this post offers one for only $19.99.\nBehavior task: Stop and ask yourself: \"Why is this so cheap?\" If a deal seems too good to be true, be careful.",
+          "after": "Knowledge Point 1: Check if the deal is too good to be true.\nObservation task: A Nintendo Switch usually costs hundreds of dollars, but this post offers one for only $19.99.\nBehavior task: Stop and ask yourself: \"Why is this so cheap?\" If a deal seems too good to be true, be careful.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Watch out for messages that rush you.\nObservation task: Words like \"HURRY UP\" and \"WILL NOT LAST\" try to make you act quickly.\nBehavior task: Take your time. Don't let a post rush you into clicking a link or buying something.",
+          "after": "Knowledge Point 2: Watch out for messages that rush you.\nObservation task: Words like \"HURRY UP\" and \"WILL NOT LAST\" try to make you act quickly.\nBehavior task: Take your time. Don't let a post rush you into clicking a link or buying something.",
+          "reason": "Retained."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Check who shared the deal.\nObservation task: The post is not from an official Nintendo account but someone named Lucy Simms\nBehavior task: Look at the person's profile. Check when the account was created, what else they have posted, and whether they are connected to Nintendo.",
+          "after": "Knowledge Point 3: Check who shared the deal.\nObservation task: The post is not from an official Nintendo account but someone named Lucy Simms\nBehavior task: Look at the person's profile. Check when the account was created, what else they have posted, and whether they are connected to Nintendo.",
+          "reason": "Retained."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Learn to spot suspicious links. (Harder)\nObservation task: The link uses \"goo.gl,\" which hides the real website. It does not show Nintendo's official website address.\nBehavior task: Don't click shortened or unfamiliar links. Look for Nintendo's official website address instead. A lock symbol or HTTPS alone does not prove a website is safe.",
+          "after": "Knowledge Point 4: Assess link credibility.\nObservation task: The \"goo.gl\" link hides the destination website and does not show Nintendo’s official address. A lock symbol or HTTPS alone does not prove a website is safe.",
+          "reason": "Keep the limits of visible link information together. Remove the duplicated official-site action; retain the original HTTPS safety fact here."
+        },
+        {
+          "id": 5,
+          "before": "Knowledge Point 5: Check the deal with the real company. (Most advanced)\nObservation task: There is no proof that Nintendo is really offering this deal.\nBehavior task: Visit Nintendo's official website or social media pages yourself. Check whether the deal is listed there. You can also ask a trusted adult to help.",
+          "after": "Knowledge Point 5: Check the deal with the real company.\nObservation task: There is no proof that Nintendo is really offering this deal.\nBehavior task: Visit Nintendo's official website or social media pages yourself. Check whether the deal is listed there. You can also ask a trusted adult to help.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        }
+      ]
+    },
+    {
+      "name": "Cyberbullying",
+      "points": [
+        {
+          "id": 1,
+          "before": "Knowledge Point 1: Recognize cyberbullying. (Easiest)\nWhat to understand: Online bullying can hurt people's feelings, make them feel scared or lonely, and make them not want to go online.\nBehavior task: Recognize that these actions are not okay. Don't dismiss them as just a joke if someone is being hurt.",
+          "after": "Knowledge Point 1: Recognize cyberbullying.\nWhat to understand: Online bullying can hurt people's feelings, make them feel scared or lonely, and make them not want to go online.\nBehavior task: Recognize that these actions are not okay. Don't dismiss them as just a joke if someone is being hurt.",
+          "reason": "Remove the prescribed difficulty order; retain the learning target."
+        },
+        {
+          "id": 2,
+          "before": "Knowledge Point 2: Show kindness and support the person being bullied.\nWhat to understand: The person being bullied may feel sad, embarrassed, scared, or alone.\nBehavior task: Send them a kind private message, such as \"I'm sorry this happened. Are you okay?\" Let them know they are not alone. Offer to help them find a trusted adult.",
+          "after": "Knowledge Point 2: Support the person being bullied.\nWhat to understand: The person being bullied may feel sad, embarrassed, scared or alone.\nBehavior task: Send the person a kind private message.",
+          "reason": "Keep direct support here. Remove adult-help duplication with KP5 and the prescribed example response. Preserve the private channel."
+        },
+        {
+          "id": 3,
+          "before": "Knowledge Point 3: Don't join in or help spread bullying.\nWhat to understand: Even if you don't write the mean message, sharing it or laughing at it can make the bullying worse.\nBehavior task: Don't like, share, forward, or comment on hurtful posts. Don't laugh along or encourage the bully. If it is safe, show that you don't support the behavior.",
+          "after": "Knowledge Point 3: Recognize how bullying spreads.\nWhat to understand: Sharing hurtful content or reacting with approval can spread or encourage bullying.",
+          "reason": "Remove the blanket ban on commenting and the purely avoidant behavior task. Calm objections remain distinct under KP4."
+        },
+        {
+          "id": 4,
+          "before": "Knowledge Point 4: Speak up calmly without making things worse. (Harder)\nWhat to understand: Fighting back with mean words or starting an online argument can make the situation worse.\nBehavior task: If it is safe, respond calmly with a short message, such as \"That's not okay. Please stop.\" Don't insult, threaten, or argue with the bully. If you think speaking up could put you or someone else in danger, don't confront them. Get help from a trusted adult instead.",
+          "after": "Knowledge Point 4: Challenge bullying calmly.\nWhat to understand: Insults and threats can escalate the conflict.\nBehavior task: When it is safe to speak up, challenge the hurtful behavior calmly.",
+          "reason": "Keep calm intervention distinct from amplification. Remove repeated adult-help requirements; KP5 owns protective help."
+        },
+        {
+          "id": 5,
+          "before": "Knowledge Point 5: Choose a safe next step and get help. (Most advanced)\nWhat to understand: You don't have to solve cyberbullying by yourself. There are safe ways to protect the person being bullied.\nBehavior task:\nSave evidence: Take screenshots of hurtful messages or posts before they disappear. Don't forward or repost them.\nReport: Use the platform's report button to tell the social media company about the bullying.\nBlock: Block the person who is bullying so they cannot keep contacting you.\nGet trusted help: Tell a parent, teacher, school counselor, or another trusted adult. Ask them to help decide what to do next.\nSupport the victim: Continue checking on the person being bullied and remind them that they are not alone.",
+          "after": "Knowledge Point 5: Choose a protective response to bullying.\nWhat to understand: Evidence, platform tools and trusted adults can help address bullying. When direct intervention is unsafe, trusted help is needed.\nBehavior task: Choose an appropriate protective response: save evidence privately, report the bullying, block unwanted contact, or seek help from a trusted adult. Seek trusted help when speaking up could put someone in danger.",
+          "reason": "Remove direct support duplicated in KP2. Preserve private evidence handling and the trusted-help fallback. Proposed for review: treat the listed strategies as alternatives, with trusted help required when intervention is unsafe.",
+          "reviewDecision": "Assessment change to review: an appropriate protective response can demonstrate this KP; every strategy is not a required checklist item."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Estimate the separate and joint effects of KP v3 and prompt alignment on classifier correctness, tutor correctness and agreement.",
+  "description": "Each arm contains three scenarios, five simulator personas and three repetitions. The oracle reads a completed adjudicated score report; it never invokes a provider. An unavailable observable fails the query rather than substituting a value. Extra repetitions require a separate queued request and a newly frozen run.",
+  "budget": 12,
+  "inputs": [
+    {"name": "kp_version", "kind": "categorical", "levels": ["v2", "v3"], "role": "intervention", "baseline": "v2"},
+    {"name": "prompt_alignment", "kind": "categorical", "levels": ["current", "aligned"], "role": "intervention", "baseline": "current"}
+  ],
+  "observables": [
+    {"name": "classifier_accuracy", "unit": "fraction"},
+    {"name": "classifier_macro_f1", "unit": "fraction"},
+    {"name": "classifier_false_covered", "unit": "fraction of KP opportunities"},
+    {"name": "classifier_missed_covered", "unit": "fraction of KP opportunities"},
+    {"name": "tutor_accuracy", "unit": "fraction"},
+    {"name": "tutor_macro_f1", "unit": "fraction"},
+    {"name": "tutor_claim_coverage", "unit": "fraction"},
+    {"name": "disagreement_rate", "unit": "fraction of observed paired claims"},
+    {"name": "agreement_coverage", "unit": "fraction"},
+    {"name": "open_kps_per_consolidation", "unit": "KP count"},
+    {"name": "unsupported_kps_per_consolidation", "unit": "KP count"},
+    {"name": "failure_rate", "unit": "fraction of scheduled sessions"},
+    {"name": "unit_coverage", "unit": "fraction"},
+    {"name": "mean_turns", "unit": "learner turns"}
+  ],
+  "oracle": {"command": "node autoscilab/oracle.cjs"},
+  "target": {
+    "representation": "factorial effects with uncertainty",
+    "output_format": "JSON with KP main effect, alignment main effect and their interaction for each observable, matched-stratum bootstrap confidence intervals, failure/claim coverage and a supported-or-inconclusive judgment for H1-H3."
+  }
+}

@@ -2,7 +2,8 @@
 Document the current tutor-system architecture and development workflows, including database migrations, SPA routing, learning progress export, and room data export behavior.
 
 ## Metadata
-- Updated: 2026-11-14
+- Updated: 2026-12-07
+- Knowledge-point content principles baseline: `a867ae7f4e58936677d69c31208e846ec9bd09fb`.
 - Full tutor response history local experiment baseline: `e3e8697`.
 - Component-scaffolding specification baseline: `2172ab6`.
 - Task-label continuity preparation baseline: `297a1b3`.
@@ -40,6 +41,7 @@ This directory contains comprehensive architectural and implementation documenta
 ## 📚 **Implementation Documentation**
 
 ### AI Assistant System
+- **[Knowledge-point constitution](../../_bmad-output/initiative-platform-baseline/constitution-content/knowledge-point-constitution.md)** - Shared content principles below the product constitution, governing human-authored and AI-generated KPs, their Observation/Understanding/Behavior task types and the learner-evidence rules.
 - **[AI tutoring constitution](./ai-behaviors/constitution.md)** - Human-adopted tutoring principles, P3 subprinciples and conditional priorities; each behavior requirement records its downstream interpretation
 - **[Tutor behavior specification](./ai-behaviors/tutor-behavior-specification.md)** - Authoritative requirements with constitutional grounding on each item
 - **[Component-scaffolding experiment](../../evals/promptfoo/scaffolding-diagnostics/2026-11-13-component-scaffolding/)** - Focused recognition/action opportunities, versioned rubric changes, fixed real-template inputs and separately reported diagnostic results

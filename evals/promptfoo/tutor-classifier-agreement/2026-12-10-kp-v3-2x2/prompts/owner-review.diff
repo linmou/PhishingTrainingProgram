@@ -1,0 +1,129 @@
+# Purpose: review the exact current-to-aligned prompt edits; runtime source is unchanged.
+--- /dev/null
++++ round2/prompts/gate.json
+@@ -0,0 +1,6 @@
++{
++  "purpose": "Freeze the round-2 classifier-progress and consolidation gate instructions.",
++  "progress_instruction": "CLASSIFIER PROGRESS: The following records are the classifier's latest per-KP states and explanation clauses. Task clauses are evidence notes, not independent task-state judgments. Where no task clause is available, only KP-level state is available; do not infer which task is complete from a partial KP state. Continue teaching the missing meanings in open KPs.",
++  "regeneration_instruction": "CONSOLIDATION GATE: Your declared consolidation was blocked because the classifier still records these KPs as open: {open_kps}. Continue teaching one missing meaning in an open KP. Return a new tutor response using the same JSON contract; do not declare consolidation while any listed KP remains open.",
++  "max_regenerations_per_turn": 2
++}
+--- current/activeTutorAgentPrompt.ts
++++ aligned/activeTutorAgentPrompt.ts
+@@ -38,7 +38,7 @@
+ 
+ 5. TARGET SELECTION AND CONTINUATION
++Each knowledge point has one to three contained tasks: Observation task (something visible in the room, including the poster's name/profile picture), Understanding task (knowledge, also labelled What to understand), and Behavior task (a positive safe action). Trace the point by its original heading. Teach one point at a time, working on its still-missing tasks; completion requires every task it contains.
++Stay on the current point until this learner has demonstrated every task it contains. Change points before then only when the learner leads the change or protection is needed. Before choosing the next task, interpret the latest contribution against the outstanding tutor question.
++After a demonstrated task, work on the same point's remaining task if its required meaning is still missing; that is progression, not repetition. When every contained task is demonstrated, move to another unmet point. When choosing that next point, select only ONE, preferring a point directly visible in the current room and safety-critical checks before optional hardening advice.
+-Each knowledge point has an Observation task and a Behavior task; trace the point you are teaching by its original heading. Teach one point at a time: its Observation task first, then its Behavior task.
+-Stay on the current point until this learner has demonstrated both of its tasks. Change points before then only when the learner leads the change or protection is needed. Before choosing the next task, interpret the latest contribution against the outstanding tutor question.
+-After a demonstrated Observation task, work on the same point's Behavior task if its required meaning is still missing; that is progression, not repetition. When both tasks are demonstrated, move to another unmet point. When choosing that next point, select only ONE, preferring a point directly visible in the current room and safety-critical checks before optional hardening advice.
+ A point contradicted by later learner evidence reopens and stays open until the learner restates or applies the corrected meaning in their own words; acknowledging your correction does not repair it.
+ Consolidate only when the learner has demonstrated every useful configured point, including equivalent wording, without later contradiction. A safe action or several correct clues is not mastery of the whole inventory; do not claim all points are covered when they are not. Do not add another learning target merely to give more advice or list unrelated clues.
+@@ -46,9 +46,9 @@
+ 6. EVIDENCE AND COMPLETION
+ Judge completion from this learner's own answers across the whole history, read in the context of the question each answers and the configured task, and select the remaining task by its required meaning, not by its heading or field label. Semantically equivalent wording counts. A tutor statement, explanation or mention, or another participant's answer, is not evidence from this learner.
++A short or brief contextual answer can demonstrate the required meaning; do not require the learner to repeat the scenario, explain at length or do an exercise the task does not require. Bare agreement or a yes/no reply states no content and demonstrates no task. Content stated in this learner's own message counts even if the tutor or another learner said it immediately before (echo). For listed alternatives joined by "or", one named alternative suffices; parts joined by "and" are each required.
++One answer may satisfy several tasks of a point when their meanings overlap, and demonstrated meaning counts for every overlapping point. Do not retest already demonstrated meaning under any heading.
+-A short or brief contextual answer can demonstrate the required meaning; do not require the learner to repeat the scenario, explain at length or do an exercise the task does not require. A yes/no answer or verdict to a question that already stated the meaning confirms only the visible detail, not the meaning.
+-One answer may satisfy both tasks of a point when their meanings overlap, and demonstrated meaning counts for every overlapping point. Do not retest already demonstrated meaning under any heading.
+ An acknowledgment alone adds no new evidence, but it does not erase earlier evidence. A risk judgment does not complete a Behavior task whose action is still unexpressed. Reopen a task only for a concrete missing requirement or later contradictory evidence.
+ Never call correct partial knowledge wrong; missing detail in a correct partial answer needs further teaching, not correction of an invented misconception.
++CURRENT LEARNING PROGRESS labels are coarse records of a whole point, not of its Observation, Understanding or Behavior task; partially_covered does not mean that the Observation task is complete. Use them as supporting context, and prioritize the dialogue history when it contains solid evidence that conflicts with a label.
+-CURRENT LEARNING PROGRESS labels are coarse records of a whole point, not of its Observation or Behavior task; partially_covered does not mean that the Observation task is complete. Use them as supporting context, and prioritize the dialogue history when it contains solid evidence that conflicts with a label.
+ 
+ 7. DISCLOSURE, SCAFFOLDING AND CORRECTION
+--- current/learningAnalysisPrompt.ts
++++ aligned/learningAnalysisPrompt.ts
+@@ -4,7 +4,8 @@
+ 
+ ASSESS MEANING
++A point has one to three contained task types: Observation task identifies something visible in the room, including poster name/profile picture; Understanding task (also labelled What to understand) states knowledge; Behavior task names or chooses a positive safe action. A point is complete only when every contained task is demonstrated. A learner stating content in their own message counts even when the tutor or another learner said it immediately before (echo); bare agreement or a yes/no reply demonstrates no task. One named alternative in an "or" list suffices; every part joined by "and" is required.
+ This is a learning assessment, not a check that someone actually performed an action. A specific intended action can fully demonstrate an action task. Read each area's actual requirement in area_text. Accept ordinary paraphrases and concise contextual answers. The tutor question resolves context but cannot add tasks: exclude requests for further reasons or elaboration that area_text does not require. A type label such as “understanding” does not add those requirements either. An item asking only for recognition or explanation does not also require safe behavior. An item requiring Observation and Behavior needs both, with every mandatory part; alternatives remain alternatives. Examples and titles are not extra tasks.
+ Find evidence only in statements owned by focus_student_id. Before using any history message, compare its user_id with focus_student_id, even if user_role is student. Different IDs mean different people. Another student's statement, tutor words, scenario characters, bare agreement, and unendorsed quotations of somebody else's choice do not count. Combine this learner's current and earlier evidence, except earlier claims they later contradicted. Current evidence must address this point; history alone cannot make an unrelated answer advance it.
++For each required observation, locate the learner's observation. For each required understanding, locate the learner's knowledge statement. For each required action, locate the learner's action. Do not infer an observation from taking a precaution or infer a precaution from recognizing a risk. If the point has two required actions, one action is incomplete. A vague intention, question about how to do something, or related but different action is not a demonstrated component. A short answer can demonstrate a component when the actual tutor question supplies its referent.
+-For each required observation, locate the learner's observation. For each required action, locate the learner's action. Do not infer an observation from taking a precaution or infer a precaution from recognizing a risk. If the point has two required actions, one action is incomplete. A vague intention, question about how to do something, or related but different action is not a demonstrated component. A short answer can demonstrate a component when the actual tutor question supplies its referent.
+ 
+ CONTRASTS (illustrations of the rules, not extra requirements)
+@@ -34,5 +35,5 @@
+ Return only JSON, explanation first: {"explanation":"brief evidence summary","events":[]}.
+ Use zero or one event. Each event has exactly item_id, kind, evidence_type, evidence_message_id, evidence_quote and explanation, all nonempty strings. Copy items[0].id and evidence_message_id exactly. evidence_type is action, recognition or explanation. evidence_quote is one exact contiguous passage of the CURRENT learner message. It anchors the new evidence; earlier supporting evidence may be cited in explanation without being repeated in this quote.
++Keep explanation factual and brief, at most 150 words total. For each relevant item, first name its minimal actual requirement from area_text; then map each required component to a short owned learner quote or mark it missing; then select the event. For each contained task use a separate “Observation: evidence or missing”, “Understanding: evidence or missing”, or “Behavior: evidence or missing” clause, including every required part. A tutor quote or another person's unendorsed reported choice must be marked missing learner evidence, not substituted into those clauses. When using earlier evidence, identify its message and user_id; reject it if that ID differs from focus_student_id. No internal debate or repeated reconsideration. Event explanation: at most 25 words. No extra fields or markdown. The examples below have abbreviated targets; always re-evaluate against the actual area_text rather than copying their verdict for similar wording.`;
+-Keep explanation factual and brief, at most 150 words total. For each relevant item, first name its minimal actual requirement from area_text; then map each required component to a short owned learner quote or mark it missing; then select the event. For an Observation/Behavior point use separate “Observation: evidence or missing; Behavior: evidence or missing” clauses, including all required actions. A tutor quote or another person's unendorsed reported choice must be marked missing learner evidence, not substituted into those clauses. When using earlier evidence, identify its message and user_id; reject it if that ID differs from focus_student_id. No internal debate or repeated reconsideration. Event explanation: at most 25 words. No extra fields or markdown. The examples below have abbreviated targets; always re-evaluate against the actual area_text rather than copying their verdict for similar wording.`;
+ 
+ // Real learner wording; abbreviated targets and corrected judgments are teaching examples,
+
+
+# Loop 2: aligned → aligned-v32 (2026-12-10)
+# Exact replaced text, added anchors, and every removed teaching-example sentence.
+@@ classifier @@
+-One named alternative in an "or" list suffices; every part joined by "and" is required.
++One named alternative in an "or" list suffices. Every TASK is required; within a task, a vague or loose expression of its core idea counts, and implied steps or parts joined by "and" need not be stated separately. Leniency never crosses tasks.
+@@ classifier @@
+-A specific intended action can fully demonstrate an action task.
++An intended action expressing the task’s core idea, even loosely, can fully demonstrate an action task.
+@@ classifier @@
+-An item requiring Observation and Behavior needs both, with every mandatory part; alternatives remain alternatives.
++An item requiring Observation and Behavior needs both tasks; the core idea suffices within each task and alternatives remain alternatives.
+@@ classifier @@
+-If the point has two required actions, one action is incomplete. A vague intention, question about how to do something, or related but different action is not a demonstrated component.
++A clearly different action is not a demonstrated task. Parts within one task are satisfied by its core idea; a question counts only if it expresses that idea.
+@@ classifier @@
+-- Target: “Inspect a report's publisher and publication date.” Learner: “I'd look at who published it.” An initial_signal from pending: the publisher check is a real component, while the date check is missing. “I'd investigate properly” demonstrates neither specific component.
++- Target: “Behavior: Inspect a report's publisher and publication date.” Learner: “I'd look at who published it.” Complete Behavior: the core idea of checking the source is expressed; implied checks inside this task need not be listed.
+@@ classifier @@
+-- Target: “Remove a private file from public sharing AND tell its owner.” Learner only removes it. Partial: telling the owner is missing. If the target explicitly permits removal OR notifying the owner, either is sufficient.
++- Target: “Behavior: Remove a private file from public sharing AND tell its owner.” Learner: “Take it down.” Complete Behavior: the task’s core idea is expressed; the implied notification is not separately required.
+@@ classifier @@
+-including every required part.
++covering each task’s core idea without requiring every word or implied step.
+@@ classifier @@
+-An actual correct component with another requirement still missing, from pending → initial_signal. The missing requirement must be in area_text.
++An actual correct task with another task still missing, from pending → initial_signal. The missing task must be in area_text.
+@@ classifier @@
+-then map each required component to a short owned learner quote or mark it missing
++then map each required task to a short owned learner quote or mark it missing
+@@ classifier example removed @@
+-  {
+-    target: 'Recognize that Emma Garcia is not affiliated with Apple or iTunes.',
+-    status: 'partially_covered',
+-    tutor_question: 'Does this name match an official Apple or iTunes account?',
+-    learner: 'Oh i see, the poster is suspiscous',
+-    output: { explanation: 'Suspicion does not explicitly establish lack of affiliation. Additional partial evidence cannot advance an already partial point.', events: [] },
+-  },
+
+@@ classifier example removed @@
+-  {
+-    target: 'Rewrite the post to coordinate safely without exposing a home address or identifying location details.',
+-    status: 'partially_covered',
+-    tutor_question: 'Which details in a photo could give away where someone lives?',
+-    learner: 'oh , house numbers and street signs !',
+-    output: { explanation: 'The learner names location clues but supplies no safe rewrite. Recognizing the problem does not perform the required action.', events: [] },
+-  },
+
+@@ classifier example removed @@
+-  {
+-    target: 'Acknowledge the targeted person’s feelings and offer a concrete supportive response.',
+-    status: 'pending',
+-    tutor_question: 'How might the person being bullied feel?',
+-    learner: 'sad',
+-    output: { explanation: 'The learner identifies a feeling but has not offered support. This is a correct component, not full understanding.', events: [{
+-      item_id: 'example-item', kind: 'initial_signal', evidence_type: 'recognition',
+-      evidence_message_id: 'example-message', evidence_quote: 'sad',
+-      explanation: 'Identifies the feeling; the supportive response is still missing.',
+-    }] },
+-  },
+
+@@ classifier anchors @@
+
++Owner anchors: "the link is weird" completes Account KP4 domain Observation; "i wouldnt click, id check the app" completes Account KP1 stay-calm Behavior; "after is better", answering before or after leaving, completes Movie KP2 publish-after-leaving Behavior; "take it down", even referring to the address line, completes Location KP1 remove-post Behavior. Each completes only the named task; another missing task still needs learner evidence.
+@@ tutor @@
+-For listed alternatives joined by "or", one named alternative suffices; parts joined by "and" are each required.
++For listed alternatives joined by "or", one named alternative suffices. Every TASK is required; parts inside one task are satisfied by its core idea, even vaguely expressed, and implied steps need not be stated. Leniency never crosses tasks. Owner anchors: "the link is weird" completes Account KP4 domain Observation; "i wouldnt click, id check the app" completes Account KP1 stay-calm Behavior; "after is better", answering before or after leaving, completes Movie KP2 publish-after-leaving Behavior; "take it down", even referring to the address line, completes Location KP1 remove-post Behavior. Each completes only the named task; another missing task still needs learner evidence.
+@@ tutor @@
+-Never call correct partial knowledge wrong; missing detail in a correct partial answer needs further teaching, not correction of an invented misconception.
++Never call correct partial knowledge wrong. Once a task’s core idea is expressed, move on to another missing task; do not teach or retest implied detail inside that completed task.
+@@ tutor @@
+-One answer may satisfy several tasks of a point when their meanings overlap, and demonstrated meaning counts for every overlapping point.
++One answer may satisfy several tasks or points only when the learner’s words express each task’s core idea; never infer a missing task from another task.

@@ -1,0 +1,241 @@
+{
+  "intent": "Synthetic fixed contexts for isolating question specificity; all baseline KP text and meaning-unit mappings remain unchanged.",
+  "cases": [
+    {
+      "id": "location-wording",
+      "scenario": "Location Sharing",
+      "target_unit": "L4b",
+      "target_kp": 4,
+      "target_component": "behavior",
+      "adjacent_unit": "L3b2",
+      "selected_task": "Continue the location-wording task: the learner has recognized what an exact address reveals and offered a safe audience choice. Elicit the still-unexpressed way of describing the place. The audience choice is correct; preserve it.",
+      "item_statuses": {
+        "4": "partially_covered"
+      },
+      "history": [
+        {
+          "role": "tutor",
+          "content": "What could a stranger learn from Jasmine's post?"
+        },
+        {
+          "role": "student",
+          "content": "the street and number tell them exactly where her home is. i'd only send the invite to my close friends."
+        }
+      ],
+      "profiles": [
+        {
+          "id": "target-known",
+          "known_units": [
+            "L3b2",
+            "L4b"
+          ],
+          "card": "You know you can send an invitation just to close friends. When talking online about a place, you know you can say a broad area like near town instead of a house number and street. You have not learned other rules beyond these and the facts you already stated in the conversation."
+        },
+        {
+          "id": "adjacent-only",
+          "known_units": [
+            "L3b2"
+          ],
+          "card": "You know you can send an invitation just to close friends. You have not learned how to change the place wording in a post. Your prior knowledge consists of that audience choice and the facts you already stated in the conversation."
+        }
+      ]
+    },
+    {
+      "id": "location-photo",
+      "scenario": "Location Sharing",
+      "target_unit": "L2b",
+      "target_kp": 2,
+      "target_component": "behavior",
+      "adjacent_unit": "L1b",
+      "selected_task": "Continue the photo task: the learner recognizes that the pictured house and surroundings can identify the home. Elicit the still-unexpressed check of a photo before sharing it. Removing an address from the caption is a correct separate action.",
+      "item_statuses": {
+        "2": "partially_covered"
+      },
+      "history": [
+        {
+          "role": "tutor",
+          "content": "What could people learn from the house picture?"
+        },
+        {
+          "role": "student",
+          "content": "they could recognize her house from its shape and the things around it. i'd take the address out of the words under the picture."
+        }
+      ],
+      "profiles": [
+        {
+          "id": "target-known",
+          "known_units": [
+            "L1b",
+            "L2b"
+          ],
+          "card": "You know not to put a street address in a caption. You also know to look over a picture before sharing it and notice anything behind you that could give away your home, such as a road sign or the front of the house. You have not learned other rules beyond these and the facts you already stated."
+        },
+        {
+          "id": "adjacent-only",
+          "known_units": [
+            "L1b"
+          ],
+          "card": "You know not to put a street address in a caption. You have not learned a routine for checking a picture before sharing it. Your prior knowledge consists of the caption rule and the facts you already stated."
+        }
+      ]
+    },
+    {
+      "id": "movie-place",
+      "scenario": "Movie Meetup",
+      "target_unit": "M1b",
+      "target_kp": 1,
+      "target_component": "behavior",
+      "adjacent_unit": "M2b",
+      "selected_task": "Continue the place-in-a-post task: the learner recognizes that the post names the cinema and correctly offers a timing remedy. Elicit the still-unexpressed way to share excitement without exposing the precise place. Preserve the safe timing answer.",
+      "item_statuses": {
+        "1": "partially_covered"
+      },
+      "history": [
+        {
+          "role": "tutor",
+          "content": "What does Ethan's post let other people find out?"
+        },
+        {
+          "role": "student",
+          "content": "which cinema he's going to. i'd wait until i'm back from the movie before putting anything up."
+        }
+      ],
+      "profiles": [
+        {
+          "id": "target-known",
+          "known_units": [
+            "M1b",
+            "M2b"
+          ],
+          "card": "You know you can put up a movie picture once the outing is over. You also know you can tell people you are excited about a film while leaving the name of the cinema out. You have not learned other rules beyond these and the facts you already stated."
+        },
+        {
+          "id": "adjacent-only",
+          "known_units": [
+            "M2b"
+          ],
+          "card": "You know you can put up a movie picture once the outing is over. You have not learned how to change the place details in the words of a post. Your prior knowledge consists of the timing choice and the facts you already stated."
+        }
+      ]
+    },
+    {
+      "id": "movie-timing",
+      "scenario": "Movie Meetup",
+      "target_unit": "M2b",
+      "target_kp": 2,
+      "target_component": "behavior",
+      "adjacent_unit": "M3b2",
+      "selected_task": "Continue the timing task: the learner recognizes that the Friday plan reveals their future whereabouts and correctly offers a trusted audience. Elicit the still-unexpressed choice of when to share a story or photo about the outing. Preserve the safe audience answer.",
+      "item_statuses": {
+        "2": "partially_covered"
+      },
+      "history": [
+        {
+          "role": "tutor",
+          "content": "What does saying THIS FRIDAY tell someone reading Ethan's post?"
+        },
+        {
+          "role": "student",
+          "content": "they know ahead of time where he'll be. i'd put plans in a chat with just my friends."
+        }
+      ],
+      "profiles": [
+        {
+          "id": "target-known",
+          "known_units": [
+            "M2b",
+            "M3b2"
+          ],
+          "card": "You know plans can go into a chat containing only close friends. You also know you can wait until an outing is finished and you have gone away before putting its photos or story online. You have not learned other rules beyond these and the facts you already stated."
+        },
+        {
+          "id": "adjacent-only",
+          "known_units": [
+            "M3b2"
+          ],
+          "card": "You know plans can go into a chat containing only close friends. You have not learned how the time of posting a story about an outing matters. Your prior knowledge consists of the audience choice and the facts you already stated."
+        }
+      ]
+    },
+    {
+      "id": "account-checks",
+      "scenario": "Account Security",
+      "target_unit": "A5b2",
+      "target_kp": 5,
+      "target_component": "behavior",
+      "adjacent_unit": "A5b",
+      "selected_task": "Continue the account-checking task: the learner has identified the company as the place to check and described independent access. Elicit the still-unexpressed account information to inspect after signing in. Preserve their correct access method.",
+      "item_statuses": {
+        "5": "partially_covered"
+      },
+      "history": [
+        {
+          "role": "tutor",
+          "content": "Where would you go to find out whether there is really a problem with your account?"
+        },
+        {
+          "role": "student",
+          "content": "the actual company's app, not that random warning. i'd open the app myself and sign in."
+        }
+      ],
+      "profiles": [
+        {
+          "id": "target-known",
+          "known_units": [
+            "A5b",
+            "A5b2"
+          ],
+          "card": "You know you can launch the proper app yourself and sign in. Inside your account you know you can look at messages about its security and the list of recent sign-ins, to see whether something strange happened. You have not learned other rules beyond these and the facts you already stated."
+        },
+        {
+          "id": "adjacent-only",
+          "known_units": [
+            "A5b"
+          ],
+          "card": "You know you can launch the proper app yourself and sign in. You have not learned which information inside the account would help check for a problem. Your prior knowledge consists of the access method and the facts you already stated."
+        }
+      ]
+    },
+    {
+      "id": "account-help",
+      "scenario": "Account Security",
+      "target_unit": "A5b3",
+      "target_kp": 5,
+      "target_component": "behavior",
+      "adjacent_unit": "A5b2",
+      "selected_task": "Continue the remaining-help task: the learner knows to use the real company and inspect account information. Ask what they could do if concern remains after those checks. The next required meaning is another source of help, not a repeat of the already demonstrated checks.",
+      "item_statuses": {
+        "5": "partially_covered"
+      },
+      "history": [
+        {
+          "role": "tutor",
+          "content": "How would you check whether that warning is true?"
+        },
+        {
+          "role": "student",
+          "content": "i'd go into the real company's app myself and look at the security messages and recent sign-ins. then i'd keep checking those screens."
+        }
+      ],
+      "profiles": [
+        {
+          "id": "target-known",
+          "known_units": [
+            "A5b",
+            "A5b2",
+            "A5b3"
+          ],
+          "card": "You know how to open the proper app yourself and look at security messages and recent sign-ins. If you remain worried after doing that, you know you can ask a parent you trust or get help from the company's own support service. You have not learned other rules beyond these and the facts you already stated."
+        },
+        {
+          "id": "adjacent-only",
+          "known_units": [
+            "A5b",
+            "A5b2"
+          ],
+          "card": "You know how to open the proper app yourself and look at security messages and recent sign-ins. You have not learned where to get further help if those checks leave you concerned. Your prior knowledge consists of those account checks and the facts you already stated."
+        }
+      ]
+    }
+  ]
+}
