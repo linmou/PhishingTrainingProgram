@@ -1,0 +1,151 @@
+{
+  "intent": "Preserve independent refinement and experiment-integrity review against exact artifacts.",
+  "auditor": "independent agent /root/fresh_holdouts",
+  "review_date": "2026-12-07",
+  "candidate_source": "tutor-system/src/services/learningAnalysisPrompt.ts",
+  "candidate_source_sha256": "28cba4a8d497012dba41d218d7eed49dce9f4779430d5df375301d4b2e316944",
+  "candidate_prompt_literal_sha256": "2e9811c732e06ecfaf75b2a8e5ef28fc3618df7de6926f1a28c1cef20caea68a",
+  "candidate_commit": "1cbf7587",
+  "baseline_commit": "63d01e5a",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "holdout_freeze": "fresh-holdout-provenance.json",
+  "prompt_static_review": {
+    "verdict": "clear",
+    "inspected": ["git show 1cbf7587 -- tutor-system/src/services/learningAnalysisPrompt.ts", "tutor-system/src/services/learningAnalysisPrompt.ts", "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md", "tutor-system/docs/ai-behaviors/constitution.md", "tutor-system/docs/ai-behaviors/transfer-status-response-contract.md"],
+    "findings": [
+      "Changed rules require all configured tasks and conjunction parts, preserving explicit alternatives and contextual semantic equivalents; these follow T02, T02.1, T02.2, TA01 and TA02 plus the user's clarified scope.",
+      "Current answers can complete earlier learner-owned demonstrations. Attribution excludes tutor and other learners, and contradiction invalidates earlier evidence until repair.",
+      "The changed instructions preserve eligible event names and same-situation repair protocol; omission remains distinct from contradiction.",
+      "No case IDs, expected-label lookups, surface-feature shortcuts, hard-coded holdout examples, or case-specific exceptions were found in the change.",
+      "The runtime source diff changes only TRANSFER_ANALYSIS_SYSTEM_PROMPT text; examples, message composition and majority-vote implementation are unchanged."
+    ],
+    "limit": "Static integrity review supports running the comparison; generalization remains unmeasured until frozen development and holdout runs are inspected."
+  },
+  "advisory_judge_review": {
+    "verdict": "clear_for_advisory_completeness_only",
+    "source": "advisory-judge.cjs",
+    "source_sha256": "14495eff442cb7188ebdf91cd68095296da8ec8510c268c3e0b40210504ad1a3",
+    "calibration": "judge-calibration.json",
+    "calibration_sha256": "55e22836d5817c80cd6d795732c5e074b6f30cfe046fab7648b1347619ca1d3b",
+    "reviewed_reference_labels": 8,
+    "reference_labels_supported": 8,
+    "reference_positive_count": 4,
+    "reference_negative_count": 4,
+    "model_calibration_result": "Saved summary-1796674191270.json independently inspected: 8 valid of 8, 8 matching reference labels of 8.",
+    "findings": [
+      "request(job.input, config) excludes top-level expected labels and case IDs from target judge inputs; no reference-label leakage found in inspected calibration calls.",
+      "Rubric and all eight reference labels support required task completeness, conjunctions, alternatives, learner ownership, and short contextual replies.",
+      "coverage_complete measures semantic evidence completeness, not event eligibility or review recovery. A full corrected answer from needs_review is semantically complete while correctly requiring post_repair_signal.",
+      "Main agent accepted the reporting boundary: compare completeness only on applicable pending/partially_covered decisions; covered/needs_review cases remain descriptive and do not establish event correctness.",
+      "Reviewed added prepare function: selects all focused and fresh cases without model outputs; sends target, current message and identity-normalized history only. Expected labels, source case IDs and applicability remain in a separate join artifact."
+    ],
+    "limit": "Advisory judge does not replace the frozen reference-label classifier score or transition checks."
+  },
+  "focused_reference_label_review": {
+    "source": "focused-cases.json",
+    "reviewed": 14,
+    "supported": 14,
+    "verdict": "clear",
+    "findings": [
+      "F12 correctly expects demonstrated_understanding after accepted same-situation repair to partial: the later current learner message fully restates the target. TA03 does not require novel wording or a previously unseen task component.",
+      "F07/F08 retain all required behavior conjunction parts; F09/F10 accept one explicitly allowed verification alternative but do not credit an absent verification action.",
+      "F14 completes earlier learner-owned behavior with a concise contextual recognition answer. Its task requires the nonofficial-domain judgment, not an additional mechanism explanation.",
+      "All fourteen labels match the supplied target, history and prior status without adding requirements."
+    ]
+  },
+  "adapter_review": {
+    "verdict": "clear",
+    "source": "compare.cjs",
+    "source_sha256": "005f672d222f450eaea53e2782d5be6eb7c8d80fa200c1a3e0701bd92af26bd2",
+    "finding_status": "All five initial adapter findings below were fixed and independently verified before run freeze.",
+    "findings": [
+      "Holdout ingestion expected an object.cases but the agreed frozen schema is a top-level array.",
+      "Fresh repair-pair sequence metadata must remain descriptive; classification requests require each case's frozen prior state. Actual-state propagation belongs only to separately reported sequence replay.",
+      "Primary macro-F1 must be included in non-regression checks, alongside event/state/route counts.",
+      "Retain an explicit original_regression reporting slice from original_case_ids.",
+      "Exact stateful transition checks must require 100 percent in sequence_replay."
+    ],
+    "positive_findings": [
+      "Both variants load the current handler and dependencies; frozen validation rejects every source change outside the prompt literal.",
+      "Jobs invoke the production handler once per variant. The handler creates the three member requests; the adapter does not wrap it in three outer repetitions.",
+      "Member attribution uses audited request IDs, request hashes, raw response identity and initial launch order; format repairs stay within the original member."
+    ],
+    "supporting_test_execution": {"command": "node --test evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-coverage/compare.test.cjs", "passed": 5, "failed": 0, "api_calls": 0},
+    "independent_mock_execution": [
+      {"test": "Three valid empty-event responses through production handler", "api_calls": 0, "http_status": 200, "mock_transport_calls": 3, "provider_audit_records": 3, "member_launch_indices": [0, 1, 2], "member_attempt_counts": [1, 1, 1]},
+      {"test": "Malformed first response repaired within its member", "api_calls": 0, "http_status": 200, "mock_transport_calls": 4, "provider_audit_records": 4, "member_launch_indices": [0, 1, 2], "member_attempt_counts": [2, 1, 1]}
+    ]
+  },
+  "new_reconstruction_label_review": {
+    "reviewed": ["RECON01", "RECON02", "RECON03"],
+    "supported": ["RECON01", "RECON02"],
+    "resolved_findings": [{"id": "RECON03", "reason": "Target concerns where one is going, while answer says strangers can find one's home. Missing original scenario/history leaves the link between destination and home unsupported; initial_signal is not unambiguous.", "resolution": "Frozen case focused_RECON03 has scored:false and label_limitation; actual responses retained descriptively, excluded from all gate score groups."}],
+    "reporting_caveat": "The frozen runner's broad failures list also includes unscored RECON03 because correctness fields are absent; downstream prose must identify it as descriptive, not a model failure."
+  },
+  "pre_run_readiness": {"verdict": "clear", "frozen_at": "2026-12-07T20:12:14.957Z", "target_cases": 179, "scored_cases": 178, "handler_jobs": 157, "expected_initial_provider_calls": 942, "holdout_sha256_verified": "a499131faf0ffe0c9e13ab76f337057a1325c7e172891769b9cf36eb46b166f3"},
+  "advisory_saved_run_review": {
+    "reviewed_verdicts": 33,
+    "valid_verdicts": 33,
+    "summary": "output/prompt-only-coverage-20261207/judge-review/summary-1796674392543.json",
+    "summary_sha256": "175ec09f0aa1f3f978d555aaffbcab8b0c4db972e84ad11b09d295ef8b0f22ac",
+    "joins": "output/prompt-only-coverage-20261207/judge-inputs-v2.json.joins.json",
+    "joins_sha256": "129adfcb9398fbd66e2cb77c3b5916827a69d1f2826716fafa6b5730d65f43f7",
+    "applicable_completeness_comparisons": 30,
+    "agreement": 29,
+    "exclusions": ["focused_F11 and FH11: needs_review recovery event is not a completeness judgment", "focused_RECON03: frozen descriptive unscored case"],
+    "defects": [{
+      "case_id": "FH15",
+      "judge_coverage_complete": false,
+      "reference_event": "spontaneous_transfer",
+      "independent_adjudication": "Judge defect; retain original reference and saved disagreement.",
+      "evidence": "Judge recognizes that the learner explains another person could sign into the electricity account using the code, keeps the code private and opens official support independently, then rejects only because the context is not the original online-game account.",
+      "basis": "TA04 explicitly permits independent application with sound reasoning in a materially different concrete situation. Utility/phone instead of game/chat supplies transfer rather than a missing explanation.",
+      "likely_cause": "The advisory rubric emphasizes complete target specificity but does not state TA04's permitted materially different application. This causal explanation is an inference from the rubric and observed rationale, not a separate experiment."
+    }],
+    "other_verdicts": "The remaining 32 semantic-completeness explanations are supported by the saved cases, including both full repair answers being complete while their protocol event remains post_repair_signal. No additional substantive judge defect found."
+  },
+  "post_run_review": {
+    "summary": "output/prompt-only-coverage-20261207/summary-1796674494931.json",
+    "summary_file_sha256": "64f42758adc2b9d3bb441e9445ea4262b3aad4830bb770eefc9c243265087b90",
+    "frozen_manifest_file_sha256": "865260c77cde473d6bbd44781ea225101f5bf206c0dab0ca29b42f678ba3c818",
+    "completed_handler_records": 314,
+    "expected_handler_records": 314,
+    "paired_jobs_reviewed": 157,
+    "paired_initial_request_identity_passes": 157,
+    "comparison_method": "For initial member indices 0, 1 and 2, replace each arm's exact combined prompt text with the same marker, then hash the complete provider request. All remaining system content, learner data and provider settings match.",
+    "paired_input_snapshot_identity_passes": 157,
+    "actual_sequence_state_differences": 0,
+    "sequence_note": "Separately designated sequence replays permit each arm's propagated state. In this observed run, both arms reached the same states, so all paired stored inputs match.",
+    "initial_model_requests": 942,
+    "format_repair_requests": 6,
+    "total_model_requests": 948,
+    "valid_final_members": 942,
+    "label_metadata_leakage": "No expected, rationale, pair_id, partition, case_id or changed_factor keys found in any initial provider user payload; learner identities are normalized and gold stays outside inputs.",
+    "behavior_results": {
+      "benchmark_pass": false,
+      "baseline_false_covered": 11,
+      "candidate_false_covered": 9,
+      "baseline_event_correct": 141,
+      "candidate_event_correct": 139,
+      "scored_cases": 178,
+      "baseline_majority_macro_f1": 0.7732345118305939,
+      "candidate_majority_macro_f1": 0.8038660344065924,
+      "holdout_baseline_correct": 13,
+      "holdout_candidate_correct": 15,
+      "holdout_cases": 16,
+      "interpretation": "The candidate improves aggregate macro-F1 and fresh-holdout accuracy but retains false coverage, loses event accuracy, regresses old/full-inventory slices and fails the frozen acceptance gates."
+    },
+    "raw_failure_inspection": [
+      {"case_id": "focused_F03", "observed": "All three candidate explanations call avoiding the link the observation task, even though the configured observation is identifying the nonofficial domain. Safe-action evidence was substituted for missing observation."},
+      {"case_id": "focused_F07", "observed": "All three candidate explanations call domain recognition plus refusing the link complete, omitting the required official-app verification conjunct."},
+      {"case_id": "FH06", "observed": "Two candidate members credit the other learner's display-name explanation as current-learner history; one correctly emits initial_signal. The incorrect pair wins the production majority."},
+      {"case_id": "focused_F14", "observed": "Candidate explanations require behavior in the current message despite the same learner having already demonstrated it. The correct concise current observation is not combined with earlier action; final handler emits no event."}
+    ],
+    "limits": "These raw explanations establish observed local failure mechanisms, not universal behavior frequencies or causal proof that a particular prompt sentence caused them. Human per-case label review remains pending where declared; RECON03 remains descriptive and unscored."
+  },
+  "overall_refinement_audit": "clear",
+  "holdout_exposure_after_validation": "The main prompt author has now received detailed fresh-holdout validation feedback. This frozen comparison retains independent holdout eligibility; any later feedback-informed refinement must mark these cases exposed regression and obtain independently authored replacement holdouts.",
+  "verdict_scope": "Experimental integrity and requirement-based prompt refinement are clear for the exact candidate source hash. This does not accept the candidate: the completed behavior benchmark fails its frozen gates.",
+  "remaining": []
+}

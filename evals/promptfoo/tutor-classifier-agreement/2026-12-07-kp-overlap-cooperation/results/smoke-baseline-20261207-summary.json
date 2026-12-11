@@ -1,0 +1,67 @@
+{
+  "run_id": "smoke-baseline-20261207",
+  "frozen_sha256": "f01587eac42016c1e44d6455b03844a6ce16b8ad43f10670f46753d1851d7d36",
+  "kp_list_sha256": "9d6faaf550505b48bf5df90cec6289d27dbc652853f619b60bd3e9bd4576e2f8",
+  "gold": {
+    "status": "not_scored",
+    "sha256": null
+  },
+  "rows": [
+    {
+      "room_id": "dd8a8dcd-0c1c-40dc-8343-f214d612ef05",
+      "scenario": "Location Sharing",
+      "repetition": 1,
+      "errors": 10,
+      "decisions": 5,
+      "generated": 0,
+      "missing_or_error": 5,
+      "D1": 0,
+      "D1_unevaluable": 5,
+      "replay_consolidations": 0,
+      "instruction_fidelity": {
+        "numerator": 0,
+        "denominator": 5,
+        "fraction": 0
+      },
+      "production_consolidation_recall": {
+        "numerator": 0,
+        "denominator": 1,
+        "fraction": 0
+      },
+      "consolidation_agreement": {
+        "numerator": 0,
+        "denominator": 5,
+        "fraction": 0
+      }
+    }
+  ],
+  "missing": [],
+  "overall": {
+    "decisions": 5,
+    "generated": 0,
+    "missing_or_error": 5,
+    "D1": 0,
+    "D1_unevaluable": 5,
+    "replay_consolidations": 0,
+    "instruction_fidelity": {
+      "numerator": 0,
+      "denominator": 5,
+      "fraction": 0
+    },
+    "production_consolidation_recall": {
+      "numerator": 0,
+      "denominator": 1,
+      "fraction": 0
+    },
+    "consolidation_agreement": {
+      "numerator": 0,
+      "denominator": 5,
+      "fraction": 0
+    }
+  },
+  "fidelity_gate": {
+    "minimum_production_consolidation_recall": 0.7,
+    "status": "diagnostic_only",
+    "acceptance": "Gold metrics are not scored yet."
+  }
+}

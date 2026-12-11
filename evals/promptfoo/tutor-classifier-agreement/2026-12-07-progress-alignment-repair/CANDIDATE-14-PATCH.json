@@ -1,0 +1,12 @@
+{
+  "replacements": [
+    {
+      "old": "ASSESS MEANING\n",
+      "new": "EVIDENCE BOUNDARIES\nInterpret an elliptical answer by completing only the grammar of the immediately preceding question. For example, after 'What would you inspect before uploading?', 'identifying details' means 'I would inspect identifying details before uploading'; it is an answer, not a request for instructions. Do not require a complete sentence or repeated examples. This differs from 'yes', 'no' or 'okay' after the tutor has already supplied the conclusion: that agreement does not independently demonstrate the supplied observation or explanation. A short answer to a neutral recognition question can still demonstrate recognition when it adds the requested fact.\nWhen combining current and earlier evidence, preserve the particular consequence named in the configured point. Recognizing that an announced trip lets someone meet you at the destination does not establish recognizing when you expect to be away from home. Likewise, a precaution alone does not supply its missing observation. Mark only what this learner actually expressed; do not replace a missing requirement with a related safety idea.\n\nASSESS MEANING\n"
+    },
+    {
+      "old": "For each relevant item, first name its minimal actual requirement from area_text; then map each required component to a short owned learner quote or mark it missing; then select the event.",
+      "new": "Begin the explanation with the contextual meaning of the current answer: state the preceding question and the learner's answer together as one factual proposition, without adding any new fact or reason. A category such as identifying details can answer what to check without listing individual examples. Do not assess an elliptical answer as an isolated sentence. For each relevant item, first name its minimal actual requirement from area_text; then map each required component to a short owned learner quote or mark it missing; then select the event. Preserve the specific relationship in that requirement when matching earlier evidence; a different consequence is missing evidence, even if both consequences motivate the same precaution."
+    }
+  ]
+}

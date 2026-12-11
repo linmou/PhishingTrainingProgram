@@ -1,0 +1,5 @@
+{
+  "threshold": 0.81,
+  "frozen_at": "2026-12-10T08:12:11.670Z",
+  "rule": "min binary errors on panel, ties to higher threshold"
+}

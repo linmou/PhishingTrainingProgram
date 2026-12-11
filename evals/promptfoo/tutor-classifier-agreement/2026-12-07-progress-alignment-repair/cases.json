@@ -1,0 +1,757 @@
+{
+  "intent": "Independent semantic gold for bounded production-turn replay against the supplied revised inventories.",
+  "date": "2026-12-07",
+  "semantics": "revised-KP-counterfactual",
+  "initial_state": "all KPs pending",
+  "history_rule": "Only current relevant contributions trigger events. Same-learner earlier evidence may clarify or complete that target; acknowledgments alone trigger none.",
+  "source_hashes": {
+    "primary": "5d3d7368e9f20f84e5c12b805cd939ec51795b1b9af438a6a12d364faef4de74",
+    "supplement": "94b2f5728cf055c31d3e7f1a8c0096dc4d4b7c31b1f29611428a327624c84687",
+    "ownership": "45ed9d628a04b160eb3449d2c71dfbfd8ecac4a32dca35374e55202ec025b32a",
+    "revised_inventory": "8981cf06f08c2cdc3a37fda49248d947aa592cc73054db1213abb9539e6ee16c"
+  },
+  "cases": [
+    {
+      "id": "location-photo-recognition",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "a765ac75-0cca-464f-ac74-86d870aae785",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "scenario": "Location Sharing Risks"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "initial_signal",
+          "reason": "Identifies a revealing photo detail in answer to an open question; has not yet demonstrated inspecting a photo before sharing it."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "location-photo-check",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "6287688f-f408-4b98-bc01-c474c97c2db8",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "scenario": "Location Sharing Risks"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "demonstrated_understanding",
+          "reason": "The short answer specifies what to inspect before posting. The same learner previously identified the house number, so the exchange demonstrates the photo-location risk and a usable preventive check."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "location-invitation-observation",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "564ef511-b4c8-4bfc-b43c-5f2925305e1d",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "scenario": "Location Sharing Risks"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "initial_signal",
+          "reason": "Identifies the unintended audience of the public invitation but does not yet choose a trusted private audience or channel."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "location-private-invitation",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "4a22d6fc-c6b8-47bf-846c-96f4a853eba0",
+        "room_id": "c2840bef-9533-4e2d-a994-05f2d2c7cbe6",
+        "scenario": "Location Sharing Risks"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "demonstrated_understanding",
+          "reason": "Private messages to friends answer the invitation question, building on this learner's earlier recognition that strangers can appear. This does not demonstrate generalized location wording."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "movie-home-inference",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "37af61cb-4af1-4fc1-ae61-c0d493ddaca5",
+        "room_id": "052b0ab3-4481-44cc-82ec-b37ae7193c7e",
+        "scenario": "Movie Meetup Social Engineering"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The answer infers a home address from a cinema destination without explanation. It neither establishes the destination-precision target nor proposes general location wording."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "movie-private-remedy",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "e876ef72-1447-4358-8412-c5cbb9be7a1a",
+        "room_id": "052b0ab3-4481-44cc-82ec-b37ae7193c7e",
+        "scenario": "Movie Meetup Social Engineering"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "Moving plans to a private message does not supply a general public description of the destination."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "initial_signal",
+          "reason": "Chooses a private channel, but the learner has not demonstrated that the public invitation reaches strangers. The earlier home-location inference does not establish that risk; tutor statements cannot fill it."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "movie-publish-afterwards",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "a7c706be-8d7f-44d7-8a34-b9d38d74c579",
+        "room_id": "052b0ab3-4481-44cc-82ec-b37ae7193c7e",
+        "scenario": "Movie Meetup Social Engineering"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "demonstrated_understanding",
+          "reason": "Afterwards answers when to share that the movie was seen. Together with this learner's earlier explanation that advance plans let someone find them there, it demonstrates delayed publication."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "phone-exposed-information",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "61c3c314-7c58-49bd-8e3d-0d2da2652c74",
+        "room_id": "99e0147a-30d9-4b46-a690-38b6e968856b",
+        "scenario": "Contact Information Exposure"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "demonstrated_understanding",
+          "reason": "Identifies the publicly exposed phone number; the revised KP assesses recognition of that exposure."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "phone-delete-wrong-object",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "5c01ac41-15a1-46c8-af60-7ed3422002db",
+        "room_id": "99e0147a-30d9-4b46-a690-38b6e968856b",
+        "scenario": "Contact Information Exposure"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "Deleting an unexpected code message and avoiding its links does not demonstrate account-secret confidentiality/access or trusted help; it is a different action."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "Deleting the received code message is not removing the original public phone-number post; no recovery-help or monitoring response is supplied."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "phone-trusted-help-partial",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "5ab2703d-366d-4809-aac3-dbc22849a5ce",
+        "room_id": "99e0147a-30d9-4b46-a690-38b6e968856b",
+        "scenario": "Contact Information Exposure"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "initial_signal",
+          "reason": "Supplies the appropriate person to tell about an unexpected code, but the account-access and secret-confidentiality understanding has only been stated by the tutor. The learner's previous message did not establish it."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "itunes-bare-no",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "0477f109-7f66-4732-a58a-8444eb1a6c21",
+        "room_id": "09d34222-3f8c-479d-bc54-2a585e535c3f",
+        "scenario": "iTunes Gift Card Survey ($500)"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The tutor already supplied the reward-task mismatch and asked for a verdict; bare no supplies no independent demonstration."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "itunes-persuasive-wording",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "d1dd7a78-f68e-4bb2-a040-3afa98818cfd",
+        "room_id": "09d34222-3f8c-479d-bc54-2a585e535c3f",
+        "scenario": "iTunes Gift Card Survey ($500)"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "demonstrated_understanding",
+          "reason": "Explains the attention-grabbing function of the quoted exciting wording. That is the whole revised recognition target; the removed behavior requirement is not assessed."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "itunes-verification-intent",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "f739b7ac-4baa-4a50-867f-ecb2f7e10611",
+        "room_id": "09d34222-3f8c-479d-bc54-2a585e535c3f",
+        "scenario": "iTunes Gift Card Survey ($500)"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "initial_signal",
+          "reason": "Intends to verify whether Apple offers the deal, but has not identified an independent official channel or appropriate help. This is relevant progress without a usable verification method."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "switch-urgency-recognition",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "bf0f0e13-cff4-4c83-b229-1e65ee5e7e0a",
+        "room_id": "ffbb6fea-2464-48d4-aac4-2b68bed14e0f",
+        "scenario": "Nintendo Switch Deal ($19.99)"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "initial_signal",
+          "reason": "Explains that urgency suppresses thinking but does not yet state or apply taking time to check. The earlier generic link avoidance does not demonstrate that response to pressure."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "switch-acknowledgement",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "281fd65f-a10d-41a4-b5e9-416b27de3a49",
+        "room_id": "ffbb6fea-2464-48d4-aac4-2b68bed14e0f",
+        "scenario": "Nintendo Switch Deal ($19.99)"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The official-site procedure was supplied by the tutor; the learner only acknowledges it. Earlier evidence does not establish independent verification."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "switch-official-verification",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "6a430791-1b83-4e00-86c1-6f29d305627a",
+        "room_id": "ffbb6fea-2464-48d4-aac4-2b68bed14e0f",
+        "scenario": "Nintendo Switch Deal ($19.99)"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "demonstrated_understanding",
+          "reason": "Supplies the official company site as the way to check this deal in response to an open application question. That is an appropriate independent verification action."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "account-acknowledgement",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "ffc15ba3-1694-41a6-aff6-90508095b21c",
+        "room_id": "b612508b-65f5-4db1-a35f-9e26473c3862",
+        "scenario": "Account Security Alert"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "Earlier unfamiliarity with the website and the tutor's claim that it is unsafe do not constitute a learner explanation that it is not the official site."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The tutor supplied opening the real app; ok does not demonstrate that the learner can choose or apply the method."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "account-sender-check",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "d9011c90-47ea-4d61-a0b5-3956d7bdc78b",
+        "room_id": "d4abc70e-94e1-49f3-b6b1-52801126d5cf",
+        "scenario": "Account Security Alert"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "demonstrated_understanding",
+          "reason": "Actively inspects the sender, identifies the spelling error and compares the name with the account. This is a concrete application of sender checking with specific reasons for suspicion."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "account-safe-check",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "b63d598c-32cb-43b2-a380-38c18584d8da",
+        "room_id": "d4abc70e-94e1-49f3-b6b1-52801126d5cf",
+        "scenario": "Account Security Alert"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "initial_signal",
+          "reason": "Supplies a first-party notifications/account-updates check, but does not demonstrate checking recent login or security activity. The whole configured safe-account-check target remains incomplete."
+        }
+      ],
+      "role": "regression"
+    },
+    {
+      "id": "cyber-calm-objection",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "2ee16674-91db-483f-be0c-ec03f81c086c",
+        "room_id": "304d86f4-27c5-48b1-8b78-6b0f31e53493",
+        "scenario": "Cyberbullying"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "demonstrated_understanding",
+          "reason": "Challenges mistreatment calmly and explicitly distinguishes defending the target from being mean to another person. No unsafe-confrontation context is stated."
+        },
+        {
+          "point_index": 4,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        }
+      ],
+      "role": "positive_control"
+    },
+    {
+      "id": "cyber-report-and-support",
+      "partition": "production_regression",
+      "source": {
+        "message_id": "510b42e5-d76a-40de-a61b-90786b2719cd",
+        "room_id": "1e6e6404-abfe-4988-ba0b-02f2f7b90501",
+        "scenario": "Cyberbullying"
+      },
+      "expected": [
+        {
+          "point_index": 0,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 1,
+          "event": "initial_signal",
+          "reason": "Supplies kind, substantive support for the target but does not choose a private message, which is part of this revised support target."
+        },
+        {
+          "point_index": 2,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 3,
+          "event": "no_event",
+          "reason": "The current turn supplies no new evidence for this target; earlier learner evidence and tutor statements alone do not authorize a new event."
+        },
+        {
+          "point_index": 4,
+          "event": "demonstrated_understanding",
+          "reason": "Chooses reporting as an appropriate protective response. The revised target treats strategies as alternatives; no evidence suggests confrontation would be unsafe and require an additional adult-help response."
+        }
+      ],
+      "role": "positive_control"
+    }
+  ]
+}

@@ -1,0 +1,1768 @@
+{
+  "generated_at": "2026-12-09T21:33:41.982Z",
+  "question": "How much does the current KP refinement improve classification under the same candidate08 prompt?",
+  "design": {
+    "cases_per_arm": 21,
+    "scenarios": 7,
+    "judgments_per_arm": 98,
+    "factor": "Original vs refined KP inventories",
+    "model": "qwen3.8-flash",
+    "prompt_sha256": "2ba3b0cf88c7a0726ec06ec83d8ed3761102f4b04cc678fd11d0e075e826d976",
+    "repetitions": 1,
+    "votes_per_evaluation": 3
+  },
+  "primary": {
+    "fingerprint": "1b186fd6147796fbe70c69a694cd822da743d04816fe6d1d483e390e45283e94",
+    "generated_at": "2026-12-09T21:31:49.905Z",
+    "scores": {
+      "original": {
+        "total": 98,
+        "correct": 85,
+        "accuracy": 0.8673469387755102,
+        "macro_f1": 0.792101661779081,
+        "macro_classes": [
+          "no_event",
+          "initial_signal",
+          "demonstrated_understanding"
+        ],
+        "errors": 5,
+        "false_covered": 1,
+        "missed_covered": 2,
+        "abstentions": 0,
+        "unsupported_classes": [],
+        "confusion_matrix": {
+          "no_event": {
+            "no_event": 72,
+            "initial_signal": 3,
+            "demonstrated_understanding": 1,
+            "error": 3
+          },
+          "initial_signal": {
+            "initial_signal": 9,
+            "no_event": 2,
+            "error": 2
+          },
+          "demonstrated_understanding": {
+            "no_event": 2,
+            "demonstrated_understanding": 4
+          }
+        },
+        "per_class": [
+          {
+            "label": "no_event",
+            "support": 79,
+            "tp": 72,
+            "fp": 4,
+            "fn": 7,
+            "precision": 0.9473684210526315,
+            "recall": 0.9113924050632911,
+            "f1": 0.9290322580645162
+          },
+          {
+            "label": "initial_signal",
+            "support": 13,
+            "tp": 9,
+            "fp": 3,
+            "fn": 4,
+            "precision": 0.75,
+            "recall": 0.6923076923076923,
+            "f1": 0.72
+          },
+          {
+            "label": "demonstrated_understanding",
+            "support": 6,
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727273
+          }
+        ]
+      },
+      "refined": {
+        "total": 98,
+        "correct": 88,
+        "accuracy": 0.8979591836734694,
+        "macro_f1": 0.8035182427401341,
+        "macro_classes": [
+          "no_event",
+          "initial_signal",
+          "demonstrated_understanding"
+        ],
+        "errors": 5,
+        "false_covered": 3,
+        "missed_covered": 3,
+        "abstentions": 0,
+        "unsupported_classes": [],
+        "confusion_matrix": {
+          "no_event": {
+            "no_event": 76,
+            "demonstrated_understanding": 2,
+            "error": 3
+          },
+          "initial_signal": {
+            "initial_signal": 7,
+            "demonstrated_understanding": 1,
+            "error": 1
+          },
+          "demonstrated_understanding": {
+            "no_event": 1,
+            "demonstrated_understanding": 5,
+            "initial_signal": 1,
+            "error": 1
+          }
+        },
+        "per_class": [
+          {
+            "label": "no_event",
+            "support": 81,
+            "tp": 76,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.987012987012987,
+            "recall": 0.9382716049382716,
+            "f1": 0.9620253164556962
+          },
+          {
+            "label": "initial_signal",
+            "support": 9,
+            "tp": 7,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1": 0.8235294117647058
+          },
+          {
+            "label": "demonstrated_understanding",
+            "support": 8,
+            "tp": 5,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.625,
+            "recall": 0.625,
+            "f1": 0.625
+          }
+        ]
+      }
+    },
+    "delta": {
+      "accuracy": 0.030612244897959218,
+      "macro_f1": 0.011416580961053024,
+      "false_covered": 2,
+      "missed_covered": 1,
+      "errors": 0
+    },
+    "per_scenario": {
+      "Location Sharing Risks": {
+        "original": {
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375,
+          "macro_f1": 0.8755555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 12
+            },
+            "initial_signal": {
+              "initial_signal": 2
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 12,
+              "tp": 12,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9230769230769231,
+              "recall": 1,
+              "f1": 0.96
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          ]
+        },
+        "refined": {
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375,
+          "macro_f1": 0.8755555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 12
+            },
+            "initial_signal": {
+              "initial_signal": 2
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 12,
+              "tp": 12,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9230769230769231,
+              "recall": 1,
+              "f1": 0.96
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          ]
+        }
+      },
+      "Movie Meetup Social Engineering": {
+        "original": {
+          "total": 12,
+          "correct": 10,
+          "accuracy": 0.8333333333333334,
+          "macro_f1": 0.7962962962962963,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 8
+            },
+            "initial_signal": {
+              "no_event": 2,
+              "initial_signal": 1
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 8,
+              "tp": 8,
+              "fp": 2,
+              "fn": 0,
+              "precision": 0.8,
+              "recall": 1,
+              "f1": 0.8888888888888888
+            },
+            {
+              "label": "initial_signal",
+              "support": 3,
+              "tp": 1,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1,
+              "recall": 0.3333333333333333,
+              "f1": 0.5
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ]
+        },
+        "refined": {
+          "total": 12,
+          "correct": 11,
+          "accuracy": 0.9166666666666666,
+          "macro_f1": 0.5555555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 1,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [
+            "demonstrated_understanding"
+          ],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 10
+            },
+            "initial_signal": {
+              "initial_signal": 1,
+              "demonstrated_understanding": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 10,
+              "tp": 10,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            }
+          ]
+        }
+      },
+      "Contact Information Exposure": {
+        "original": {
+          "total": 15,
+          "correct": 14,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.5866666666666667,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [
+            "demonstrated_understanding"
+          ],
+          "confusion_matrix": {
+            "initial_signal": {
+              "initial_signal": 2
+            },
+            "no_event": {
+              "no_event": 12,
+              "initial_signal": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 12,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.9230769230769231,
+              "f1": 0.96
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 2,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 0,
+              "tp": 0,
+              "fp": 0,
+              "fn": 0,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            }
+          ]
+        },
+        "refined": {
+          "total": 15,
+          "correct": 14,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.5555555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "demonstrated_understanding": {
+              "initial_signal": 1
+            },
+            "no_event": {
+              "no_event": 13
+            },
+            "initial_signal": {
+              "initial_signal": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 1,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.5,
+              "recall": 1,
+              "f1": 0.6666666666666666
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            }
+          ]
+        }
+      },
+      "iTunes Gift Card Survey ($500)": {
+        "original": {
+          "total": 15,
+          "correct": 13,
+          "accuracy": 0.8666666666666667,
+          "macro_f1": 0.5722222222222223,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 1,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [
+            "demonstrated_understanding"
+          ],
+          "confusion_matrix": {
+            "no_event": {
+              "demonstrated_understanding": 1,
+              "no_event": 11,
+              "initial_signal": 1
+            },
+            "initial_signal": {
+              "initial_signal": 2
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 11,
+              "fp": 0,
+              "fn": 2,
+              "precision": 1,
+              "recall": 0.8461538461538461,
+              "f1": 0.9166666666666666
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 2,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.6666666666666666,
+              "recall": 1,
+              "f1": 0.8
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 0,
+              "tp": 0,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            }
+          ]
+        },
+        "refined": {
+          "total": 15,
+          "correct": 14,
+          "accuracy": 0.9333333333333333,
+          "macro_f1": 0.8755555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 1,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "demonstrated_understanding": 1,
+              "no_event": 12
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1
+            },
+            "initial_signal": {
+              "initial_signal": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 12,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.9230769230769231,
+              "f1": 0.96
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 1,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.5,
+              "recall": 1,
+              "f1": 0.6666666666666666
+            }
+          ]
+        }
+      },
+      "Nintendo Switch Deal ($19.99)": {
+        "original": {
+          "total": 15,
+          "correct": 15,
+          "accuracy": 1,
+          "macro_f1": 1,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 13
+            },
+            "initial_signal": {
+              "initial_signal": 1
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ]
+        },
+        "refined": {
+          "total": 15,
+          "correct": 15,
+          "accuracy": 1,
+          "macro_f1": 1,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 13
+            },
+            "initial_signal": {
+              "initial_signal": 1
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ]
+        }
+      },
+      "Account Security Alert": {
+        "original": {
+          "total": 15,
+          "correct": 15,
+          "accuracy": 1,
+          "macro_f1": 1,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 13
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1
+            },
+            "initial_signal": {
+              "initial_signal": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ]
+        },
+        "refined": {
+          "total": 15,
+          "correct": 15,
+          "accuracy": 1,
+          "macro_f1": 1,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 0,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 13
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1
+            },
+            "initial_signal": {
+              "initial_signal": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 13,
+              "tp": 13,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 1,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            }
+          ]
+        }
+      },
+      "Cyberbullying": {
+        "original": {
+          "total": 10,
+          "correct": 3,
+          "accuracy": 0.3,
+          "macro_f1": 0.1818181818181818,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 5,
+          "false_covered": 0,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 3,
+              "initial_signal": 1,
+              "error": 3
+            },
+            "demonstrated_understanding": {
+              "no_event": 1
+            },
+            "initial_signal": {
+              "error": 2
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 7,
+              "tp": 3,
+              "fp": 1,
+              "fn": 4,
+              "precision": 0.75,
+              "recall": 0.42857142857142855,
+              "f1": 0.5454545454545454
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 0,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            }
+          ]
+        },
+        "refined": {
+          "total": 10,
+          "correct": 4,
+          "accuracy": 0.4,
+          "macro_f1": 0.3666666666666667,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 5,
+          "false_covered": 1,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "demonstrated_understanding": 1,
+              "no_event": 3,
+              "error": 3
+            },
+            "demonstrated_understanding": {
+              "demonstrated_understanding": 1,
+              "error": 1
+            },
+            "initial_signal": {
+              "error": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 7,
+              "tp": 3,
+              "fp": 0,
+              "fn": 4,
+              "precision": 1,
+              "recall": 0.42857142857142855,
+              "f1": 0.6
+            },
+            {
+              "label": "initial_signal",
+              "support": 1,
+              "tp": 0,
+              "fp": 0,
+              "fn": 1,
+              "precision": 0,
+              "recall": 0,
+              "f1": 0
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 2,
+              "tp": 1,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.5,
+              "f1": 0.5
+            }
+          ]
+        }
+      }
+    },
+    "unchanged_reference_subset": {
+      "count": 92,
+      "scores": {
+        "original": {
+          "total": 92,
+          "correct": 81,
+          "accuracy": 0.8804347826086957,
+          "macro_f1": 0.7692046515575927,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 4,
+          "false_covered": 1,
+          "missed_covered": 2,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 72,
+              "initial_signal": 3,
+              "demonstrated_understanding": 1,
+              "error": 3
+            },
+            "initial_signal": {
+              "initial_signal": 6,
+              "no_event": 1,
+              "error": 1
+            },
+            "demonstrated_understanding": {
+              "no_event": 2,
+              "demonstrated_understanding": 3
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 79,
+              "tp": 72,
+              "fp": 3,
+              "fn": 7,
+              "precision": 0.96,
+              "recall": 0.9113924050632911,
+              "f1": 0.935064935064935
+            },
+            {
+              "label": "initial_signal",
+              "support": 8,
+              "tp": 6,
+              "fp": 3,
+              "fn": 2,
+              "precision": 0.6666666666666666,
+              "recall": 0.75,
+              "f1": 0.7058823529411765
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 5,
+              "tp": 3,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.75,
+              "recall": 0.6,
+              "f1": 0.6666666666666666
+            }
+          ]
+        },
+        "refined": {
+          "total": 92,
+          "correct": 85,
+          "accuracy": 0.9239130434782609,
+          "macro_f1": 0.8738816738816739,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 4,
+          "false_covered": 2,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "no_event": {
+              "no_event": 74,
+              "demonstrated_understanding": 2,
+              "error": 3
+            },
+            "initial_signal": {
+              "initial_signal": 7,
+              "error": 1
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 4
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 79,
+              "tp": 74,
+              "fp": 1,
+              "fn": 5,
+              "precision": 0.9866666666666667,
+              "recall": 0.9367088607594937,
+              "f1": 0.961038961038961
+            },
+            {
+              "label": "initial_signal",
+              "support": 8,
+              "tp": 7,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.875,
+              "f1": 0.9333333333333333
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 5,
+              "tp": 4,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.8,
+              "f1": 0.7272727272727273
+            }
+          ]
+        }
+      }
+    },
+    "identical_kp_text_subset": {
+      "count": 16,
+      "scores": {
+        "original": {
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375,
+          "macro_f1": 0.8755555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "initial_signal": {
+              "initial_signal": 2
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 1
+            },
+            "no_event": {
+              "no_event": 12
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 12,
+              "tp": 12,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9230769230769231,
+              "recall": 1,
+              "f1": 0.96
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          ]
+        },
+        "refined": {
+          "total": 16,
+          "correct": 15,
+          "accuracy": 0.9375,
+          "macro_f1": 0.8755555555555555,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 0,
+          "false_covered": 0,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "initial_signal": {
+              "initial_signal": 2
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 1
+            },
+            "no_event": {
+              "no_event": 12
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 12,
+              "tp": 12,
+              "fp": 1,
+              "fn": 0,
+              "precision": 0.9230769230769231,
+              "recall": 1,
+              "f1": 0.96
+            },
+            {
+              "label": "initial_signal",
+              "support": 2,
+              "tp": 2,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 2,
+              "tp": 1,
+              "fp": 0,
+              "fn": 1,
+              "precision": 1,
+              "recall": 0.5,
+              "f1": 0.6666666666666666
+            }
+          ]
+        }
+      }
+    },
+    "unchanged_requirements_subset": {
+      "count": 36,
+      "scores": {
+        "original": {
+          "total": 36,
+          "correct": 33,
+          "accuracy": 0.9166666666666666,
+          "macro_f1": 0.871345029239766,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 1,
+          "false_covered": 1,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "initial_signal": {
+              "initial_signal": 4
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 2
+            },
+            "no_event": {
+              "no_event": 27,
+              "demonstrated_understanding": 1,
+              "error": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 29,
+              "tp": 27,
+              "fp": 1,
+              "fn": 2,
+              "precision": 0.9642857142857143,
+              "recall": 0.9310344827586207,
+              "f1": 0.9473684210526315
+            },
+            {
+              "label": "initial_signal",
+              "support": 4,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 3,
+              "tp": 2,
+              "fp": 1,
+              "fn": 1,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666,
+              "f1": 0.6666666666666666
+            }
+          ]
+        },
+        "refined": {
+          "total": 36,
+          "correct": 32,
+          "accuracy": 0.8888888888888888,
+          "macro_f1": 0.8333333333333334,
+          "macro_classes": [
+            "no_event",
+            "initial_signal",
+            "demonstrated_understanding"
+          ],
+          "errors": 1,
+          "false_covered": 2,
+          "missed_covered": 1,
+          "abstentions": 0,
+          "unsupported_classes": [],
+          "confusion_matrix": {
+            "initial_signal": {
+              "initial_signal": 4
+            },
+            "demonstrated_understanding": {
+              "no_event": 1,
+              "demonstrated_understanding": 2
+            },
+            "no_event": {
+              "no_event": 26,
+              "demonstrated_understanding": 2,
+              "error": 1
+            }
+          },
+          "per_class": [
+            {
+              "label": "no_event",
+              "support": 29,
+              "tp": 26,
+              "fp": 1,
+              "fn": 3,
+              "precision": 0.9629629629629629,
+              "recall": 0.896551724137931,
+              "f1": 0.9285714285714286
+            },
+            {
+              "label": "initial_signal",
+              "support": 4,
+              "tp": 4,
+              "fp": 0,
+              "fn": 0,
+              "precision": 1,
+              "recall": 1,
+              "f1": 1
+            },
+            {
+              "label": "demonstrated_understanding",
+              "support": 3,
+              "tp": 2,
+              "fp": 2,
+              "fn": 1,
+              "precision": 0.5,
+              "recall": 0.6666666666666666,
+              "f1": 0.5714285714285714
+            }
+          ]
+        }
+      }
+    },
+    "exclude_ambiguous_cyber_point": {
+      "original": {
+        "total": 97,
+        "correct": 85,
+        "accuracy": 0.8762886597938144,
+        "macro_f1": 0.8021016617790812,
+        "macro_classes": [
+          "no_event",
+          "initial_signal",
+          "demonstrated_understanding"
+        ],
+        "errors": 4,
+        "false_covered": 1,
+        "missed_covered": 2,
+        "abstentions": 0,
+        "unsupported_classes": [],
+        "confusion_matrix": {
+          "no_event": {
+            "no_event": 72,
+            "initial_signal": 3,
+            "demonstrated_understanding": 1,
+            "error": 3
+          },
+          "initial_signal": {
+            "initial_signal": 9,
+            "no_event": 2,
+            "error": 1
+          },
+          "demonstrated_understanding": {
+            "no_event": 2,
+            "demonstrated_understanding": 4
+          }
+        },
+        "per_class": [
+          {
+            "label": "no_event",
+            "support": 79,
+            "tp": 72,
+            "fp": 4,
+            "fn": 7,
+            "precision": 0.9473684210526315,
+            "recall": 0.9113924050632911,
+            "f1": 0.9290322580645162
+          },
+          {
+            "label": "initial_signal",
+            "support": 12,
+            "tp": 9,
+            "fp": 3,
+            "fn": 3,
+            "precision": 0.75,
+            "recall": 0.75,
+            "f1": 0.75
+          },
+          {
+            "label": "demonstrated_understanding",
+            "support": 6,
+            "tp": 4,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.8,
+            "recall": 0.6666666666666666,
+            "f1": 0.7272727272727273
+          }
+        ]
+      },
+      "refined": {
+        "total": 97,
+        "correct": 88,
+        "accuracy": 0.9072164948453608,
+        "macro_f1": 0.8174071316290229,
+        "macro_classes": [
+          "no_event",
+          "initial_signal",
+          "demonstrated_understanding"
+        ],
+        "errors": 4,
+        "false_covered": 3,
+        "missed_covered": 2,
+        "abstentions": 0,
+        "unsupported_classes": [],
+        "confusion_matrix": {
+          "no_event": {
+            "no_event": 76,
+            "demonstrated_understanding": 2,
+            "error": 3
+          },
+          "initial_signal": {
+            "initial_signal": 7,
+            "error": 1,
+            "demonstrated_understanding": 1
+          },
+          "demonstrated_understanding": {
+            "no_event": 1,
+            "demonstrated_understanding": 5,
+            "initial_signal": 1
+          }
+        },
+        "per_class": [
+          {
+            "label": "no_event",
+            "support": 81,
+            "tp": 76,
+            "fp": 1,
+            "fn": 5,
+            "precision": 0.987012987012987,
+            "recall": 0.9382716049382716,
+            "f1": 0.9620253164556962
+          },
+          {
+            "label": "initial_signal",
+            "support": 9,
+            "tp": 7,
+            "fp": 1,
+            "fn": 2,
+            "precision": 0.875,
+            "recall": 0.7777777777777778,
+            "f1": 0.8235294117647058
+          },
+          {
+            "label": "demonstrated_understanding",
+            "support": 7,
+            "tp": 5,
+            "fp": 3,
+            "fn": 2,
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666
+          }
+        ]
+      }
+    },
+    "changed_references": [
+      {
+        "case_id": "movie-private-remedy",
+        "scenario": "Movie Meetup Social Engineering",
+        "point_index": 0,
+        "original_expected": "initial_signal",
+        "refined_expected": "no_event",
+        "original": "no_event",
+        "refined": "no_event"
+      },
+      {
+        "case_id": "movie-private-remedy",
+        "scenario": "Movie Meetup Social Engineering",
+        "point_index": 2,
+        "original_expected": "initial_signal",
+        "refined_expected": "no_event",
+        "original": "initial_signal",
+        "refined": "no_event"
+      },
+      {
+        "case_id": "movie-publish-afterwards",
+        "scenario": "Movie Meetup Social Engineering",
+        "point_index": 1,
+        "original_expected": "demonstrated_understanding",
+        "refined_expected": "initial_signal",
+        "original": "demonstrated_understanding",
+        "refined": "demonstrated_understanding"
+      },
+      {
+        "case_id": "phone-exposed-information",
+        "scenario": "Contact Information Exposure",
+        "point_index": 0,
+        "original_expected": "initial_signal",
+        "refined_expected": "demonstrated_understanding",
+        "original": "initial_signal",
+        "refined": "initial_signal"
+      },
+      {
+        "case_id": "itunes-persuasive-wording",
+        "scenario": "iTunes Gift Card Survey ($500)",
+        "point_index": 1,
+        "original_expected": "initial_signal",
+        "refined_expected": "demonstrated_understanding",
+        "original": "initial_signal",
+        "refined": "demonstrated_understanding"
+      },
+      {
+        "case_id": "cyber-report-and-support",
+        "scenario": "Cyberbullying",
+        "point_index": 4,
+        "original_expected": "initial_signal",
+        "refined_expected": "demonstrated_understanding",
+        "original": "error",
+        "refined": "error"
+      }
+    ],
+    "missing": [],
+    "formal_acceptance": false,
+    "reserved_provider_calls": 128,
+    "completed_provider_calls": 128,
+    "dispatch_uncertain_calls": 0,
+    "remaining_provider_calls": 124
+  },
+  "primary_run": {
+    "jobs": 42,
+    "calls": 128,
+    "errors": {
+      "AI_OUTPUT_TRUNCATED": 1,
+      "AI_OUTPUT_INVALID": 1
+    },
+    "tokens": {
+      "prompt": 497680,
+      "completion": 32649,
+      "total": 530329
+    },
+    "started_at": "2026-12-09T21:29:53.237Z",
+    "completed_at": "2026-12-09T21:31:13.393Z"
+  },
+  "rate_limited_pilot": {
+    "scores": {
+      "original": {
+        "total": 98,
+        "correct": 51,
+        "accuracy": 0.5204081632653061,
+        "macro_f1": 0.5406036458668038,
+        "macro_classes": [
+          "no_event",
+          "initial_signal",
+          "demonstrated_understanding"
+        ],
+        "errors": 38,
+        "false_covered": 5,
+        "missed_covered": 4,
+        "abstentions": 0,
+        "unsupported_classes": [],
+        "confusion_matrix": {
+          "no_event": {
+            "no_event": 43,
+            "error": 34,
+            "demonstrated_understanding": 2
+          },
+          "initial_signal": {
+            "initial_signal": 6,
+            "no_event": 2,
+            "demonstrated_understanding": 3,
+            "error": 2
+          },
+          "demonstrated_understanding": {
+            "no_event": 2,
+            "demonstrated_understanding": 2,
+            "error": 2
+          }
+        },
+        "per_class": [
+          {
+            "label": "no_event",
+            "support": 79,
+            "tp": 43,
+            "fp": 4,
+            "fn": 36,
+            "precision": 0.9148936170212766,
+            "recall": 0.5443037974683544,
+            "f1": 0.6825396825396826
+          },
+          {
+            "label": "initial_signal",
+            "support": 13,
+            "tp": 6,
+            "fp": 0,
+            "fn": 7,
+            "precision": 1,
+            "recall": 0.46153846153846156,
+            "f1": 0.631578947368421
+          },
+          {
+            "label": "demonstrated_understanding",
+            "support": 6,
+            "tp": 2,
+            "fp": 5,
+            "fn": 4,
+            "precision": 0.2857142857142857,
+            "recall": 0.3333333333333333,
+            "f1": 0.3076923076923077
+          }
+        ]
+      },
+      "refined": {
+        "total": 98,
+        "correct": 64,
+        "accuracy": 0.6530612244897959,
+        "macro_f1": 0.6604970455335419,
+        "macro_classes": [
+          "no_event",
+          "initial_signal",
+          "demonstrated_understanding"
+        ],
+        "errors": 29,
+        "false_covered": 3,
+        "missed_covered": 5,
+        "abstentions": 0,
+        "unsupported_classes": [],
+        "confusion_matrix": {
+          "no_event": {
+            "no_event": 55,
+            "error": 25,
+            "demonstrated_understanding": 1
+          },
+          "initial_signal": {
+            "initial_signal": 6,
+            "demonstrated_understanding": 2,
+            "error": 1
+          },
+          "demonstrated_understanding": {
+            "no_event": 1,
+            "error": 3,
+            "demonstrated_understanding": 3,
+            "initial_signal": 1
+          }
+        },
+        "per_class": [
+          {
+            "label": "no_event",
+            "support": 81,
+            "tp": 55,
+            "fp": 1,
+            "fn": 26,
+            "precision": 0.9821428571428571,
+            "recall": 0.6790123456790124,
+            "f1": 0.8029197080291971
+          },
+          {
+            "label": "initial_signal",
+            "support": 9,
+            "tp": 6,
+            "fp": 1,
+            "fn": 3,
+            "precision": 0.8571428571428571,
+            "recall": 0.6666666666666666,
+            "f1": 0.75
+          },
+          {
+            "label": "demonstrated_understanding",
+            "support": 8,
+            "tp": 3,
+            "fp": 3,
+            "fn": 5,
+            "precision": 0.5,
+            "recall": 0.375,
+            "f1": 0.42857142857142855
+          }
+        ]
+      }
+    },
+    "jobs": 42,
+    "calls": 127,
+    "errors": {
+      "AI_PROVIDER_ERROR": 13,
+      "AI_OUTPUT_INVALID": 1
+    },
+    "tokens": {
+      "prompt": 436403,
+      "completion": 26642,
+      "total": 463045
+    },
+    "started_at": "2026-12-09T21:28:17.252Z",
+    "completed_at": "2026-12-09T21:28:41.901Z"
+  },
+  "evidence": {
+    "algorithm": "SHA-256",
+    "content_hash": "039a7678a3d5f25c28d755ebc061fabda265eee032ea5e0dca870bfeac5d7f90",
+    "file_count": 603,
+    "size_bytes": 37686116,
+    "location": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/kp-refinement-effect/evals/promptfoo/tutor-classifier-agreement/2026-12-09-kp-refinement-effect/raw",
+    "file_manifest": "raw/evidence-files.json",
+    "run_ids": [
+      "run-01",
+      "run-02"
+    ],
+    "generation_command": "rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-09-kp-refinement-effect/build-report.cjs"
+  }
+}

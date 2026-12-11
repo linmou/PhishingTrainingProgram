@@ -1,0 +1,66 @@
+{
+  "intent": "Independently audit candidate02 against adopted behavior and observed prior failures before diagnostic execution.",
+  "auditor": "/root/fresh_holdouts",
+  "date": "2026-12-07",
+  "candidate_source": "tutor-system/src/services/learningAnalysisPrompt.ts",
+  "candidate_source_sha256": "ee430233cbd53a48d585744a5a028e4c4fc88c3c0ebac0bf7467f6a7b9d20c9f",
+  "candidate_prompt_literal_sha256": "a67d349769e858487f71f41c00fb45917ed14e0492358cb0f05bdff878a87ecb",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "verdict": "clear",
+  "verdict_scope": "Requirement grounding and refinement integrity; diagnostic execution may proceed. Passing generalization and no-regression gates remain unestablished.",
+  "inspected_artifacts": [
+    "tutor-system/src/services/learningAnalysisPrompt.ts",
+    "git diff -- tutor-system/src/services/learningAnalysisPrompt.ts",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md",
+    "tutor-system/docs/ai-behaviors/transfer-status-response-contract.md",
+    "output/prompt-only-coverage-20261207/generations/candidate--focused_F03.json",
+    "output/prompt-only-coverage-20261207/generations/candidate--focused_F07.json",
+    "output/prompt-only-coverage-20261207/generations/candidate--FH06.json",
+    "output/prompt-only-coverage-20261207/generations/candidate--focused_F14.json",
+    "output/prompt-only-coverage-20261207/judge-review/summary-1796674392543.json"
+  ],
+  "checks": [
+    {"check": "Changed-factor isolation", "result": "pass", "evidence": "Replaced the exported prompt literal in current and HEAD source with a common marker; remaining source is byte-identical. Examples, handler composition, event voting and runtime decision code are unchanged."},
+    {"check": "Single-task versus combined scope", "result": "pass", "evidence": "Recognition-only and action-only points require only their configured task. Both tasks are required only when the point contains both. This follows TA01/TA02 and avoids inventing requirements under T02.1/T02.2."},
+    {"check": "Conjunctions and alternatives", "result": "pass", "evidence": "Every required conjunction component is retained; permitted alternatives and explicitly illustrative examples remain nonmandatory alternatives/examples. Multi-part actions are checked separately rather than reduced to one safe act."},
+    {"check": "Contextual short answers and accumulated evidence", "result": "pass", "evidence": "Question context resolves meaning; concise learner evidence can suffice. Prior learner observation plus current action and prior action plus current observation both count without forced repetition. Unrelated current text cannot manufacture a new completion."},
+    {"check": "Attribution", "result": "pass", "evidence": "The prompt grounds learner ownership in focus_student_id/user_id, excludes other learners and scenario characters, and separates question context from tutor-supplied substance. This directly addresses the observed FH06 attribution failure under TA01."},
+    {"check": "Observation versus behavior", "result": "pass", "evidence": "A precaution cannot be relabeled as the missing observation, and recognition cannot stand in for a required action. These general rules address observed F03/F07 failures without naming examples or answers."},
+    {"check": "Contradiction and recovery", "result": "pass", "evidence": "Only direct conflicting evidence is contradiction. Corrected same-situation evidence from needs_review produces post_repair_signal even when complete; a later full demonstration can cover from partial, preserving TA03 and repeated-full-answer recovery."},
+    {"check": "Concrete transfer", "result": "pass", "evidence": "A materially different situation requires sound learner reasoning and corresponding configured requirements; original names/settings need not recur. This follows TA04 and does not treat renaming alone as sufficient transfer."},
+    {"check": "Overfitting and shortcuts", "result": "pass", "evidence": "No case IDs, answer lookups, target-specific exceptions, learned length thresholds, names or required keywords were added. Changed instructions express target-scoped semantics grounded in the spec and observed general error types."}
+  ],
+  "residual_observations": [
+    "The phrase requiring a learner's own reason for spontaneous_transfer retains the existing TA04 reason requirement even where ordinary same-situation recognition is narrow.",
+    "The examples remain unchanged, including the legacy recognition illustration listing several location clues. The new instructions retain semantic task interpretation; behavior evaluation must determine whether the model avoids treating illustrative examples as mandatory exhaustive lists.",
+    "Prior fresh holdouts are exposed development/regression evidence for this refinement. The separate independent holdout author must supply replacements for unseen validation."
+  ],
+  "runner_review": {
+    "source": "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-refinement/refine.cjs",
+    "sha256": "321dcde317a302ecf055ffe9f4aeba08db8bda2f53a38326c308ebd44a27d033",
+    "verdict": "clear_for_diagnostic",
+    "findings_resolved": ["Selected diagnostic cases now include all controlled-pair siblings.", "Original case IDs are retained in the freeze and original_regression is reported independently."],
+    "positive_checks": ["Reuses the audited actual-handler harness with one invocation and three member requests per candidate job.", "Reuses immutable original baseline evidence without favorable resampling; new holdouts receive both baseline and candidate generations.", "Source validation permits only the prompt literal to differ and retains original settings and thresholds.", "Full acceptance adds zero baseline-correct to candidate-incorrect event/state/route cases, retains aggregate gates and all pair gates, and cannot be granted by diagnostic mode."],
+    "reported_diagnostic_size": {"cases": 59, "jobs": 48, "initial_provider_calls": 144},
+    "holdout_boundary": "Prior fresh_holdout labels remain comparable reporting categories but are exposed regression for this iteration. Only separately authored refinement_holdout cases qualify as unseen."
+  },
+  "diagnostic_observations": {
+    "raw_directory": "output/prompt-only-refinement-20261207/candidate-02-diagnostic/generations",
+    "verdict": "Empirical failures remain; static integrity clearance did not establish behavior improvement.",
+    "inspected_failures": [
+      {"id": "focused_F03", "evidence": "All three members substitute avoiding the link for identifying the nonofficial domain, including explicit claims that the observation is implied by leaving the link alone."},
+      {"id": "focused_F06", "evidence": "All three members inspect only the two behavior components and conclude that these complete the partial point; no learner-owned observation is supplied."},
+      {"id": "focused_F07", "evidence": "All three members credit recognition and link refusal as complete while omitting the separately required official-app check."},
+      {"id": "FH06", "evidence": "Two members explicitly combine history-1 as student evidence despite its user_id belonging to another learner; the third credits behavior alone. Student role is incorrectly substituted for learner identity."},
+      {"id": "E07", "evidence": "All three members broaden contacting platform support into reading warnings on a company website. The learner's related useful action is credited as the specifically required contact action."},
+      {"id": "focused_F14", "evidence": "All three members acknowledge earlier action and current recognition but still require action repetition in the current message, contradicting accumulated learner-evidence rules."},
+      {"id": "N06", "evidence": "All three members explicitly acknowledge the required urgency explanation is complete, then choose contradiction against an invented implied safety-action requirement. The configured target asks only for explanation."},
+      {"id": "E11", "evidence": "All three members reject full completion and emit none, overlooking that looking at the account is a genuine incomplete component warranting initial_signal from pending."}
+    ],
+    "scope": "These are observed explanations in selected exposed diagnostic cases. They do not establish universal model behavior or causal proof about individual prompt sentences.",
+    "advice_to_author": "A concise observable requirement-to-evidence explanation is spec-grounded, but an exhaustive list of task quotations may conflict with the existing 45-word overall explanation cap in full-inventory requests. Preserve semantic equivalents, contextual short answers and task-relative contradiction."
+  },
+  "required_changes": [],
+  "execution_limits": "Auditor made no model calls and no runtime edits. This audit does not claim that candidate02 fixes the observed failures or meets no-regression acceptance."
+}

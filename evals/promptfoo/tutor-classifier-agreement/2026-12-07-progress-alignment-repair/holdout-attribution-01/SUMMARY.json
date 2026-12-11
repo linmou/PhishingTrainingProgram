@@ -1,0 +1,36 @@
+{
+  "status": "Completed one-repetition paired synthetic-case diagnostic. Its small continuation gate passed, while the broader production-derived gate failed. Formal acceptance and release remain false.",
+  "conditions": [
+    {
+      "name": "Fresh candidate08 baseline",
+      "correct": 27,
+      "total": 28,
+      "macro_f1": 0.926241134751773,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "errors": 0,
+      "calls": 18,
+      "tokens": null
+    },
+    {
+      "name": "Fresh attribution-only candidate",
+      "correct": 27,
+      "total": 28,
+      "macro_f1": 0.926241134751773,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "errors": 0,
+      "calls": 18,
+      "tokens": null
+    }
+  ],
+  "provider_calls_total": 36,
+  "provider_tokens_total": 130169,
+  "conclusion": "Both arms returned the same 27/28 final judgments and macro F1 0.926. Each missed the same initial-signal judgment at h07-b point 3. Attribution-only did not improve on the fresh baseline. The paired diagnostic meets its narrow gate, but it cannot offset the failed 21-case run.",
+  "limitations": [
+    "Six synthetic cases and one repetition are too small for formal acceptance.",
+    "Independent label review agreed on 27 of 28 judgments and resolved the remaining specification issue.",
+    "The candidate is not accepted or deployed; full production, sequential tutor and hosted checks remain open."
+  ],
+  "next_step": "Resolve the production-derived failures and complete formal multi-generation, sequential tutor/progress and hosted acceptance before any release."
+}

@@ -1,0 +1,20 @@
+{
+  "intent": "Pin independently authored, privately retained holdouts before candidate inspection.",
+  "author": "independent agent /root/fresh_holdouts",
+  "frozen_at": "2026-12-07T20:06:02.938Z",
+  "version": 1,
+  "path": "output/prompt-only-coverage-20261207/private/fresh-holdouts.json",
+  "sha256": "a499131faf0ffe0c9e13ab76f337057a1325c7e172891769b9cf36eb46b166f3",
+  "case_count": 16,
+  "coverage_positive_count": 8,
+  "coverage_negative_count": 8,
+  "candidate_prompt_seen_before_freeze": false,
+  "development_dialogues_seen_before_freeze": false,
+  "authoring_sources": ["requesting user's task boundaries as relayed by main agent", "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md", "tutor-system/docs/ai-behaviors/constitution.md", "tutor-system/docs/ai-behaviors/transfer-status-response-contract.md", ".agents/skills/ai-behavior-design-eval/references/evaluation-contract.md"],
+  "schema_source": "evaluate.cjs schema-only search and evaluator-agent schema confirmation",
+  "spec_sha256": "ef4c7a5ed17537f68502eb5a686c33bf16f52240702df042be9dd05352487689",
+  "constitution_sha256": "93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259",
+  "holdout_eligible_at_freeze": true,
+  "label_provenance": "Independently agent-authored from adopted requirements and current user clarification; human per-case review pending.",
+  "exposure_policy": "Content withheld from prompt author until candidate freeze. Tuning after exposure requires replacement holdouts."
+}

@@ -1,0 +1,21 @@
+{
+  "intent": "Record independently authored unseen validation provenance without exposing inputs to the prompt author.",
+  "author": "/root/refinement_audit",
+  "version": "fresh-refinement-holdouts-v1",
+  "frozen_at": "2026-12-07T20:30:49.629Z",
+  "path": "output/prompt-only-refinement-20261207/private/fresh-holdouts.json",
+  "sha256": "824158028c6ccfc4cdcb9316ad7f03b501dd482ff279847db37cbae49e44397e",
+  "case_count": 16,
+  "paired_contrasts": 8,
+  "authority": [
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md#transfer-room-learning-progress-analysis",
+    "tutor-system/docs/ai-behaviors/transfer-status-response-contract.md",
+    ".agents/skills/ai-behavior-design-eval/references/evaluation-contract.md"
+  ],
+  "independence": "Authored from TA01-TA04 and requested coverage dimensions before reading any candidate prompt, existing case content or model outputs. Existing run manifest and harness synthetic() schema were inspected only for artifact paths and serialization compatibility.",
+  "exposure": "Unseen by prompt author at freeze; case inputs and detailed validation feedback must remain withheld until the acceptance candidate is frozen.",
+  "label_review": "Agent-authored deterministic reference labels with per-case rationale; human review not performed. No new policy boundary adopted.",
+  "eligibility": "Independent synthetic holdout pending finalist-only baseline/candidate validation.",
+  "coverage": "Single-task sufficiency; compound observation/action; conjunction/alternative; learner ownership versus another speaker; contextual brevity versus tutor-supplied meaning; transfer versus repair; acknowledgment versus repair; later recovery versus recycled evidence.",
+  "scope_limit": "Balanced controlled contrasts rather than equal event-class counts; no contradiction-class example because this holdout focuses on coverage and recovery boundaries. Existing contradiction regression cases remain required. Fixed prior states; no automatic state propagation."
+}

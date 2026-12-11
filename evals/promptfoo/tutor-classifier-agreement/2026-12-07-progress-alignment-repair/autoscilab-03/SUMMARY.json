@@ -1,0 +1,45 @@
+{
+  "status": "Input label screen completed with one failed case. The candidate did not pass the development gate; the product issue remains unfixed and undeployed.",
+  "conditions": [
+    {
+      "name": "Attribution only (historical query 2)",
+      "correct": 27,
+      "total": 27,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "member_false_credit": "1/81",
+      "errors": 0,
+      "calls": "0 new",
+      "tokens": "0 new"
+    },
+    {
+      "name": "Attribution only (historical query 5)",
+      "correct": 27,
+      "total": 27,
+      "false_covered": 0,
+      "missed_covered": 0,
+      "member_false_credit": "2/81",
+      "errors": 0,
+      "calls": "0 new",
+      "tokens": "0 new"
+    },
+    {
+      "name": "Full KP input with generic requirement labels",
+      "correct": 23,
+      "total": 27,
+      "false_covered": 0,
+      "missed_covered": "1 due to error",
+      "member_false_credit": "1/81",
+      "errors": 4,
+      "calls": 19,
+      "tokens": 78943
+    }
+  ],
+  "conclusion": "All 23 available majority decisions matched the references, including the movie and iTunes cases. The photo turn returned four error judgments after one invalid member response and a failed format repair. One individual vote still falsely credited a point. The candidate failed the fixed gate.",
+  "limitations": [
+    "The historical reference was run earlier with lower concurrency; timing and provider load differ.",
+    "One failed photo turn leaves four judgments unavailable; the reported missed credit is caused by error, not a semantic under-credit decision.",
+    "The six turns are exposed development cases, so available-case correctness is not generalization evidence."
+  ],
+  "next_step": "Test a distinct evidence-backed repair while preserving the full knowledge-point tasks and attribution instruction. Independent, sequential, tutor and hosted acceptance remain required."
+}

@@ -1,0 +1,41 @@
+{
+  "intent": "Independently verify final mixed-refinement evidence by recomputing saved scores and checking receipt provenance without model calls.",
+  "auditor": "/root/mixed_audit",
+  "date": "2026-12-07",
+  "verdict": "clear",
+  "verdict_scope": "Reported experiment counts, candidate selection, stopping rule and frozen runtime provenance are supported. This is not production release acceptance.",
+  "inspected_artifacts": [
+    "output/prompt-only-mixed-20261207-v2/final-report-v2.json",
+    "output/prompt-only-mixed-20261207-v2/final-selection.json",
+    "frozen.json and generations in candidate-05, candidate-06, candidate-07, candidate-08-reviewed and final-holdout",
+    "evals/promptfoo/learning-progress-analyzer/prompt-only/2026-12-07-mixed/audit-selection.json",
+    "tutor-system/src/services/learningAnalysisPrompt.ts and all eleven frozen runtime files"
+  ],
+  "raw_verification": {
+    "generation_records_checked": 216,
+    "case_scores_recomputed": 232,
+    "record_manifest_hash_mismatches": 0,
+    "recomputed_score_mismatches": 0,
+    "new_calls_by_run": {"candidate05": 60, "candidate06": 138, "candidate07": 144, "candidate08": 140, "holdout": 96},
+    "total_new_calls": 578,
+    "initial_new_calls": 570,
+    "format_repair_calls": 8
+  },
+  "selected_candidate": "candidate-08-reviewed",
+  "selected_prompt_file_sha256": "5a7596212b168e2a61d431e5b4c5d653b475da1f912d53c141e098b2d3c613fe",
+  "runtime_verification": "Live source equals the frozen selected prompt. All eleven snapshot file hashes match contents. Comparing current source with baseline and candidate snapshots found no difference outside TRANSFER_ANALYSIS_SYSTEM_PROMPT.",
+  "selection_and_stopping": "The highest equal-weight hard/normal event accuracy is candidate08 at 0.8833333333333333. Candidate07 then candidate08 make two successive gains below 0.01 over the best prior score, satisfying the predeclared plateau rule. See audit-selection.json for the independent pre-holdout decision and macro-F1 tradeoff.",
+  "selected_development_result": {"hard_correct": 23, "hard_count": 30, "normal_correct": 20, "normal_count": 20, "false_covered": 1, "missed_covered": 3},
+  "holdout_result": {
+    "baseline": {"correct": 14, "count": 16, "false_covered": 1, "missed_covered": 0},
+    "candidate": {"correct": 14, "count": 16, "false_covered": 1, "missed_covered": 1}
+  },
+  "holdout_provenance": {
+    "selection_recorded_at": "2026-12-07T23:54:02.453Z",
+    "first_saved_provider_call_started_at": "2026-12-07T23:54:02.899Z",
+    "manifest_file_bytes_sha256": "bf9acd1b8eaa830ec40f039349a0a5ee77d83116fef0802387ebd19765b338c5",
+    "manifest_compact_json_sha256": "ed6f04c17815209f09a9af77e322e6f6cf694a46cee44880dc8ed9a5402e12df",
+    "explanation": "The apparent hash discrepancy is encoding only: exact pretty-printed file bytes versus JSON.stringify(parsed manifest). The selection receipt and all generation receipts use the compact-object hash. final-report-v2 labels both encodings explicitly."
+  },
+  "limits": "Normal controls were selected from previously passing cases and are small. Holdout exact accuracy ties the baseline, with one new missed-covered result; the run does not demonstrate broad superiority or zero regression. This audit recomputes scores through the existing scorer and verifies raw receipt identity, not a second independent semantic relabeling of every case. No additional model calls were made."
+}

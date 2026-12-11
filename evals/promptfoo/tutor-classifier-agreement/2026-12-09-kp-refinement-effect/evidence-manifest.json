@@ -1,0 +1,13 @@
+{
+  "algorithm": "SHA-256",
+  "content_hash": "039a7678a3d5f25c28d755ebc061fabda265eee032ea5e0dca870bfeac5d7f90",
+  "file_count": 603,
+  "size_bytes": 37686116,
+  "location": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/kp-refinement-effect/evals/promptfoo/tutor-classifier-agreement/2026-12-09-kp-refinement-effect/raw",
+  "file_manifest": "raw/evidence-files.json",
+  "run_ids": [
+    "run-01",
+    "run-02"
+  ],
+  "generation_command": "rtk proxy node evals/promptfoo/tutor-classifier-agreement/2026-12-09-kp-refinement-effect/build-report.cjs"
+}

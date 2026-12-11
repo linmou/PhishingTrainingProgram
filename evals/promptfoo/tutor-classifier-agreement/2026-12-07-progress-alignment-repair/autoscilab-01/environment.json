@@ -1,0 +1,22 @@
+{
+  "spec_version": "autoscilab-env/1",
+  "goal": "Identify which explicit evidence-checking prompt intervention reduces incorrect learning credit, within seven fixed-panel queries.",
+  "description": "Each query evaluates the same six exposed production-derived learner turns with their complete revised KP inventories (27 judgments). The reference is candidate08, qwen3.8-flash, temperature0, max2400 tokens, thinkingoff, three votes, two format attempts. Both binary interventions modify only the explanation instruction: attribution requires explicit learner-versus-tutor evidence provenance; requirements requires explicit per-task adequacy judgments. These are prompt-package effects, not identified cognitive mechanisms. All other inputs and semantic reference labels remain frozen. Error rates include failed cases. Queries are development screens, not independent acceptance or production verification. Seven queries maximum and126 total provider dispatches including repairs; the adapter enforces both caps.",
+  "budget": 7,
+  "inputs": [
+    {"name": "attribution", "kind": "integer", "bounds": [0, 1], "role": "intervention", "baseline": 0, "description": "Require explicit source attribution in the existing explanation string."},
+    {"name": "requirements", "kind": "integer", "bounds": [0, 1], "role": "intervention", "baseline": 0, "description": "Require explicit task-by-task sufficiency judgments in the existing explanation string."}
+  ],
+  "observables": [
+    {"name": "error_rate", "description": "Incorrect or invalid majority judgments /27."},
+    {"name": "false_credit_rate", "description": "Unsupported covered majority judgments /27."},
+    {"name": "missed_credit_rate", "description": "Missing covered majority judgments /27, including invalid output."},
+    {"name": "invalid_rate", "description": "Invalid majority judgments /27."},
+    {"name": "member_false_credit_rate", "description": "Unsupported covered judgments among individual votes /81."}
+  ],
+  "oracle": {"command": "rtk proxy /Users/admin/.nvm/versions/node/v22.12.0/bin/node evals/promptfoo/tutor-classifier-agreement/2026-12-07-progress-alignment-repair/autoscilab-01/oracle.cjs"},
+  "target": {
+    "representation": "bounded empirical intervention comparison",
+    "output_format": "JSON with selected_intervention, supported_effect, unresolved_explanations, evidence_query_ids, development_gate_passed and production_ready=false; model selection is not proof of correctness."
+  }
+}
