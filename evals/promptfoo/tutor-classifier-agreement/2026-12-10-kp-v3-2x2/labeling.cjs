@@ -17,7 +17,9 @@ function writeAll(outputs, immutable = true) {
     fs.mkdirSync(path.dirname(file), { recursive: true }); fs.writeFileSync(file, text, immutable ? { flag: 'wx' } : {});
   }
 }
-function exportBlind(run) {
+// standard 'v3.3' appends the generous-credit rules (gold-labeling-guide-v3.3.md) to the blind guide; the default keeps the frozen v3 guide.
+function exportBlind(run, standard = 'v3.2') {
+  if (!['v3.2', 'v3.3'].includes(standard)) throw new Error('Unknown labeling standard');
   const frozen = read(path.join(run, 'frozen.json')), seed = frozen.settings.blind_seed;
   const sessions = expectedSessions(frozen).map(expected => {
     const session = read(path.join(run, expected.relative));
@@ -27,8 +29,9 @@ function exportBlind(run) {
     if (JSON.stringify(learnerIds) !== JSON.stringify(session.learners.map(l => l.message_id))) throw new Error('Learner transcript mismatch');
     return { expected, session, order: sha(JSON.stringify([seed, frozen.fingerprint, expected.relative])) };
   }).sort((a, b) => a.order.localeCompare(b.order));
-  const guide = fs.readFileSync(path.join(__dirname, 'gold-labeling-guide-v3.md'), 'utf8');
-  const key = { frozen_sha256: frozen.fingerprint, evidence_rules_sha256: sha(guide), seed, order: [], sessions: {} }, outputs = [], terminalTemplates = [];
+  const base = fs.readFileSync(path.join(__dirname, 'gold-labeling-guide-v3.md'), 'utf8');
+  const guide = standard === 'v3.3' ? base + '\n\n' + fs.readFileSync(path.join(__dirname, 'gold-labeling-guide-v3.3.md'), 'utf8') : base;
+  const key = { frozen_sha256: frozen.fingerprint, evidence_rules_sha256: sha(guide), evidence_standard: standard, seed, order: [], sessions: {} }, outputs = [], terminalTemplates = [];
   for (const [index, { expected, session }] of sessions.entries()) {
     const id = sha(JSON.stringify(['blind-v3', frozen.fingerprint, seed, index])).slice(0, 16);
     key.order.push(id); key.sessions[id] = { session: expected.relative, arm: expected.arm, scenario: expected.scenario, persona: expected.persona, repetition: expected.repetition,
@@ -104,8 +107,8 @@ function finalize(run) {
 }
 module.exports = { exportBlind, compare, finalize };
 if (require.main === module) {
-  const [command, directory] = process.argv.slice(2);
-  if (!directory || !['export', 'compare', 'finalize'].includes(command)) throw new Error('Usage: node labeling.cjs export|compare|finalize RUN_DIRECTORY');
-  const result = ({ export: exportBlind, compare, finalize })[command](path.resolve(directory));
+  const [command, directory, standard] = process.argv.slice(2);
+  if (!directory || !['export', 'compare', 'finalize'].includes(command) || (standard && command !== 'export')) throw new Error('Usage: node labeling.cjs export|compare|finalize RUN_DIRECTORY [v3.2|v3.3 for export]');
+  const result = command === 'export' ? exportBlind(path.resolve(directory), standard || 'v3.2') : ({ compare, finalize })[command](path.resolve(directory));
   console.log(JSON.stringify(command === 'compare' ? result.summary : result));
 }

@@ -272,3 +272,20 @@ test('gate_note places the regeneration note at the configured position', async 
   }
   assert.throws(() => adapter.switches({ gate_note: 'user_message' }), /Invalid arm switch: gate_note/);
 });
+
+// score.cjs and labeling.cjs v3.3: scoring reuses the v3.2 unit map; the v3.3 blind guide is the v3 guide plus the v3.3 addendum, recorded in the key.
+test('v3.3 scores with the v3.2 map and rejects unknown standards', () => {
+  const units = JSON.parse(fs.readFileSync(path.join(__dirname, 'meaning-units-v3.json'), 'utf8'));
+  assert.deepEqual(score.mappingsFor(units, 'Location Sharing', 'f-generous', 'v3.3'), score.mappingsFor(units, 'Location Sharing', 'f-generous', 'v3.2'));
+  assert.throws(() => score.mappingsFor(units, 'Location Sharing', 'f-generous', 'v3.4'), /standard/);
+});
+test('v3.3 blind export appends the v3.3 rules and records the standard', () => {
+  const dir = calibrationFixture(), v33 = fs.mkdtempSync(path.join(os.tmpdir(), 'loop2-v33-'));
+  for (const file of ['frozen.json', 'v3-aligned']) fs.cpSync(path.join(dir, file), path.join(v33, file), { recursive: true });
+  require('./labeling.cjs').exportBlind(v33, 'v3.3');
+  const guide = fs.readFileSync(path.join(v33, 'blind', 'gold-labeling-guide-v3.txt'), 'utf8'), key = read(path.join(v33, 'blind-key.json'));
+  assert.match(guide, /# Gold labeling guide v3\n/); assert.match(guide, /# Gold labeling guide v3\.3/); assert.match(guide, /When unsure, credit/);
+  assert.equal(key.evidence_standard, 'v3.3');
+  assert.equal(read(path.join(dir, 'blind-key.json')).evidence_standard, 'v3.2');
+  assert.throws(() => require('./labeling.cjs').exportBlind(v33, 'v3.9'), /Unknown labeling standard/);
+});

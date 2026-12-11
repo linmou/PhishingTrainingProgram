@@ -366,3 +366,41 @@ The generous bundle's tutor edit 3 had also said "never split one task across se
 
 Owner decision (option A with a limit): after an explanation the tutor asks at most one application question, not a near-copy of the explanation; once the learner answers, even loosely, the task is not asked again. Added to tutor spec T02.2 and to the generous bundle's tutor edit 3. Bundle sha256 prefix 5ffbfe012ba0 → 4994073e0b81.
 Withdrawn the same day: the owner limited this work to aligning specs with the latest prompts, with no new tutor behavior. The fatigue limit is removed from the spec and the bundle (sha256 prefix back to 5ffbfe012ba0).
+
+## Final overall test: generous v3.3 vs strict, same mechanism (2026-12-11, preregistered)
+
+Purpose: test the final configuration end to end (KP constitution v3 inventory, tutor spec evidence rules 1–5 with generous rule 5 and T02 no-wrap-up, gold guide v3.3, prompts, orchestration), as requested by the owner after the spec/prompt alignment.
+
+Run `kp-v3-final`, seeds 2026122000 (same pairing as loop 2), 3 scenarios × 5 personas × 3 reps per arm.
+
+| Arm | Prompt bundle | Mechanism |
+| --- | --- | --- |
+| `f-generous` (final) | `aligned-generous-v33` (generous classifier, tutor edit 3 generous) | gate on, gate note as final system message, vote retry, tutor fallback |
+| `f-strict` (comparator) | `aligned` (strict v3.1 classifier and tutor) | identical |
+
+Changed factor between arms: prompt bundle only. Changed factors versus loop 2: gate-note position (`gate_note: final_system_message`) in both arms; gold standard v3.3.
+
+Gold: all 90 sessions blind-labeled under v3.3 (guide v3 + `gold-labeling-guide-v3.3.md`, exported with `labeling.cjs export RUN v3.3`), two independent gpt-6-astra labelers plus adjudication, as in loop 2. Scoring: `score.cjs --standard v3.3` (v3.2 unit map).
+
+Metrics: turn-level accuracy, false Covered, missed Covered, premature wrap-ups (gate-blocked or consolidated with a KP open by gold), error sessions, learner turns per session.
+
+Registered expectations (from the manual replay, not a fitted model): f-generous has lower missed Covered and fewer turns than f-strict; false Covered against v3.3 gold is not more than 3 points higher than f-strict; premature wrap-ups are no higher than f-strict.
+
+Budget: about 3,300 provider calls (loop-2 had about 3,100 of its 10,000 remaining; the owner requested this run on 2026-12-11). Dry run `kp-v3-final-dry`: 90 jobs, 0 errors, switches identical across arms.
+
+Fix found by the dry run: `build-generous-bundle.cjs` copied the strict bundle's tutor hash; it now hashes the edited production tutor prompt. Behaviour is unchanged (the edits were already applied at runtime).
+
+### Final overall test: result (2026-12-11)
+
+Run `kp-v3-final` (frozen `dc16383f…`), 90 sessions, 1 error session (f-generous, classifier `AI_OUTPUT_TRUNCATED` after 10 turns). Gold: two blind gpt-6-astra labelers under v3.3 (686 learner messages, demonstration agreement 98.8%, κ 0.948; contradiction κ 1.0) plus an independent adjudicator (187 disputes: 156 credited, 31 not). Scores: `results/kp-v3-final-scores.json` (`--standard v3.3`, 10,000 paired bootstrap resamples).
+
+| Arm | Accuracy | False Covered | Missed Covered | Mean turns | Wrap-ups with ≥1 KP open by gold | Learned KPs | Error sessions |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| f-generous (final) | 80.0% | 8.0% (119) | 4.4% (65) | 7.62 | 27/44 | 79% | 1 |
+| f-strict (comparator) | 84.4% | 6.6% (98) | 3.1% (46) | 7.62 | 24/44 | 82% | 0 |
+
+Paired contrast, strict minus generous: accuracy +4.4 pts [−0.8, +9.5]; false Covered −1.4 pts [−4.4, +1.6]; missed Covered −1.3 pts [−3.4, +0.8]; unit coverage +2.5 pts [+0.1, +5.0].
+
+Registered expectations: all three failed. f-generous does not lower missed Covered or turns, and its false Covered is within the 3-point margin but not lower. Even against generous gold, the strict classifier is at least as accurate.
+
+Error inspection (f-generous false Covered): most come from generic privacy answers ("keep it private and only tell my real friends", "tell friends privately") credited as a different Behavior, "describe a location in general terms" (Location KP4, Movie KP1). Evidence rule 5 already excludes a different action; the generous prompt's "when unsure, credit" pushes the classifier across that line. This is the H7 generic over-credit pattern from loop 2.

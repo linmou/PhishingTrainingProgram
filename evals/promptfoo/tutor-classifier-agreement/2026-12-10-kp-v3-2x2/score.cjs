@@ -21,7 +21,8 @@ function outcome(mapping, shown) {
   return complete ? 'covered' : partial ? 'partially_covered' : 'pending';
 }
 function mappingsFor(units, scenario, arm, standard = 'v3.1') {
-  assert(['v3.1', 'v3.2'].includes(standard), 'Unknown scoring standard');
+  // v3.3 (generous credit) changes only how gold labels are written; units map to KP tasks as in v3.2.
+  assert(['v3.1', 'v3.2', 'v3.3'].includes(standard), 'Unknown scoring standard');
   // The arm config's kp_version (e.g. kp-v3-2026-12-10) is authoritative; arm-name prefixes are a fallback.
   const armFile = path.join(__dirname, 'arms', arm + '.json');
   const configured = fs.existsSync(armFile) ? /^kp-v([23])-/.exec(JSON.parse(fs.readFileSync(armFile, 'utf8')).kp_version || '')?.[1] : null;
@@ -332,7 +333,7 @@ function scoreRun(run, resamples = 10000, options = {}) {
   }
   return { schema: 'kp-v3-scores/1', standard, frozen_sha256: frozen.fingerprint, gold_freeze_sha256, terminal_actions_sha256,
     scoring_source_sha256: sha(fs.readFileSync(__filename)),
-    ...(standard === 'v3.2' ? { scoring_map_sha256: sha(JSON.stringify(frozen.meaning_units.kp_outcomes_v32 || require('./meaning-units-v3.2.json').kp_outcomes_v32)) } : {}),
+    ...(standard !== 'v3.1' ? { scoring_map_sha256: sha(JSON.stringify(frozen.meaning_units.kp_outcomes_v32 || require('./meaning-units-v3.2.json').kp_outcomes_v32)) } : {}),
     definitions: { gold: 'Every all_of group is required; any one any_of member suffices. Gold persists until contradicted. Partial means some mapped content but incomplete.',
       classifier: 'State accuracy and 3-state macro F1 include error outputs as incorrect; needs_review is not a gold semantic state.',
       tutor: 'Binary complete/open claims: structured decision.kp_claims preferred, then consolidation claims all complete or structured decision.target_kp claims that target open. No absent target is guessed. Reason-only target parsing is a separate Layer B intent proxy.',
@@ -357,7 +358,7 @@ function scoreRun(run, resamples = 10000, options = {}) {
 module.exports = { outcome, mappingsFor, tutorClaims, targetProxy, timeline, scoreSession, correctness, aggregate, bootstrap, expectedSessions, terminalActions, loadCohort, scoreRun };
 if (require.main === module) {
   const [run, output, ...args] = process.argv.slice(2), options = {};
-  assert(run && output && args.length % 2 === 0, 'Usage: node score.cjs RUN_DIRECTORY OUTPUT.json [--standard v3.1|v3.2] [--gold-dir labels-gold] [--gold-freeze gold-freeze.json]');
+  assert(run && output && args.length % 2 === 0, 'Usage: node score.cjs RUN_DIRECTORY OUTPUT.json [--standard v3.1|v3.2|v3.3] [--gold-dir labels-gold] [--gold-freeze gold-freeze.json]');
   const names = { '--standard': 'standard', '--gold-dir': 'goldDir', '--gold-freeze': 'goldFreeze' };
   for (let i = 0; i < args.length; i += 2) {
     assert(names[args[i]] && !(names[args[i]] in options), 'Invalid/duplicate score option');

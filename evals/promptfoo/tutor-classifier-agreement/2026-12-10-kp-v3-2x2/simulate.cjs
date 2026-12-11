@@ -17,7 +17,7 @@ const hashFile = file => r.sha(fs.readFileSync(file));
 const ARMS = ['v2-current', 'v3-current', 'v2-aligned', 'v3-aligned'];
 // Switch-based arms (rounds 2+); they share the round-2 freeze path and default seeds.
 const R2_ARMS = ['r2-al-gate', 'r2-cur-gate', 'r2-al-hybrid', 'r2-al-quorum', 'r3-al-hybrid-gate', 'c-v2-current', 'c-al-gate', 'c-al-hybrid-gate',
-  'l2-qwen-v32', 'l2-qwen-v32cls', 'l2-al-unan', 'c2-l2-al-unan', 'l2-jev-v32', 'l2-hybrid-v32', 'c2-v2-current', 'c2-l2-qwen-v32', 'c2-l2-qwen-v32cls', 'c2-l2-jev-v32', 'c2-l2-hybrid-v32'];
+  'l2-qwen-v32', 'l2-qwen-v32cls', 'l2-al-unan', 'c2-l2-al-unan', 'l2-jev-v32', 'l2-hybrid-v32', 'c2-v2-current', 'c2-l2-qwen-v32', 'c2-l2-qwen-v32cls', 'c2-l2-jev-v32', 'c2-l2-hybrid-v32', 'f-generous', 'f-strict'];
 const TITLES = ['Location Sharing', 'Movie Meetup', 'Account Security'];
 function positive(value, name) {
   const n = Number(value); if (!Number.isInteger(n) || n < 1) throw new Error(name + ' must be a positive integer'); return n;

@@ -17,14 +17,21 @@ edits[3][1] = [
   'These are basic, memory-level points: within a task, a loose or keyword-level expression of its core idea completes it, so do not ask again for its remaining parts.',
   'Ask about one missing task with an open question that does not contain its answer.',].join(' ');
 
+// tutor_source_sha256 is the hash of the production tutor prompt after this bundle's edits, as simulate.cjs verifies at freeze.
+const productionTutor = fs.readFileSync(path.resolve(__dirname, '../../../../tutor-system/src/services/prompts/activeTutorAgentPrompt.ts'), 'utf8');
+let editedTutor = productionTutor;
+for (const [before, after] of edits) {
+  if (editedTutor.split(before).length !== 2) throw new Error('Tutor source patch drift');
+  editedTutor = editedTutor.replace(before, after);
+}
 const bundle = {
   purpose: 'v3.3 generous bundle: owner ruling 2026-12-10 that basic KPs are credited generously (keyword-level, tentative and question-context answers count; tasks shown once stay shown); tutor asks open questions that do not contain the answer.',
   variant: 'aligned-generous-v33',
   standard: 'v3.3',
   classifier_source_sha256: crypto.createHash('sha256').update(source).digest('hex'),
   classifier_source: source,
-  tutor_source_sha256: base.tutor_source_sha256,
-  tutor_source: base.tutor_source,
+  tutor_source_sha256: crypto.createHash('sha256').update(editedTutor).digest('hex'),
+  tutor_source: editedTutor,
   tutor_prompt_edits: edits,
   provenance: { classifier_from: 'prompts/classifier-generous-v33.ts (edited from aligned-v32cls)', tutor_from: 'prompts/aligned.json with edit 3 made generous' },
 };
