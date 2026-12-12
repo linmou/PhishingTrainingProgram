@@ -132,6 +132,7 @@ defineFeature(feature, (test) => {
         raw_instruction: args.p_raw_instruction,
         guard_reason: args.p_guard_reason,
         final_guard_mode: args.p_final_guard_mode,
+        generation_provenance: args.p_generation_provenance,
         created_at: message.created_at,
       });
       return { data: { message, room: { ...roomRecord } }, error: null };
@@ -229,18 +230,16 @@ defineFeature(feature, (test) => {
     (useAuth as jest.Mock).mockReturnValue({ user: tutor, loading: false });
     (getRoomFeedbackSummary as jest.Mock).mockResolvedValue(null);
     (buildAIContextFromExistingData as jest.Mock).mockImplementation(async () => messages.map((message) => ({ role: message.user_role === 'student' ? 'user' : 'assistant', content: message.content })));
-    (supabase.functions.invoke as jest.Mock).mockImplementation(async () => ({
-      data: {
-        content: JSON.stringify({
-          reason: 'The learner asks for phishing advice.',
-          decision: { guard_mode: false, instruction: 'explanation' },
-          response: suggestionText,
-        }),
-        model: 'qwen3.5-flash',
-        finish_reason: 'stop',
-      },
-      error: null,
-    }));
+    (supabase.functions.invoke as jest.Mock).mockImplementation(async (_name: string, { body }: { body: any }) => {
+      const content = JSON.stringify({
+        reason: 'The learner asks for phishing advice.',
+        decision: { guard_mode: false, instruction: 'explanation' },
+        response: suggestionText,
+      });
+      const request = { model: 'qwen3.5-flash', ...body };
+      const output = { choices: [{ message: { content }, finish_reason: 'stop' }] };
+      return { data: { content, model: 'qwen3.5-flash', finish_reason: 'stop', provenance_attempt: { request, output } }, error: null };
+    });
     jest.spyOn(window, 'alert').mockImplementation(() => undefined);
     Object.defineProperty(global, 'Blob', { configurable: true, value: jest.fn((parts: any[]) => { blobParts.push(parts); return { parts }; }) });
     Object.defineProperty(URL, 'createObjectURL', { configurable: true, value: jest.fn(() => 'blob:tracking-bdd') });
@@ -268,6 +267,7 @@ defineFeature(feature, (test) => {
       expect(row).toMatchObject({ p_tutor_action: expected.tutor_action, p_parent_message_id: expected.parent_message_id, p_ai_suggestion: expected.ai_suggestion, p_content: expected.tutor_final_response });
       expect(typeof row.p_response_time_ms).toBe('number');
       expect(row.p_response_time_ms).toBeGreaterThanOrEqual(0);
+      expect(row.p_generation_provenance.attempts.length).toBeGreaterThan(0);
     });
   });
 
@@ -279,6 +279,7 @@ defineFeature(feature, (test) => {
     then('the system should record:', (table: Array<{ Field: string; Value: string }>) => {
       const expected = Object.fromEntries(table.map(({ Field, Value }) => [Field, Value]));
       expect(feedbackRows).toContainEqual(expect.objectContaining({ tutor_action: expected.tutor_action, parent_message_id: 'student-message-1', ai_suggestion: suggestionText, tutor_final_response: null, response_time_ms: expect.any(Number) }));
+      expect(feedbackRows[0].generation_provenance.attempts.length).toBeGreaterThan(0);
     });
   });
 
@@ -292,6 +293,7 @@ defineFeature(feature, (test) => {
     then('the system should record:', (table: Array<{ Field: string; Value: string }>) => {
       const expected = Object.fromEntries(table.map(({ Field, Value }) => [Field, Value]));
       expect(reviewedRows[0]).toMatchObject({ p_tutor_action: expected.tutor_action, p_ai_suggestion: 'Immediately change your passwords...', p_content: "First, don't panic. Then change your passwords...", p_response_time_ms: expect.any(Number) });
+      expect(reviewedRows[0].p_generation_provenance.attempts.length).toBeGreaterThan(0);
     });
   });
 
@@ -301,7 +303,10 @@ defineFeature(feature, (test) => {
     and('the AI generates a suggestion', async () => { ignoredSuggestionText = await generateSuggestion(); });
     and('the tutor views the suggestion', () => expect(screen.getByText(suggestionText)).toBeInTheDocument());
     when('the tutor generates another AI suggestion without using the first', async () => { await generateSuggestion(); });
-    then('the system should mark the first suggestion as "ignored"', () => expect(feedbackRows).toContainEqual(expect.objectContaining({ tutor_action: 'ignored', ai_suggestion: ignoredSuggestionText, response_time_ms: expect.any(Number) })));
+    then('the system should mark the first suggestion as "ignored"', () => {
+      expect(feedbackRows).toContainEqual(expect.objectContaining({ tutor_action: 'ignored', ai_suggestion: ignoredSuggestionText, response_time_ms: expect.any(Number) }));
+      expect(feedbackRows[0].generation_provenance.attempts.length).toBeGreaterThan(0);
+    });
   });
 
   test('Export tracking data as JSON', ({ given, when, and, then }) => {
@@ -313,6 +318,7 @@ defineFeature(feature, (test) => {
       const exported = JSON.parse(String(blobParts[0][0]));
       expect(exported.messages).toHaveLength(messages.length);
       expect(exported.ai_interactions.length).toBeGreaterThan(0);
+      exported.ai_interactions.forEach((row: any) => expect(row.generation_provenance.attempts.length).toBeGreaterThan(0));
       expect(exported.export_metadata.interaction_summary).toBeUndefined();
     });
   });
@@ -357,7 +363,11 @@ defineFeature(feature, (test) => {
     when('the tutor rejoins the room', async () => { view?.unmount(); view = null; await renderRoom(); });
     and('downloads the chat history', async () => { await openDownload(); await selectDownload('json'); });
     then('all previous AI interactions should be included', () => expect(JSON.parse(String(blobParts[0][0])).ai_interactions).toHaveLength(2));
-    and('the data should be complete and accurate', () => expect(JSON.parse(String(blobParts[0][0])).ai_interactions.map((row: any) => row.tutor_action)).toEqual(expect.arrayContaining(['accepted', 'rejected'])));
+    and('the data should be complete and accurate', () => {
+      const rows = JSON.parse(String(blobParts[0][0])).ai_interactions;
+      expect(rows.map((row: any) => row.tutor_action)).toEqual(expect.arrayContaining(['accepted', 'rejected']));
+      rows.forEach((row: any) => expect(row.generation_provenance.attempts.length).toBeGreaterThan(0));
+    });
   });
 
   test('Privacy-conscious tracking', ({ given, then, and }) => {
@@ -367,6 +377,7 @@ defineFeature(feature, (test) => {
       expect(table).toHaveLength(4);
       const row = feedbackRows[0];
       expect(row).toMatchObject({ tutor_action: 'rejected', ai_suggestion: suggestionText, parent_message_id: 'student-message-1', response_time_ms: expect.any(Number) });
+      expect(row.generation_provenance.attempts.length).toBeGreaterThan(0);
       expect(Object.keys(row)).not.toEqual(expect.arrayContaining(['tutor_email', 'student_email', 'ip_address', 'browser', 'user_agent']));
     });
   });
@@ -380,6 +391,7 @@ defineFeature(feature, (test) => {
       const exported = JSON.parse(String(await exportChat('json')));
       expect(exported.ai_interactions).toHaveLength(1);
       expect(exported.ai_interactions[0].tutor_action).toBe('accepted');
+      expect(exported.ai_interactions[0].generation_provenance.attempts.length).toBeGreaterThan(0);
     });
   });
 
