@@ -478,6 +478,7 @@ In-room assessment is on by default for every phishing room. The room owner can 
 **Consequences (testable):**
 - In-room assessment controls only transfer assessments. Learning targets, judging and learning progress work the same with it on or off.
 - With in-room assessment off, AI suggestions and Guard keep working.
+- Under experiment (OQ-23): in the AI Assistant settings the room owner chooses one of three options for the room: in-room assessment off, in-dialogue assessment, or end-of-room (exit) assessment. The two "on" options are the OQ-23 conditions. The owner cannot switch between in-dialogue and end-of-room once the room is in use.
 - Turning in-room assessment off does not close a transfer assessment that is already open: the learner can still answer it and it is graded. 
 - Exit assessment (FR-54) creates new transfer assessments only where transfer assessments are on. Turning in-room assessment off while exit questions are open keeps the rule above: they stay hidden from the learner's conversation and are still answered and graded in the exit pop-up.
 
@@ -492,6 +493,7 @@ A transfer assessment becomes due for a learning target only when the learner mo
 - One Partial → Covered change never produces two transfer assessments.
 - While exit assessment is in force: a transfer assessment is due for every learning target the learner's own learning event made Covered — from Pending, from Partial or by spontaneous transfer — that has no open transfer assessment, and for which no transfer assessment was delivered (and not cancelled) or ended as passed or failed during the learner's current visit. A learning target set to Covered only by a manual edit (FR-53) is not due, because there is no learner evidence to build the question from.
 - While exit assessment is in force: only Guard makes a due transfer assessment wait. Another open transfer assessment and outstanding tutor feedback do not, so several can be due and open at once, at most one open per learning target.
+- Under experiment (OQ-23): the room's assessment timing condition decides which rules apply. In an in-dialogue room, reaching Covered from Pending also makes a transfer assessment due, replacing the first consequence above; the exit consequences do not apply.
 
 #### FR-33: Assessment draft instead of an AI suggestion (boundary)
 When a transfer assessment is due, the room owner's next request for an AI suggestion returns one assessment draft instead.
@@ -585,6 +587,7 @@ After a transfer assessment ends, the room owner must send tutor feedback before
 - Result messages, accepted AI suggestions and ratings are not tutor feedback.
 - When several transfer assessments are due, they are offered one at a time.
 - While exit assessment is in force: tutor feedback is not required before another transfer assessment, because the learner answers at exit. Several are still offered one assessment draft per request (FR-33).
+- Under experiment (OQ-23), in an in-dialogue room: tutor feedback is not required. The AI assistant follows up on the result instead (FR-43).
 
 #### FR-42: Same state for everyone, after any reload
 Every participant sees the same transfer assessment, attempts, attempts left and outcome after joining, reloading, reconnecting or using several tabs.
@@ -600,6 +603,7 @@ The AI assistant gets transfer-assessment outcomes only from the saved conversat
 **Consequences (testable):**
 - While exit assessment is in force: the AI assistant's conversation history leaves out the learner's open transfer assessments, the answers to them and any results not yet final, because the learner cannot see them until exit. Ended transfer assessments from earlier exits, with their result messages, stay in the history as learning evidence.
 - While exit assessment is in force: the AI assistant's assessment rules tell it that the learner answers transfer assessments only at exit, so a suggestion never refers to an open one or invites the learner to answer it, and never reveals or hints at its answer. The rule requiring tutor feedback before another transfer assessment is removed (FR-41).
+- Under experiment (OQ-23), in an in-dialogue room: when a transfer assessment ends, its result is appended to the AI assistant's context as a new message. After a failure the learning target is in Needs review (FR-40) and the AI suggestion stays on that learning target. After a pass the AI suggestion moves on to the next open learning target.
 
 #### FR-54: Exit assessment (temporary)
 While exit assessment is in force, a learner who leaves a room while any of their transfer assessments is open must first answer them in a pop-up, one at a time. Realizes UJ-1.
@@ -719,7 +723,7 @@ Each AI job's boundary FR states what the system guarantees around it. The quali
 
 - No accounts, passwords or email sign-in. No authentication product.
 - No AI that speaks to learners directly or enforces anything automatically.
-- No room-level "assessment mode", no separate quiz application, and no transfer assessments in cyberbullying rooms. The exit pop-up (FR-54) answers transfer assessments inside the room and changes no room mode.
+- No room-level "assessment mode", no separate quiz application, and no transfer assessments in cyberbullying rooms. The exit pop-up (FR-54) answers transfer assessments inside the room and changes no room mode. Exception: the time-boxed assessment timing condition of experiment OQ-23 (§11), removed when it is decided.
 - No permanent mastery claim; the platform does not measure long-term retention or real-world behavior.
 - No multi-agent or simulated peer characters in phishing rooms (the retired "Riley").
 - No scenario-specific cyberbullying learning targets.
@@ -745,7 +749,15 @@ Each AI job's boundary FR states what the system guarantees around it. The quali
 
 ## 11. Open Questions and Decisions
 
-Open: none.
+Open: OQ-23 (experiment below).
+
+**OQ-23 — Assessment timing experiment (draft 2026-12-11, owner review pending).** Question: does the timing of transfer assessments change learning or in-session satisfaction? The constitution governs the final product; this time-boxed experiment may vary the mechanism per room until it is decided.
+- Conditions, one per room:
+  - **In-dialogue.** A transfer assessment becomes due as soon as the learner's own learning event makes a learning target Covered, from Pending or from Partial. The learner answers it in the conversation. Other in-dialogue rules follow FR-32 to FR-43 as written without the exit consequences.
+  - **Exit.** The current exit assessment (FR-54): every Covered learning target is due, and the learner answers in the pop-up when leaving the room.
+- Design: each participant experiences both conditions, one per room. The room owner chooses the room's condition in the AI Assistant settings (FR-31).
+- Outcomes compared: learning effects and in-session satisfaction.
+- When the experiment is decided, remove this entry's per-room variation from the requirements, record the result here, and update FR-32 to FR-43 and FR-54 for the chosen condition.
 
 Exit assessment decisions of 2026-10-29 and 2026-10-30 are recorded in `addendum.md` §G.
 
