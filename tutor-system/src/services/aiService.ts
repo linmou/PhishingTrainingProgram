@@ -18,7 +18,7 @@ import {
     buildEcologicalChatCompletionMessages,
     conversationMessagesToHistoryText,
     formatRoomScenarioContext,
-    TUTOR_WRAPUP_GATE, taskProgress, continuationFor, tutorGateContext,
+    TUTOR_WRAPUP_GATE, taskProgress, continuationFor, tutorGateContext, numberTutorGateItems,
     type TutorGateContext, type TutorGateEvent, type TutorGateMetadata
 } from './ecologicalTutorCall';
 import { AI_MODELS, OAI_MODEL, type AIModelName } from './aiModels';
@@ -694,7 +694,7 @@ export class TutorSuggestionService {
 
             const context = options?.learningProgress;
             const progress = context ? taskProgress(context.items, context.evidence) : [];
-            const open = (context?.items || []).map((item, index) => ({ item, number: index + 1 }))
+            const open = numberTutorGateItems(context?.items || [])
                 .filter(({ item }) => item.status !== 'covered');
             const withProgress = context ? messages.map((message, index) => index === 0 ? {
                 ...message,

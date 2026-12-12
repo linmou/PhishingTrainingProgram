@@ -157,7 +157,7 @@ describe('Checklist Management System', () => {
         },
         error: null
       });
-      mockQuery.order.mockResolvedValueOnce({
+      mockQuery.order.mockReturnValueOnce(mockQuery).mockResolvedValueOnce({
         data: [
           databaseItem({
             status: 'covered',
@@ -238,7 +238,7 @@ describe('Checklist Management System', () => {
         },
         error: null
       });
-      mockQuery.order.mockResolvedValueOnce({
+      mockQuery.order.mockReturnValueOnce(mockQuery).mockResolvedValueOnce({
         data: [databaseItem({
           status: 'partially_covered',
           item_type: 'detection_area'
@@ -264,7 +264,7 @@ describe('Checklist Management System', () => {
 
     it('maps scoped evidence to its own item and preserves evidence dates', async () => {
       mockQuery.maybeSingle.mockResolvedValueOnce({ data: { ...buildChecklist(), student_id: 'student-1' }, error: null });
-      mockQuery.order.mockResolvedValueOnce({ data: [databaseItem({ id: 'detect' }), databaseItem({ id: 'verify', item_type: 'verification_step' })], error: null });
+      mockQuery.order.mockReturnValueOnce(mockQuery).mockResolvedValueOnce({ data: [databaseItem({ id: 'detect' }), databaseItem({ id: 'verify', item_type: 'verification_step' })], error: null });
       const row = { id: 'evidence-1', item_id: 'verify', evidence_text: 'Saved observation', analysis: 'Saved analysis',
         confidence_score: 80, detection_method: 'tutor_manual', message_id: 'message-1', timestamp: '2026-11-12T12:00:00Z' };
       mockSupabase.functions.invoke.mockResolvedValueOnce({ data: { ok: true, data: [row, { ...row, id: 'foreign-evidence', item_id: 'foreign-item' }] }, error: null });
@@ -279,7 +279,7 @@ describe('Checklist Management System', () => {
 
     it.each(['FORBIDDEN', 'PERSISTENCE_FAILED'])('surfaces evidence %s rather than returning apparently empty progress', async code => {
       mockQuery.maybeSingle.mockResolvedValueOnce({ data: { ...buildChecklist(), student_id: 'student-1' }, error: null });
-      mockQuery.order.mockResolvedValueOnce({ data: [databaseItem()], error: null });
+      mockQuery.order.mockReturnValueOnce(mockQuery).mockResolvedValueOnce({ data: [databaseItem()], error: null });
       mockSupabase.functions.invoke.mockResolvedValueOnce({ data: { ok: false, error: { code, message: 'Evidence unavailable', retryable: false } }, error: null });
       await expect(ChecklistService.getChecklistForStudent('room-1', 'student-1')).rejects.toMatchObject({ code, message: 'Evidence unavailable' });
     });

@@ -45,7 +45,8 @@ test.each(['cyberbullying_v1', CYBERBULLYING_TARGET_VERSION])('reads and exports
   (supabase.from as jest.Mock).mockImplementation(table => {
     const query: any = { select: jest.fn(() => query), eq: jest.fn(() => query),
       maybeSingle: jest.fn(async () => ({ data: checklist, error: null })),
-      order: jest.fn(async () => ({ data: items, error: null })) };
+      order: jest.fn(() => query),
+      then: (onFulfilled: any, onRejected: any) => Promise.resolve({ data: items, error: null }).then(onFulfilled, onRejected) };
     queries.push(query);
     return query;
   });
