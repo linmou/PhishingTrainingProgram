@@ -10,9 +10,83 @@ import {
   SessionChecklist, 
   ChecklistProgress
 } from '../types/checklist';
-import { CYBERBULLYING_LEARNING_TARGETS, CYBERBULLYING_TARGET_VERSION } from './detectionTemplates';
+import {
+  CYBERBULLYING_LEARNING_TARGETS,
+  CYBERBULLYING_TARGET_VERSION,
+  SCENARIO_TEMPLATES,
+  isScenarioTemplate,
+} from './detectionTemplates';
+import { extractKnowledgePointNumber } from './ecologicalTutorCall';
 import { transferAssessmentService } from './transferAssessmentService';
 import type { LearningTargetInput } from '../types/checklist';
+
+function parseCreatedAtMs(value: unknown): number {
+  if (value instanceof Date) {
+    const ms = value.getTime();
+    return Number.isNaN(ms) ? Number.POSITIVE_INFINITY : ms;
+  }
+  if (typeof value === 'string' || typeof value === 'number') {
+    const ms = new Date(value).getTime();
+    return Number.isNaN(ms) ? Number.POSITIVE_INFINITY : ms;
+  }
+  return Number.POSITIVE_INFINITY;
+}
+
+function compareStringIds(a: unknown, b: unknown): number {
+  const left = typeof a === 'string' ? a : '';
+  const right = typeof b === 'string' ? b : '';
+  if (left < right) return -1;
+  if (left > right) return 1;
+  return 0;
+}
+
+function sortDatabaseChecklistItems<T extends { id?: string; area_text?: string; target_key?: string | null; created_at?: unknown }>(
+  items: T[],
+  checklist: { target_version?: string | null; template_name?: string | null }
+): T[] {
+  const sorted = [...items];
+  const cyberbullyingOrder = checklist.target_version === CYBERBULLYING_TARGET_VERSION
+    ? new Map(CYBERBULLYING_LEARNING_TARGETS.map((target, index) => [target.key, index]))
+    : null;
+  const templateOrder = !cyberbullyingOrder && isScenarioTemplate(checklist.template_name)
+    ? new Map(
+        [
+          ...SCENARIO_TEMPLATES[checklist.template_name].detection_areas,
+          ...SCENARIO_TEMPLATES[checklist.template_name].verification_steps,
+        ].map((areaText, index) => [areaText, index])
+      )
+    : null;
+
+  sorted.sort((a, b) => {
+    if (cyberbullyingOrder) {
+      const aRank = cyberbullyingOrder.get(a.target_key ?? '') ?? cyberbullyingOrder.size;
+      const bRank = cyberbullyingOrder.get(b.target_key ?? '') ?? cyberbullyingOrder.size;
+      if (aRank !== bRank) return aRank - bRank;
+    }
+
+    const aKp = extractKnowledgePointNumber(a.area_text ?? '');
+    const bKp = extractKnowledgePointNumber(b.area_text ?? '');
+    if (aKp !== null || bKp !== null) {
+      if (aKp === null) return 1;
+      if (bKp === null) return -1;
+      if (aKp !== bKp) return aKp - bKp;
+    }
+
+    if (templateOrder) {
+      const aTemplate = templateOrder.get(a.area_text ?? '') ?? templateOrder.size;
+      const bTemplate = templateOrder.get(b.area_text ?? '') ?? templateOrder.size;
+      if (aTemplate !== bTemplate) return aTemplate - bTemplate;
+    }
+
+    const aCreated = parseCreatedAtMs(a.created_at);
+    const bCreated = parseCreatedAtMs(b.created_at);
+    if (aCreated !== bCreated) return aCreated - bCreated;
+
+    return compareStringIds(a.id, b.id);
+  });
+
+  return sorted;
+}
 
 export class ChecklistService {
 
@@ -151,18 +225,21 @@ export class ChecklistService {
         coverage_evidence (*)
       `)
       .eq('checklist_id', checklist.id)
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true });
 
     if (itemsError) {
       throw new Error(`Failed to fetch checklist items: ${itemsError.message}`);
     }
 
+    const orderedItems = sortDatabaseChecklistItems(items || [], checklist);
+
     // Separate detection areas and verification steps
-    const detection_areas = items
+    const detection_areas = orderedItems
       .filter(item => item.item_type === 'detection_area')
       .map(this.transformDatabaseItem);
     
-    const verification_steps = items
+    const verification_steps = orderedItems
       .filter(item => item.item_type === 'verification_step')
       .map(this.transformDatabaseItem);
 
@@ -213,7 +290,8 @@ export class ChecklistService {
       .from('checklist_items')
       .select('*')
       .eq('checklist_id', checklist.id)
-      .order('created_at', { ascending: true });
+      .order('created_at', { ascending: true })
+      .order('id', { ascending: true });
 
     if (itemsError) {
       throw new Error(`Failed to fetch transfer checklist items: ${itemsError.message}`);
@@ -221,18 +299,13 @@ export class ChecklistService {
 
     // Evidence reads use the existing API actor/room checks while table RLS stays unchanged.
     const evidence = await transferAssessmentService.readLearningEvidence(roomId, checklist.id);
-    const scopedItems = (items || []).map((item: any) => ({
-      ...item,
-      coverage_evidence: evidence.filter(row => row.item_id === item.id),
-    }));
-
-    // A single insert gives every target the same timestamp; use document order.
-    if (checklist.target_version === CYBERBULLYING_TARGET_VERSION) {
-      const targetOrder = new Map(CYBERBULLYING_LEARNING_TARGETS.map((target, index) => [target.key, index]));
-      scopedItems.sort((a: any, b: any) =>
-        (targetOrder.get(a.target_key) ?? targetOrder.size) -
-        (targetOrder.get(b.target_key) ?? targetOrder.size));
-    }
+    const scopedItems = sortDatabaseChecklistItems(
+      (items || []).map((item: any) => ({
+        ...item,
+        coverage_evidence: evidence.filter(row => row.item_id === item.id),
+      })),
+      checklist
+    );
 
     return {
       id: checklist.id,
