@@ -1,7 +1,7 @@
 --!/usr/bin/env psql
 -- Test responsibility: 20261212000000_assessment_timing_condition.sql; settings, durable learner-post lock, backfill and write permissions.
 -- Run after the migration on a disposable baseline. For controlled pre-migration backfill fixtures,
--- run on a fresh baseline with -v migration_file=tutor-system/supabase/migrations/20261212000000_assessment_timing_condition.sql.
+-- run on a fresh baseline with -v migration_file=tutor-system/supabase/archived_migrations/20261212000000_assessment_timing_condition.sql.
 \set ON_ERROR_STOP on
 
 \if :{?migration_file}
