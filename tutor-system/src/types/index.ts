@@ -2,6 +2,7 @@
 
 import { SystemPromptConfig } from '../services/prompts/types';
 import type { AssessmentEvent, AssessmentOptionId, TransferAssessmentDraft } from './assessment';
+import type { AssessmentCondition } from '../contexts/assessmentCondition';
 
 // User types
 export type UserRole = 'student' | 'tutor' | 'observer';
@@ -76,6 +77,8 @@ export interface Room {
     ai_assistant_enabled: boolean;
     transfer_learning_enabled?: boolean;
     in_room_assessment_enabled?: boolean;
+    assessment_timing: 'in_dialogue' | 'exit';
+    assessment_timing_locked: boolean;
     ai_assistant_model: string | null;
     ai_assistant_prompt: string | null;
     pre_populated_dialogue?: PrePopulatedMessage[] | null; // Added for dialogue customization
@@ -288,7 +291,7 @@ export interface RoomContextType {
     leaveRoom: () => Promise<void>;
     sendMessage: (content: string, options?: { replyToMessageId?: string; assessmentId?: string; selectedOptionIds?: AssessmentOptionId[] }) => Promise<void>;
     setGuardMode: (mode: TutorResponseMode) => Promise<void>;
-    setInRoomAssessmentEnabled: (enabled: boolean) => Promise<void>;
+    setRoomAssessmentCondition: (condition: AssessmentCondition) => Promise<void>;
     generateAIResponse: (prompt?: string) => Promise<void>;
     regenerateAIResponse: (parameterOverrides: any) => Promise<void>;
     toggleAIAssistant: (enabled: boolean, config?: Partial<AIAssistantConfig>) => Promise<void>;

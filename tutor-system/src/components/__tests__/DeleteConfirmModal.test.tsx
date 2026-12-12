@@ -4,6 +4,8 @@ import DeleteConfirmModal from '../DeleteConfirmModal';
 
 describe('DeleteConfirmModal', () => {
     const mockRoom = {
+        assessment_timing: 'exit' as const,
+        assessment_timing_locked: false,
         id: 'room-1',
         title: 'Test Room',
         description: 'Test Description',

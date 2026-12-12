@@ -32,6 +32,7 @@ const tutor = user('tutor-1', 'Taylor Tutor', 'tutor');
 const student = user('student-1', 'Sam Student', 'student');
 
 const room: Room = {
+  assessment_timing: 'exit', assessment_timing_locked: false,
   id: 'room-1', tutor_id: tutor.id, title: 'Reply room', description: 'Reply mention test', image_url: null,
   is_active: true, ai_assistant_enabled: false, ai_assistant_model: 'm', ai_assistant_prompt: 'p', op_id: null,
   op_display_name: null, op_avatar_url: null, password: null, guard_mode: false,

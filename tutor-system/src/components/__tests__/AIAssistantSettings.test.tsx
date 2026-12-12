@@ -21,6 +21,8 @@ jest.mock('../../contexts/AuthContext', () => ({
     useAuth: jest.fn()
 }));
 
+jest.mock('../../services/supabase', () => ({ supabase: {} }));
+
 describe('AIAssistantSettings', () => {
     beforeEach(() => {
         jest.clearAllMocks();
@@ -31,10 +33,10 @@ describe('AIAssistantSettings', () => {
         const aiConfig = { ...seed.ai_config_template, temperature: 0.3, max_tokens: 100 };
         const toggleAIAssistant = jest.fn().mockResolvedValue(undefined);
         const roomContext = {
-            currentRoom: { id: 'room-1', ai_assistant_enabled: true, in_room_assessment_enabled: true },
+            currentRoom: { id: 'room-1', tutor_id: 'tutor-1', practice_type: 'phishing', assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: true, in_room_assessment_enabled: true },
             aiConfig,
             toggleAIAssistant,
-            setInRoomAssessmentEnabled: jest.fn(),
+            setRoomAssessmentCondition: jest.fn(),
             loadingAI: false
         };
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: 'tutor' } });
@@ -64,8 +66,8 @@ describe('AIAssistantSettings', () => {
         const aiConfig = buildCasualPeerAIConfig('Movie Meetup Social Engineering');
         const toggleAIAssistant = jest.fn().mockResolvedValue(undefined);
         const roomContext = {
-            currentRoom: { id: 'room-1', ai_assistant_enabled: true, in_room_assessment_enabled: true },
-            aiConfig, toggleAIAssistant, setInRoomAssessmentEnabled: jest.fn(), loadingAI: false
+            currentRoom: { id: 'room-1', tutor_id: 'tutor-1', practice_type: 'phishing', assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: true, in_room_assessment_enabled: true },
+            aiConfig, toggleAIAssistant, setRoomAssessmentCondition: jest.fn(), loadingAI: false
         };
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: 'tutor' } });
         (useRoom as jest.Mock).mockReturnValue(roomContext);
@@ -86,49 +88,49 @@ describe('AIAssistantSettings', () => {
 
     it('preserves disabled assessment when enabling AI in an existing room', async () => {
         const toggleAIAssistant = jest.fn().mockResolvedValue(undefined);
-        const setInRoomAssessmentEnabled = jest.fn().mockResolvedValue(undefined);
+        const setRoomAssessmentCondition = jest.fn().mockResolvedValue(undefined);
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: 'tutor' } });
         (useRoom as jest.Mock).mockReturnValue({
-            currentRoom: { id: 'room-1', ai_assistant_enabled: false, in_room_assessment_enabled: false },
+            currentRoom: { id: 'room-1', tutor_id: 'tutor-1', practice_type: 'phishing', assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: false, in_room_assessment_enabled: false },
             aiConfig: null,
             toggleAIAssistant,
-            setInRoomAssessmentEnabled,
+            setRoomAssessmentCondition,
             loadingAI: false
         });
 
         render(<AIAssistantSettings onClose={jest.fn()} />);
 
-        expect(screen.getByLabelText('Enable In-Room Assessment')).not.toBeChecked();
+        expect(screen.getByLabelText('Off')).toBeChecked();
         fireEvent.click(screen.getByLabelText('Enable AI Assistant'));
         fireEvent.click(screen.getByText('Save Settings'));
 
         await waitFor(() => {
             expect(toggleAIAssistant).toHaveBeenCalledWith(true, expect.any(Object));
         });
-        expect(setInRoomAssessmentEnabled).not.toHaveBeenCalled();
+        expect(setRoomAssessmentCondition).not.toHaveBeenCalled();
     });
 
     it('preserves an existing room choice to leave in-room assessment off', () => {
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: 'tutor' } });
         (useRoom as jest.Mock).mockReturnValue({
-            currentRoom: { id: 'room-1', ai_assistant_enabled: true, in_room_assessment_enabled: false },
+            currentRoom: { id: 'room-1', tutor_id: 'tutor-1', practice_type: 'phishing', assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: true, in_room_assessment_enabled: false },
             aiConfig: null,
             toggleAIAssistant: jest.fn(),
-            setInRoomAssessmentEnabled: jest.fn(),
+            setRoomAssessmentCondition: jest.fn(),
             loadingAI: false
         });
 
         render(<AIAssistantSettings onClose={jest.fn()} />);
 
-        expect(screen.getByLabelText('Enable In-Room Assessment')).not.toBeChecked();
+        expect(screen.getByLabelText('Off')).toBeChecked();
     });
 
     const renderAssessmentSettings = (enabled: boolean) => {
         const context = {
-            currentRoom: { id: 'room-1', ai_assistant_enabled: true, in_room_assessment_enabled: enabled },
+            currentRoom: { id: 'room-1', tutor_id: 'tutor-1', practice_type: 'phishing', assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: true, in_room_assessment_enabled: enabled },
             aiConfig: buildCasualPeerAIConfig('Movie Meetup Social Engineering'),
             toggleAIAssistant: jest.fn().mockResolvedValue(undefined),
-            setInRoomAssessmentEnabled: jest.fn().mockResolvedValue(undefined),
+            setRoomAssessmentCondition: jest.fn().mockResolvedValue(undefined),
             loadingAI: false
         };
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: 'tutor' } });
@@ -136,32 +138,80 @@ describe('AIAssistantSettings', () => {
         return { context, view: render(<AIAssistantSettings onClose={jest.fn()} />) };
     };
 
-    it('keeps assessment unchecked across conversation and AI configuration updates before saving', async () => {
+    it('keeps assessment off across conversation and AI configuration updates before saving', async () => {
         const { context: roomContext, view } = renderAssessmentSettings(true);
-        fireEvent.click(screen.getByLabelText('Enable In-Room Assessment'));
+        fireEvent.click(screen.getByLabelText('Off'));
         (useRoom as jest.Mock).mockReturnValue({
             ...roomContext,
             currentRoom: { ...roomContext.currentRoom },
             aiConfig: { ...roomContext.aiConfig }
         });
         view.rerender(<AIAssistantSettings onClose={jest.fn()} />);
-        expect(screen.getByLabelText('Enable In-Room Assessment')).not.toBeChecked();
+        expect(screen.getByLabelText('Off')).toBeChecked();
         fireEvent.click(screen.getByText('Save Settings'));
-        await waitFor(() => expect(roomContext.setInRoomAssessmentEnabled).toHaveBeenCalledWith(false));
+        await waitFor(() => expect(roomContext.setRoomAssessmentCondition).toHaveBeenCalledWith('off'));
+    });
+
+    it.each([
+        ['off', 'Off'],
+        ['in_dialogue', 'In-dialogue assessment'],
+        ['exit', 'End-of-room assessment'],
+    ])('saves the selected %s assessment condition', async (condition, label) => {
+        const { context } = renderAssessmentSettings(false);
+        expect(screen.getAllByRole('radio')).toHaveLength(3);
+        // Select a different option first so Off also exercises an explicit change.
+        fireEvent.click(screen.getByLabelText('In-dialogue assessment'));
+        fireEvent.click(screen.getByLabelText(label));
+        fireEvent.click(screen.getByText('Save Settings'));
+        await waitFor(() => expect(context.setRoomAssessmentCondition).toHaveBeenCalledWith(condition));
+    });
+
+    it.each([
+        ['phishing', 'another-owner', 'tutor'],
+        ['cyberbullying', 'tutor-1', 'tutor'],
+        ['phishing', 'tutor-1', 'student'],
+    ])('hides assessment choices for practice=%s owner=%s role=%s', (practice, ownerId, role) => {
+        const { context, view } = renderAssessmentSettings(true);
+        (useRoom as jest.Mock).mockReturnValue({ ...context,
+            currentRoom: { ...context.currentRoom, practice_type: practice, tutor_id: ownerId } });
+        (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: role } });
+        view.rerender(<AIAssistantSettings onClose={jest.fn()} />);
+        expect(screen.queryByRole('radio')).not.toBeInTheDocument();
+    });
+
+    it('displays a locked timing refusal and keeps the settings open', async () => {
+        const { context, view } = renderAssessmentSettings(true);
+        const onClose = jest.fn();
+        context.setRoomAssessmentCondition.mockRejectedValue(new Error('ASSESSMENT_TIMING_LOCKED'));
+        view.rerender(<AIAssistantSettings onClose={onClose} />);
+        fireEvent.click(screen.getByLabelText('In-dialogue assessment'));
+        fireEvent.click(screen.getByText('Save Settings'));
+        await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('ASSESSMENT_TIMING_LOCKED'));
+        expect(onClose).not.toHaveBeenCalled();
+    });
+
+    it('shows unavailable settings instead of assuming a missing timing', () => {
+        const { context, view } = renderAssessmentSettings(true);
+        (useRoom as jest.Mock).mockReturnValue({ ...context,
+            currentRoom: { ...context.currentRoom, assessment_timing: undefined } });
+        view.rerender(<AIAssistantSettings onClose={jest.fn()} />);
+        expect(screen.getByRole('alert')).toHaveTextContent('ASSESSMENT_CONDITION_UNAVAILABLE');
+        expect(screen.getByLabelText('End-of-room assessment')).not.toBeChecked();
+        expect(screen.getByLabelText('Off')).toBeDisabled();
     });
 
     it('follows remote assessment changes until edited and hydrates a different room', () => {
         const { context, view } = renderAssessmentSettings(false);
-        expect(screen.getByLabelText('Enable In-Room Assessment')).not.toBeChecked();
+        expect(screen.getByLabelText('Off')).toBeChecked();
         (useRoom as jest.Mock).mockReturnValue({ ...context,
             currentRoom: { ...context.currentRoom, in_room_assessment_enabled: true } });
         view.rerender(<AIAssistantSettings onClose={jest.fn()} />);
-        expect(screen.getByLabelText('Enable In-Room Assessment')).toBeChecked();
-        fireEvent.click(screen.getByLabelText('Enable In-Room Assessment'));
+        expect(screen.getByLabelText('End-of-room assessment')).toBeChecked();
+        fireEvent.click(screen.getByLabelText('Off'));
         (useRoom as jest.Mock).mockReturnValue({ ...context,
             currentRoom: { ...context.currentRoom, id: 'room-2', in_room_assessment_enabled: true } });
         view.rerender(<AIAssistantSettings onClose={jest.fn()} />);
-        expect(screen.getByLabelText('Enable In-Room Assessment')).toBeChecked();
+        expect(screen.getByLabelText('End-of-room assessment')).toBeChecked();
     });
 
     it('hydrates modular controls from aiConfig prompt_config instead of default values', async () => {
@@ -295,7 +345,7 @@ describe('AIAssistantSettings', () => {
     it('offers every catalog scenario in the Scenario Template dropdown, grouped by type', () => {
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'tutor-1', current_role: 'tutor' } });
         (useRoom as jest.Mock).mockReturnValue({
-            currentRoom: { id: 'room-1', ai_assistant_enabled: true },
+            currentRoom: { id: 'room-1', tutor_id: 'tutor-1', practice_type: 'phishing', assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: true },
             aiConfig: null,
             toggleAIAssistant: jest.fn(),
             loadingAI: false

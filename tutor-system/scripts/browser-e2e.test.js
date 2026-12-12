@@ -17,6 +17,7 @@ const { assertAssessmentGate, assertBoundAnswers, assertFirstPassResult, openExi
 const assessmentDelivery = require('./browser-e2e/workflows/assessment-delivery');
 const exitAssessment = require('./browser-e2e/workflows/exit-assessment');
 const assessmentAnswer = require('./browser-e2e/workflows/assessment-answer');
+const assessmentSwitch = require('./browser-e2e/workflows/assessment-switch');
 require('./browser-e2e/cleanup.test');
 const { runRoomSetupAnalysis, waitForTemplateSettings } = require('./browser-e2e/workflows/room-assessment-setup');
 
@@ -27,6 +28,37 @@ const env = (target = 'staging') => ({
   E2E_SUPABASE_ANON_KEY: `${target}-anon-key`,
   SUPABASE_SERVICE_ROLE_KEY: `${target}-service-key`,
   SUPABASE_ACCESS_TOKEN: 'management-token'
+});
+
+// Responsibility: assessment-switch.js must verify the stored timing independently of the on/off flag.
+test('assessment condition oracle accepts three options and rejects timing or lock changes through off', () => {
+  for (const timing of ['in_dialogue', 'exit']) {
+    for (const condition of ['off', timing]) {
+      for (const locked of [false, true]) {
+        const room = { in_room_assessment_enabled: condition !== 'off', assessment_timing: timing, assessment_timing_locked: locked };
+        const verify = saved => assessmentSwitch.assertConditionState(saved, condition, timing, locked);
+        assert.doesNotThrow(() => verify(room));
+        for (const broken of [null, {}, { ...room, in_room_assessment_enabled: !room.in_room_assessment_enabled },
+          { ...room, assessment_timing: timing === 'exit' ? 'in_dialogue' : 'exit' },
+          { ...room, assessment_timing: undefined }, { ...room, assessment_timing_locked: !locked },
+          { ...room, assessment_timing_locked: undefined }]) assert.throws(() => verify(broken));
+      }
+    }
+  }
+});
+
+// Responsibility: assessment-switch.js must reject successful, retryable, or unrelated API errors as lock evidence.
+test('assessment switch requires the exact non-retryable timing conflict', () => {
+  const body = { ok: false, error: { code: 'ASSESSMENT_TIMING_LOCKED', retryable: false } };
+  assert.doesNotThrow(() => assessmentSwitch.assertLockedResponse({ status: () => 409 }, body));
+  for (const status of [200, 400, 403, 500]) {
+    assert.throws(() => assessmentSwitch.assertLockedResponse({ status: () => status }, body));
+  }
+  for (const broken of [null, {}, { ...body, ok: true },
+    { ok: false, error: { code: 'FORBIDDEN', retryable: false } },
+    { ok: false, error: { code: 'ASSESSMENT_TIMING_LOCKED', retryable: true } }]) {
+    assert.throws(() => assessmentSwitch.assertLockedResponse({ status: () => 409 }, broken));
+  }
 });
 
 // Responsibility: room-assessment-setup.js must wait for loaded target fields before saving template settings.

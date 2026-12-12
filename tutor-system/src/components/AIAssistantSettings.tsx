@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useRoom } from '../contexts/RoomContext';
 import { useAuth } from '../contexts/AuthContext';
+import { roomAssessmentCondition, type AssessmentCondition } from '../contexts/assessmentCondition';
 import { AI_MODELS, AIModelName, OAI_MODEL } from '../services/aiService';
 import { ScenarioTemplate, SCENARIO_TEMPLATES, isScenarioTemplate } from '../services/detectionTemplates';
 import { PRESET_CONFIGS, generateSystemPrompt } from '../services/systemPrompts';
@@ -40,11 +41,14 @@ const getScenarioFromPromptConfig = (
 };
 
 const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) => {
-    const { currentRoom, aiConfig, toggleAIAssistant, setInRoomAssessmentEnabled, loadingAI } = useRoom();
+    const { currentRoom, aiConfig, toggleAIAssistant, setRoomAssessmentCondition, loadingAI } = useRoom();
     const { user } = useAuth();
 
     const [isEnabled, setIsEnabled] = useState(false);
-    const [transferEnabled, setTransferEnabled] = useState(true);
+    const [assessmentCondition, setAssessmentCondition] = useState<AssessmentCondition | null>(null);
+    const [saveError, setSaveError] = useState<string | null>(null);
+    const canEditAssessment = currentRoom?.practice_type === 'phishing'
+        && user?.current_role === 'tutor' && user.id === currentRoom.tutor_id;
     const assessmentEditRoom = useRef<string | null>(null);
     const assessmentRoom = useRef<string | null>(null);
     const [selectedModel, setSelectedModel] = useState<AIModelName>(OAI_MODEL);
@@ -149,8 +153,14 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                 assessmentEditRoom.current = null;
             }
             // Background room/config updates must not overwrite an explicit unsaved choice.
-            if (assessmentEditRoom.current !== currentRoom.id) {
-                setTransferEnabled(currentRoom.in_room_assessment_enabled === true);
+            if (canEditAssessment && assessmentEditRoom.current !== currentRoom.id) {
+                try {
+                    setAssessmentCondition(roomAssessmentCondition(currentRoom));
+                    setSaveError(null);
+                } catch (error) {
+                    setAssessmentCondition(null);
+                    setSaveError((error as Error).message);
+                }
             }
         }
 
@@ -177,7 +187,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
             setMaxTokens(150);
             applyDefaultFormState();
         }
-    }, [currentRoom, aiConfig]);
+    }, [currentRoom, aiConfig, canEditAssessment]);
 
     // Handle preset selection
     const handlePresetChange = (preset: 'casual_peer' | 'supportive_adult') => {
@@ -266,6 +276,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
         if (!currentRoom || user?.current_role !== 'tutor') return;
 
         setIsSaving(true);
+        setSaveError(null);
         try {
             const {
                 detectionAreas: finalDetectionAreas,
@@ -320,8 +331,9 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                 max_tokens: maxTokens
             });
 
-            if (currentRoom && assessmentEditRoom.current === currentRoom.id) {
-                await setInRoomAssessmentEnabled(transferEnabled);
+            if (canEditAssessment && currentRoom && assessmentEditRoom.current === currentRoom.id) {
+                if (assessmentCondition === null) throw new Error('ASSESSMENT_CONDITION_UNAVAILABLE');
+                await setRoomAssessmentCondition(assessmentCondition);
             }
 
             onClose();
@@ -337,7 +349,9 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                 }
             }
             
-            alert(errorMessage);
+            setSaveError(error instanceof Error && error.message.includes('ASSESSMENT_TIMING_LOCKED')
+                ? 'ASSESSMENT_TIMING_LOCKED: Assessment timing cannot change after the learner has posted. You can turn assessment off or restore the same timing.'
+                : errorMessage);
         } finally {
             setIsSaving(false);
         }
@@ -366,6 +380,7 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                 </div>
 
                 <div className="ai-settings-content">
+                    {saveError && <p role="alert">{saveError}</p>}
                     <div className="ai-setting-group">
                         <label className="ai-toggle-label">
                             <input
@@ -381,20 +396,31 @@ const AIAssistantSettings: React.FC<AIAssistantSettingsProps> = ({ onClose }) =>
                         </p>
                     </div>
 
-                    <div className="ai-setting-group">
-                        <label className="ai-toggle-label">
-                            <input
-                                type="checkbox"
-                                checked={transferEnabled}
-                                onChange={(event) => {
-                                    assessmentEditRoom.current = currentRoom?.id ?? null;
-                                    setTransferEnabled(event.target.checked);
-                                }}
-                                disabled={isSaving || loadingAI}
-                            />
-                            <span className="ai-toggle-text">Enable In-Room Assessment</span>
-                        </label>
-                    </div>
+                    {canEditAssessment && (
+                        <fieldset className="ai-setting-group" disabled={isSaving || loadingAI || assessmentCondition === null}>
+                            <legend>Assessment condition</legend>
+                            {([
+                                ['off', 'Off'],
+                                ['in_dialogue', 'In-dialogue assessment'],
+                                ['exit', 'End-of-room assessment'],
+                            ] as const).map(([condition, label]) => (
+                                <label className="ai-toggle-label" key={condition}>
+                                    <input
+                                        type="radio"
+                                        name="assessment-condition"
+                                        value={condition}
+                                        checked={assessmentCondition === condition}
+                                        onChange={() => {
+                                            assessmentEditRoom.current = currentRoom.id;
+                                            setAssessmentCondition(condition);
+                                            setSaveError(null);
+                                        }}
+                                    />
+                                    <span className="ai-toggle-text">{label}</span>
+                                </label>
+                            ))}
+                        </fieldset>
+                    )}
 
                     {isEnabled && (
                         <>

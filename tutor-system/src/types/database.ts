@@ -70,6 +70,8 @@ export interface Database {
                     ai_assistant_enabled: boolean
                     transfer_learning_enabled: boolean
                     in_room_assessment_enabled: boolean
+                    assessment_timing: 'in_dialogue' | 'exit'
+                    assessment_timing_locked: boolean
                     ai_assistant_model: string | null
                     ai_assistant_prompt: string | null
                     pre_populated_dialogue: Json | null
@@ -95,6 +97,8 @@ export interface Database {
                     ai_assistant_enabled?: boolean
                     transfer_learning_enabled?: boolean
                     in_room_assessment_enabled?: boolean
+                    assessment_timing?: 'in_dialogue' | 'exit'
+                    assessment_timing_locked?: boolean
                     ai_assistant_model?: string | null
                     ai_assistant_prompt?: string | null
                     pre_populated_dialogue?: Json | null
@@ -120,6 +124,8 @@ export interface Database {
                     ai_assistant_enabled?: boolean
                     transfer_learning_enabled?: boolean
                     in_room_assessment_enabled?: boolean
+                    assessment_timing?: 'in_dialogue' | 'exit'
+                    assessment_timing_locked?: boolean
                     ai_assistant_model?: string | null
                     ai_assistant_prompt?: string | null
                     pre_populated_dialogue?: Json | null
@@ -604,6 +610,10 @@ export interface Database {
         Functions: {
             set_in_room_assessment_enabled_v1: {
                 Args: { p_room_id: string; p_enabled: boolean; p_actor_id: string }
+                Returns: Json
+            }
+            set_room_assessment_condition_v1: {
+                Args: { p_room_id: string; p_condition: 'off' | 'in_dialogue' | 'exit'; p_actor_id: string }
                 Returns: Json
             }
             initialize_checklist_from_template: {

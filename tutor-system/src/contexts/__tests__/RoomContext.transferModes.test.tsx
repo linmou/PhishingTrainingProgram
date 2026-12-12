@@ -135,6 +135,49 @@ describe('RoomContext transfer turn modes', () => {
     });
   };
 
+  // Covers RoomContext.tsx condition persistence and refusal without replacing current state.
+  it.each(['off', 'in_dialogue', 'exit'] as const)('saves %s through the condition API', async condition => {
+    (useAuth as jest.Mock).mockReturnValue({ user: { id: transferRoom.tutor_id, current_role: 'tutor' } });
+    const updatedRoom = { ...transferRoom, in_room_assessment_enabled: condition !== 'off',
+      assessment_timing: condition === 'off' ? 'exit' as const : condition };
+    const configure = jest.spyOn(transferAssessmentService, 'configureAssessment').mockResolvedValue(updatedRoom);
+    await mountRoom();
+    await act(async () => { await room!.setRoomAssessmentCondition(condition); });
+    expect(configure).toHaveBeenCalledWith(TRANSFER_ROOM_ID, { condition });
+    expect(room!.currentRoom).toMatchObject(updatedRoom);
+  });
+
+  it.each([undefined, 'off', 'invalid'])('rejects missing or invalid returned timing %s without changing the room', async timing => {
+    (useAuth as jest.Mock).mockReturnValue({ user: { id: transferRoom.tutor_id, current_role: 'tutor' } });
+    jest.spyOn(transferAssessmentService, 'configureAssessment').mockResolvedValue({
+      ...transferRoom, assessment_timing: timing,
+    } as unknown as typeof transferRoom);
+    await mountRoom();
+    const before = room!.currentRoom;
+    await act(async () => {
+      await expect(room!.setRoomAssessmentCondition('in_dialogue')).rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    });
+    expect(room!.currentRoom).toBe(before);
+  });
+
+  it('preserves current timing and enabled flag when the server refuses a locked switch', async () => {
+    (useAuth as jest.Mock).mockReturnValue({ user: { id: transferRoom.tutor_id, current_role: 'tutor' } });
+    jest.spyOn(transferAssessmentService, 'configureAssessment').mockRejectedValue(new Error('ASSESSMENT_TIMING_LOCKED'));
+    await mountRoom();
+    const before = room!.currentRoom;
+    await act(async () => {
+      await expect(room!.setRoomAssessmentCondition('in_dialogue')).rejects.toThrow('ASSESSMENT_TIMING_LOCKED');
+    });
+    expect(room!.currentRoom).toBe(before);
+  });
+
+  it('refuses condition changes from a tutor who does not own the room', async () => {
+    const configure = jest.spyOn(transferAssessmentService, 'configureAssessment');
+    await mountRoom();
+    await expect(room!.setRoomAssessmentCondition('off')).rejects.toThrow('Only the room tutor');
+    expect(configure).not.toHaveBeenCalled();
+  });
+
   const mountWithCandidate = async (result: Record<string, unknown> | null) => {
     jest.spyOn(transferAssessmentService, 'prepareAssessment').mockResolvedValue(result);
     await mountRoom();

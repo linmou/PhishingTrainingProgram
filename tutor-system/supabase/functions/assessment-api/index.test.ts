@@ -1701,6 +1701,75 @@ Deno.test('assessment configuration rejects learners, foreign rooms, and non-boo
   }
 });
 
+// Covers assessment-api/index.ts: condition routing preserves the trusted actor and legacy switch contract.
+Deno.test('assessment conditions route all three values to the condition setter', async () => {
+  for (const condition of ['off', 'in_dialogue', 'exit']) {
+    const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
+    const room = { id: 'room-1', in_room_assessment_enabled: condition !== 'off',
+      assessment_timing: condition === 'in_dialogue' ? 'in_dialogue' : 'exit', assessment_timing_locked: false };
+    const handler = createAssessmentApiHandler(dependencies({ featureEnabled: async () => false,
+      rpc: async (name, args) => { calls.push({ name, args }); return { data: { room }, error: null }; },
+    }));
+    const response = await handler(request('configure_assessment', {
+      room_id: 'room-1', condition, actor_id: 'forged-user',
+    }));
+    assertEquals(response.status, 200);
+    assertEquals((await response.json()).data, { room });
+    assertEquals(calls, [{ name: 'set_room_assessment_condition_v1', args: {
+      p_room_id: 'room-1', p_condition: condition, p_actor_id: 'teacher-1',
+    } }]);
+  }
+});
+
+// Covers assessment-api/index.ts: malformed and ambiguous settings must not reach either writer.
+Deno.test('assessment configuration rejects both, neither and invalid condition values before persistence', async () => {
+  const invalid = [{}, { enabled: true, condition: 'exit' }, { enabled: null, condition: 'off' },
+    { enabled: false, condition: null }, { enabled: null }, { enabled: 'false' },
+    ...[null, true, 1, '', 'EXIT', 'unknown', [], {}].map(condition => ({ condition }))];
+  let writes = 0;
+  const handler = createAssessmentApiHandler(dependencies({ rpc: async () => {
+    writes += 1; return { data: {}, error: null };
+  } }));
+  for (const setting of invalid) {
+    const response = await handler(request('configure_assessment', { room_id: 'room-1', ...setting }));
+    assertEquals(response.status, 400);
+    assertEquals((await response.json()).error, {
+      code: 'INVALID_REQUEST', message: 'INVALID_REQUEST', retryable: false,
+    });
+  }
+  assertEquals(writes, 0);
+});
+
+// Covers assessment-api/index.ts: condition writes require the same verified tutor and room scope as legacy writes.
+Deno.test('assessment condition rejects learners and foreign rooms before persistence', async () => {
+  for (const variant of ['learner', 'foreign-room']) {
+    let writes = 0;
+    const deps = dependencies({ rpc: async () => { writes += 1; return { data: {}, error: null }; } });
+    if (variant === 'learner') deps.verifier = { verify: async () => ({ principal_id: 'student',
+      application_user_id: 'student-1', allowed_room_ids: ['room-1'], can_review_assessment: false }) };
+    const response = await createAssessmentApiHandler(deps)(request('configure_assessment', {
+      room_id: variant === 'foreign-room' ? 'other-room' : 'room-1', condition: 'exit',
+    }));
+    assertEquals(response.status, 403);
+    assertEquals(writes, 0);
+  }
+});
+
+// Covers assessment-api/index.ts: durable timing and future answer gates survive RPC error projection.
+Deno.test('assessment timing and answer gates return explicit non-retryable conflicts', async () => {
+  for (const code of ['ASSESSMENT_TIMING_LOCKED', 'ASSESSMENT_ANSWER_REQUIRED']) {
+    const handler = createAssessmentApiHandler(dependencies({ rpc: async (name) =>
+      name === 'join_room_v1' ? { data: { room_role: 'student' }, error: null }
+        : { data: null, error: { message: code } },
+    }));
+    const response = await handler(code === 'ASSESSMENT_TIMING_LOCKED'
+      ? request('configure_assessment', { room_id: 'room-1', condition: 'in_dialogue' })
+      : request('post_message', { room_id: 'room-1', content: 'An ordinary message' }));
+    assertEquals(response.status, 409);
+    assertEquals((await response.json()).error, { code, message: code, retryable: false });
+  }
+});
+
 Deno.test('disabled assessments deny private review but retain keyless history readiness', async () => {
   const handler = createAssessmentApiHandler(dependencies({
     featureEnabled: async () => false,

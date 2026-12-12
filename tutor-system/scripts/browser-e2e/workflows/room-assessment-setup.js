@@ -100,7 +100,7 @@ module.exports = async function roomAssessmentSetup(ctx) {
   await tutorPage.locator('button[title="AI Assistant Settings"]').click();
   await waitForTemplateSettings(tutorPage, createdConfig.prompt_config);
   assert.equal(await tutorPage.getByLabel('Enable AI Assistant').isChecked(), true);
-  await tutorPage.getByLabel('Enable In-Room Assessment').uncheck();
+  await tutorPage.getByRole('radio', { name: 'Off', exact: true }).check();
   await tutorPage.getByRole('button', { name: 'Save Settings' }).click();
   await waitForMatch(
     () => query(client, 'rooms', 'in_room_assessment_enabled', 'id', room.id),
@@ -140,7 +140,7 @@ module.exports = async function roomAssessmentSetup(ctx) {
   await tutorPage.locator('button[title="AI Assistant Settings"]').click();
   await waitForTemplateSettings(tutorPage, createdConfig.prompt_config);
   assert.equal(await tutorPage.getByLabel('Enable AI Assistant').isChecked(), true);
-  await tutorPage.getByLabel('Enable In-Room Assessment').check();
+  await tutorPage.getByRole('radio', { name: 'End-of-room assessment', exact: true }).check();
   await tutorPage.getByRole('button', { name: 'Save Settings' }).click();
   await waitForMatch(
     () => query(client, 'rooms', 'in_room_assessment_enabled', 'id', room.id),

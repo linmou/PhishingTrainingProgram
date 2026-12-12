@@ -6,6 +6,7 @@ import { AIInteraction, ChatExportData, Message, MessageFeedbackStats, Room, Use
 import { readAnswerLifecycle, readPublicQuestion } from './transferAssessmentUiAdapter';
 import type { AnswerLifecycleView } from './transferAssessmentUiAdapter';
 import type { AssessmentEvent } from '../types/assessment';
+import { roomAssessmentCondition } from './assessmentCondition';
 
 interface PublicQuestionExport {
   id: string;
@@ -235,6 +236,7 @@ export const buildRoomTextExport = ({
     `Room: ${room.title}`,
     `Created: ${new Date(room.created_at).toISOString()}`,
     ...(isTutor ? [
+      `Assessment condition: ${roomAssessmentCondition(room)}`,
       `AI Assistant: ${room.ai_assistant_enabled ? 'Enabled' : 'Disabled'}`,
       room.ai_assistant_model ? `AI Model: ${room.ai_assistant_model}` : '',
     ] : []),

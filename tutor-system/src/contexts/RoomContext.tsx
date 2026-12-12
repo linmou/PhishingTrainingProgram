@@ -39,6 +39,7 @@ import { useMessageFeedback } from '../hooks/useMessageFeedback';
 import { normalizeRoom, useRoomMembership } from './useRoomMembership';
 import { useRoomRealtime } from './useRoomRealtime';
 import { ActionRequestIds, learnerPostAction } from './actionRequestIds';
+import { roomAssessmentTiming, type AssessmentCondition } from './assessmentCondition';
 
 const RoomContext = createContext<RoomContextType | undefined>(undefined);
 
@@ -794,11 +795,12 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         setCurrentRoom(normalizeRoom(updatedRoom));
     };
 
-    const setInRoomAssessmentEnabled = async (enabled: boolean): Promise<void> => {
-        if (!currentRoom || !user || user.id !== currentRoom.tutor_id) {
+    const setRoomAssessmentCondition = async (condition: AssessmentCondition): Promise<void> => {
+        if (!currentRoom || !user || user.id !== currentRoom.tutor_id || user.current_role !== 'tutor') {
             throw new Error('Only the room tutor can configure in-room assessment');
         }
-        const data = await transferAssessmentService.configureAssessment(currentRoom.id, enabled);
+        const data = await transferAssessmentService.configureAssessment(currentRoom.id, { condition });
+        roomAssessmentTiming(data);
 
         setCurrentRoom(normalizeRoom(data));
     };
@@ -1132,7 +1134,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         leaveRoom,
         sendMessage,
         setGuardMode,
-        setInRoomAssessmentEnabled,
+        setRoomAssessmentCondition,
         generateAIResponse,
         regenerateAIResponse,
         toggleAIAssistant,
