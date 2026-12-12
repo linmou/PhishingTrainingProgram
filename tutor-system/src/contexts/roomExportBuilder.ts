@@ -34,7 +34,7 @@ type RoomExportMessage = ChatExportData['messages'][number] & {
   answer_lifecycle?: AnswerLifecycleExport;
 };
 
-type RoomExportData = Omit<ChatExportData, 'messages'> & {
+export type RoomExportData = Omit<ChatExportData, 'messages'> & {
   messages: RoomExportMessage[];
 };
 
@@ -57,6 +57,8 @@ const renderPublicQuestionLines = (message: Message): string[] => {
 };
 
 interface BuildRoomExportDataArgs {
+  learningProgressHistory?: ChatExportData['learning_progress_history'];
+  learningProgressHistoryError?: string | null;
   generationProvenanceError?: string | null;
   room: Room;
   messages: Message[];
@@ -278,6 +280,8 @@ export const buildRoomTextExport = ({
 };
 
 export const buildRoomExportData = ({
+  learningProgressHistory,
+  learningProgressHistoryError,
   generationProvenanceError,
   room,
   messages,
@@ -350,6 +354,11 @@ export const buildRoomExportData = ({
   exportData.room.ai_model = room.ai_assistant_model;
   exportData.ai_interactions = aiInteractions;
   if (room.tutor_id === userId) {
+    if (room.practice_type !== 'cyberbullying' && (learningProgressHistory || learningProgressHistoryError)) {
+      exportData.learning_progress_history_status = learningProgressHistoryError ? 'unavailable' : 'complete';
+      if (learningProgressHistoryError) exportData.learning_progress_history_error_code = learningProgressHistoryError;
+      else exportData.learning_progress_history = learningProgressHistory;
+    }
     exportData.generation_provenance_status = generationProvenanceError ? 'unavailable' : 'complete';
     if (generationProvenanceError) exportData.generation_provenance_error_code = generationProvenanceError;
   }

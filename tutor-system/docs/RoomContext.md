@@ -1,7 +1,7 @@
 # RoomContext.tsx - Real-time Messaging System
 
-<!-- Intent: explain room-message state, restore behavior, and learner assessment presentation. -->
-<!-- Updated: 2026-12-07. Baseline commit: ef1fe1a2 (temporary consolidation auto-cover note). -->
+<!-- Intent: explain room-message state, restore behavior, learner assessment presentation and role-filtered exports. -->
+<!-- Updated: 2026-12-12. Baseline commit: 6ca12553 (visual HTML and owner phishing progress history; local candidate). -->
 
 ## Purpose
 Central orchestration layer for real-time room interactions, messaging, AI integration, and educational progress tracking. Manages the complete room lifecycle and user interactions.
@@ -205,17 +205,22 @@ Assessment candidates stay outside the legacy suggestion mode toggle.
 **Export Formats**:
 - **TXT**: Human-readable format with timestamps
 - **JSON**: Structured room export with metadata, feedback summary, and tutor-only AI interaction data
+- **HTML**: Visual Report, annotated “Best for viewing — opens in any browser”. One offline file with inline CSS/JS/SVG, light/dark system theme, findings, timeline, progress grid, scenario and filterable chronological event log. Filename: `${roomTitle}_visual_report_${date}.html`; MIME: `text/html`.
 
 **Role-based Data**:
 - **Tutors**: JSON export includes merged chat + feedback data, AI suggestion analytics, and per-interaction `ai_config_snapshot` data
 - **Students/Observers**: Export excludes tutor-only AI analytics and config snapshots
+- **Phishing room owner only**: JSON and HTML add `learning_progress_history`: `checklists` (id, learner, policy, items with id/text/status/understanding/last-addressed), `checklist_updates` (timestamp, item/checklist, previous/new status and understanding, updater, evidence/event IDs), and linked `coverage_evidence` (text, analysis, confidence, method, message and timestamp). Read-only service queries exhaust pages. `learning_progress_history_status` is `complete` or `unavailable`; a failure adds `learning_progress_history_error_code`, omits partial history and preserves the rest of the download. TXT retains its existing brief transcript.
+- Cyberbullying continues using `learning_progress`; it does not fetch or add the new phishing history.
 - Transfer exports include the public question for room participants, but include answer lifecycle and terminal explanation only for the signed-in target learner. Teacher progress remains sourced from the trusted checklist projection.
 
 **Export Design**:
-- JSON export is built through a single export builder so one message shape is used for both feedback and chat data
+- JSON and HTML use `buildRoomExportData`; `roomHtmlReport.ts` renders only that filtered payload. Embedded JSON escapes `<` as `\u003c` and escapes U+2028/U+2029; rendered text is HTML-escaped. Report links target local rows only.
 - Feedback export is no longer a separate download path; feedback summary is part of the room JSON export
 - Realtime feedback insert/update events refresh message feedback stats in memory, so TXT and JSON exports include the latest like/dislike summary without requiring a room reload
 - AI config change history remains in Supabase for audit/debug use, but is no longer included in the normal JSON download
+- The report labels config snapshots at their review timestamp and ratings as aggregates: the existing export has no config-change or individual-rating timestamps. Pre-populated messages are scenario context, not learner turns. Suggestion shown time is estimated as review timestamp minus recorded review duration, or explicitly uses review time when duration is absent.
+- Findings use recorded draft actions, repeated reviews, provider attempt errors/counts, manual KP changes without linked evidence, and the application's consolidation-gate marker compared with the historical KP state. They do not infer learner credit from arbitrary tutor prose. The grid starts from the earliest transition's previous state; history without a transition is unknown rather than assumed pending. Full generation request messages and raw outputs are collapsible per attempt.
 
 ### Feedback System (Lines 968-1030)
 **Message-level feedback**:

@@ -87,6 +87,24 @@ beforeEach(() => {
 });
 
 describe('opening the room page does not claim the learner seat', () => {
+    // RoomPagePost.tsx: all download choices remain wired to the shared export action.
+    it.each([
+        ['Visual Report (HTML)', 'html'],
+        ['Chat History (TXT)', 'txt'],
+        ['Complete Data (JSON)', 'json'],
+    ])('offers %s in the Download modal', async (label, format) => {
+        const context = roomState();
+        (useRoom as jest.Mock).mockReturnValue(context);
+        openRoomPage(tutor);
+        await userEvent.click(await screen.findByRole('button', { name: /download/i }));
+        const button = screen.getByRole('button', { name: 'Visual Report (HTML)' });
+        expect(button).toHaveAccessibleDescription('Best for viewing — opens in any browser');
+        expect(screen.getByRole('button', { name: 'Chat History (TXT)' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Complete Data (JSON)' })).toBeInTheDocument();
+        await userEvent.click(screen.getByRole('button', { name: label }));
+        expect(context.downloadChatHistory).toHaveBeenCalledWith(format);
+        expect(screen.queryByRole('heading', { name: 'Download Room Data' })).not.toBeInTheDocument();
+    });
     it('a direct-link student in a room with no learner enters read-only and is offered an explicit Join', async () => {
         (readRoomLearnerIds as jest.Mock).mockResolvedValue([]);
         openRoomPage(student);

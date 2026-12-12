@@ -214,3 +214,41 @@ export interface StudentChecklistProgress {
   needs_attention: boolean;
   last_activity: Date;
 }
+/** Owner-only phishing export: raw historical transitions and their linked evidence. */
+export interface LearningProgressHistory {
+  checklists: Array<{
+    id: string;
+    student_id: string | null;
+    progress_policy_version: string;
+    items: Array<{
+      id: string;
+      area_text: string;
+      status: string;
+      understanding_level: string | null;
+      last_addressed: string | null;
+    }>;
+  }>;
+  checklist_updates: Array<{
+    id: string;
+    checklist_id: string;
+    created_at: string;
+    item_id: string;
+    previous_status: string;
+    new_status: string;
+    previous_understanding: string | null;
+    new_understanding: string | null;
+    updated_by: string;
+    evidence_id: string | null;
+    event_id: string | null;
+  }>;
+  coverage_evidence: Array<{
+    id: string;
+    item_id: string;
+    evidence_text: string;
+    analysis: string;
+    confidence_score: number;
+    detection_method: string;
+    message_id: string | null;
+    timestamp: string;
+  }>;
+}

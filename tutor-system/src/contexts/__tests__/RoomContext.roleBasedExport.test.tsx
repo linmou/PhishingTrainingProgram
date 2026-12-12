@@ -4,6 +4,7 @@ import React, { act } from 'react';
 import { renderHook } from '@testing-library/react';
 import { RoomProvider, useRoom } from '../RoomContext';
 import { User, UserRole } from '../../types';
+import { ChecklistService } from '../../services/checklistService';
 import { generateTutorSuggestion, recordAISuggestionFeedback } from '../../services/aiService';
 import {
     getMessagesFeedbackStats,
@@ -156,6 +157,7 @@ describe('RoomContext - Role-based Export Filtering', () => {
 
     beforeEach(() => {
         jest.clearAllMocks();
+        jest.spyOn(ChecklistService, 'getLearningProgressHistory').mockResolvedValue({ checklists: [], checklist_updates: [], coverage_evidence: [] });
         mockAuthUser = null;
         mockRoomResponse = null;
         mockMessagesResponse = [];
@@ -222,6 +224,57 @@ describe('RoomContext - Role-based Export Filtering', () => {
     });
 
     describe('JSON Export', () => {
+        it.each(['complete', 'unavailable'])('downloads matching owner JSON and HTML with %s progress history', async status => {
+            const tutor: User = {
+                id: 'tutor-123', display_name: 'Tutor', current_role: 'tutor', status: 'active',
+                created_at: mockRoom.created_at, updated_at: mockRoom.updated_at,
+            };
+            if (status === 'unavailable') {
+                (ChecklistService.getLearningProgressHistory as jest.Mock).mockRejectedValue({ code: '42501' });
+                jest.spyOn(console, 'warn').mockImplementation(() => {});
+            }
+            const { result } = await renderJoinedRoom(tutor);
+            mockDownloadDom();
+            await act(async () => { await result.current.downloadChatHistory('json'); });
+            const jsonCall = (global.Blob as unknown as jest.Mock).mock.calls.slice(-1)[0];
+            const exported = JSON.parse(jsonCall[0][0]);
+            expect(jsonCall[1].type).toBe('application/json');
+            await act(async () => { await result.current.downloadChatHistory('html'); });
+            const htmlCall = (global.Blob as unknown as jest.Mock).mock.calls.slice(-1)[0];
+            expect(htmlCall[1].type).toBe('text/html');
+            const html = new DOMParser().parseFromString(htmlCall[0][0], 'text/html');
+            const htmlData = JSON.parse(html.getElementById('report-data')!.textContent!);
+            expect(htmlData.messages).toEqual(exported.messages);
+            expect(htmlData.learning_progress_history_status).toBe(status);
+            expect(exported.learning_progress_history_status).toBe(status);
+            if (status === 'complete') expect(htmlData.learning_progress_history).toEqual({ checklists: [], checklist_updates: [], coverage_evidence: [] });
+            else {
+                expect(htmlData.learning_progress_history_error_code).toBe('42501');
+                expect(htmlData).not.toHaveProperty('learning_progress_history');
+            }
+            const anchor = (document.body.appendChild as jest.Mock).mock.calls.slice(-1)[0][0];
+            expect(anchor.download).toMatch(/^Test_Room_visual_report_\d{4}-\d{2}-\d{2}\.html$/);
+            expect(ChecklistService.getLearningProgressHistory).toHaveBeenCalledTimes(2);
+            expect(mockClick).toHaveBeenCalledTimes(2);
+            expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2);
+        });
+
+        it.each(['student', 'observer', 'tutor'] as UserRole[])('does not fetch phishing history for a non-owner %s', async role => {
+            const viewer: User = {
+                id: 'other-viewer', display_name: 'Viewer', current_role: role, status: 'active',
+                created_at: mockRoom.created_at, updated_at: mockRoom.updated_at,
+            };
+            const { result } = await renderJoinedRoom(viewer);
+            mockDownloadDom();
+            await act(async () => { await result.current.downloadChatHistory('html'); });
+            expect(ChecklistService.getLearningProgressHistory).not.toHaveBeenCalled();
+            const content = (global.Blob as unknown as jest.Mock).mock.calls.slice(-1)[0][0][0];
+            const html = new DOMParser().parseFromString(content, 'text/html');
+            const data = JSON.parse(html.getElementById('report-data')!.textContent!);
+            expect(data).not.toHaveProperty('learning_progress_history');
+            expect(data).not.toHaveProperty('learning_progress_history_status');
+        });
+
         // useRoomMembership.ts / roomExportBuilder.ts: feedback failures must reach both export formats; empty successful reads remain complete.
         it.each([
             ['returned error', { code: '42501', message: 'permission denied' }, false, '42501'],

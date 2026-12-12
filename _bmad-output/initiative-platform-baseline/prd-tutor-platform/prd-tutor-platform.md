@@ -5,7 +5,7 @@ created: 2026-10-22
 updated: 2026-12-12
 ---
 
-<!-- Intent: state platform contracts and their requirement lineage. Updated: 2026-12-12 (FR-51 generation provenance, issue #148 / PR #150). Earlier the same day: OQ-23 source commits df98bc94..de0eb8b2 (local implementation). -->
+<!-- Intent: state platform contracts and their requirement lineage. Updated: 2026-12-12 — FR-50 visual HTML and owner-only phishing history, local candidate based on 6ca12553; FR-51 generation provenance, issue #148 / PR #150. Earlier the same day: OQ-23 source commits df98bc94..de0eb8b2 (local implementation). -->
 
 # PRD: Online Safety Tutor Platform
 *Working title — confirm.*
@@ -373,11 +373,13 @@ The room owner can turn Guard on or off for the room at any time after confirmin
 **Description:** Every participant can download the room's export; its content depends on role. Tutor review of AI drafts is recorded for later analysis. Realizes UJ-3.
 
 #### FR-50: Download the export
-Any participant can download the room's export as TXT or JSON.
+Any participant can download the room's export as TXT, JSON or a self-contained visual HTML report.
 **Grounding:** P8.
 
 **Consequences (testable):**
 - The room owner's export additionally includes the tutor-review records of FR-51 and a summary of suggestion actions.
+- The phishing room owner's JSON and HTML exports additionally include active checklists and items, every recorded checklist update, and the coverage evidence linked to those updates. Classifier reasoning stays owner-only (NFR-3). A failed history read is explicitly marked unavailable while the rest of the export remains downloadable.
+- HTML visualizes the same role-filtered object as JSON, works offline in a browser, and shows generation attempts with full requests and raw outputs when present. Sections depend on available data; unavailable event timestamps are not invented.
 - The learner's export includes their own transfer-assessment attempts.
 - Cyberbullying exports include the learner's learning progress for every participant, observers included.
 - No export contains private transfer-assessment material beyond what result messages publish.

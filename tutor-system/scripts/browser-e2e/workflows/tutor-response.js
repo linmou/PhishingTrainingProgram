@@ -57,5 +57,25 @@ module.exports = async function tutorResponse(ctx) {
     assert.equal(attempt.ordinal, index + 1);
     assert.deepEqual(attempt.request, sent[index].request);
   });
-  return { room_id: room.id, provider_calls: calls, suggestion, audit, provenance, screenshot: await screenshot(tutorPage, evidenceDir, 'tutor-response') };
+  // Visual report: the owner downloads one offline HTML file that shows the reviewed suggestion and its provenance.
+  await tutorPage.locator('button[title="Download Chat History"]').click();
+  const [download] = await Promise.all([
+    tutorPage.waitForEvent('download'),
+    tutorPage.getByRole('button', { name: 'Visual Report (HTML)' }).click(),
+  ]);
+  const reportPath = path.join(evidenceDir, 'visual-report.html');
+  await download.saveAs(reportPath);
+  assert.match(download.suggestedFilename(), /_visual_report_\d{4}-\d{2}-\d{2}\.html$/);
+  const report = require('node:fs').readFileSync(reportPath, 'utf8');
+  assert(!/(src|href)=["']?(https?:)?\/\//i.test(report), 'Visual report references the network');
+  const reportPage = await tutorPage.context().newPage();
+  const pageErrors = [];
+  reportPage.on('pageerror', (error) => pageErrors.push(String(error)));
+  await reportPage.goto(`file://${reportPath}`);
+  const reportText = await reportPage.locator('body').innerText();
+  assert(reportText.includes(suggestion.slice(0, 40)), 'Visual report lacks the reviewed suggestion');
+  assert.deepEqual(pageErrors, [], 'Visual report raised script errors');
+  const reportScreenshot = await screenshot(reportPage, evidenceDir, 'visual-report');
+  await reportPage.close();
+  return { room_id: room.id, provider_calls: calls, suggestion, audit, provenance, visual_report: { path: reportPath, screenshot: reportScreenshot }, screenshot: await screenshot(tutorPage, evidenceDir, 'tutor-response') };
 };

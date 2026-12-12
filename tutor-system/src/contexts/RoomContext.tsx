@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { buildRoomHtmlReport } from './roomHtmlReport';
 import { RoomContextType, Room, Message, UserRole, AIAssistantConfig, AIAssistantConfigSnapshot, AIInteraction, StudentAIChoice, TutorActionDecision, TutorResponseMode, TransferAssessmentDraft } from '../types';
 import type { AssessmentOptionId } from '../types/assessment';
 import type { CyberbullyingCharacter, CyberbullyingSuggestion } from '../types';
@@ -912,7 +913,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
     };
 
-    const downloadChatHistory = async (format: 'txt' | 'json' = 'txt') => {
+    const downloadChatHistory = async (format: 'txt' | 'json' | 'html' = 'txt') => {
         if (!currentRoom || !messages) return;
 
         const roomTitle = currentRoom.title.replace(/\s+/g, '_');
@@ -926,7 +927,18 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 : await ChecklistService.getActiveTransferChecklistForRoom(currentRoom.id)
             : undefined;
         
-        if (format === 'json') {
+        if (format === 'json' || format === 'html') {
+            let learningProgressHistory;
+            let learningProgressHistoryError: string | null = null;
+            if (currentRoom.practice_type !== 'cyberbullying' && userRole === 'tutor' && currentRoom.tutor_id === userId) {
+                try {
+                    learningProgressHistory = await ChecklistService.getLearningProgressHistory(currentRoom.id);
+                } catch (error) {
+                    const code = (error as { code?: unknown } | null)?.code;
+                    learningProgressHistoryError = typeof code === 'string' && code ? code : 'HISTORY_READ_FAILED';
+                    console.warn('Could not load learning progress history:', error);
+                }
+            }
             // Get feedback summary for the room
             let feedbackSummary = null;
             try {
@@ -946,13 +958,16 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 userRole,
                 userId,
                 learningProgress,
+                learningProgressHistory,
+                learningProgressHistoryError,
             });
             
-            const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+            const content = format === 'html' ? buildRoomHtmlReport(exportData, { title: currentRoom.title }) : JSON.stringify(exportData, null, 2);
+            const blob = new Blob([content], { type: format === 'html' ? 'text/html' : 'application/json' });
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            const filename = `${roomTitle}_chat_export_${timestamp}.json`;
+            const filename = format === 'html' ? `${roomTitle}_visual_report_${timestamp}.html` : `${roomTitle}_chat_export_${timestamp}.json`;
             link.download = filename;
             document.body.appendChild(link);
             link.click();
