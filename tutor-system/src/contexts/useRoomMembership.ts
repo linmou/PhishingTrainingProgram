@@ -297,6 +297,21 @@ export function useRoomMembership(
                     if (feedbackResult.error) {
                         console.warn('Could not restore AI suggestion feedback:', feedbackResult.error);
                     } else {
+                        const provenanceByFeedbackId = new Map<string, AIInteraction['generation_provenance']>();
+                        if (roomData.tutor_id === user.id) {
+                            try {
+                                const { data, error } = await supabase.rpc('get_room_generation_provenance_v1', {
+                                    p_room_id: roomId,
+                                    p_actor_id: user.id,
+                                });
+                                if (error) throw error;
+                                for (const row of data || []) {
+                                    provenanceByFeedbackId.set(row.suggestion_feedback_id, row.provenance);
+                                }
+                            } catch (provenanceLoadError) {
+                                console.warn('Could not restore private AI generation provenance:', provenanceLoadError);
+                            }
+                        }
                         restoredAIInteractions = (feedbackResult.data || []).map((feedback: any) => ({
                             timestamp: feedback.created_at,
                             parent_message_id: feedback.parent_message_id,
@@ -314,7 +329,7 @@ export function useRoomMembership(
                             final_character: feedback.final_character,
                             tutor_id: feedback.tutor_id,
                             tutor_message_id: feedback.tutor_message_id,
-                            generation_provenance: feedback.generation_provenance,
+                            generation_provenance: provenanceByFeedbackId.get(feedback.id),
                         }));
                     }
                 } catch (feedbackLoadError) {

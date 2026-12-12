@@ -41,15 +41,21 @@ module.exports = async function tutorResponse(ctx) {
     (rows) => rows.some((row) => !priorAudits.has(row.id)), 'new tutor feedback'
   )).find((row) => !priorAudits.has(row.id));
   assert.equal(audit.tutor_final_response, suggestion);
+  assert.equal(audit.generation_provenance, null, 'Raw provenance persisted publicly');
+  const { data: privateRows, error: provenanceError } = await client.rpc('get_room_generation_provenance_v1', {
+    p_room_id: room.id, p_actor_id: room.tutor_id,
+  });
+  if (provenanceError) throw provenanceError;
+  const provenance = privateRows.find((row) => row.suggestion_feedback_id === audit.id)?.provenance;
   // #148: every ai-api attempt is persisted with the exact provider request it reported.
   const sent = calls.filter((call) => call.url.includes('/functions/v1/ai-api'))
     .map((call) => (call.response?.data ?? call.response)?.provenance_attempt).filter(Boolean);
-  const attempts = audit.generation_provenance?.attempts;
-  assert(Array.isArray(attempts) && attempts.length > 0, 'Suggestion feedback has no generation_provenance attempts');
+  const attempts = provenance?.attempts;
+  assert(Array.isArray(attempts) && attempts.length > 0, 'Owner RPC has no generation_provenance attempts');
   assert.equal(attempts.length, sent.length, 'Provenance attempt count differs from ai-api calls');
   attempts.forEach((attempt, index) => {
     assert.equal(attempt.ordinal, index + 1);
     assert.deepEqual(attempt.request, sent[index].request);
   });
-  return { room_id: room.id, provider_calls: calls, suggestion, audit, screenshot: await screenshot(tutorPage, evidenceDir, 'tutor-response') };
+  return { room_id: room.id, provider_calls: calls, suggestion, audit, provenance, screenshot: await screenshot(tutorPage, evidenceDir, 'tutor-response') };
 };
