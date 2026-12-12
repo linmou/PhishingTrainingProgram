@@ -35,6 +35,13 @@ const decision = { reason: 'Fixture evidence', decision: { guard_mode: false, in
 const from = supabase.from as jest.Mock;
 const invoke = supabase.functions.invoke as jest.Mock;
 
+function completion(body: Record<string, unknown>, value: unknown) {
+  const content = JSON.stringify(value);
+  return { data: { content, provenance_attempt: {
+    request: { ...body, model: OAI_MODEL }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
+  } }, error: null };
+}
+
 function configureQueries(roomData: object | null = room, roomError: object | null = null, messageRows: object[] = [
   { id: 'message-1', content: 'Latest learner turn', user_role: 'student', user_id: 'learner-1', created_at: room.updated_at }
 ]) {
@@ -63,7 +70,7 @@ beforeEach(() => {
   (ChecklistService.getChecklistByRoom as jest.Mock).mockResolvedValue(null);
   (ChecklistService.getChecklistForStudent as jest.Mock).mockResolvedValue(null);
   (ChecklistService.getActiveTransferChecklistForRoom as jest.Mock).mockResolvedValue(null);
-  invoke.mockResolvedValue({ data: { content: JSON.stringify(decision) }, error: null });
+  invoke.mockImplementation(async (_name, { body }) => completion(body, decision));
 });
 
 afterEach(() => jest.restoreAllMocks());
@@ -163,9 +170,9 @@ describe('suggestion learning-progress ownership', () => {
       ], verification_steps: []
     });
     for (const instruction of ['consolidation', null, null]) {
-      invoke.mockResolvedValueOnce({ data: { content: JSON.stringify({
+      invoke.mockImplementationOnce(async (_name, { body }) => completion(body, {
         reason: 'Fixture reason', decision: { guard_mode: false, instruction }, response: 'Fixture response'
-      }) }, error: null });
+      }));
     }
     const result = await generateTutorSuggestion(room.id, 'tutor-1', undefined, {
       focusStudentId: deliveredAnswerRow.user_id, assessmentTiming: timing
@@ -199,7 +206,7 @@ describe('suggestion learning-progress ownership', () => {
         { id: 'B', area_text: 'Target B\nBehavior task: task B', status: 'covered' }
       ], verification_steps: []
     });
-    invoke.mockResolvedValueOnce({ data: { content: JSON.stringify({ ...decision, decision: { guard_mode: false, instruction: 'consolidation' } }) }, error: null });
+    invoke.mockImplementationOnce(async (_name, { body }) => completion(body, { ...decision, decision: { guard_mode: false, instruction: 'consolidation' } }));
     const result = await generateTutorSuggestion(room.id, 'tutor-1', undefined, {
       focusStudentId: deliveredAnswerRow.user_id, assessmentTiming: 'in_dialogue'
     });

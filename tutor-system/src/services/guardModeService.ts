@@ -29,6 +29,9 @@ export async function sendReviewedTutorResponse(
   if (!input.finalResponse.trim()) {
     throw new Error('Tutor response cannot be empty');
   }
+  if (!input.generationProvenance) {
+    throw new Error('AI generation provenance is required to record a suggestion');
+  }
 
   const { data, error } = await (supabase as any).rpc('send_reviewed_tutor_response', {
     p_room_id: input.roomId,
@@ -45,7 +48,7 @@ export async function sendReviewedTutorResponse(
     p_context_messages: input.contextMessages,
     p_raw_character: input.rawCharacter ?? null,
     p_final_character: input.finalCharacter ?? null,
-    p_generation_provenance: input.generationProvenance ?? null
+    p_generation_provenance: input.generationProvenance
   });
 
   if (error) {

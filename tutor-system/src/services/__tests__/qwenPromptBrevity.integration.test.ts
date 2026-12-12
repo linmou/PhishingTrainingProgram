@@ -42,13 +42,15 @@ describe('Qwen prompt boundary behavior', () => {
     const overLimit = 'One. Two. Three. Four. ' + Array.from({ length: 51 }, (_, index) => `word${index + 1}`).join(' ');
     const { supabase } = await import('../supabase');
     const invoke = supabase.functions.invoke as jest.Mock;
+    const content = JSON.stringify({
+      reason: 'The learner needs a contextual explanation.',
+      decision: { guard_mode: false, instruction: 'explanation' }, response: overLimit,
+    });
     invoke
       .mockResolvedValueOnce({ data: { content: overLimit, model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null })
-      .mockResolvedValueOnce({ data: { content: JSON.stringify({
-        reason: 'The learner needs a contextual explanation.',
-        decision: { guard_mode: false, instruction: 'explanation' },
-        response: overLimit,
-      }), model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null });
+      .mockImplementationOnce(async (_name, { body }) => ({ data: { content, model: 'qwen3.5-flash', finish_reason: 'stop',
+        provenance_attempt: { request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] } },
+      }, error: null }));
 
     const aiService = await import('../aiService');
     const history: ConversationMessage[] = [{ role: 'user', content: 'The alert looks real.', timestamp: 1 }];

@@ -107,10 +107,12 @@ describe('aiService deprecated Multi-agent mode', () => {
     const { supabase } = await import('../supabase');
     const invokeMock = supabase.functions.invoke as jest.Mock;
     contents.forEach((content, index) => {
-      invokeMock.mockResolvedValueOnce({
-        data: { content, finish_reason: 'stop', model: 'qwen3.5-flash' },
+      invokeMock.mockImplementationOnce(async (_name, { body }) => ({
+        data: { content, finish_reason: 'stop', model: 'qwen3.5-flash', provenance_attempt: {
+          request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
+        } },
         error: null
-      });
+      }));
       expect(index).toBeGreaterThanOrEqual(0);
     });
     return invokeMock;

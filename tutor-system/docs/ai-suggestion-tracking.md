@@ -1,8 +1,8 @@
 # AI Suggestion Tracking Implementation
 
 > Intent: Document how AI suggestions are displayed, transferred to the composer, and tracked after the Guard Mode UI update.
-> Updated: 2026-10-14
-> Commit ID (baseline): `83690fe59f26b8b4edd89255d410775bd2424d1d`
+> Updated: 2026-12-12
+> Commit ID (baseline): `bdea2080`
 
 ## Overview
 This implementation modifies the AI assistant to only provide suggestions (not create posts), tracks how tutors interact with these suggestions, and records the Guard Mode decision separately from the reviewed wording.
@@ -52,6 +52,12 @@ Guard Mode uses `supabase/migrations/023_guard_mode.sql`. Migration `024_raw_ins
 - Stores the tutor's final response for comparison
 - Maintains context of which messages were used to generate the suggestion
 - Preserves the model's raw instructional decision for accepted, modified, rejected, and ignored suggestions
+- Stores `generation_provenance` for each reviewed phishing suggestion: `{ model, attempts: [{ ordinal, request, output?, error? }] }`. `request` is the exact JSON payload sent by `ai-api`, including its configured model and normalized messages; `output` retains the full provider response (or the raw text when it is not JSON). Invalid/truncated completions retain both output and the validation error. Provider HTTP/network failures retain the request and `AI_PROVIDER_ERROR`, without credential headers or provider error details.
+- One ordered attempt list includes the first draft, every consolidation-gate redraft, and format-repair retries. Client prompt version/source commit are omitted because arbitrary saved room prompts have no authoritative version metadata. Cyberbullying keeps its existing versioned provenance.
+- Accepted/modified sends pass provenance through `send_reviewed_tutor_response.p_generation_provenance`; rejected/ignored feedback inserts it directly. The pending suggestion and local interaction export retain the same object. Missing provenance blocks a review write; a failed phishing feedback write remains visible and keeps the draft available.
+- A failed generation returns its collected attempts with `success: false`; it creates no suggestion row. Browser-to-Edge transport failures cannot supply an exact provider payload. Debug dummy suggestions identify `model: "debug-dummy"` with no provider attempts.
+
+The issue #148 change uses the existing object-valued provenance field and RPC parameter; it introduces no migration. The new client requires the updated `ai-api` for tutoring suggestions. Historical null records cannot be reconstructed. Local verification and delivery limitations are recorded in [the issue #148 record](doc_update_record/documentation_update_record_v2026_12_12_phishing_provenance.md).
 
 ### 4. Export Functionality
 The download feature now supports two formats:

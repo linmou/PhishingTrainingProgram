@@ -360,9 +360,15 @@ Deno.test('uses the configured server model despite a client override and projec
   const response = await handler(request({ ...validBody, model: 'attacker-selected-model' }));
   const payload = await response.json();
   assertEquals(response.status, 200);
-  assertEquals(payload.data, { content: '{"ok":true}', model: 'configured-test-model', finish_reason: 'stop' });
+  assertEquals(payload.data.content, '{"ok":true}');
+  assertEquals(payload.data.model, 'configured-test-model');
+  assertEquals(payload.data.finish_reason, 'stop');
   assert(providerRequest);
   const capturedProviderRequest = providerRequest as ProviderRequest;
+  assertEquals(payload.data.provenance_attempt, {
+    request: capturedProviderRequest.body,
+    output: { choices: [{ finish_reason: 'stop', message: { content: '{"ok":true}' } }] },
+  });
   assertEquals(capturedProviderRequest.url, 'https://provider.invalid/v1/chat/completions');
   assertEquals(capturedProviderRequest.authorization, 'Bearer server-secret');
   assertEquals(capturedProviderRequest.body.model, 'configured-test-model');
@@ -460,7 +466,11 @@ Deno.test('maps provider HTTP and network failures without exposing provider det
   }));
   const httpResponse = await httpHandler(request(validBody));
   assertEquals(httpResponse.status, 502);
-  assert(!JSON.stringify(await httpResponse.json()).includes('provider-secret-error'));
+  const httpPayload = await httpResponse.json();
+  assert(!JSON.stringify(httpPayload).includes('provider-secret-error'));
+  assertEquals(httpPayload.data.provenance_attempt, {
+    request: { model: 'configured-test-model', ...validBody }, error: 'AI_PROVIDER_ERROR',
+  });
 
   const networkHandler = createAiApiHandler(dependencies({
     env,
@@ -468,5 +478,38 @@ Deno.test('maps provider HTTP and network failures without exposing provider det
   }));
   const networkResponse = await networkHandler(request(validBody));
   assertEquals(networkResponse.status, 502);
-  assert(!JSON.stringify(await networkResponse.json()).includes('provider-secret-network-error'));
+  const networkPayload = await networkResponse.json();
+  assert(!JSON.stringify(networkPayload).includes('provider-secret-network-error'));
+  assertEquals(networkPayload.data.provenance_attempt, httpPayload.data.provenance_attempt);
+});
+
+// Covers ai-api/index.ts: normalized request payloads and invalid/truncated provider output remain auditable.
+Deno.test('plain chat captures normalization, defaults and raw provider output', async () => {
+  let sent: unknown;
+  const output = { id: 'raw-id', choices: [{ finish_reason: 'length', message: { content: '{' } }], usage: { total_tokens: 100 } };
+  const handler = createAiApiHandler(dependencies({
+    env: name => ({ OAI_API_KEY: 'secret', OAI_BASE_URL: 'https://provider.invalid', OAI_MODEL: 'configured-test-model' } as Record<string, string>)[name],
+    fetch: async (_input, init) => { sent = JSON.parse(String(init?.body)); return new Response(JSON.stringify(output)); },
+  }));
+  const result = await handler(request({ messages: [{ role: 'user', content: '  Hello  ' }] }));
+  assertEquals(result.status, 200);
+  const data = (await result.json()).data;
+  assertEquals(sent, { model: 'configured-test-model', messages: [{ role: 'user', content: 'Hello' }], temperature: 0.3, max_tokens: 100, enable_thinking: false });
+  assertEquals(data.provenance_attempt, { request: sent, output });
+  assertEquals(data.finish_reason, 'length');
+});
+
+Deno.test('plain chat retains malformed JSON and invalid completion envelopes on errors', async () => {
+  for (const raw of ['not JSON', JSON.stringify({ choices: [] })]) {
+    let sent: unknown;
+    const handler = createAiApiHandler(dependencies({
+      env: name => ({ OAI_API_KEY: 'secret', OAI_BASE_URL: 'https://provider.invalid', OAI_MODEL: 'configured-test-model' } as Record<string, string>)[name],
+      fetch: async (_input, init) => { sent = JSON.parse(String(init?.body)); return new Response(raw); },
+    }));
+    const result = await handler(request(validBody));
+    assertEquals(result.status, 502);
+    assertEquals((await result.json()).data.provenance_attempt, {
+      request: sent, output: raw === 'not JSON' ? raw : JSON.parse(raw), error: 'AI_OUTPUT_INVALID',
+    });
+  }
 });

@@ -1,6 +1,8 @@
 # aiService.ts - AI Assistant Functionality
 
-<!-- Intent: explain the supported AI request boundary and its configuration/context contracts. Updated: 2026-12-11. Final-generous port baseline commit: 840556e73288f74a1d9ad29f04adb68c9364df60. -->
+<!-- Intent: explain the supported AI request boundary and its configuration/context contracts. Updated: 2026-12-12. Provenance revision baseline commit: bdea2080. -->
+
+Phishing tutoring now collects the exact provider requests and raw outputs returned by `ai-api` into `generation_provenance`. The attempt sequence spans consolidation-gate redrafts and JSON repairs, retaining errors alongside invalid/truncated output. Reviewed sends and rejected/ignored feedback require this provenance. See [suggestion tracking](ai-suggestion-tracking.md) for the stored shape, failure behavior and local verification record.
 
 ## Assessment dialogue revision
 
@@ -18,8 +20,8 @@ Comprehensive AI integration service providing intelligent tutoring suggestions,
 
 ## Update Metadata
 
-- Updated: 2026-12-11
-- Baseline commit: 840556e73288f74a1d9ad29f04adb68c9364df60
+- Updated: 2026-12-12
+- Baseline commit: bdea2080
 
 The local candidate uses the owner-approved `aligned-generous-v33` tutor source from the `f-generous` experiment arm. Every contained task needs learner evidence; wording within a task receives generous credit under specification rules 1–5. Tutor requests use temperature0.3, max_tokens600 and enable_thinkingfalse, including the bounded JSON repair attempt. These settings override stored room temperature/token values; `appliedConfig` reports the generation settings. Room role, style and target inventories still configure the generated base prompt. See the [final-generous release record](doc_update_record/documentation_update_record_v2026_12_11_generous_credit_release.md) for artifact hashes and acceptance status.
 

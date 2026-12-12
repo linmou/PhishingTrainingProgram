@@ -56,7 +56,9 @@ describe('controlled prompt comparison integration', () => {
       decision: { guard_mode: false, instruction: 'correction' },
       response: 'Captured response',
     });
-    invoke.mockResolvedValue({ data: { content, model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null });
+    invoke.mockImplementation(async (_name, { body }) => ({ data: { content, model: 'qwen3.5-flash', finish_reason: 'stop',
+      provenance_attempt: { request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] } },
+    }, error: null }));
 
     const { TutorSuggestionService } = await import('../aiService');
     const options = {

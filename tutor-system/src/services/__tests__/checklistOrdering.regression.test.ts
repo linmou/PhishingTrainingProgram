@@ -292,40 +292,16 @@ describe('Issue #145: deterministic checklist item ordering and KP numbering', (
 
     const invoke = supabase.functions.invoke as jest.Mock;
     invoke.mockReset();
-    invoke
-      .mockResolvedValueOnce({
-        data: {
-          content: JSON.stringify({
-            reason: 'Ready to wrap up',
-            decision: { guard_mode: false, instruction: 'consolidation' },
-            response: 'Great job wrapping up!',
-          }),
-          finish_reason: 'stop',
-        },
-        error: null,
-      })
-      .mockResolvedValueOnce({
-        data: {
-          content: JSON.stringify({
-            reason: 'Empty instruction to trigger scripted continuation',
-            decision: { guard_mode: false, instruction: null },
-            response: 'Draft response',
-          }),
-          finish_reason: 'stop',
-        },
-        error: null,
-      })
-      .mockResolvedValueOnce({
-        data: {
-          content: JSON.stringify({
-            reason: 'Empty instruction again',
-            decision: { guard_mode: false, instruction: null },
-            response: 'Draft response',
-          }),
-          finish_reason: 'stop',
-        },
-        error: null,
-      });
+    for (const draft of [
+      { reason: 'Ready to wrap up', decision: { guard_mode: false, instruction: 'consolidation' }, response: 'Great job wrapping up!' },
+      { reason: 'Empty instruction to trigger scripted continuation', decision: { guard_mode: false, instruction: null }, response: 'Draft response' },
+      { reason: 'Empty instruction again', decision: { guard_mode: false, instruction: null }, response: 'Draft response' },
+    ]) {
+      const content = JSON.stringify(draft);
+      invoke.mockImplementationOnce(async (_name, { body }) => ({ data: { content, finish_reason: 'stop', provenance_attempt: {
+        request: { ...body, model: 'qwen3.8-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
+      } }, error: null }));
+    }
 
     const config = {
       id: 'config',

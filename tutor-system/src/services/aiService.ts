@@ -44,7 +44,7 @@ export const parseTutorActionDecision = (
 
 const isTutorDecisionFormatError = (error: unknown): boolean =>
     error instanceof Error &&
-    (error.message.startsWith('AI response ') || error.message.startsWith('AI tutor decision '));
+    (error.message === 'AI_OUTPUT_INVALID' || error.message.startsWith('AI response ') || error.message.startsWith('AI tutor decision '));
 
 const appendTutorDecisionRepairInstruction = (
     messages: Array<{ role: 'system' | 'user' | 'assistant'; content: string }>,
@@ -90,13 +90,34 @@ interface AiCompletionResponse {
     finish_reason?: string | null;
 }
 
-const invokeAiApi = async (body: Record<string, unknown>): Promise<AiCompletionResponse> => {
-    const { data, error } = await (supabase as any).functions.invoke('ai-api', { body });
-    if (error) {
-        throw new Error(error.message || 'AI Edge Function request failed');
-    }
+type ProviderAttempt = {
+    ordinal: number;
+    request: Record<string, unknown>;
+    output?: unknown;
+    error?: string;
+};
 
-    const payload = data?.data ?? data;
+type GenerationProvenance = { model: string | null; attempts: ProviderAttempt[] };
+
+const invokeAiApi = async (body: Record<string, unknown>, attempts?: ProviderAttempt[]): Promise<AiCompletionResponse> => {
+    const { data, error } = await (supabase as any).functions.invoke('ai-api', { body });
+    // Supabase returns non-2xx response bodies on the error's Response context.
+    const envelope = error?.context instanceof Response
+        ? await error.context.json().catch(() => data)
+        : data;
+    const payload = envelope?.data ?? envelope;
+    const attempt = payload?.provenance_attempt;
+    const hasAttempt = attempt?.request && typeof attempt.request.model === 'string' &&
+        Array.isArray(attempt.request.messages) && ('output' in attempt || typeof attempt.error === 'string');
+    if (attempts && hasAttempt) {
+        attempts.push({ ...attempt, ordinal: attempts.length + 1 });
+    }
+    if (error || envelope?.error) {
+        throw new Error(envelope?.error?.code || error?.message || 'AI Edge Function request failed');
+    }
+    if (attempts && !hasAttempt) {
+        throw new Error('AI generation provenance is missing; generate a new suggestion after updating ai-api');
+    }
     if (!payload || typeof payload.content !== 'string') {
         throw new Error('AI Edge Function returned an invalid response');
     }
@@ -659,8 +680,13 @@ export class TutorSuggestionService {
             assessmentTiming: 'in_dialogue' | 'exit';
             focusStudentId?: string;
         }
-    ): Promise<{ suggestion: string; decision?: TutorActionDecision; success: boolean; error?: string; gate?: TutorGateMetadata }> {
+    ): Promise<{ suggestion: string; decision?: TutorActionDecision; success: boolean; error?: string; gate?: TutorGateMetadata; generation_provenance: GenerationProvenance }> {
         const assessmentTiming = roomAssessmentTiming({ assessment_timing: options?.assessmentTiming });
+        const attempts: ProviderAttempt[] = [];
+        const provenance = (): GenerationProvenance => ({
+            model: typeof attempts[0]?.request.model === 'string' ? attempts[0].request.model : null,
+            attempts,
+        });
         try {
             const systemPrompt = config.system_prompt ||
                 'You are a helpful AI assistant in an educational tutoring session. Provide clear, educational responses to help students learn. Be encouraging, patient, and focus on building understanding.';
@@ -730,6 +756,7 @@ export class TutorSuggestionService {
                 let raw: any = null;
                 let lastError: unknown;
                 for (let attempt = 0; attempt < MAX_TUTOR_DECISION_ATTEMPTS; attempt += 1) {
+                    const priorAttemptCount = attempts.length;
                     try {
                         raw = null;
                         const data = await invokeAiApi({
@@ -738,7 +765,7 @@ export class TutorSuggestionService {
                                 : requestMessages,
                             ...TUTOR_GENERATION_SETTINGS,
                             response_format: TUTOR_DECISION_RESPONSE_FORMAT
-                        });
+                        }, attempts);
                         try { raw = JSON.parse(data.content); } catch { /* Strict parser reports format errors below. */ }
                         if (data.finish_reason === 'length') {
                             throw new Error('AI response was truncated before the tutor decision JSON was complete');
@@ -747,6 +774,9 @@ export class TutorSuggestionService {
                         break;
                     } catch (error) {
                         lastError = error;
+                        if (attempts.length > priorAttemptCount) {
+                            attempts[attempts.length - 1].error = error instanceof Error ? error.message : 'AI_PROVIDER_ERROR';
+                        }
                         if (!isTutorDecisionFormatError(error)) throw error;
                         if (attempt < MAX_TUTOR_DECISION_ATTEMPTS - 1) {
                             requestMessages = appendTutorDecisionRepairInstruction(requestMessages);
@@ -781,7 +811,7 @@ export class TutorSuggestionService {
                         (gateContinuation ? ' This draft is marked as continuation; review the open points before sending.' : '') };
                 }
                 return {
-                    suggestion: decision.suggested_response, decision, success: true,
+                    suggestion: decision.suggested_response, decision, success: true, generation_provenance: provenance(),
                     ...(context ? { gate: { gate_events: events, classifier_progress: progress, gate_continuation: gateContinuation } } : {})
                 };
             }
@@ -790,6 +820,7 @@ export class TutorSuggestionService {
             return {
                 suggestion: '',
                 success: false,
+                generation_provenance: provenance(),
                 error: error instanceof Error ? error.message : 'Unknown error occurred'
             };
         }
@@ -933,6 +964,7 @@ export const generateTutorSuggestion = async (
     appliedConfig?: AppliedConfigSnapshot;
     cyberbullyingDraft?: CyberbullyingSuggestion;
     gate?: TutorGateMetadata;
+    generation_provenance?: GenerationProvenance;
 }> => {
     try {
         // One room snapshot owns configuration, scenario and prior mode for this
@@ -1083,6 +1115,7 @@ async function generateSuggestionWithService(
     success: boolean;
     error?: string;
     gate?: TutorGateMetadata;
+    generation_provenance?: GenerationProvenance;
 }> {
     const lastMessage = conversationHistory[conversationHistory.length - 1];
     const category = lastMessage ? DummyAIService.determineResponseCategory(lastMessage.content) : 'educational';
@@ -1101,7 +1134,8 @@ async function generateSuggestionWithService(
             guard_reason: 'Debug dummy responses do not classify Guard Mode.',
             suggested_response: suggestion
         },
-        success: true
+        success: true,
+        generation_provenance: { model: 'debug-dummy', attempts: [] }
     };
 }
 
@@ -1418,11 +1452,12 @@ export const recordAISuggestionFeedback = async (
     modeReason: string,
     finalGuardMode: TutorResponseMode,
     characterReview?: {
-        rawCharacter: CyberbullyingCharacter;
-        finalCharacter: CyberbullyingCharacter;
+        rawCharacter?: CyberbullyingCharacter;
+        finalCharacter?: CyberbullyingCharacter;
         generationProvenance: Record<string, unknown>;
     }
 ): Promise<void> => {
+    if (!characterReview?.generationProvenance) throw new Error('AI generation provenance is required to record a suggestion');
     const persistedParentMessageId = !parentMessageId || parentMessageId.startsWith('prepop-')
         ? null
         : parentMessageId;
@@ -1444,10 +1479,10 @@ export const recordAISuggestionFeedback = async (
             guard_reason: modeReason,
             final_guard_mode: finalGuardMode,
             guard_rectified: rawMode !== finalGuardMode,
-            ...(characterReview ? {
+            generation_provenance: characterReview.generationProvenance,
+            ...(characterReview.rawCharacter ? {
                 raw_character: characterReview.rawCharacter,
                 final_character: characterReview.finalCharacter,
-                generation_provenance: characterReview.generationProvenance,
                 contract_version: 'cyberbullying_v1'
             } : {})
         });
