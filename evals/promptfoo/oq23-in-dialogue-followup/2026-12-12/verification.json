@@ -1,0 +1,48 @@
+{
+  "recorded_date": "2026-12-12",
+  "git_commit": "9d666d4ea1639732a60e86d1d759a6afee9bd81b",
+  "node": "v22.12.0",
+  "typescript": "4.9.5",
+  "model_requested_and_returned": "qwen3.8-flash",
+  "tests": {
+    "command": "rtk proxy node --test evals/promptfoo/oq23-in-dialogue-followup/2026-12-12/run.test.cjs",
+    "exit_code": 0,
+    "passed": 6,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 1414.529958
+  },
+  "generation": {
+    "command": "rtk proxy node evals/promptfoo/oq23-in-dialogue-followup/2026-12-12/run.cjs --num-workers 3",
+    "exit_code": 0,
+    "started_at": "2026-12-12T05:20:35.939Z",
+    "ended_at": "2026-12-12T05:20:51.660Z",
+    "saved_runs": 12,
+    "provider_calls": 13,
+    "http_200_calls": 13,
+    "parsed_provider_outputs": 13,
+    "successful_final_production_results": 12,
+    "provider_reported_total_tokens": 64192,
+    "gate_regeneration": {"case_id": "exit_failed_b_regression", "run": 2, "initial_instruction": "consolidation", "final_instruction": "correction"}
+  },
+  "resume": {
+    "command": "rtk proxy node evals/promptfoo/oq23-in-dialogue-followup/2026-12-12/run.cjs --num-workers 3",
+    "exit_code": 0,
+    "skipped_runs": 12,
+    "new_provider_calls": 0,
+    "retained_provider_calls": 13
+  },
+  "artifact_integrity": {
+    "expected_run_files": 12,
+    "verified_source_hashes": 30,
+    "prompt_hashes_match_saved_requests": true,
+    "all_calls_use_exact_model": true,
+    "all_calls_return_exact_model": true,
+    "private_correct_option_field_absent_from_requests": true,
+    "source_hashes_match_current_worktree": true,
+    "exit_code": 0
+  },
+  "diff_check": {"command": "rtk git diff --check", "exit_code": 0},
+  "behavior_judgments": null,
+  "acceptance": "Pending separate behavior judges: each case must pass at least 2 of 3 runs."
+}

@@ -42,8 +42,8 @@ jest.mock('../../components/RoomPost', () => function MockRoomPost() {
 jest.mock('../../components/CommentInput', () => function MockCommentInput() {
   return <div data-testid="comment-input" />;
 });
-jest.mock('../../components/AISuggestionBox', () => function MockAISuggestionBox() {
-  return <div data-testid="ai-suggestion-box" />;
+jest.mock('../../components/AISuggestionBox', () => function MockAISuggestionBox({ onRegenerate }: { onRegenerate: (parameters: {}) => void }) {
+  return <div data-testid="ai-suggestion-box"><button onClick={() => onRegenerate({})}>Regenerate</button></div>;
 });
 
 const learnerMessage: Message = {
@@ -126,6 +126,30 @@ describe('RoomPagePost transfer review surface', () => {
       </Routes>
     </MemoryRouter>
   );
+
+  // RoomPagePost.tsx: owner generation and AISuggestionBox regeneration show the pending-answer reason.
+  it.each(['generate', 'regenerate'])('shows the waiting message when %s is refused for an open assessment', async action => {
+    const value = (useRoom as jest.Mock)();
+    value.currentRoom = { ...value.currentRoom, tutor_id: 'tutor-1', assessment_timing: 'in_dialogue' };
+    value.transferDraft = null;
+    value.aiSuggestion = action === 'regenerate' ? 'Existing suggestion' : null;
+    const request = action === 'generate' ? value.generateAIResponse : value.regenerateAIResponse;
+    request.mockRejectedValue(Object.assign(new Error('Internal detail'), { code: 'ASSESSMENT_ANSWER_PENDING' }));
+    const alert = jest.spyOn(window, 'alert').mockImplementation(() => undefined);
+    try {
+      renderPage();
+      fireEvent.click(action === 'generate'
+        ? screen.getByTitle(/Generate AI Response/)
+        : screen.getByRole('button', { name: 'Regenerate' }));
+      const message = "Waiting for the learner's answer to the open assessment.";
+      expect(await screen.findByText(message)).toHaveAttribute('role', 'status');
+      expect(alert).toHaveBeenCalledWith(message);
+      expect(request).toHaveBeenCalledTimes(1);
+      expect(screen.queryByText('Internal detail')).not.toBeInTheDocument();
+    } finally {
+      alert.mockRestore();
+    }
+  });
 
   it('resolves joined learner membership while assessments are off before any learner message', async () => {
     const value = (useRoom as jest.Mock)();

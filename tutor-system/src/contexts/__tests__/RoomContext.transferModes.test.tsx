@@ -1,4 +1,3 @@
-import { renderRoomProvider, RoomProbe } from '../../test-support/renderRoomProvider';
 /**
  * Test responsible for src/contexts/RoomContext.tsx mode handling on the transfer path: room
  * participation stays binary while assessment stays a turn-level concern.
@@ -6,6 +5,7 @@ import { renderRoomProvider, RoomProbe } from '../../test-support/renderRoomProv
  * Responsibility: prove assessment stays turn-level, manual Guard changes remain room-level, and
  * recovery to tutoring is a reviewed send rather than an unreviewed room-mode mutation.
  */
+import { renderRoomProvider, RoomProbe } from '../../test-support/renderRoomProvider';
 
 import React from 'react';
 import { act, waitFor } from '@testing-library/react';
@@ -190,6 +190,80 @@ describe('RoomContext transfer turn modes', () => {
       await room!.generateAIResponse();
     });
   };
+
+  const receiveMessage = async (message: Record<string, unknown>) => {
+    const channel = (supabase.channel as jest.Mock).mock.results.slice(-1)[0].value;
+    const subscription = channel.on.mock.calls.find(([, filter]: [string, { table?: string; event?: string }]) =>
+      filter.table === 'messages' && filter.event === 'INSERT');
+    await act(async () => { subscription[2]({ new: message }); });
+    await waitFor(() => expect(room!.messages.some(row => row.id === message.id)).toBe(true));
+  };
+
+  // RoomContext.tsx: stored timing blocks all generation work until an authoritative terminal result.
+  it.each([true, false])('refuses an open inline question with new assessments enabled=%s', async enabled => {
+    roomRow = { ...transferRoom, assessment_timing: 'in_dialogue', in_room_assessment_enabled: enabled };
+    initialMessages = [learnerAMessageRow, deliveredQuestionRow];
+    const prepare = jest.spyOn(transferAssessmentService, 'prepareAssessment');
+    const history = jest.spyOn(transferAssessmentService, 'readAssessmentHistory');
+    await mountRoom();
+    await expect(room!.generateAIResponse()).rejects.toMatchObject({ code: 'ASSESSMENT_ANSWER_PENDING' });
+    // Posting an answer and receiving a nonterminal retry both leave the question open.
+    await receiveMessage({ ...deliveredAnswerRow });
+    await expect(room!.generateAIResponse()).rejects.toMatchObject({ code: 'ASSESSMENT_ANSWER_PENDING' });
+    await receiveMessage({ ...assessmentResultMessage('retry', 1, deliveredAnswerRow.id) });
+    await expect(room!.generateAIResponse()).rejects.toMatchObject({ code: 'ASSESSMENT_ANSWER_PENDING' });
+    expect(ChecklistService.getActiveTransferChecklistForRoom).not.toHaveBeenCalled();
+    expect(ChecklistService.analyzeStudentMessages).not.toHaveBeenCalled();
+    expect(transferAssessmentService.analyzeMessage).not.toHaveBeenCalled();
+    expect(prepare).not.toHaveBeenCalled();
+    expect(history).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+    expect(room!.loadingAI).toBe(false);
+  });
+
+  // RoomContext.tsx: an arriving question blocks both enabled and off regeneration paths.
+  it.each([true, false])('refuses regeneration after inline delivery with new assessments enabled=%s', async enabled => {
+    roomRow = { ...transferRoom, assessment_timing: 'in_dialogue', in_room_assessment_enabled: enabled };
+    const prepare = jest.spyOn(transferAssessmentService, 'prepareAssessment').mockResolvedValue(null);
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      success: true, suggestion: 'Fixture tutor suggestion.',
+      decision: { guard_mode: false, instruction: 'tutoring', suggested_response: 'Fixture tutor suggestion.' },
+      contextMessages: [],
+    });
+    await mountRoom();
+    await act(async () => { await room!.generateAIResponse(); });
+    await receiveMessage(deliveredQuestionRow);
+    jest.clearAllMocks();
+    await expect(room!.regenerateAIResponse({})).rejects.toMatchObject({ code: 'ASSESSMENT_ANSWER_PENDING' });
+    expect(ChecklistService.analyzeStudentMessages).not.toHaveBeenCalled();
+    expect(transferAssessmentService.analyzeMessage).not.toHaveBeenCalled();
+    expect(prepare).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+    expect(room!.aiSuggestion).toBe('Fixture tutor suggestion.');
+  });
+
+  // RoomContext.tsx: an open exit question retains the existing prepare and tutor generation path.
+  it('continues generation and regeneration with an open exit question', async () => {
+    initialMessages = [learnerAMessageRow, deliveredQuestionRow];
+    const prepare = jest.spyOn(transferAssessmentService, 'prepareAssessment').mockResolvedValue(null);
+    jest.spyOn(transferAssessmentService, 'readAssessmentHistory').mockResolvedValue({
+      history_readiness: { ready: true, result_message_ids: [],
+        pending_answer_message_ids: [], unavailable_assessment_ids: [] },
+    } as never);
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      success: true, suggestion: 'Fixture tutor suggestion.',
+      decision: { guard_mode: false, instruction: 'tutoring', suggested_response: 'Fixture tutor suggestion.' },
+      contextMessages: [],
+    });
+    await mountRoom();
+    await act(async () => { await room!.generateAIResponse(); });
+    await act(async () => { await room!.regenerateAIResponse({}); });
+    expect(ChecklistService.analyzeStudentMessages).toHaveBeenCalledTimes(2);
+    expect(prepare).toHaveBeenCalledTimes(2);
+    expect(generateTutorSuggestion).toHaveBeenCalledTimes(2);
+    expect(generateTutorSuggestion).toHaveBeenLastCalledWith(TRANSFER_ROOM_ID, 'tutor-1', {},
+      expect.objectContaining({ assessmentTiming: 'exit' }));
+  });
 
   // RoomContext.tsx D10: one successful suggestion consumes a result follow-up,
   // even without a tutor post; unsuccessful generation leaves it available for retry.

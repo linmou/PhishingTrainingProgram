@@ -489,6 +489,9 @@ export function classifyAssessmentFailure(error: unknown): { status: ReviewStatu
   const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
   const record = asRecord(error);
   const declaredCode = asNonEmptyString(record.code);
+  if (declaredCode === 'ASSESSMENT_ANSWER_PENDING') {
+    return { status: 'unavailable', message: "Waiting for the learner's answer to the open assessment." };
+  }
   const code = ERROR_STATUS.find(([candidate]) => candidate === declaredCode)?.[0] ??
     ERROR_STATUS.find(([candidate]) => raw === candidate || raw.startsWith(`${candidate}:`))?.[0] ?? null;
   const mappedStatus = code ? ERROR_STATUS.find(([candidate]) => candidate === code)?.[1] : null;

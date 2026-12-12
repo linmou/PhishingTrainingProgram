@@ -30,6 +30,7 @@ import {
     publicAssessmentForDecision,
     preferredQuestionLifecycle,
     readAssessmentId,
+    readPublicQuestion,
     withAnswerLifecycle,
 } from './transferAssessmentUiAdapter';
 import type { RoomMessageView } from './transferAssessmentUiAdapter';
@@ -481,6 +482,18 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         return error;
     };
 
+    const assertAssessmentAnswerNotPending = () => {
+        if (!currentRoom || roomAssessmentTiming(currentRoom) !== 'in_dialogue') return;
+        const learnerIds = new Set(messagesRef.current.map(message => readPublicQuestion(message)?.studentId));
+        if (Array.from(learnerIds).some(studentId => studentId &&
+            findOpenLearnerAssessments(messagesRef.current, studentId).length > 0)) {
+            throw createTransferPreparationError(
+                'ASSESSMENT_ANSWER_PENDING',
+                "Waiting for the learner's answer to the open assessment."
+            );
+        }
+    };
+
     const generateAIResponse = async (
         prompt?: string,
         focusMessageId?: string,
@@ -493,6 +506,8 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (user.current_role !== 'tutor') {
             throw new Error('Only tutors can generate AI responses');
         }
+
+        assertAssessmentAnswerNotPending();
 
         if (!currentRoom.ai_assistant_enabled) {
             throw new Error('AI assistant is not enabled for this room');
@@ -683,6 +698,8 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         if (user.current_role !== 'tutor') {
             throw new Error('Only tutors can regenerate AI responses');
         }
+
+        assertAssessmentAnswerNotPending();
 
         if (!currentRoom.ai_assistant_enabled) {
             throw new Error('AI assistant is not enabled for this room');

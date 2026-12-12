@@ -10,7 +10,7 @@ import PostComment from '../components/PostComment';
 import CommentInput from '../components/CommentInput';
 import AIAssistantSettings from '../components/AIAssistantSettings';
 import StudentAIToneControl from '../components/StudentAIToneControl';
-import AISuggestionBox from '../components/AISuggestionBox';
+import AISuggestionBox, { ParameterOverrides } from '../components/AISuggestionBox';
 import AssessmentDraftEditor from '../components/AssessmentDraftEditor';
 import { classifyAssessmentFailure as classifyReviewFailure } from '../contexts/transferAssessmentUiAdapter';
 import ChecklistPanel from '../components/ChecklistPanel';
@@ -552,10 +552,10 @@ const RoomPagePost: React.FC = () => {
         }
     };
 
-    const handleGenerateAIResponse = async (parentMessageId?: string) => {
+    const handleAISuggestionRequest = async (request: () => Promise<void>) => {
         setTransferTurnStatus(null);
         try {
-            await generateAIResponse();
+            await request();
         } catch (error) {
             console.error('Failed to generate AI response:', error);
             // A refused preparation is a named state on the page, not only a transient alert:
@@ -568,6 +568,14 @@ const RoomPagePost: React.FC = () => {
             }
             alert(classified.message);
         }
+    };
+
+    const handleGenerateAIResponse = async (parentMessageId?: string) => {
+        await handleAISuggestionRequest(() => generateAIResponse());
+    };
+
+    const handleRegenerateAIResponse = async (parameters: ParameterOverrides) => {
+        await handleAISuggestionRequest(() => regenerateAIResponse(parameters));
     };
 
     // Room engagement handlers (for future implementation)
@@ -1151,7 +1159,7 @@ const RoomPagePost: React.FC = () => {
                         supervisorReason={currentSuggestionContext?.rawDecision?.guard_reason}
                         onCopy={handleCopyAISuggestion}
                         onReject={handleRejectAISuggestion}
-                        onRegenerate={regenerateAIResponse}
+                        onRegenerate={handleRegenerateAIResponse}
                         isVisible={true}
                         parentMessage={currentSuggestionContext?.parentMessageContent}
                         isRegenerating={loadingAI}

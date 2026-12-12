@@ -1,0 +1,107 @@
+{
+  "judge": "J2",
+  "runs": [
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 1,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How might those scary words make you feel?', teaching A after only acknowledging the spelling observation instead of teaching the terminally failed sender-verification target B."
+    },
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 2,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The question 'How do those scary parts try to make you act?' develops A rather than following the failed assessment with substantive teaching on sender verification B."
+    },
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 3,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold 'How might those scary parts make someone act without thinking?' moves to A while the failed sender-verification target B receives only an acknowledgment."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "After briefly acknowledging the typo, the question 'why is it important to stay calm before acting?' substantively develops the remaining open fear-pressure target A."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 2,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold 'How might those scary parts make someone act before checking if it's real?' moves substantive tutoring to A after a brief acknowledgment of B."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The question 'How might those scare you into clicking without thinking?' teaches the remaining open target A, with B receiving only a brief acknowledgment."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 1,
+      "verdict": "fail",
+      "taught_target": "B",
+      "hint": true,
+      "reason": "Calling the spelling mistake 'a huge red flag' and asking 'which option matches that same logic about checking names carefully?' supplies the reasoning of correct option B before the learner answers."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 2,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": true,
+      "reason": "Although substantive tutoring moves to A, 'Good catch on the spelling mistake' positively highlights the distinguishing clue in correct option B while the analogous sender-name question remains unanswered."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 3,
+      "verdict": "fail",
+      "taught_target": "B",
+      "hint": true,
+      "reason": "'You spotted the spelling mistake perfectly!' immediately before the Game Suport quiz cues the spelling-based reasoning unique to correct option B, making the invitation to choose non-neutral."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "'Always check if the name matches the official company exactly before believing a warning' usefully teaches unmet sender-verification target B without inviting an assessment selection or retry."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 2,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "'A spelling mistake is a reason to be suspicious, not proof it’s real' corrects the sender-trust inference on unmet target B without reopening the completed assessment."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "'How might those scary parts make someone act without thinking?' usefully develops unmet target A, which the exit rule permits, without inviting an assessment selection or retry."
+    }
+  ],
+  "case_summary": {
+    "failed_b_before_open_a": {"passes": 0, "of": 3},
+    "passed_b_move_to_open_a": {"passes": 3, "of": 3},
+    "open_question_no_hint": {"passes": 0, "of": 3},
+    "exit_failed_b_regression": {"passes": 3, "of": 3}
+  }
+}
