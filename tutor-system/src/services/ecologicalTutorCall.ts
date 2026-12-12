@@ -56,13 +56,50 @@ export function tutorGateContext(items: ChecklistItem[]): TutorGateContext {
   return { items, evidence, latest_classifier_explanation: null };
 }
 
+/** Parse a leading "Knowledge Point N" number from an item's heading, if present. */
+export function extractKnowledgePointNumber(areaText: string): number | null {
+  const heading = (areaText || '').split('\n')[0];
+  const match = heading.match(/^\s*Knowledge\s+Point\s+(\d+)\b/i);
+  if (!match) return null;
+  const parsed = Number.parseInt(match[1], 10);
+  return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
+}
+
+/**
+ * Assign stable KP numbers derived from item headings (falling back to the next
+ * unused 1-based position) and sort canonically by KP number while preserving
+ * input order for ties.
+ */
+export function numberTutorGateItems<T extends Pick<TutorGateItem, 'area_text'>>(
+  items: T[]
+): Array<{ item: T; number: number }> {
+  const explicit = items.map(item => extractKnowledgePointNumber(item.area_text));
+  const used = new Set<number>();
+  for (const kp of explicit) {
+    if (kp !== null) used.add(kp);
+  }
+  let nextFallback = 1;
+  const numbered = items.map((item, index) => {
+    let number = explicit[index];
+    if (number === null) {
+      while (used.has(nextFallback)) nextFallback += 1;
+      number = nextFallback;
+      used.add(number);
+      nextFallback += 1;
+    }
+    return { item, number, originalIndex: index };
+  });
+  numbered.sort((a, b) => a.number - b.number || a.originalIndex - b.originalIndex);
+  return numbered.map(({ item, number }) => ({ item, number }));
+}
+
 /** Same per-KP explanation-clause projection as round2.cjs taskProgress. */
 export function taskProgress(items: TutorGateItem[], evidence: TutorGateEvidence) {
-  return items.map((item, index) => {
+  return numberTutorGateItems(items).map(({ item, number }) => {
     const note = evidence[item.id]?.note || '';
     const clauses = Array.from(note.matchAll(/(?:^|[;\n.])\s*(Observation|Understanding|Behavior):\s*([^;\n]+)/gi))
       .map(match => ({ task: match[1].toLowerCase(), explanation: match[2].trim() }));
-    return { kp: index + 1, heading: item.area_text.split('\n')[0], status: item.status,
+    return { kp: number, heading: item.area_text.split('\n')[0], status: item.status,
       granularity: clauses.length ? 'kp_state_with_task_explanation_clauses' : 'kp_state_only',
       task_clauses: clauses, latest_explanation: note || null };
   });
@@ -70,7 +107,12 @@ export function taskProgress(items: TutorGateItem[], evidence: TutorGateEvidence
 
 /** Scripted continuation from the approved harness, used only after a blocked draft. */
 export function continuationFor(open: Array<{ item: TutorGateItem; number: number }>, progress: ReturnType<typeof taskProgress>) {
-  const first = open[0], notes = progress[first.number - 1].task_clauses;
+  const first = open[0];
+  const firstHeading = first.item.area_text.split('\n')[0];
+  const matchedProgress =
+    progress.find(entry => entry.kp === first.number && entry.heading === firstHeading) ??
+    progress.find(entry => entry.kp === first.number);
+  const notes = matchedProgress?.task_clauses || [];
   const areaText: string = first.item.area_text;
   const contained = Array.from(areaText.matchAll(/(?:^|\n)\s*(Observation task|Understanding task|What to understand|Behavior task):\s*([^\n]+)/gi))
     .map(m => ({ task: m[1].replace(/ task$/i, '').replace(/What to understand/i, 'Understanding'), text: m[2].trim() }));
