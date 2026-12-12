@@ -222,6 +222,55 @@ describe('RoomContext - Role-based Export Filtering', () => {
     });
 
     describe('JSON Export', () => {
+        // useRoomMembership.ts / roomExportBuilder.ts: feedback failures must reach both export formats; empty successful reads remain complete.
+        it.each([
+            ['returned error', { code: '42501', message: 'permission denied' }, false, '42501'],
+            ['returned error without code', { message: 'read failed' }, false, 'FEEDBACK_READ_FAILED'],
+            ['thrown error', new Error('offline'), true, 'FEEDBACK_READ_FAILED'],
+            ['thrown error with code', { code: 'FETCH_FAILED' }, true, 'FETCH_FAILED'],
+            ['empty successful read', null, false, null],
+        ])('reports feedback %s in owner JSON and TXT downloads', async (_scenario, error, throws, code) => {
+            const tutor: User = {
+                id: 'tutor-123', display_name: 'Tutor', current_role: 'tutor', status: 'active',
+                created_at: mockRoom.created_at, updated_at: mockRoom.updated_at,
+            };
+            const from = (supabase.from as jest.Mock).getMockImplementation()!;
+            (supabase.from as jest.Mock).mockImplementation((table: string) => {
+                const query = from(table);
+                if (table === 'ai_suggestion_feedback') {
+                    query.order = throws
+                        ? jest.fn().mockRejectedValue(error)
+                        : jest.fn().mockResolvedValue({ data: error ? null : [], error });
+                }
+                return query;
+            });
+            jest.spyOn(console, 'warn').mockImplementation(() => {});
+            const { result } = await renderJoinedRoom(tutor);
+            mockDownloadDom();
+            const download = async (format: 'json' | 'txt') => {
+                await act(async () => { await result.current.downloadChatHistory(format); });
+                return (global.Blob as unknown as jest.Mock).mock.calls.slice(-1)[0][0][0];
+            };
+            const exported = JSON.parse(await download('json'));
+            const text = await download('txt');
+            expect(exported.messages).toHaveLength(2);
+            expect(exported.ai_interactions).toEqual([]);
+            expect(text).toContain(mockMessages[0].content);
+            if (code) {
+                expect(supabase.rpc).not.toHaveBeenCalled();
+                expect(exported.generation_provenance_status).toBe('unavailable');
+                expect(exported.generation_provenance_error_code).toBe(code);
+                expect(text).toContain(`Generation provenance: unavailable (could not be loaded; error code: ${code}).`);
+            } else {
+                expect(supabase.rpc).toHaveBeenCalledWith('get_room_generation_provenance_v1', {
+                    p_room_id: mockRoom.id, p_actor_id: tutor.id,
+                });
+                expect(exported.generation_provenance_status).toBe('complete');
+                expect(exported).not.toHaveProperty('generation_provenance_error_code');
+                expect(text).toContain('Generation provenance: complete.');
+            }
+        });
+
         it.each(['success', 'RPC error', 'RPC rejection'])('reports provenance %s in owner JSON and TXT downloads and retains history', async scenario => {
             const tutor: User = {
                 id: 'tutor-123', display_name: 'Tutor', current_role: 'tutor', status: 'active',

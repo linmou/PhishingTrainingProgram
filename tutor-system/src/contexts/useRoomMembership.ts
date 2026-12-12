@@ -298,7 +298,7 @@ export function useRoomMembership(
                         ? await (feedbackQuery as any).order('created_at', { ascending: true })
                         : { data: [], error: null };
                     if (feedbackResult.error) {
-                        console.warn('Could not restore AI suggestion feedback:', feedbackResult.error);
+                        throw feedbackResult.error;
                     } else {
                         const provenanceByFeedbackId = new Map<string, AIInteraction['generation_provenance']>();
                         if (roomData.tutor_id === user.id) {
@@ -340,6 +340,9 @@ export function useRoomMembership(
                     }
                 } catch (feedbackLoadError) {
                     console.warn('Could not restore AI suggestion feedback:', feedbackLoadError);
+                    provenanceErrorCode = feedbackLoadError && typeof feedbackLoadError === 'object' &&
+                        'code' in feedbackLoadError && typeof feedbackLoadError.code === 'string'
+                        ? feedbackLoadError.code : 'FEEDBACK_READ_FAILED';
                 }
             }
 
