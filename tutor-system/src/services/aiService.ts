@@ -12,7 +12,8 @@ import { AIConfigChangeLog, AIResponse, ConversationMessage, AIAssistantConfig, 
 import { supabase } from './supabase';
 import { generateSystemPrompt, PRESET_CONFIGS } from './systemPrompts';
 import { SCENARIO_TEMPLATES, ScenarioTemplate, requireScenarioTemplate } from './detectionTemplates';
-import { buildAIContextFromExistingData, type AIContextRoom } from './simplifiedAIContext';
+import { buildAIContextFromExistingData, type AIContextRoom, type AIContextMessage } from './simplifiedAIContext';
+import { roomAssessmentTiming } from '../contexts/assessmentCondition';
 import {
     buildPhase0ChatCompletionMessages,
     buildEcologicalChatCompletionMessages,
@@ -648,15 +649,18 @@ export class QwenService {
  */
 export class TutorSuggestionService {
     static async generateSuggestion(
-        conversationHistory: ConversationMessage[],
+        conversationHistory: AIContextMessage[],
         config: AIAssistantConfig,
-        options?: {
+        options: {
             focusStudentMessage?: string;
             scenarioContext?: string;
             priorMode?: boolean | 'unknown';
             learningProgress?: TutorGateContext;
+            assessmentTiming: 'in_dialogue' | 'exit';
+            focusStudentId?: string;
         }
     ): Promise<{ suggestion: string; decision?: TutorActionDecision; success: boolean; error?: string; gate?: TutorGateMetadata }> {
+        const assessmentTiming = roomAssessmentTiming({ assessment_timing: options?.assessmentTiming });
         try {
             const systemPrompt = config.system_prompt ||
                 'You are a helpful AI assistant in an educational tutoring session. Provide clear, educational responses to help students learn. Be encouraging, patient, and focus on building understanding.';
@@ -682,13 +686,15 @@ export class TutorSuggestionService {
                 ? buildPhase0ChatCompletionMessages(
                     systemPrompt,
                     [`Scenario context: ${comparisonScenario}`, conversationHistory
-                        .map((message) => `${message.role}: ${message.content}`).join('\n')].filter(Boolean).join('\n')
+                        .map((message) => `${message.role}: ${message.content}`).join('\n')].filter(Boolean).join('\n'),
+                    assessmentTiming
                 )
                 : buildEcologicalChatCompletionMessages(systemPrompt, {
                     scenario_context: comparisonScenario,
                     conversation_history: conversationMessagesToHistoryText(conversationHistory),
                     student_message: studentMessage,
                     prior_guard_mode: options?.priorMode ?? 'unknown',
+                    assessment_timing: assessmentTiming,
                     interaction_mode: interactionMode
                 });
 
@@ -696,10 +702,22 @@ export class TutorSuggestionService {
             const progress = context ? taskProgress(context.items, context.evidence) : [];
             const open = numberTutorGateItems(context?.items || [])
                 .filter(({ item }) => item.status !== 'covered');
+            const results = conversationHistory.flatMap(message => message.assessment &&
+                (!options?.focusStudentId || message.assessment.studentId === options.focusStudentId)
+                ? [message.assessment] : []);
+            if (options?.assessmentTiming === 'in_dialogue') {
+                const failedTarget = [...results].reverse().find(result => result.terminal && result.outcome === 'failed')?.targetItemId;
+                const failedIndex = open.findIndex(({ item }) => item.id === failedTarget);
+                if (failedIndex > 0) open.unshift(...open.splice(failedIndex, 1));
+            }
             const withProgress = context ? messages.map((message, index) => index === 0 ? {
                 ...message,
                 content: message.content + '\n\n' + TUTOR_WRAPUP_GATE.progress_instruction + '\n' + JSON.stringify({
-                    per_kp: progress, latest_classifier_explanation: context.latest_classifier_explanation
+                    per_kp: options?.assessmentTiming === 'in_dialogue' ? progress.map((item, index) => ({
+                        ...item,
+                        latest_assessment: [...results].reverse().find(result => result.targetItemId === context.items[index].id) ?? null
+                    })) : progress,
+                    latest_classifier_explanation: context.latest_classifier_explanation
                 })
             } : message) : messages;
             const events: TutorGateEvent[] = [];
@@ -902,6 +920,7 @@ export const generateTutorSuggestion = async (
         focusStudentMessage?: string;
         focusStudentId?: string;
         expectedAssessmentResultIds?: ReadonlyArray<string>;
+        assessmentTiming?: 'in_dialogue' | 'exit';
         parentMessageId?: string;
         character?: CyberbullyingCharacter | null;
     }
@@ -933,6 +952,10 @@ export const generateTutorSuggestion = async (
                 },
                 cyberbullyingDraft: draft,
             };
+        }
+        const assessmentTiming = roomAssessmentTiming(roomData);
+        if (options?.assessmentTiming !== undefined && options.assessmentTiming !== assessmentTiming) {
+            throw new Error('ASSESSMENT_CONDITION_UNAVAILABLE: Room assessment timing changed. Refresh and retry.');
         }
         
         // 2. Load and process AI configuration
@@ -984,6 +1007,8 @@ export const generateTutorSuggestion = async (
                 focusStudentMessage: options?.focusStudentMessage,
                 scenarioContext,
                 priorMode: resolveTutorPriorMode(roomData),
+                assessmentTiming,
+                focusStudentId: options?.focusStudentId ?? transferChecklist?.student_id ?? undefined,
                 learningProgress
             }
         );
@@ -1027,7 +1052,7 @@ export const generateTutorSuggestion = async (
 async function validateRoom(roomId: string): Promise<TutorSuggestionRoom> {
     const { data: roomData, error: roomError } = await supabase
         .from('rooms')
-        .select('id, ai_assistant_enabled, ai_assistant_model, ai_assistant_prompt, guard_mode, guard_mode_changed_at, practice_type, title, description, pre_populated_dialogue, created_at, updated_at')
+        .select('id, ai_assistant_enabled, ai_assistant_model, ai_assistant_prompt, guard_mode, guard_mode_changed_at, practice_type, title, description, pre_populated_dialogue, created_at, updated_at, assessment_timing')
         .eq('id', roomId)
         .single();
 
@@ -1042,13 +1067,15 @@ async function validateRoom(roomId: string): Promise<TutorSuggestionRoom> {
  * Generate suggestion using the Qwen service (or the existing debug-only dummy).
  */
 async function generateSuggestionWithService(
-    conversationHistory: ConversationMessage[],
+    conversationHistory: AIContextMessage[],
     aiConfig: AIAssistantConfig,
-    options?: {
+    options: {
         focusStudentMessage?: string;
         scenarioContext?: string;
         priorMode?: boolean | 'unknown';
         learningProgress?: TutorGateContext;
+        assessmentTiming: 'in_dialogue' | 'exit';
+        focusStudentId?: string;
     }
 ): Promise<{
     suggestion: string;

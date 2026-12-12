@@ -7,7 +7,7 @@ import { ChecklistService } from '../checklistService';
 import * as packaging from '../ecologicalTutorCall';
 import type { AIAssistantConfig, ConversationMessage } from '../../types';
 import { transferAssessmentService } from '../transferAssessmentService';
-import { deliveredAnswerRow, deliveredQuestionRow } from '../../test-support/transferRoomFixtures';
+import { assessmentResultMessage, deliveredAnswerRow, deliveredQuestionRow } from '../../test-support/transferRoomFixtures';
 
 jest.mock('../supabase', () => ({ supabase: { from: jest.fn(), functions: { invoke: jest.fn() } } }));
 jest.mock('../checklistService', () => ({ ChecklistService: {
@@ -18,6 +18,7 @@ jest.mock('../checklistService', () => ({ ChecklistService: {
 jest.mock('../transferAssessmentService', () => ({ transferAssessmentService: { readAssessmentHistory: jest.fn() } }));
 
 const room = {
+  assessment_timing: 'exit' as const,
   id: 'room-request', ai_assistant_enabled: true, ai_assistant_model: OAI_MODEL,
   ai_assistant_prompt: 'Room prompt snapshot', guard_mode: false,
   guard_mode_changed_at: '2026-11-01T00:00:00Z', practice_type: 'phishing',
@@ -77,7 +78,7 @@ describe('suggestion room ownership', () => {
     expect(roomQueries).toHaveLength(1);
     expect(roomQueries[0].columns.split(', ')).toEqual([
       'id', 'ai_assistant_enabled', 'ai_assistant_model', 'ai_assistant_prompt', 'guard_mode',
-      'guard_mode_changed_at', 'practice_type', 'title', 'description', 'pre_populated_dialogue', 'created_at', 'updated_at'
+      'guard_mode_changed_at', 'practice_type', 'title', 'description', 'pre_populated_dialogue', 'created_at', 'updated_at', 'assessment_timing'
     ]);
     expect(projections.filter(query => query.table === 'ai_assistant_configs')).toHaveLength(1);
     const request = invoke.mock.calls[0][1].body;
@@ -142,6 +143,81 @@ describe('suggestion room ownership', () => {
 });
 
 describe('suggestion learning-progress ownership', () => {
+  // File: aiService.ts / simplifiedAIContext.ts. Real context packaging and mocked transport prove result ownership and gate targeting.
+  it.each([
+    ['in_dialogue', true], ['in_dialogue', false], ['exit', true], ['exit', false]
+  ] as const)('prioritizes the latest failed target only for stored timing=%s enabled=%s', async (timing, enabled) => {
+    const resultMessage = assessmentResultMessage('failed', 2, deliveredAnswerRow.id);
+    configureQueries({ ...room, assessment_timing: timing, in_room_assessment_enabled: enabled }, null, [
+      { ...deliveredQuestionRow, assessment_item_id: 'B' }, deliveredAnswerRow, resultMessage
+    ]);
+    (transferAssessmentService.readAssessmentHistory as jest.Mock).mockResolvedValue({ history_readiness: {
+      ready: true, result_message_ids: [resultMessage.id], handled_answer_message_ids: [],
+      pending_answer_message_ids: [], unavailable_assessment_ids: []
+    } });
+    (ChecklistService.getChecklistForStudent as jest.Mock).mockResolvedValue({
+      student_id: deliveredAnswerRow.user_id,
+      detection_areas: [
+        { id: 'A', area_text: 'Target A\nBehavior task: task A', status: 'pending' },
+        { id: 'B', area_text: 'Target B\nBehavior task: task B', status: 'needs_review' }
+      ], verification_steps: []
+    });
+    for (const instruction of ['consolidation', null, null]) {
+      invoke.mockResolvedValueOnce({ data: { content: JSON.stringify({
+        reason: 'Fixture reason', decision: { guard_mode: false, instruction }, response: 'Fixture response'
+      }) }, error: null });
+    }
+    const result = await generateTutorSuggestion(room.id, 'tutor-1', undefined, {
+      focusStudentId: deliveredAnswerRow.user_id, assessmentTiming: timing
+    });
+    expect(result.success).toBe(true);
+    const firstTarget = timing === 'in_dialogue' ? 2 : 1;
+    expect(result.gate?.gate_events[0]).toMatchObject({ type: 'gate_blocked', open_kps: timing === 'in_dialogue' ? [2, 1] : [1, 2] });
+    expect(result.gate?.gate_events[1]).toMatchObject({ type: 'tutor_gate_fallback', kp: firstTarget });
+    const request = invoke.mock.calls[0][1].body;
+    const payload = JSON.parse(request.messages[1].content.split('\n').pop());
+    expect(payload.conversation_history).toContain(resultMessage.id);
+    const progress = JSON.parse(request.messages[0].content.split(packaging.TUTOR_WRAPUP_GATE.progress_instruction + '\n')[1]);
+    expect(progress.per_kp[1].status).toBe('needs_review');
+    expect(progress.per_kp[1].latest_assessment).toEqual(timing === 'in_dialogue'
+      ? expect.objectContaining({ targetItemId: 'B', outcome: 'failed' }) : undefined);
+  });
+
+  it('carries a passed result and covered target into the tutor payload and leaves only the next target open', async () => {
+    const resultMessage = assessmentResultMessage('passed', 1, deliveredAnswerRow.id);
+    configureQueries({ ...room, assessment_timing: 'in_dialogue' }, null, [
+      { ...deliveredQuestionRow, assessment_item_id: 'B' }, deliveredAnswerRow, resultMessage
+    ]);
+    (transferAssessmentService.readAssessmentHistory as jest.Mock).mockResolvedValue({ history_readiness: {
+      ready: true, result_message_ids: [resultMessage.id], handled_answer_message_ids: [],
+      pending_answer_message_ids: [], unavailable_assessment_ids: []
+    } });
+    (ChecklistService.getChecklistForStudent as jest.Mock).mockResolvedValue({
+      student_id: deliveredAnswerRow.user_id,
+      detection_areas: [
+        { id: 'A', area_text: 'Target A\nBehavior task: task A', status: 'pending' },
+        { id: 'B', area_text: 'Target B\nBehavior task: task B', status: 'covered' }
+      ], verification_steps: []
+    });
+    invoke.mockResolvedValueOnce({ data: { content: JSON.stringify({ ...decision, decision: { guard_mode: false, instruction: 'consolidation' } }) }, error: null });
+    const result = await generateTutorSuggestion(room.id, 'tutor-1', undefined, {
+      focusStudentId: deliveredAnswerRow.user_id, assessmentTiming: 'in_dialogue'
+    });
+    expect(result.success).toBe(true);
+    expect(result.gate?.gate_events[0]).toMatchObject({ type: 'gate_blocked', open_kps: [1] });
+    const request = invoke.mock.calls[0][1].body;
+    const progress = JSON.parse(request.messages[0].content.split(packaging.TUTOR_WRAPUP_GATE.progress_instruction + '\n')[1]);
+    expect(progress.per_kp[1]).toMatchObject({ status: 'covered', latest_assessment: { targetItemId: 'B', outcome: 'passed', terminal: true } });
+    expect(request.messages[1].content).toContain(resultMessage.id);
+  });
+
+  it('refuses a stale caller timing before provider generation', async () => {
+    configureQueries({ ...room, assessment_timing: 'in_dialogue' });
+    const result = await generateTutorSuggestion(room.id, 'tutor-1', undefined, { assessmentTiming: 'exit' });
+    expect(result.success).toBe(false);
+    expect(result.error).toContain('ASSESSMENT_CONDITION_UNAVAILABLE');
+    expect(invoke).not.toHaveBeenCalled();
+  });
   const progressFor = (studentId: string) => ({
     student_id: studentId,
     progress_policy_version: 'transfer_v1',
@@ -226,6 +302,17 @@ describe('suggestion learning-progress ownership', () => {
 });
 
 describe('suggestion history packaging', () => {
+  // File: aiService.ts. Invalid timing rejects before either request builder can invoke transport.
+  it.each(['phase0', 'ecological'] as const)('rejects missing/invalid %s timing before transport', async version => {
+    for (const assessmentTiming of [undefined, null, '', 'off', 'EXIT']) {
+      await expect(TutorSuggestionService.generateSuggestion([], {
+        ...config, prompt_config: { prompt_comparison: { version } } as AIAssistantConfig['prompt_config']
+      }, { assessmentTiming: assessmentTiming as any })).rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    }
+    await expect(TutorSuggestionService.generateSuggestion([], config, undefined as any))
+      .rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    expect(invoke).not.toHaveBeenCalled();
+  });
   const mixedHistory: ConversationMessage[] = [
     { role: 'system', content: 'Scenario from history', timestamp: 1 },
     { role: 'user', content: 'First learner entry', timestamp: 2 },
@@ -241,7 +328,7 @@ describe('suggestion history packaging', () => {
     const ecologicalBuilder = jest.spyOn(packaging, 'buildEcologicalChatCompletionMessages');
     const result = await TutorSuggestionService.generateSuggestion(history, {
       ...config, prompt_config: { prompt_comparison: { version } } as AIAssistantConfig['prompt_config']
-    }, { focusStudentMessage: 'Explicit focus', priorMode: true });
+    }, { focusStudentMessage: 'Explicit focus', priorMode: true, assessmentTiming: 'exit' });
 
     expect(result.success).toBe(true);
     const request = invoke.mock.calls[0][1].body;
@@ -270,7 +357,7 @@ describe('suggestion history packaging', () => {
     ['whitespace focus', mixedHistory, '  ', 'Last learner entry'],
     ['empty', [], undefined, 'What should I look for in this post?']
   ])('packages %s student focus without changing history', async (_name, history, focusStudentMessage, expectedFocus) => {
-    await TutorSuggestionService.generateSuggestion(history, config, { focusStudentMessage });
+    await TutorSuggestionService.generateSuggestion(history, config, { focusStudentMessage, assessmentTiming: 'exit' });
     const payload = JSON.parse(invoke.mock.calls[0][1].body.messages[1].content.split('\n').pop());
     expect(payload.student_message).toBe(expectedFocus);
     expect(payload.conversation_history).toBe(history.length ? packaging.conversationMessagesToHistoryText(history) : '(no prior turns)');
@@ -279,7 +366,7 @@ describe('suggestion history packaging', () => {
   it('packages an empty phase0 history with scenario only', async () => {
     await TutorSuggestionService.generateSuggestion([], {
       ...config, prompt_config: { prompt_comparison: { version: 'phase0' } } as AIAssistantConfig['prompt_config']
-    });
+    }, { assessmentTiming: 'exit' });
     expect(invoke.mock.calls[0][1].body.messages[1].content).toContain('Recent conversation:\nScenario context: Phishing training room\n\n');
   });
 });

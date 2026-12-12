@@ -74,6 +74,7 @@ describe('Guard Mode AI decision contract', () => {
                     single: jest.fn().mockResolvedValue({
                         data: {
                             id: 'room-guard',
+                            assessment_timing: 'exit',
                             ai_assistant_enabled: true,
                             ai_assistant_model: 'qwen3.5-flash',
                             ai_assistant_prompt: 'Use the room phishing-training guidance.',
@@ -190,6 +191,7 @@ describe('Guard Mode AI decision contract', () => {
                     single: jest.fn().mockResolvedValue({
                         data: {
                             id: 'room-dummy',
+                            assessment_timing: 'exit',
                             ai_assistant_enabled: true,
                             ai_assistant_model: 'qwen3.5-flash',
                             ai_assistant_prompt: 'Debug tutor prompt.',
@@ -255,7 +257,7 @@ describe('Guard Mode AI decision contract', () => {
                 created_at: '2026-04-02T00:00:00Z',
                 updated_at: '2026-04-02T00:00:00Z'
             },
-            { focusStudentMessage: 'I clicked it again.', scenarioContext: 'Link safety' }
+            { focusStudentMessage: 'I clicked it again.', scenarioContext: 'Link safety', assessmentTiming: 'exit' }
         );
 
         expect(result).toMatchObject({
@@ -297,7 +299,7 @@ describe('final generous tutor wrap-up gate', () => {
         const { TutorSuggestionService } = await import('../aiService');
         const result = await TutorSuggestionService.generateSuggestion(
             [{ role: 'user', content: 'Learner turn', timestamp: 1 }], config,
-            { learningProgress: { items, evidence, latest_classifier_explanation: null } }
+            { assessmentTiming: 'exit', learningProgress: { items, evidence, latest_classifier_explanation: null } }
         );
         return { result, requests: invoke.mock.calls.map(call => call[1].body) };
     }

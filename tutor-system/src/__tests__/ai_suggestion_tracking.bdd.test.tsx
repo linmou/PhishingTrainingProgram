@@ -213,7 +213,7 @@ defineFeature(feature, (test) => {
 
   beforeEach(() => {
     jest.clearAllMocks();
-    roomRecord = { id: ROOM_ID, tutor_id: TUTOR_ID, title: 'AI Tracking Room', description: 'Tracking integration', image_url: null, is_active: true, ai_assistant_enabled: true, ai_assistant_model: 'qwen3.5-flash', ai_assistant_prompt: 'Help the tutor teach phishing.', created_at: STARTED_AT, updated_at: STARTED_AT } as Room;
+    roomRecord = { id: ROOM_ID, tutor_id: TUTOR_ID, title: 'AI Tracking Room', description: 'Tracking integration', image_url: null, is_active: true, in_room_assessment_enabled: false, assessment_timing: 'exit', assessment_timing_locked: false, ai_assistant_enabled: true, ai_assistant_model: 'qwen3.5-flash', ai_assistant_prompt: 'Help the tutor teach phishing.', created_at: STARTED_AT, updated_at: STARTED_AT } as Room;
     messages = [makeMessage('student-message-1', 'How do I identify phishing emails?', 'student')];
     aiConfig = { id: 'tracking-config', room_id: ROOM_ID, model_name: 'qwen3.5-flash', system_prompt: 'Help the tutor teach phishing.', prompt_config: null, temperature: 0.7, max_tokens: 120, is_active: true, created_at: STARTED_AT, updated_at: STARTED_AT };
     feedbackRows = [];

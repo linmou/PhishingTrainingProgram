@@ -93,6 +93,21 @@ const messagesWithDistinctQuestionIdentity = () => {
 };
 
 describe('roomExportBuilder transfer assessment projections', () => {
+  it.each([
+    [false, 'exit', 'off'],
+    [true, 'in_dialogue', 'in_dialogue'],
+    [true, 'exit', 'exit'],
+  ] as const)('exports enabled=%s timing=%s condition to the tutor only', (enabled, timing, condition) => {
+    const room = { ...transferRoom, in_room_assessment_enabled: enabled, assessment_timing: timing };
+    const tutor = buildRoomTextExport({ ...buildExport('tutor', TUTOR_ID), room });
+    expect(tutor).toContain(`Assessment condition: ${condition}`);
+    for (const role of ['student', 'observer'] as const) {
+      const text = buildRoomTextExport({ ...buildExport(role, LEARNER_A_ID), room });
+      expect(text).not.toContain('Assessment condition:');
+      expect(buildRoomExportData({ ...buildExport(role, LEARNER_A_ID), room }).room)
+        .not.toHaveProperty('assessment_timing');
+    }
+  });
   it.each(['student','tutor','observer'] as const)('exports saved result provenance and shared failure content for %s',role => {
     const saved=assessmentResultMessage('failed',2,DELIVERED_ANSWER_ID);
     const result=projectRoomMessage(saved as unknown as Record<string,unknown>);

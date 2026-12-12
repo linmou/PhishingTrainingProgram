@@ -1,31 +1,33 @@
 # Exit-time transfer assessment (temporary)
 
-<!-- Intent: define the temporary exit-assessment replacement and how it integrates with the existing transfer-assessment system. Updated: 2026-11-03. Production release commit: 4bb5b1b; archived in-dialogue baseline: ebc03d1. -->
+<!-- Intent: define the exit-assessment lifecycle and its integration with transfer assessment. Updated: 2026-12-12. OQ-23 local source commits: df98bc94..de0eb8b2; production exit release: 4bb5b1b; archived in-dialogue baseline: ebc03d1. -->
 
-Status: production verified on 2026-11-03 in release `4bb5b1b` (PR #54); PRD gap G-78 is closed. Staging and production lifecycle, real-model delivery and cleanup evidence: [release record](doc_update_record/documentation_update_record_v2026_10_31_exit_time_assessment.md). Exact SQL is retained in `supabase/archived_migrations/20261031000000_exit_assessment.sql`. Requirements: PRD FR-54 and the "While exit assessment is in force" consequences of FR-16 and FR-31–FR-43. Decisions and their sources: PRD addendum §G (EA-1 to EA-21).
+Status: production verified on 2026-11-03 in release `4bb5b1b` (PR #54); PRD gap G-78 is closed. Staging and production lifecycle, real-model delivery and cleanup evidence: [release record](doc_update_record/documentation_update_record_v2026_10_31_exit_time_assessment.md). Exact SQL is retained in `supabase/archived_migrations/20261031000000_exit_assessment.sql`. Requirements: PRD FR-54 and the "In an exit room" consequences of FR-16 and FR-31–FR-43. Decisions and their sources: PRD addendum §G (EA-1 to EA-21).
 
 ## Purpose
 
 In-dialogue timing of transfer assessments was not accurate enough. The room owner still reviews and sends transfer assessments during the conversation, but the learner answers all of them in a pop-up when leaving the room. The mode is temporary and built with minimum changes.
 
-There is no runtime switch. Exit assessment replaces in-dialogue answering in place on `no_sign_up`. The in-dialogue implementation is archived unchanged on branch `assess-in-dialogue` (commit `ebc03d1`) as the reference. Restoring it is a forward change on `no_sign_up`, never a deploy of the archived branch: see Rollback below.
+OQ-23 update (local implementation): this lifecycle applies to rooms whose stored `assessment_timing` is `exit`, including rooms with new assessments switched off. In-dialogue rooms answer inline and retain their assessment dialogue in AI context. The first successful learner post sets durable `assessment_timing_locked`; Clear Chat History never resets it, and switching through off cannot change timing. The condition controls new preparation; stored timing controls existing questions. Local implementation and remaining acceptance are linked in the [OQ-23 record](doc_update_record/documentation_update_record_v2026_12_12_oq23_assessment_timing.md).
 
 ## What changes and what does not
 
 Unchanged: assessment generation and validation (T09.2), tutor review and send (T09.3), answer parsing and exact-set grading, two attempts, result messages and disclosure ([assessment result messages](assessment-result-messages.md)), progress outcomes of pass and fail, Guard holding of answers, cancellation on contradiction or target change, exports, and the room owner's and observers' views.
 
-| Area | In-dialogue rule (archived) | Exit-assessment rule |
+| Area | OQ-23 in-dialogue rule | Exit-room rule |
 | --- | --- | --- |
-| Due | Partial → Covered by `demonstrated_understanding` only (T09.1) | Any learner-owned learning event that made the target Covered; a pass makes it due again at the learner's next visit |
-| Blockers | Guard, any open assessment, or outstanding tutor feedback | Guard only; a target is skipped if it has an open assessment, or one sent (not cancelled) or ended as passed or failed in the current visit; a cancelled one may be replaced in the same visit |
+| Due | Any learner-owned Covered event, consumed by non-cancelled delivery; pass requires a later contradiction and new Covered event for reassessment | Any learner-owned learning event that made the target Covered; a pass makes it due again at the learner's next visit |
+| Blockers | Guard or any open assessment for the learner; one result follow-up request precedes further preparation | Guard only; a target is skipped if it has an open assessment, or one sent (not cancelled) or ended as passed or failed in the current visit; a cancelled one may be replaced in the same visit |
 | Open per learner | One | One per learning target |
 | Learner chat | Question shown; composer locked until it closes | Open questions, their answers and results hidden from the learner; ended ones shown read-only with results; composer stays enabled |
 | Rating gate | Tutor messages without an assessment event | Also excludes all assessment questions |
 | Answering | In the conversation | Exit pop-up, one question at a time |
-| Tutor feedback before the next assessment | Required (T09.6) | Not required |
-| AI suggestion history and rules | Every question, answer and result; invite a selection for each open question | Open questions, their answers and non-final results left out; never mention open questions |
+| Tutor feedback before the next assessment | No posted-feedback gate; one successful AI follow-up per newest terminal result unless a tutor has already replied | Not required |
+| AI suggestion history and rules | Ordered questions, answers and results; generation/regeneration refuse `ASSESSMENT_ANSWER_PENDING` while open, including when new assessments are off; after failure reteach the same target, after pass move on | Open questions, their answers and non-final results left out; never mention open questions |
 
-## Integration design
+## Exit-room integration design
+
+The details below describe the historical exit implementation retained by OQ-23's stored `exit` branch. Its inline branch and new condition/lock fields are covered in the [OQ-23 record](doc_update_record/documentation_update_record_v2026_12_12_oq23_assessment_timing.md).
 
 The existing functions are changed in place, so each entity keeps one writer (architecture AD-1): assessments are still created only by `send_reviewed_tutor_response_v4`, graded only by `process_assessment_message_v2`, and cancelled only by the existing cancellation paths. One migration:
 
@@ -54,7 +56,9 @@ Follow the [Supabase release workflow](supabase-release-workflow.md) and EA-19:
 - **React**: hiding open questions and showing ended ones read-only with their results after a reload; a drafted post is sent after its required rating even while an exit question is open; cancelled-question visibility; composer, send and rating gates, including ordinary posts while questions are open; two open questions answered in delivery order through the pop-up; the browser Back button opens the pop-up; the pop-up flow, retry, Next and Leave; Guard waiting text; `beforeunload`; unchanged tutor and observer views.
 - **Staging browser journeys** with controlled provider responses, and one manual real-model journey. No new semantic evaluation cases.
 
-## Release plan
+## Historical exit release plan (2026-11-03)
+
+This records issue #46's release and rollback, not the OQ-23 deployment order. OQ-23 acceptance follows [Step 6.3–6.5](../../plan/oq23-assessment-timing/final_plan.md#step-6-docs-reviews-release), including SQL before dependent Edge/frontend artifacts; its hosted checks remain pending.
 
 Exit assessment changes deployed server behavior, so it follows [Mandatory Server Delivery](../../AGENTS.md#mandatory-server-delivery) and the [Supabase release workflow](supabase-release-workflow.md) through production. Staging verification is an intermediate state; G-78 closes only after production verification.
 

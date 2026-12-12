@@ -30,12 +30,21 @@ const workflows = {
   'assessment-configuration': require('./browser-e2e/workflows/assessment-configuration'),
   'assessment-replay': require('./browser-e2e/workflows/assessment-replay'),
   'exit-assessment': require('./browser-e2e/workflows/exit-assessment'),
+  'in-dialogue-assessment': require('./browser-e2e/workflows/in-dialogue-assessment'),
   'transfer-status-events': require('./browser-e2e/workflows/transfer-status-events'),
   'early-message-recheck': require('./browser-e2e/workflows/early-message-recheck')
 };
 
 function selectWorkflows(argv) {
-  if (argv.length === 0) return Object.keys(workflows).filter(name => !['assessment-switch', 'assessment-security', 'assessment-privacy', 'assessment-configuration', 'assessment-replay', 'exit-assessment'].includes(name));
+  const conditions = argv.filter(arg => arg.startsWith('--condition='));
+  if (conditions.length) {
+    if (conditions.length !== 1 || !['--condition=exit', '--condition=in_dialogue'].includes(conditions[0]) ||
+      !argv.includes('--workflow=assessment-delivery')) {
+      throw new Error('Use --condition=exit|in_dialogue with --workflow=assessment-delivery');
+    }
+    argv = argv.filter(arg => !arg.startsWith('--condition='));
+  }
+  if (argv.length === 0) return Object.keys(workflows).filter(name => !['assessment-switch', 'assessment-security', 'assessment-privacy', 'assessment-configuration', 'assessment-replay', 'exit-assessment', 'in-dialogue-assessment'].includes(name));
   if (argv.length !== 1 || !argv[0].startsWith('--workflow=')) {
     throw new Error(`Use --workflow=<name>; available: ${Object.keys(workflows).join(', ')}`);
   }
@@ -85,6 +94,7 @@ function shouldRetainLease(report) {
 
 async function main(argv = process.argv.slice(2)) {
   const selected = selectWorkflows(argv);
+  const condition = argv.find(arg => arg.startsWith('--condition='))?.slice('--condition='.length) || 'exit';
   const config = support.configFromEnv();
   if (selected.some(name => ['assessment-security', 'assessment-privacy', 'assessment-configuration', 'assessment-replay', 'exit-assessment'].includes(name))) workflows['assessment-security'].assertStaging(config);
   const runId = `${new Date().toISOString().replace(/[^0-9]/g, '').slice(0, 14)}-${crypto.randomUUID().slice(0, 8)}`;
@@ -98,7 +108,7 @@ async function main(argv = process.argv.slice(2)) {
     workflow_sha256: Object.fromEntries(selected.map((name) => [name,
       crypto.createHash('sha256').update(fs.readFileSync(path.join(__dirname, 'browser-e2e/workflows', `${name}.js`))).digest('hex')])),
     commit: execFileSync('git', ['rev-parse', 'HEAD'], { cwd: repoRoot, encoding: 'utf8' }).trim(),
-    selected, started_at: new Date().toISOString(), room_ids: [], user_ids: [], results: {}, status: 'running'
+    selected, condition, started_at: new Date().toISOString(), room_ids: [], user_ids: [], results: {}, status: 'running'
   };
   support.writeJson(path.join(evidenceDir, 'report.json'), report);
   const client = createClient(config.projectUrl, config.serviceKey, { global: { headers: { 'x-practice-contract': 'cyberbullying-v2' } }, auth: { persistSession: false } });
@@ -139,7 +149,7 @@ async function main(argv = process.argv.slice(2)) {
     report.user_ids.push(student.id);
     support.writeJson(path.join(evidenceDir, 'report.json'), report);
     const context = {
-      tutorPage, studentPage, client, config, appUrl: config.appUrl, tutor, student, runId, evidenceDir,
+      tutorPage, studentPage, client, config, appUrl: config.appUrl, tutor, student, runId, evidenceDir, condition,
       createdRooms: new Set(),
       detachRooms: async () => {
         await Promise.all([tutorPage.goto('about:blank'), studentPage.goto('about:blank')]);

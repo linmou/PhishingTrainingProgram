@@ -16,7 +16,9 @@ const { templateChecklistItems } = require('./browser-e2e/workflows/transfer-sta
 const { assertAssessmentGate, assertBoundAnswers, assertFirstPassResult, openExitAssessment, assertExitResult } = require('./browser-e2e/workflows/assessment-browser-checks');
 const assessmentDelivery = require('./browser-e2e/workflows/assessment-delivery');
 const exitAssessment = require('./browser-e2e/workflows/exit-assessment');
+const inDialogueAssessment = require('./browser-e2e/workflows/in-dialogue-assessment');
 const assessmentAnswer = require('./browser-e2e/workflows/assessment-answer');
+const assessmentSwitch = require('./browser-e2e/workflows/assessment-switch');
 require('./browser-e2e/cleanup.test');
 const { runRoomSetupAnalysis, waitForTemplateSettings } = require('./browser-e2e/workflows/room-assessment-setup');
 
@@ -27,6 +29,84 @@ const env = (target = 'staging') => ({
   E2E_SUPABASE_ANON_KEY: `${target}-anon-key`,
   SUPABASE_SERVICE_ROLE_KEY: `${target}-service-key`,
   SUPABASE_ACCESS_TOKEN: 'management-token'
+});
+
+// Responsibility: browser-e2e.js selects the delivery timing explicitly and rejects ambiguous CLI input.
+test('assessment delivery condition selection preserves exit default and validates explicit branches', () => {
+  assert.deepEqual(selectWorkflows(['--workflow=assessment-delivery']), ['assessment-delivery']);
+  for (const condition of ['exit', 'in_dialogue']) {
+    assert.deepEqual(selectWorkflows(['--workflow=assessment-delivery', `--condition=${condition}`]), ['assessment-delivery']);
+  }
+  for (const args of [
+    ['--condition=in_dialogue'], ['--workflow=assessment-answer', '--condition=in_dialogue'],
+    ['--workflow=assessment-delivery', '--condition=off'],
+    ['--workflow=assessment-delivery', '--condition=exit', '--condition=in_dialogue']
+  ]) assert.throws(() => selectWorkflows(args), /condition/);
+});
+
+// Responsibility: assessment-delivery.js checks D10 sequencing through API operations, never tutor wording.
+test('in-dialogue follow-up requires ordinary generation without assessment preparation', () => {
+  const ordinary = { status: 200, response: { data: { content: 'Fixture response' } } };
+  assert.doesNotThrow(() => assessmentDelivery.assertInDialogueFollowUp([ordinary]));
+  assert.throws(() => assessmentDelivery.assertInDialogueFollowUp([]), /did not generate/);
+  assert.throws(() => assessmentDelivery.assertInDialogueFollowUp([{ ...ordinary, status: 500 }]), /did not generate/);
+  assert.throws(() => assessmentDelivery.assertInDialogueFollowUp([
+    ordinary, { status: 200, request: { operation: 'prepare_turn' } }
+  ]), /prepared an assessment/);
+});
+
+// Responsibility: in-dialogue-assessment.js requires the exact saved result ID in the captured tutor request history.
+test('inline failed-result follow-up rejects missing, unrelated, or non-history result identity', () => {
+  const resultId = 'terminal-result-id';
+  const call = history => ({
+    url: 'http://localhost/functions/v1/ai-api', status: 200,
+    request: { messages: [{ content: JSON.stringify({ conversation_history: history }) }] },
+    response: { data: { content: 'Fixture response' } },
+  });
+  const valid = call(`Assessment result [message ${resultId}; assessment fixture]: Fixture result`);
+  const verify = calls => inDialogueAssessment.assertTutorResultContext(calls, resultId);
+  assert.equal(verify([valid]), valid);
+  for (const invalid of [
+    [], [{ ...valid, status: 500 }], [{ ...valid, url: 'http://localhost/functions/v1/assessment-api' }],
+    [{ ...valid, response: {} }], [call('')], [call('[message another-result;')],
+    [call(`[message ${resultId}-other;`)],
+    [{ ...valid, request: { messages: [{ content: JSON.stringify({ result_message_id: resultId }) }] } }],
+    [{ ...call('No result in history'), request: { messages: [
+      { content: `[message ${resultId};` }, ...call('No result in history').request.messages,
+    ] } }],
+  ]) assert.throws(() => verify(invalid));
+  assert.throws(() => inDialogueAssessment.assertTutorResultContext([valid], undefined));
+});
+
+// Responsibility: assessment-switch.js must verify the stored timing independently of the on/off flag.
+test('assessment condition oracle accepts three options and rejects timing or lock changes through off', () => {
+  for (const timing of ['in_dialogue', 'exit']) {
+    for (const condition of ['off', timing]) {
+      for (const locked of [false, true]) {
+        const room = { in_room_assessment_enabled: condition !== 'off', assessment_timing: timing, assessment_timing_locked: locked };
+        const verify = saved => assessmentSwitch.assertConditionState(saved, condition, timing, locked);
+        assert.doesNotThrow(() => verify(room));
+        for (const broken of [null, {}, { ...room, in_room_assessment_enabled: !room.in_room_assessment_enabled },
+          { ...room, assessment_timing: timing === 'exit' ? 'in_dialogue' : 'exit' },
+          { ...room, assessment_timing: undefined }, { ...room, assessment_timing_locked: !locked },
+          { ...room, assessment_timing_locked: undefined }]) assert.throws(() => verify(broken));
+      }
+    }
+  }
+});
+
+// Responsibility: assessment-switch.js must reject successful, retryable, or unrelated API errors as lock evidence.
+test('assessment switch requires the exact non-retryable timing conflict', () => {
+  const body = { ok: false, error: { code: 'ASSESSMENT_TIMING_LOCKED', retryable: false } };
+  assert.doesNotThrow(() => assessmentSwitch.assertLockedResponse({ status: () => 409 }, body));
+  for (const status of [200, 400, 403, 500]) {
+    assert.throws(() => assessmentSwitch.assertLockedResponse({ status: () => status }, body));
+  }
+  for (const broken of [null, {}, { ...body, ok: true },
+    { ok: false, error: { code: 'FORBIDDEN', retryable: false } },
+    { ok: false, error: { code: 'ASSESSMENT_TIMING_LOCKED', retryable: true } }]) {
+    assert.throws(() => assessmentSwitch.assertLockedResponse({ status: () => 409 }, broken));
+  }
 });
 
 // Responsibility: room-assessment-setup.js must wait for loaded target fields before saving template settings.
@@ -182,11 +262,34 @@ test('selects the transfer status workflow alongside the existing browser workfl
   assert.deepEqual(selectWorkflows(['--workflow=room-assessment-setup']), ['room-assessment-setup']);
   assert.deepEqual(selectWorkflows(['--workflow=assessment-answer']), ['assessment-answer']);
   assert.deepEqual(selectWorkflows(['--workflow=exit-assessment']), ['exit-assessment']);
+  assert.deepEqual(selectWorkflows(['--workflow=in-dialogue-assessment']), ['in-dialogue-assessment']);
   assert.deepEqual(selectWorkflows(['--workflow=transfer-status-events']), ['transfer-status-events']);
   assert.deepEqual(selectWorkflows(['--workflow=early-message-recheck']), ['early-message-recheck']);
   assert.deepEqual(selectWorkflows(['--workflow=learning-progress-realtime']), ['learning-progress-realtime']);
   assert.throws(() => selectWorkflows(['--workflow=unknown']), /Unknown workflow/);
   assert.throws(() => selectWorkflows(['--workflow=tutor-response', '--workflow=assessment-answer']), /Use --workflow/);
+});
+
+// Responsibility: in-dialogue-assessment.js checks terminal identity, attempts and target progress for pass/fail.
+test('inline outcome oracle rejects incomplete results and incorrect target progress', () => {
+  const delivered = { assessment_id: 'assessment', question_message_id: 'question' };
+  for (const lifecycle of ['passed', 'failed']) {
+    const expected = { lifecycle, attempts: lifecycle === 'passed' ? 1 : 2, itemId: 'target' };
+    const row = { id: 'assessment', question_message_id: 'question', item_id: 'target', lifecycle,
+      attempt_count: expected.attempts, terminal_result: lifecycle, closed_at: '2026-12-12T00:00:00Z' };
+    const progress = { id: 'target', status: lifecycle === 'passed' ? 'covered' : 'needs_review',
+      understanding_level: lifecycle === 'passed' ? 'good' : 'basic' };
+    const verify = (rows = [row], item = progress) => inDialogueAssessment.assertInlineOutcome(rows, delivered, item, expected);
+    assert.doesNotThrow(() => verify());
+    assert.throws(() => verify([]));
+    for (const mutation of [{ id: 'other' }, { question_message_id: 'other' }, { item_id: 'other' },
+      { lifecycle: 'open' }, { attempt_count: 0 }, { terminal_result: null }, { closed_at: null }]) {
+      assert.throws(() => verify([{ ...row, ...mutation }]));
+    }
+    for (const mutation of [{ id: 'other' }, { status: 'pending' }, { understanding_level: 'none' }]) {
+      assert.throws(() => verify([row], { ...progress, ...mutation }));
+    }
+  }
 });
 
 // Responsibility: exit-assessment.js must reject queue identity, attempt and lifecycle mismatches.
@@ -519,6 +622,30 @@ test('two-target assessment delivery rejects old hosted scheduling before creati
     const evidence = JSON.parse(fs.readFileSync(path.join(dir, 'assessment-delivery-policy-prerequisite.json'), 'utf8'));
     assert.equal(evidence.project_ref, 'test-project');
     assert.equal(evidence.live_policy[0].final_policy_helper, false);
+  } finally {
+    global.fetch = originalFetch;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// Responsibility: assessment-delivery.js selects the in-dialogue preflight before touching any room.
+test('in-dialogue delivery refuses missing timing or eligibility before fixture changes', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browser-e2e-in-dialogue-'));
+  const originalFetch = global.fetch;
+  let fixtureTouched = false;
+  try {
+    for (const policy of [{ timing_column: false, in_dialogue_prepare: true },
+      { timing_column: true, in_dialogue_prepare: false }]) {
+      global.fetch = async () => ({ ok: true, json: async () => [policy] });
+      await assert.rejects(assessmentDelivery({
+        condition: 'in_dialogue', evidenceDir: dir,
+        config: { projectRef: 'test-project', accessToken: 'test-token' },
+        existingRoom: async () => { fixtureTouched = true; throw new Error('Fixture must remain untouched'); }
+      }), /Live prerequisite mismatch/);
+      assert.equal(fixtureTouched, false);
+      const evidence = JSON.parse(fs.readFileSync(path.join(dir, 'assessment-delivery-policy-prerequisite.json'), 'utf8'));
+      assert.equal(evidence.expected_policy, 'in_dialogue_due_event');
+    }
   } finally {
     global.fetch = originalFetch;
     fs.rmSync(dir, { recursive: true, force: true });

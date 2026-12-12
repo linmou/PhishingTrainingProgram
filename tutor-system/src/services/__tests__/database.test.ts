@@ -92,6 +92,9 @@ describe('Database Schema and Operations - Task 2 Tests', () => {
             image_url: null,
             is_active: true,
             ai_assistant_enabled: false,
+            assessment_timing: 'exit',
+            assessment_timing_locked: false,
+            in_room_assessment_enabled: false,
             ai_assistant_model: null,
             ai_assistant_prompt: null,
             created_at: '2024-01-01T00:00:00Z',
@@ -630,4 +633,4 @@ describe('Database Schema and Operations - Task 2 Tests', () => {
             expect(result).toEqual({ data: [mockMessage], error: null });
         });
     });
-}); 
+});

@@ -10,7 +10,7 @@ import PostComment from '../components/PostComment';
 import CommentInput from '../components/CommentInput';
 import AIAssistantSettings from '../components/AIAssistantSettings';
 import StudentAIToneControl from '../components/StudentAIToneControl';
-import AISuggestionBox from '../components/AISuggestionBox';
+import AISuggestionBox, { ParameterOverrides } from '../components/AISuggestionBox';
 import AssessmentDraftEditor from '../components/AssessmentDraftEditor';
 import { classifyAssessmentFailure as classifyReviewFailure } from '../contexts/transferAssessmentUiAdapter';
 import ChecklistPanel from '../components/ChecklistPanel';
@@ -31,7 +31,8 @@ import type { Message } from '../types';
 import { resolveMessagePresentation } from '../utils/messagePresentation';
 import { applyReplyMention, buildReplyMention, isReplyMentionOnly, removeReplyMention } from '../utils/replyMention';
 import { newRequestId } from '../utils/requestId';
-import { findOpenLearnerAssessments, learnerConversationMessages, readAnswerLifecycle, readAssessmentId, readPublicQuestion } from '../contexts/transferAssessmentUiAdapter';
+import { findOpenLearnerAssessments, learnerVisibleMessages, readAnswerLifecycle, readAssessmentId, readPublicQuestion } from '../contexts/transferAssessmentUiAdapter';
+import { roomAssessmentTiming } from '../contexts/assessmentCondition';
 
 const COMPARISON_PAIR_LABELS = {
     lock_icon: 'Lock Icon Myth',
@@ -177,8 +178,10 @@ const RoomPagePost: React.FC = () => {
     }>>({});
 
     const isLearner = user?.current_role === 'student' && !roomObserver;
-    const visibleMessages = isLearner ? learnerConversationMessages(messages, user.id) : messages;
+    const assessmentTiming = currentRoom ? roomAssessmentTiming(currentRoom) : null;
+    const visibleMessages = isLearner && assessmentTiming ? learnerVisibleMessages(messages, user.id, assessmentTiming) : messages;
     const openAssessments = isLearner ? findOpenLearnerAssessments(messages, user.id) : [];
+    const inlineAnswerRequired = assessmentTiming === 'in_dialogue' && openAssessments.length > 0;
     const [exitQuestionIds, setExitQuestionIds] = useState<string[] | null>(null);
     const [exitQuestionIndex, setExitQuestionIndex] = useState(0);
     const [exitError, setExitError] = useState<string | null>(null);
@@ -188,13 +191,13 @@ const RoomPagePost: React.FC = () => {
     const openAssessmentsRef = useRef(openAssessments);
     openAssessmentsRef.current = openAssessments;
     const requestExit = useCallback((action: () => void) => {
-        if (!openAssessmentsRef.current.length) { action(); return; }
+        if (assessmentTiming !== 'exit' || !openAssessmentsRef.current.length) { action(); return; }
         pendingExit.current = action;
         setExitQuestionIds(openAssessmentsRef.current.map(message => message.id));
         setExitQuestionIndex(0);
         setExitError(null);
-    }, []);
-    const hasExitQuestions = openAssessments.length > 0 || exitQuestionIds !== null;
+    }, [assessmentTiming]);
+    const hasExitQuestions = assessmentTiming === 'exit' && (openAssessments.length > 0 || exitQuestionIds !== null);
     useEffect(() => {
         if (!hasExitQuestions) {
             if (historyGuardActive.current && !completingExit.current) {
@@ -456,7 +459,7 @@ const RoomPagePost: React.FC = () => {
     };
 
     const sendCurrentPost = async (ratedMessageId?: string) => {
-        if (!messageText.trim() || sendingMessage) return;
+        if (!messageText.trim() || sendingMessage || inlineAnswerRequired) return;
         // A bare reply mention has no content of its own.
         if (replyMentionOnly) return;
 
@@ -549,10 +552,10 @@ const RoomPagePost: React.FC = () => {
         }
     };
 
-    const handleGenerateAIResponse = async (parentMessageId?: string) => {
+    const handleAISuggestionRequest = async (request: () => Promise<void>) => {
         setTransferTurnStatus(null);
         try {
-            await generateAIResponse();
+            await request();
         } catch (error) {
             console.error('Failed to generate AI response:', error);
             // A refused preparation is a named state on the page, not only a transient alert:
@@ -565,6 +568,14 @@ const RoomPagePost: React.FC = () => {
             }
             alert(classified.message);
         }
+    };
+
+    const handleGenerateAIResponse = async (parentMessageId?: string) => {
+        await handleAISuggestionRequest(() => generateAIResponse());
+    };
+
+    const handleRegenerateAIResponse = async (parameters: ParameterOverrides) => {
+        await handleAISuggestionRequest(() => regenerateAIResponse(parameters));
     };
 
     // Room engagement handlers (for future implementation)
@@ -639,6 +650,7 @@ const RoomPagePost: React.FC = () => {
     };
 
     const handleMessageReply = (messageId: string) => {
+        if (inlineAnswerRequired) return;
         const message = messages.find(m => m.id === messageId);
         if (message) {
             // Use the name participants see on the comment (persona, Guard or account name).
@@ -909,7 +921,7 @@ const RoomPagePost: React.FC = () => {
 
     return (
         <div className={`room-post-layout${canViewLearningProgress && showChecklist ? ' room-post-layout-with-checklist' : ''}`}>
-            {exitQuestionIds && (
+            {assessmentTiming === 'exit' && exitQuestionIds && (
                 <div className="modal-overlay">
                     <section className="modal-content exit-assessment-dialog" role="dialog" aria-modal="true" aria-labelledby="exit-assessment-title">
                         <h2 id="exit-assessment-title">Before you leave</h2>
@@ -946,7 +958,7 @@ const RoomPagePost: React.FC = () => {
             <div className="room-post-nav">
                 <div className="room-post-nav-content">
                     <Link to="/" className="room-post-nav-back" onClick={event => {
-                        if (openAssessments.length) {
+                        if (assessmentTiming === 'exit' && openAssessments.length) {
                             event.preventDefault();
                             requestExit(() => navigate('/', { replace: true }));
                         }
@@ -1070,7 +1082,7 @@ const RoomPagePost: React.FC = () => {
                                         message={message}
                                         onLike={handleMessageLike}
                                         onReply={handleMessageReply}
-                                        replyDisabled={false}
+                                        replyDisabled={inlineAnswerRequired}
                                         likeCount={engagement.likeCount}
                                         dislikeCount={engagement.dislikeCount}
                                         isLiked={engagement.userLiked}
@@ -1081,6 +1093,7 @@ const RoomPagePost: React.FC = () => {
                                         feedbackStats={messageFeedbackStats[message.id]}
                                         onSubmitAssessment={handleAssessmentSubmit}
                                         assessmentAttempts={assessmentAttempts.get(message.id)}
+                                        assessmentTiming={assessmentTiming ?? undefined}
                                     />
                                 );
                             })
@@ -1146,7 +1159,7 @@ const RoomPagePost: React.FC = () => {
                         supervisorReason={currentSuggestionContext?.rawDecision?.guard_reason}
                         onCopy={handleCopyAISuggestion}
                         onReject={handleRejectAISuggestion}
-                        onRegenerate={regenerateAIResponse}
+                        onRegenerate={handleRegenerateAIResponse}
                         isVisible={true}
                         parentMessage={currentSuggestionContext?.parentMessageContent}
                         isRegenerating={loadingAI}
@@ -1169,6 +1182,7 @@ const RoomPagePost: React.FC = () => {
                 {canSendMessages ? (
                     <div className="comment-composer">
                         {learningProgressError && <p role="alert">{learningProgressError}</p>}
+                        {inlineAnswerRequired && <p role="status">Answer the question above to continue the discussion.</p>}
                         {currentRoom.practice_type !== 'cyberbullying' && <StudentAIToneControl />}
                         <div className="comment-input-with-ai">
                             <CommentInput
@@ -1179,8 +1193,8 @@ const RoomPagePost: React.FC = () => {
                                 onSubmit={handleSendMessage}
                                 onTyping={startTyping}
                                 onStopTyping={stopTyping}
-                                placeholder="Write a comment..."
-                                disabled={sendingMessage}
+                                placeholder={inlineAnswerRequired ? 'Answer the question above to continue the discussion.' : 'Write a comment...'}
+                                disabled={sendingMessage || inlineAnswerRequired}
                                 isLoading={sendingMessage}
                                 replyingTo={replyingTo}
                                 submitBlocked={replyMentionOnly}

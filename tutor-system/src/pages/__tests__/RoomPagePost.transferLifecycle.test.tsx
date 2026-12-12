@@ -22,6 +22,7 @@ import {
   answerLifecycleFromProcessed,
   projectRoomMessage,
   withAnswerLifecycle,
+  mergeRoomMessages,
 } from '../../contexts/transferAssessmentUiAdapter';
 import {
   DELIVERED_ANSWER_ID,
@@ -367,6 +368,108 @@ describe('RoomPagePost transfer lifecycle states', () => {
       selectedOptionIds: ['A'],
     });
   });
+
+  // RoomPagePost.tsx: on/off preserve the inline answer, retry and terminal-unlock lifecycle.
+  it.each([true, false])('answers inline and unlocks after a result with assessment enabled=%s', async enabled => {
+    (useAuth as jest.Mock).mockReturnValue({ user: learnerAUser, loading: false });
+    const question = projectRoomMessage(deliveredQuestionRow, deliveredPublicAssessment);
+    const sendMessage = jest.fn().mockResolvedValue(undefined);
+    const view = mount({ currentRoom: { ...transferRoom, assessment_timing: 'in_dialogue',
+      in_room_assessment_enabled: enabled }, messages: [learnerMessage, question], sendMessage });
+    await act(async () => undefined);
+    expect(screen.getByText(deliveredPublicAssessment.stem)).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toBeDisabled();
+    expect(screen.getByRole('textbox')).toHaveAttribute('placeholder', 'Answer the question above to continue the discussion.');
+    expect(screen.getByRole('button', { name: 'Reply' })).toBeDisabled();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(view.container).not.toHaveTextContent(/in.dialogue assessment|end.of.room assessment|assessment condition/i);
+    fireEvent.click(screen.getByRole('radio', { name: /A\./ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Submit answer' })).toBeEnabled());
+    expect(sendMessage).toHaveBeenLastCalledWith('A', {
+      replyToMessageId: question.id, assessmentId: DELIVERED_QUESTION_ID, selectedOptionIds: ['A'],
+    });
+    const updateMessages = (messages: Message[]) => {
+      (useRoom as jest.Mock).mockReturnValue({ ...(useRoom as jest.Mock).mock.results.slice(-1)[0].value, messages });
+      view.rerender(<MemoryRouter initialEntries={[`/room/${TRANSFER_ROOM_ID}`]}><Routes>
+        <Route path="/room/:roomId" element={<RoomPagePost />} />
+        <Route path="/" element={<p>Dashboard destination</p>} />
+      </Routes></MemoryRouter>);
+    };
+    const retry = projectRoomMessage(assessmentResultMessage('retry', 1, DELIVERED_ANSWER_ID) as unknown as Record<string, unknown>);
+    const firstAnswer = projectRoomMessage({ ...deliveredAnswerRow, content: 'A', assessment_selected_option_ids: ['A'] });
+    const retryMessages = mergeRoomMessages([learnerMessage, question], [firstAnswer, retry]);
+    updateMessages(retryMessages);
+    expect(screen.getByText('Incorrect. One attempt remaining.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toBeDisabled();
+    expect(screen.getByRole('radio', { name: /B\./ })).toBeEnabled();
+    fireEvent.click(screen.getByRole('radio', { name: /B\./ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Submit answer' })).toBeEnabled());
+    expect(sendMessage).toHaveBeenLastCalledWith('B', {
+      replyToMessageId: question.id, assessmentId: DELIVERED_QUESTION_ID, selectedOptionIds: ['B'],
+    });
+    const terminal = projectRoomMessage(assessmentResultMessage('passed', 2, 'answer-2') as unknown as Record<string, unknown>);
+    updateMessages(mergeRoomMessages(retryMessages, [projectRoomMessage({ ...deliveredAnswerRow,
+      id: 'answer-2', content: 'B', assessment_selected_option_ids: ['B'] }), terminal]));
+    expect(screen.getByText('Correct.')).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toBeEnabled();
+    expect(screen.getByRole('button', { name: 'Reply' })).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Submit answer' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: /Back to Dashboard/ }));
+    expect(screen.getByText('Dashboard destination')).toBeInTheDocument();
+  });
+
+  // RoomPagePost.tsx: inline questions do not add unload/Back interception, even while open.
+  it('allows navigation while an inline question is open', async () => {
+    (useAuth as jest.Mock).mockReturnValue({ user: learnerAUser, loading: false });
+    const addListener = jest.spyOn(window, 'addEventListener');
+    mount({ currentRoom: { ...transferRoom, assessment_timing: 'in_dialogue' },
+      messages: [projectRoomMessage(deliveredQuestionRow, deliveredPublicAssessment)] });
+    await act(async () => undefined);
+    expect(addListener.mock.calls.some(([name]) => name === 'beforeunload' || name === 'popstate')).toBe(false);
+    const beforeUnload = new Event('beforeunload', { cancelable: true });
+    window.dispatchEvent(beforeUnload);
+    expect(beforeUnload.defaultPrevented).toBe(false);
+    fireEvent.click(screen.getByRole('link', { name: /Back to Dashboard/ }));
+    expect(screen.getByText('Dashboard destination')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  // RoomPagePost.tsx: Off stops new questions; an existing exit question retains its popup.
+  it('keeps the exit popup for an open question when assessment is off', () => {
+    (useAuth as jest.Mock).mockReturnValue({ user: learnerAUser, loading: false });
+    mount({ currentRoom: { ...transferRoom, in_room_assessment_enabled: false },
+      messages: [projectRoomMessage(deliveredQuestionRow, deliveredPublicAssessment)] });
+    expect(screen.queryByText(deliveredPublicAssessment.stem)).not.toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toBeEnabled();
+    fireEvent.click(screen.getByRole('link', { name: /Back to Dashboard/ }));
+    expect(screen.getByRole('dialog')).toHaveTextContent(deliveredPublicAssessment.stem);
+  });
+
+  // RoomPagePost.tsx: an Off room without an open question has no assessment surface or lock.
+  it.each(['exit', 'in_dialogue'] as const)('leaves Off / %s discussion available without questions', timing => {
+    (useAuth as jest.Mock).mockReturnValue({ user: learnerAUser, loading: false });
+    mount({ currentRoom: { ...transferRoom, in_room_assessment_enabled: false, assessment_timing: timing } });
+    expect(screen.getByRole('textbox')).toBeEnabled();
+    expect(screen.queryByRole('button', { name: 'Submit answer' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: /Back to Dashboard/ }));
+    expect(screen.getByText('Dashboard destination')).toBeInTheDocument();
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  // RoomPagePost.tsx: every persisted terminal lifecycle releases the inline composer after reload.
+  it.each(['passed', 'failed', 'cancelled', 'legacy_incomplete'] as const)(
+    'restores inline discussion for a saved %s question', lifecycle => {
+      (useAuth as jest.Mock).mockReturnValue({ user: learnerAUser, loading: false });
+      mount({ currentRoom: { ...transferRoom, assessment_timing: 'in_dialogue' },
+        messages: [learnerMessage, projectRoomMessage({ ...deliveredQuestionRow,
+          assessment_lifecycle: lifecycle }, deliveredPublicAssessment)] });
+      expect(screen.getByRole('textbox')).toBeEnabled();
+      expect(screen.getByRole('button', { name: 'Reply' })).toBeEnabled();
+      expect(screen.queryByRole('button', { name: 'Submit answer' })).not.toBeInTheDocument();
+      expect(screen.getAllByRole('radio').every(option => (option as HTMLInputElement).disabled)).toBe(true);
+    });
 
   // RoomPagePost.tsx: browser navigation and reload cannot silently skip an open exit question.
   it('intercepts browser Back and prompts before unloading only while questions remain open', () => {

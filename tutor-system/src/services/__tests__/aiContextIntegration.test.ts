@@ -51,6 +51,7 @@ describe('AI Context Integration', () => {
           single: jest.fn().mockResolvedValueOnce({
             data: {
               title: 'Nintendo Switch Scam Detection',
+              assessment_timing: 'exit',
               description: 'Learn to identify fake Nintendo Switch giveaway scams',
               pre_populated_dialogue: {
                 posts: [
@@ -230,6 +231,7 @@ describe('Context Message Formatting', () => {
           single: jest.fn().mockResolvedValueOnce({
             data: {
               title: 'Message Formatting Test',
+              assessment_timing: 'exit',
               description: 'Testing different message types',
               pre_populated_dialogue: null,
               created_at: '2024-01-15T15:00:00Z'
@@ -316,6 +318,7 @@ describe('AI config loading edge cases', () => {
               data: {
                 id: roomId,
                 ai_assistant_enabled: true,
+                assessment_timing: 'exit',
                 ai_assistant_model: 'gpt-4o-mini',
                 ai_assistant_prompt: 'Use the room-level tutor guidance.',
                 created_at: '2026-03-20T00:00:00Z',

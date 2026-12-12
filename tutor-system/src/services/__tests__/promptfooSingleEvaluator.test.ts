@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-/** Purpose: verify the Promptfoo runner uses one Qwen evaluator while retaining ecological cases in Promptfoo. */
+/** Purpose: verify scripts/run-promptfoo-eval.js uses one evaluator, with exports isolated from other frontend tests. */
 
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
-import { spawn, spawnSync, ChildProcess } from 'child_process';
+import { spawn, spawnSync } from 'child_process';
 
 const repoRoot = path.resolve(__dirname, '../../../..');
 const tutorRoot = path.join(repoRoot, 'tutor-system');
@@ -71,6 +71,21 @@ describe('single Promptfoo Qwen evaluator', () => {
     const config = fs.readFileSync(path.join(repoRoot, 'evals/promptfoo/promptfooconfig.yaml'), 'utf8');
 
     const tempDirectory = fs.mkdtempSync(path.join(os.tmpdir(), 'qwen-single-evaluator-'));
+    const isolatedTutorRoot = path.join(tempDirectory, 'tutor-system');
+    const isolatedEvalRoot = path.join(tempDirectory, 'evals/promptfoo');
+    fs.mkdirSync(path.join(isolatedTutorRoot, 'scripts'), { recursive: true });
+    for (const directory of ['prompts', 'fixtures', 'cases', 'rubrics/v0']) {
+      fs.mkdirSync(path.join(isolatedEvalRoot, directory), { recursive: true });
+    }
+    for (const script of ['run-promptfoo-eval.js', 'export-promptfoo-fixture.js', 'export-ecological-cases.js', 'check-promptfoo-quality-gate.js']) {
+      fs.copyFileSync(path.join(tutorRoot, 'scripts', script), path.join(isolatedTutorRoot, 'scripts', script));
+    }
+    for (const file of ['promptfooconfig.yaml', 'cases/webpage-ecological.yaml', 'cases/account-security-alert.yaml',
+      'cases/guard-mode.yaml', 'rubrics/v0/ecological-metadata.json']) {
+      fs.copyFileSync(path.join(repoRoot, 'evals/promptfoo', file), path.join(isolatedEvalRoot, file));
+    }
+    fs.symlinkSync(path.join(tutorRoot, 'node_modules'), path.join(isolatedTutorRoot, 'node_modules'), 'dir');
+    fs.symlinkSync(path.join(tutorRoot, 'src'), path.join(isolatedTutorRoot, 'src'), 'dir');
     const shimLog = path.join(tempDirectory, 'npx.log');
     const requestCountPath = path.join(tempDirectory, 'qwen-request-count');
     const portPath = path.join(tempDirectory, 'qwen-port');
@@ -82,25 +97,11 @@ describe('single Promptfoo Qwen evaluator', () => {
     await waitForFile(portPath);
     const port = Number(fs.readFileSync(portPath, 'utf8'));
     writePromptfooShim(tempDirectory);
-    const resultsDirectory = path.join(repoRoot, 'evals/promptfoo/results/qwen3.5-flash');
-    const beforeRuns = new Set(fs.existsSync(resultsDirectory) ? fs.readdirSync(resultsDirectory) : []);
-    const latestPaths = [
-      path.join(repoRoot, 'evals/promptfoo/results/latest.json'),
-      path.join(repoRoot, 'evals/promptfoo/results/latest.html')
-    ];
-    const latestBefore = latestPaths.map((filePath) => ({ filePath, exists: fs.existsSync(filePath), content: fs.existsSync(filePath) ? fs.readFileSync(filePath) : null }));
-    const generatedPaths = [
-      path.join(repoRoot, 'evals/promptfoo/prompts/current.chat.prompt.json'),
-      path.join(repoRoot, 'evals/promptfoo/prompts/current.prompt.txt'),
-      path.join(repoRoot, 'evals/promptfoo/fixtures/fixture-metadata.json'),
-      path.join(repoRoot, 'evals/promptfoo/cases/webpage-ecological.yaml')
-    ].map((filePath) => ({ filePath, exists: fs.existsSync(filePath), content: fs.existsSync(filePath) ? fs.readFileSync(filePath) : null }));
-    let createdRuns: string[] = [];
-    let testRunDirectory: string | null = null;
+    const resultsDirectory = path.join(isolatedEvalRoot, 'results/qwen3.5-flash');
 
     try {
-      const execution = spawnSync(process.execPath, [runnerPath], {
-        cwd: tutorRoot,
+      const execution = spawnSync(process.execPath, [path.join(isolatedTutorRoot, 'scripts/run-promptfoo-eval.js')], {
+        cwd: isolatedTutorRoot,
         encoding: 'utf8',
         env: {
           ...process.env,
@@ -111,10 +112,7 @@ describe('single Promptfoo Qwen evaluator', () => {
         }
       });
 
-      createdRuns = (fs.existsSync(resultsDirectory) ? fs.readdirSync(resultsDirectory) : [])
-        .filter((entry) => !beforeRuns.has(entry));
-      const reportPathMatch = `${execution.stdout}\n${execution.stderr}`.match(/"report":\s*"([^\"]+\/evals\/promptfoo\/results\/qwen3\.5-flash\/[^\"]+)\/promptfoo\.json"/);
-      testRunDirectory = reportPathMatch ? reportPathMatch[1] : null;
+      const createdRuns = fs.existsSync(resultsDirectory) ? fs.readdirSync(resultsDirectory) : [];
       const shimCalls = fs.readFileSync(shimLog, 'utf8').trim().split('\n').filter(Boolean).map((line) => JSON.parse(line));
       expect(shimCalls).toHaveLength(1);
       expect(shimCalls[0]).toEqual(expect.arrayContaining(['promptfoo', 'eval', '--no-cache']));
@@ -143,15 +141,6 @@ describe('single Promptfoo Qwen evaluator', () => {
       expect(metadata.command_exit_codes).not.toHaveProperty('ecological');
     } finally {
       apiServer.kill();
-      if (testRunDirectory) fs.rmSync(testRunDirectory, { recursive: true, force: true });
-      latestBefore.forEach(({ filePath, exists, content }) => {
-        if (exists && content) fs.writeFileSync(filePath, content);
-        else if (!exists && fs.existsSync(filePath)) fs.rmSync(filePath);
-      });
-      generatedPaths.forEach(({ filePath, exists, content }) => {
-        if (exists && content) fs.writeFileSync(filePath, content);
-        else if (!exists && fs.existsSync(filePath)) fs.rmSync(filePath);
-      });
       fs.rmSync(tempDirectory, { recursive: true, force: true });
     }
   });

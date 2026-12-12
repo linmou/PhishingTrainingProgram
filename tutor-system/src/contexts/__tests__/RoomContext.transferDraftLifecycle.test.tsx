@@ -113,6 +113,8 @@ describe('RoomContext teacher transfer review lifecycle', () => {
 
   beforeEach(() => {
     jest.clearAllMocks();
+    roomRow.assessment_timing = 'exit';
+    roomRow.tutor_id = transferRoom.tutor_id;
     (ChecklistService.analyzeStudentMessages as jest.Mock).mockImplementation((roomId, _studentId, focusId) =>
       transferAssessmentService.analyzeMessage(focusId, roomId));
     room = null;
@@ -259,6 +261,7 @@ describe('RoomContext teacher transfer review lifecycle', () => {
         focusStudentMessage: learnerAMessageRow.content,
         focusStudentId:learnerAMessageRow.user_id,
         expectedAssessmentResultIds:['saved-result'],
+        assessmentTiming: 'exit',
       }
     );
 
@@ -293,7 +296,10 @@ describe('RoomContext teacher transfer review lifecycle', () => {
     }
   );
 
-  it('sends the edited decision with the prepared scope exactly once', async () => {
+  // RoomContext.tsx: both timings preserve reviewed scope and edits at delivery.
+  it.each(['exit', 'in_dialogue'] as const)('sends the edited %s decision with the prepared scope exactly once', async timing => {
+    roomRow.assessment_timing = timing;
+    roomRow.tutor_id = 'tutor-1';
     const callOrder: string[] = [];
     prepareAssessment.mockImplementation(async () => {
       callOrder.push('prepare');
@@ -382,8 +388,11 @@ describe('RoomContext teacher transfer review lifecycle', () => {
     expect(sendReviewed).toHaveBeenCalledTimes(1);
   });
 
-  it('keeps the candidate and adds no phantom message when the server refuses the delivery', async () => {
-    sendReviewed.mockRejectedValue(new Error('ASSESSMENT_ALREADY_OPEN: assessment already delivered'));
+  // RoomContext.tsx: an in-dialogue second-item refusal retains the candidate and propagates the code.
+  it.each(['exit', 'in_dialogue'] as const)('keeps the %s candidate and adds no phantom message on refusal', async timing => {
+    roomRow.assessment_timing = timing;
+    roomRow.tutor_id = 'tutor-1';
+    sendReviewed.mockRejectedValue(new Error('ASSESSMENT_NOT_ELIGIBLE'));
     await mountRoom();
     await act(async () => {
       await room!.generateAIResponse();
@@ -393,7 +402,7 @@ describe('RoomContext teacher transfer review lifecycle', () => {
 
     await expect(act(async () => {
       await room!.confirmTransferDraft(preparedCandidate);
-    })).rejects.toThrow('ASSESSMENT_ALREADY_OPEN');
+    })).rejects.toThrow('ASSESSMENT_NOT_ELIGIBLE');
 
     expect(room!.messages.map((message) => message.id)).toEqual(before);
     expect(room!.transferDraft).not.toBeNull();

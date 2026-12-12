@@ -66,6 +66,7 @@ describe('aiService deprecated Multi-agent mode', () => {
               data: {
                 id: 'room-1',
                 ai_assistant_enabled: true,
+                assessment_timing: 'exit',
                 ai_assistant_model: 'qwen3.5-flash',
                 ai_assistant_prompt: 'Scenario prompt',
                 guard_mode: false,

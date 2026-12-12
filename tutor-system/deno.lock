@@ -51,15 +51,16 @@
         "npm:@types/react@^18.2.45",
         "npm:jest-cucumber@^4.5.0",
         "npm:jspdf@^3.0.1",
-        "npm:lucide-react@^0.525.0",
+        "npm:lucide-react@0.525",
         "npm:playwright@^1.60.0",
-        "npm:promptfoo@^0.121.15",
+        "npm:promptfoo@~0.121.15",
         "npm:react-dom@^18.2.0",
         "npm:react-router-dom@^6.20.1",
         "npm:react-scripts@5.0.1",
         "npm:react@^18.2.0",
         "npm:typescript@^4.9.5",
-        "npm:web-vitals@^2.1.4"
+        "npm:web-vitals@^2.1.4",
+        "npm:ws@8.21.0"
       ]
     }
   }

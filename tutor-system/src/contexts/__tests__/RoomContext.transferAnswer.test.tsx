@@ -75,6 +75,7 @@ describe('RoomContext learner answer path', () => {
   let analyzeMessage: jest.SpyInstance;
   let room: ReturnType<typeof useRoom> | null;
   let initialMessages: Array<Record<string, unknown>>;
+  let roomRow: typeof transferRoom;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -82,6 +83,7 @@ describe('RoomContext learner answer path', () => {
       transferAssessmentService.analyzeMessage(focusId, roomId));
     room = null;
     initialMessages = [learnerAMessageRow, deliveredQuestionRow];
+    roomRow = { ...transferRoom };
 
     (useAuth as jest.Mock).mockReturnValue({
       user: {
@@ -109,7 +111,7 @@ describe('RoomContext learner answer path', () => {
           select: jest.fn().mockReturnValue({
             eq: jest.fn().mockReturnValue({
               eq: jest.fn().mockReturnValue({
-                single: jest.fn().mockResolvedValue({ data: { ...transferRoom }, error: null }),
+                single: jest.fn().mockImplementation(async () => ({ data: roomRow, error: null })),
               }),
             }),
           }),
@@ -215,6 +217,26 @@ describe('RoomContext learner answer path', () => {
     const answer = room!.messages.find((message) => message.id === DELIVERED_ANSWER_ID);
     expect(answer).toBeDefined();
     expect(answer!.parent_message_id).toBe(DELIVERED_QUESTION_ID);
+  });
+
+  // RoomContext.tsx: stored in-dialogue timing enforces the open-question gate on/off.
+  it.each([true, false])('requires and accepts the open inline answer when enabled=%s, then permits ordinary posts', async enabled => {
+    roomRow = { ...transferRoom, assessment_timing: 'in_dialogue', in_room_assessment_enabled: enabled };
+    processMessage.mockResolvedValue(processedCorrectTerminal);
+    await mountRoom();
+    await act(async () => {
+      await expect(room!.sendMessage('Just chatting')).rejects.toThrow('ASSESSMENT_OPTIONS_REQUIRED');
+    });
+    expect(postMessage).not.toHaveBeenCalled();
+    await act(async () => {
+      await room!.sendMessage('B', { replyToMessageId: DELIVERED_QUESTION_ID,
+        assessmentId: DELIVERED_QUESTION_ID, selectedOptionIds: ['B'] });
+    });
+    expect(processMessage).toHaveBeenCalledWith(DELIVERED_ANSWER_ID, DELIVERED_QUESTION_ID);
+    postMessage.mockResolvedValue({ message: { ...learnerAMessageRow, id: 'after-terminal' } });
+    await act(async () => { await room!.sendMessage('Continue learning'); });
+    expect(postMessage).toHaveBeenCalledTimes(2);
+    expect(analyzeMessage).toHaveBeenCalledWith('after-terminal', TRANSFER_ROOM_ID);
   });
 
   it('accepts an answer to an older open question while a newer target question is open', async () => {

@@ -52,6 +52,7 @@ describe('aiService external backend failures', () => {
               data: {
                 id: 'room-1',
                 ai_assistant_enabled: true,
+                assessment_timing: 'exit',
                 ai_assistant_model: 'gpt-4o-mini',
                 ai_assistant_prompt: 'Scenario prompt',
                 title: 'Test room',

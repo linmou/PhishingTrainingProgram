@@ -28,6 +28,7 @@ describe('Promptfoo evaluation prompt formatting', () => {
 
     const messages = buildPromptfooChatMessages(currentSystemPrompt);
     const concreteUserTurn = buildEvaluationUserTurn({
+      assessment_timing: 'exit',
       scenario_context: firstCase.scenario_context,
       conversation_history: firstCase.conversation_history,
       student_message: firstCase.student_message

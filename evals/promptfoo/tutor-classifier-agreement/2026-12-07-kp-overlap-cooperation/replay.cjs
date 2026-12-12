@@ -13,6 +13,7 @@ const { loadProduction } = require('../../learning-progress-analyzer/evaluate.cj
 const ts = require(path.join(ROOT, 'tutor-system/node_modules/typescript'));
 const service = name => require(path.join(ROOT, 'tutor-system/src/services', name + '.ts'));
 const eco = service('ecologicalTutorCall');
+const { roomAssessmentTiming } = require(path.join(ROOT, 'tutor-system/src/contexts/assessmentCondition.ts'));
 const prompts = service('systemPrompts');
 const { parseTutorDecision } = service('tutorDecisionContract');
 const { formatTutorResponseHistory } = service('tutorResponseHistory');
@@ -286,7 +287,7 @@ async function tutor(room, input, items, frozen, call, evidence = {}) {
   const calls = [], settings = frozen.settings.tutor, edits = frozen.arm.tutor_prompt_edits || [];
   const production = declarations(AI, ['parseTutorActionDecision', 'isTutorDecisionFormatError', 'appendTutorDecisionRepairInstruction',
     'MAX_TUTOR_DECISION_ATTEMPTS', 'TUTOR_GENERATION_SETTINGS', 'TUTOR_DECISION_RESPONSE_FORMAT', 'TUTOR_DECISION_REPAIR_INSTRUCTION', 'TutorSuggestionService'], {
-    ...eco, parseTutorDecision,
+    ...eco, parseTutorDecision, roomAssessmentTiming,
     invokeAiApi: async body => {
       if (edits.length) body = { ...body, messages: body.messages.map((m, i) => i === 0 ? { ...m, content: applyPromptEdits(m.content, edits) } : m) };
       const request = { model: settings.model, ...body };
@@ -298,7 +299,7 @@ async function tutor(room, input, items, frozen, call, evidence = {}) {
   });
   const result = await production.TutorSuggestionService.generateSuggestion(input.context_messages, {
     system_prompt: room.system_prompt + progressFormats[frozen.arm.progress_format](items, evidence), prompt_config: room.prompt_config,
-  }, { focusStudentMessage: input.student_message, scenarioContext: input.scenario_context, priorMode: input.prior_guard_mode });
+  }, { assessmentTiming: 'exit', focusStudentMessage: input.student_message, scenarioContext: input.scenario_context, priorMode: input.prior_guard_mode });
   return { calls, parsed: result.success ? parseTutorDecision(calls.at(-1).result.text) : null, error: result.success ? null : result.error };
 }
 async function replayRoom(frozen, room, rep, call, log) {

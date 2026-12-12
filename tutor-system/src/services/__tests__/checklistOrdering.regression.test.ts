@@ -343,7 +343,7 @@ describe('Issue #145: deterministic checklist item ordering and KP numbering', (
     const result = await TutorSuggestionService.generateSuggestion(
       [{ role: 'user', content: 'I think this is a scam', timestamp: 1 }],
       config,
-      { learningProgress: { items: scrambledItems, evidence, latest_classifier_explanation: null } }
+      { assessmentTiming: 'exit', learningProgress: { items: scrambledItems, evidence, latest_classifier_explanation: null } }
     );
 
     expect(result.success).toBe(true);

@@ -35,9 +35,9 @@ function transform(messages, arm, sequence) {
   return result;
 }
 function currentMessages(c, input = c.input) {
-  if (c.room_system) return buildEcologicalChatCompletionMessages(c.room_system, input);
+  if (c.room_system) return buildEcologicalChatCompletionMessages(c.room_system, { ...input, assessment_timing: 'exit' });
   const system = generateSystemPrompt({ ...PRESET_CONFIGS.casual_peer, role: { role: c.role === 'adult' ? 'high' : 'low' }, ...c.inventory });
-  return buildEcologicalChatCompletionMessages(system, input);
+  return buildEcologicalChatCompletionMessages(system, { ...input, assessment_timing: 'exit' });
 }
 function withInput(messages, input) {
   const result = structuredClone(messages), last = result.at(-1), at = last.content.lastIndexOf('\n{');

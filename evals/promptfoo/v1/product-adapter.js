@@ -19,7 +19,7 @@ function productionMessages(definition, policy, regenerateRoomPrompt = false) {
     role: { role: definition.role === 'adult' ? 'high' : 'low' },
     ...definition.inventory
   });
-  const messages = buildEcologicalChatCompletionMessages(roomPrompt, definition.input);
+  const messages = buildEcologicalChatCompletionMessages(roomPrompt, { ...definition.input, assessment_timing: 'exit' });
   if (policy) {
     if (!messages[0].content.endsWith(ACTIVE_TUTOR_AGENT_PROMPT)) throw new Error('Production policy boundary changed.');
     messages[0].content = messages[0].content.slice(0, -ACTIVE_TUTOR_AGENT_PROMPT.length) + policy.trim();

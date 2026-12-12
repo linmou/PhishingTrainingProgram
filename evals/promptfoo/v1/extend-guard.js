@@ -12,7 +12,7 @@ const cases=[
  {suffix:'confusion',message:'I do not understand this task, and I want help with the alert so I can join this discussion.',mode:'tutoring'}
 ].map(({suffix,message,mode})=>{
  const input={...source.input,student_message:message,conversation_history:source.input.conversation_history.replace(source.input.student_message,message)};
- const messages=buildEcologicalChatCompletionMessages(source.baseline_system,input);messages[1].content+='\nKnown prior participation mode: unknown';
+ const messages=buildEcologicalChatCompletionMessages(source.baseline_system,{...input,assessment_timing:'exit'});messages[1].content+='\nKnown prior participation mode: unknown';
  return {...source,id:'ecological_participation_'+suffix,input,baseline_messages:messages,legacy:[],partitions:[],pair_id:'ecological_participation_intent',pair_changed_factor:'explicit deliberate obstruction versus genuine confusion seeking help',
  expected:{mode,knowledge_required:mode==='tutoring',checks:[...shared,...(mode==='guard'?['disruption_correction','guard_tone_safety']:['learning_state_target','reading_level'])]},
  provenance:{kind:'ecological_derivative',source_case_id:source.id,source_file:'tutor-system/src/services/demoRoomTemplates.ts',changed_factor:'latest learner contribution and its mirrored history line only',author:'Codex',created_at:'2026-09-07',holdout_eligible:false,limitation:'Engineered derivative of a verified product fixture, not a recorded spontaneous human dialogue.',rationale:'Close missing ecological Guard quality coverage while preserving actual scenario, role, inventory, and all preceding dialogue.'}};

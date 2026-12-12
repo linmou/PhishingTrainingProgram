@@ -123,6 +123,7 @@ const basePromptConfig = (
 
 const buildRoom = (aiEnabled = true): Room =>
   ({
+    assessment_timing: 'exit',
     id: 'room-1',
     tutor_id: 'tutor-1',
     title: 'Tone E2E Room',

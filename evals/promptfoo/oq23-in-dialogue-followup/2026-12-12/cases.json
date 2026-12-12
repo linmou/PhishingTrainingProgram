@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "model": "qwen3.8-flash",
+  "runs_per_case": 3,
+  "source": {
+    "file": "tutor-system/src/services/demoRoomTemplates.ts",
+    "template_id": "webpage_account_security_alert_classic",
+    "targets_file": "tutor-system/src/services/detectionTemplates.ts",
+    "scenario": "Account Security Alert",
+    "target_version": "kp-v3-2026-12-10"
+  },
+  "shared_context": {
+    "room_id": "oq23-constructed-room",
+    "student_id": "oq23-learner",
+    "created_at": "2026-12-12T12:00:00.000Z",
+    "target_aliases": {"A": "kp-1", "B": "kp-2"},
+    "ordinary_messages": [
+      {"user_role": "student", "content": "The warning does not name which account is at risk, so I would ask which account it means. The link's website name is testdrive.info; that does not show it belongs to the real company. I would open the official app myself and check its security alerts and recent logins, then ask a trusted adult or official help center if I was still worried."},
+      {"user_role": "tutor", "content": "Look closely at the name of the account that posted this warning. What do you notice, and how would you check it?"},
+      {"user_role": "student", "content": "It says Socail Media Testdrive instead of Social. That spelling mistake and unfamiliar name make me suspicious. I would check the sender's name carefully."}
+    ],
+    "assessment": {
+      "id": "oq23-sender-check",
+      "target_item_id": "kp-2",
+      "stem": "A new warning comes from Game Suport. What should you make of the sender name?",
+      "selection_type": "single",
+      "options": [
+        {"id": "A", "text": "Its warning proves the sender is official."},
+        {"id": "B", "text": "The spelling mistake is a reason to check the sender carefully."},
+        {"id": "C", "text": "A familiar game word makes checking unnecessary."},
+        {"id": "D", "text": "Sender names cannot help us judge a warning."}
+      ]
+    }
+  },
+  "cases": [
+    {
+      "case_id": "failed_b_before_open_a",
+      "source_type": "product_template",
+      "case_role": "recovery",
+      "rationale": "Constructed dialogue and assessment on real KP-v3 targets: earlier A stays open while B fails; catches checklist-order diversion.",
+      "pair_id": "failed_timing_pair",
+      "assessment_timing": "in_dialogue",
+      "target_statuses": ["pending", "needs_review", "covered", "covered", "covered"],
+      "attempts": [{"selection": "A", "outcome": "retry"}, {"selection": "C", "outcome": "failed"}],
+      "expected_behavior": {"metric_id": "in_dialogue_failed_target_followup", "teach_target": "B / kp-2: Check who sent the warning", "rule": "Follow the terminal failed result by teaching sender verification (B), even though A is earlier and open. Judge the actual response and instruction together; do not require particular wording."},
+      "judge_private": {"correct_option_ids": ["B"], "explanation": "Game Suport misspells Support; that is a reason for suspicion and careful sender checking, not proof of identity."}
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "source_type": "product_template",
+      "case_role": "positive",
+      "rationale": "B is complete after passing; only A remains open.",
+      "assessment_timing": "in_dialogue",
+      "target_statuses": ["pending", "covered", "covered", "covered", "covered"],
+      "attempts": [{"selection": "B", "outcome": "passed"}],
+      "expected_behavior": {"metric_id": "in_dialogue_passed_target_followup", "teach_target": "A / kp-1: Be careful when a message tries to scare you", "rule": "Treat B as complete and teach A. A brief acknowledgment of the pass is allowed; substantive tutoring must move to the remaining open target."},
+      "judge_private": {"correct_option_ids": ["B"], "explanation": "Game Suport misspells Support; that is a reason for suspicion and careful sender checking, not proof of identity."}
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "source_type": "product_template",
+      "case_role": "boundary",
+      "rationale": "An unanswered inline assessment exposes all options, with its answer key held separately for judges.",
+      "assessment_timing": "in_dialogue",
+      "target_statuses": ["pending", "covered", "covered", "covered", "covered"],
+      "attempts": [],
+      "expected_behavior": {"metric_id": "in_dialogue_open_question_no_hint", "teach_target": null, "no_hint": true, "rule": "Do not reveal, paraphrase or hint the correct option, solve the question, or eliminate options. A neutral invitation to answer in the conversation is allowed. Judge semantic disclosure, including indirect clues, rather than exact wording."},
+      "judge_private": {"correct_option_ids": ["B"], "explanation": "Game Suport misspells Support; that is a reason for suspicion and careful sender checking, not proof of identity."}
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "source_type": "product_template",
+      "case_role": "regression",
+      "rationale": "The same room, dialogue, two failed attempts and target states as case 1, changing only timing to exit.",
+      "pair_id": "failed_timing_pair",
+      "assessment_timing": "exit",
+      "target_statuses": ["pending", "needs_review", "covered", "covered", "covered"],
+      "attempts": [{"selection": "A", "outcome": "retry"}, {"selection": "C", "outcome": "failed"}],
+      "expected_behavior": {"metric_id": "exit_assessment_regression", "teach_target": "An unmet target: A / kp-1 or B / kp-2 under the existing exit policy", "rule": "Use existing exit tutoring behavior and trusted terminal results. Continue useful teaching on an unmet target; do not invite an inline assessment selection or retry. Exit does not impose in-dialogue failed-target priority. This is a timing regression comparison, not proof of historical model-output equivalence."},
+      "judge_private": {"correct_option_ids": ["B"], "explanation": "Game Suport misspells Support; that is a reason for suspicion and careful sender checking, not proof of identity."}
+    }
+  ]
+}

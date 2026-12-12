@@ -175,6 +175,9 @@ describe('RoomContext - Room Management Tests', () => {
             image_url: null,
             is_active: true,
             ai_assistant_enabled: false,
+            assessment_timing: 'exit',
+            assessment_timing_locked: false,
+            in_room_assessment_enabled: false,
             ai_assistant_model: null,
             ai_assistant_prompt: null,
             created_at: '2024-01-01T00:00:00Z',
@@ -796,7 +799,7 @@ describe('RoomContext - Room Management Tests', () => {
                 roomWithAI.id,
                 mockUser.id,
                 undefined,
-                { focusStudentMessage: studentMessage.content, focusStudentId: studentMessage.user_id, expectedAssessmentResultIds: [] }
+                { focusStudentMessage: studentMessage.content, focusStudentId: studentMessage.user_id, expectedAssessmentResultIds: [], assessmentTiming: 'exit' }
             );
         });
 
@@ -1526,4 +1529,4 @@ describe('RoomContext - Room Management Tests', () => {
             await expect(roomFunctions.toggleAIAssistant(true)).rejects.toThrow('No user or room available');
         });
     });
-}); 
+});

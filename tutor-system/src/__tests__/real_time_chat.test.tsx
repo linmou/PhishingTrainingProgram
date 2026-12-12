@@ -9,6 +9,9 @@ jest.mock('../services/supabase', () => {
     created_by: 'tutor-1',
     is_active: true,
     tutor_id: 'tutor-1',
+    assessment_timing: 'exit',
+    assessment_timing_locked: false,
+    in_room_assessment_enabled: false,
     ai_assistant_enabled: false,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString()
@@ -241,6 +244,9 @@ describe('Real-time Chat System BDD Tests', () => {
       created_by: mockTutor.id,
       is_active: true,
       tutor_id: mockTutor.id,
+      assessment_timing: 'exit',
+      assessment_timing_locked: false,
+      in_room_assessment_enabled: false,
       ai_assistant_enabled: false,
       created_at: new Date().toISOString(),
       updated_at: new Date().toISOString()

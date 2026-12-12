@@ -22,7 +22,7 @@ function prepare() {
   const candidate = fs.readFileSync(path.join(__dirname, 'candidate.txt'), 'utf8').trim(), recipe = read(path.join(__dirname, 'candidate-task-meaning.json')), shells = {}, jobs = [];
   for (const c of casesDocument.cases) {
     const room = generateSystemPrompt({ ...PRESET_CONFIGS.casual_peer, role: { role: c.role === 'adult' ? 'high' : 'low' }, ...c.inventory });
-    const baseline = buildEcologicalChatCompletionMessages(room, c.input), revised = structuredClone(baseline);
+    const baseline = buildEcologicalChatCompletionMessages(room, { ...c.input, assessment_timing: 'exit' }), revised = structuredClone(baseline);
     assert.equal(revised[0].content.split(LEARNER_COMPLETION_EVIDENCE_POLICY).length - 1, 1);
     revised[0].content = revised[0].content.replace(LEARNER_COMPLETION_EVIDENCE_POLICY, candidate);
     assert.equal(revised[0].content.replace(candidate, LEARNER_COMPLETION_EVIDENCE_POLICY), baseline[0].content);

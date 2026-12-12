@@ -287,6 +287,7 @@ const defineBackground = (given: any, and: any) => {
     mockRoom = {
       id: 'room-1', title: 'Phishing 101', description: 'Learn about phishing attacks',
       tutor_id: users.tutor.id, created_by: users.tutor.id, is_active: true,
+      assessment_timing: 'exit', assessment_timing_locked: false, in_room_assessment_enabled: false,
       ai_assistant_enabled: false, created_at: new Date().toISOString(), updated_at: new Date().toISOString()
     };
     expect(mockRoom.title).toBe('Phishing 101');

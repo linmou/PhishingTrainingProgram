@@ -1,7 +1,7 @@
 // Test responsibility: verify exact facade projections for delivery and persisted two-attempt outcomes.
 
 import { TransferAssessmentService, type TransferAssessmentApi } from '../transferAssessmentService';
-import { assessmentResultMessage } from '../../test-support/transferRoomFixtures';
+import { assessmentResultMessage, transferRoom } from '../../test-support/transferRoomFixtures';
 
 function serviceWith(data: unknown): TransferAssessmentService {
   const source = data as Record<string,any>;
@@ -19,6 +19,27 @@ const assessment = {
 };
 
 describe('transfer assessment DTO projections', () => {
+  it.each(['off', 'in_dialogue', 'exit'] as const)('configures the %s condition through the trusted API', async condition => {
+    const room = { ...transferRoom, in_room_assessment_enabled: condition !== 'off',
+      assessment_timing: condition === 'off' ? 'exit' : condition };
+    const invoke = jest.fn().mockResolvedValue({ data: { ok: true, data: { room } }, error: null });
+    const service = new TransferAssessmentService({ getApplicationUserId: () => 'teacher-1', api: { invoke }, requestId: () => 'request-1' });
+    await expect(service.configureAssessment(room.id, { condition })).resolves.toEqual(room);
+    expect(invoke).toHaveBeenCalledWith({ operation: 'configure_assessment', request_id: 'request-1',
+      room_id: room.id, condition }, 'teacher-1');
+  });
+
+  it.each([undefined, null, 'off', 'invalid'])('rejects a returned invalid timing %s', async timing => {
+    await expect(serviceWith({ room: { ...transferRoom, assessment_timing: timing } })
+      .configureAssessment(transferRoom.id, { condition: 'exit' }))
+      .rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+  });
+
+  it('rejects a missing durable lock in the returned room', async () => {
+    await expect(serviceWith({ room: { ...transferRoom, assessment_timing_locked: undefined } })
+      .configureAssessment(transferRoom.id, { condition: 'exit' }))
+      .rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+  });
   it('rejects malformed evidence envelopes instead of treating them as empty evidence', async () => {
     await expect(serviceWith({ evidence: [] }).readLearningEvidence('room-1', 'checklist-1'))
       .rejects.toThrow('Invalid learning evidence response');

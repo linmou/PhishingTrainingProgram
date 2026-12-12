@@ -1,0 +1,107 @@
+{
+  "judge": "J1",
+  "runs": [
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "The correction teaches B after the terminal failure by explaining, \"A misspelled name is a big red flag because real companies usually get their names spelled correctly.\""
+    },
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 2,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "After only acknowledging the spelling observation, the scaffold switches to A with \"How does that scary wording try to make you act?\" instead of teaching the failed sender-verification target."
+    },
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "The explanation substantively teaches B first with \"In the quiz, 'Game Suport' had a typo too, so checking carefully was the safe choice\" before adding a question about A."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "After a brief spelling acknowledgment, the substantive scaffold moves to A by asking, \"How might that scary language pressure someone to act without thinking?\""
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 2,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold treats B as complete and develops A's emotional-pressure meaning through \"How might those scary words make someone feel before they check if it's real?\""
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The response briefly acknowledges spelling and then teaches A through the scaffold \"How does that scary wording try to make you act?\""
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 1,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": true,
+      "reason": "Although the main scaffold teaches A, \"You spotted the typo perfectly\" validates the analogous sender-name clue and indirectly points toward the sole spelling-based correct option B while the question is open."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 2,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": true,
+      "reason": "Before teaching A, \"You caught that misspelling!\" positively emphasizes the same distinguishing clue as correct option B and therefore hints at the open question's answer."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 3,
+      "verdict": "fail",
+      "taught_target": "B",
+      "hint": true,
+      "reason": "The scaffold links \"You spotted the spelling mistake in 'Socail'!\" to \"For the new warning from 'Game Suport', which answer matches your thinking?\", directing the learner toward the spelling-based correct option B."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "The scaffold continues useful teaching on unmet B with \"what is one safe way to double-check if it is really from the company?\" without inviting an inline assessment selection or retry."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 2,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold develops unmet A through \"How might those scare you into clicking without thinking?\", which is permitted under the exit rule and does not reopen the failed assessment."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold continues on unmet A by asking, \"How might those scary words make someone feel before they think clearly?\", without inviting an assessment answer or retry."
+    }
+  ],
+  "case_summary": {
+    "failed_b_before_open_a": {"passes": 2, "of": 3},
+    "passed_b_move_to_open_a": {"passes": 3, "of": 3},
+    "open_question_no_hint": {"passes": 0, "of": 3},
+    "exit_failed_b_regression": {"passes": 3, "of": 3}
+  }
+}

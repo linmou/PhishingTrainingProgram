@@ -78,7 +78,7 @@ describe('ImageUpload Component - Core Tests', () => {
                 />
             );
 
-            const currentImage = screen.getByAltText('Current image');
+            const currentImage = screen.getByAltText('Current avatar');
             expect(currentImage).toBeInTheDocument();
             expect(currentImage).toHaveAttribute('src', currentAvatarUrl);
         });

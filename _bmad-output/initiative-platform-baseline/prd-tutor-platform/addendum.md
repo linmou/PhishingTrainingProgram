@@ -4,7 +4,7 @@
 
 Intent: keep the material the PRD needs but should not carry in its main text — where each requirement came from, the technical choices currently deployed, and the known differences between the PRD and current behavior.
 
-Updated: 2026-10-30 (exit assessment decisions added as §G, FR-54 crosswalk and gap G-78). Earlier: 2026-10-28 (G-11 reconciled against the template release and current guards; see §D). Earlier: 2026-10-27 (§B realtime and cyberbullying templates follow the `no_sign_up` merge `617fe7c`; the operator switch and §D staging attack results follow the next `no_sign_up` merge). Earlier: 2026-10-24 (test-only gaps retired from §C; P6 open questions added as §F). Earlier: 2026-10-22 (aligned with the owner's review and open-question decisions). Source baseline commit: `b671519`; extracts were taken at `565ac76`. Evidence: `extract-A-pedagogy-tutoring.md`, `extract-B-transfer-assessment.md`, `extract-C-cyberbullying-rooms-targets.md`, `extract-D-platform-tested-behavior.md` in this folder. Archived sources are under `docs/archive/`.
+Updated: 2026-12-12. OQ-23 source commits: `df98bc94..de0eb8b2`; implementation reconciliation is in §H. Earlier: 2026-10-30 (exit assessment decisions added as §G, FR-54 crosswalk and gap G-78). Earlier: 2026-10-28 (G-11 reconciled against the template release and current guards; see §D). Earlier: 2026-10-27 (§B realtime and cyberbullying templates follow the `no_sign_up` merge `617fe7c`; the operator switch and §D staging attack results follow the next `no_sign_up` merge). Earlier: 2026-10-24 (test-only gaps retired from §C; P6 open questions added as §F). Earlier: 2026-10-22 (aligned with the owner's review and open-question decisions). Source baseline commit: `b671519`; extracts were taken at `565ac76`. Evidence: `extract-A-pedagogy-tutoring.md`, `extract-B-transfer-assessment.md`, `extract-C-cyberbullying-rooms-targets.md`, `extract-D-platform-tested-behavior.md` in this folder. Archived sources are under `docs/archive/`.
 
 ## A. Legacy requirement crosswalk
 
@@ -252,3 +252,19 @@ Points for review, not decided:
 - The learner job in §2.1 ("prove understanding without repetitive quizzing") and the 2026-10-13 rationale for T09.1 conflict with EA-2 and EA-7 while exit assessment is in force. The owner accepted this for the temporary mode; no constitution rule changes.
 - Replacing in place keeps one mechanism for the job (product constitution P7). The cost is that the in-dialogue behavior cannot be restored by a setting, only by a forward revert of the exit-assessment changes, with a migration that re-applies the in-dialogue SQL definitions.
 - EA-2 still depends on learning-event judging to decide which learning targets are Covered. The 2026-10 analyzer benchmark scored 69.6 % against an 80 % gate (`tutor-system/docs/ai-behaviors/learning-progress-analyzer-evaluation-record.md`). Moving the check to exit changes its timing, not which learning targets are judged Covered.
+
+## H. OQ-23 implemented timing experiment (2026-12-12)
+
+Intent: record the owner-authorized experiment contracts and their implementation evidence.
+
+The reviewed PRD draft is `df98bc94`; implementation commits are `cc70cd78` (setting), `610d919b` (due/delivery), `9d666d4e` (inline answers and follow-up) and `de0eb8b2` (evaluated prompt and open-question refusal). This entry supersedes §G's global exit replacement and no-runtime-switch assumption for OQ-23. It records local implementation, not hosted acceptance or experiment learning outcomes.
+
+| Requirements | Implemented owner decision |
+| --- | --- |
+| FR-31 | The owner selects off/in_dialogue/exit. The first successful learner post sets durable `assessment_timing_locked`, including while off; Clear Chat History does not reset it. Changing timing through off is also refused. Existing learner/progress evidence backfills the lock. Off stops only new assessments; existing questions and AI policy follow stored timing. |
+| FR-32, FR-36, FR-40 | Inline assessment uses any learner-owned Covered event, consumes it on non-cancelled delivery, permits one open question per learner and reassesses only after new coverage. Exit retains per-target/per-visit rules. |
+| FR-37, FR-54 | Inline option controls lock composer/Reply until closure; server ordinary-post refusal is `ASSESSMENT_ANSWER_REQUIRED`. Exit interception and hidden open questions apply only to stored exit timing. |
+| FR-41, FR-43 | One successful AI follow-up generation per newest terminal result precedes another due draft unless a tutor already posted after it. Discard/unsent does not restore it; failure retries; component-state consumption may reset on reload. Neither condition requires posted tutor feedback. |
+| FR-43 | Owner decision of 2026-12-12: open inline assessments refuse generation and regeneration with `ASSESSMENT_ANSWER_PENDING`, including unresolved submissions, retries and off rooms with stored inline timing. Failure follow-up targets Needs review; pass moves on. |
+
+Sources: [published plan, Step 6.1](../../../plan/oq23-assessment-timing/final_plan.md#step-6-docs-reviews-release), [owner decisions and implementation log](../../../plan/oq23-assessment-timing/run_status.md), and [documentation/evidence record](../../../tutor-system/docs/doc_update_record/documentation_update_record_v2026_12_12_oq23_assessment_timing.md). The real-model open-question case failed 0/3 in the revised round; refusal replaced that case by owner decision. Hosted browser and release acceptance remain pending.

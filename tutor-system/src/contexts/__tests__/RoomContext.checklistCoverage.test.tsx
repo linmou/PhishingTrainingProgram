@@ -35,7 +35,7 @@ describe('ordinary learner checklist coverage', () => {
   let api: ReturnType<typeof useRoom>;
   let insertResult: { data: any; error: any };
   let roomRecord: any;
-  const room = { id: 'room-1', tutor_id: 'tutor-1', is_active: true, ai_assistant_enabled: false,
+  const room = { assessment_timing: 'exit', assessment_timing_locked: false, id: 'room-1', tutor_id: 'tutor-1', is_active: true, ai_assistant_enabled: false,
     transfer_learning_enabled: false, created_at: '2026-01-01', updated_at: '2026-01-01' };
 
   beforeEach(() => {

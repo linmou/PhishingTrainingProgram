@@ -13,6 +13,7 @@ jest.mock('../transferAssessmentService', () => ({
 }));
 
 const room = {
+  assessment_timing: 'exit' as const,
   title: 'Phishing Email Detection Training',
   description: 'Learn to identify suspicious emails',
   pre_populated_dialogue: { posts: [{ content: 'Check this bank email.' }] },

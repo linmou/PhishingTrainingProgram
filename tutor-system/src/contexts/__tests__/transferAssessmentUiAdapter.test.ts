@@ -15,6 +15,8 @@ import {
   answerLifecycleFromProcessed,
   createReviewCandidate,
   mergeRoomMessages,
+  learnerConversationMessages,
+  learnerVisibleMessages,
   projectRoomMessage,
   publicAssessmentForDecision,
   readPublicQuestion,
@@ -50,6 +52,35 @@ jest.mock('../../services/supabase', () => ({
 }));
 
 describe('transferAssessmentUiAdapter projections', () => {
+  // transferAssessmentUiAdapter.ts: stored timing controls visibility, including attached answers.
+  it.each(['in_dialogue', 'exit'] as const)('uses %s timing for learner message visibility', timing => {
+    const ordinary = projectRoomMessage(learnerAMessageRow);
+    const question = projectRoomMessage(deliveredQuestionRow, deliveredPublicAssessment);
+    const answer = projectRoomMessage({ ...learnerAMessageRow, id: 'answer',
+      parent_message_id: question.id, assessment_id: DELIVERED_QUESTION_ID });
+    const messages = [ordinary, question, answer];
+    expect(learnerVisibleMessages(messages, LEARNER_A_ID, timing)).toEqual(
+      timing === 'exit' ? learnerConversationMessages(messages, LEARNER_A_ID) : messages);
+    expect(learnerVisibleMessages(messages, LEARNER_A_ID, timing).map(message => message.id)).toEqual(
+      timing === 'exit' ? [ordinary.id] : [ordinary.id, question.id, answer.id]);
+  });
+
+  // PostComment.tsx: inline answer controls belong only to the learner named by the question.
+  it.each([
+    ['in_dialogue', LEARNER_A_ID, 'student', true],
+    ['in_dialogue', LEARNER_B_ID, 'student', false],
+    ['in_dialogue', LEARNER_A_ID, 'tutor', false],
+    ['exit', LEARNER_A_ID, 'student', false],
+  ] as const)('gates answer controls for %s / %s / %s', (timing, userId, role, canAnswer) => {
+    render(React.createElement(PostComment, {
+      message: projectRoomMessage(deliveredQuestionRow, deliveredPublicAssessment),
+      currentUserId: userId, currentUserRole: role, assessmentTiming: timing,
+      onSubmitAssessment: jest.fn(),
+    }));
+    expect(screen.queryByRole('button', { name: 'Submit answer' }) !== null).toBe(canAnswer);
+    expect(screen.getAllByRole('radio').every(option => (option as HTMLInputElement).disabled)).toBe(!canAnswer);
+  });
+
   it('consumes the canonical PublicAssessmentDTO fields without private text fields', () => {
     const assessment: PublicAssessmentDTO = deliveredPublicAssessment;
 

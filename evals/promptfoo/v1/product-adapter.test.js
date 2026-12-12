@@ -12,7 +12,7 @@ const { generateSystemPrompt, PRESET_CONFIGS } = require('../../../tutor-system/
 test('all development requests match production and hide evaluator annotations', () => {
   for (const definition of cases) {
     const actual = productionMessages(definition, '');
-    assert.deepEqual(actual, buildEcologicalChatCompletionMessages(definition.baseline_system, definition.input));
+    assert.deepEqual(actual, buildEcologicalChatCompletionMessages(definition.baseline_system, { ...definition.input, assessment_timing: 'exit' }));
     assert.equal(actual.some(message => message.content.includes('knowledge_required')), false);
     assert.equal(actual.some(message => message.content.includes('expected_instruction')), false);
     const changed = productionMessages(definition, 'Candidate policy.');
@@ -25,7 +25,7 @@ test('explicit regeneration uses current room configuration while baseline retai
   for (const definition of cases) {
     const saved = { ...definition, baseline_system: 'Frozen previous room prompt.' };
     const generatedRoom = generateSystemPrompt({ ...PRESET_CONFIGS.casual_peer, role: { role: definition.role === 'adult' ? 'high' : 'low' }, ...definition.inventory });
-    const expected = buildEcologicalChatCompletionMessages(generatedRoom, definition.input);
+    const expected = buildEcologicalChatCompletionMessages(generatedRoom, { ...definition.input, assessment_timing: 'exit' });
     const actual = productionMessages(saved, 'Candidate policy.', true);
     assert.equal(actual[1].content, expected[1].content);
     assert.equal(actual[0].content, expected[0].content.slice(0, -ACTIVE_TUTOR_AGENT_PROMPT.length) + 'Candidate policy.');
@@ -43,7 +43,7 @@ test('format repair appends the production instruction without supplying failed 
 });
 
 test('production validity rejects missing decisions and truncation even for parseable text', () => {
-  const text = JSON.stringify({ reason: 'Evidence.', decision: { mode: 'tutoring', instruction: 'explanation' }, response: 'Check independently.' });
+  const text = JSON.stringify({ reason: 'Evidence.', decision: { guard_mode: false, instruction: 'explanation' }, response: 'Check independently.' });
   assert.equal(productionValid({ text, payload: { choices: [{ finish_reason: 'stop' }] } }), true);
   assert.equal(productionValid({ text, payload: { choices: [{ finish_reason: 'length' }] } }), false);
   assert.equal(productionValid({ text: '{}' }), false);
@@ -65,7 +65,7 @@ test('lean v2 generation applies production validity and repair to every malform
   const beforeKey=process.env.OAI_API_KEY,beforeBase=process.env.OAI_BASE_URL;
   process.env.OAI_API_KEY='offline-test-key';process.env.OAI_BASE_URL='https://offline.invalid/v1';
   t.after(()=>{if(beforeKey===undefined)delete process.env.OAI_API_KEY;else process.env.OAI_API_KEY=beforeKey;if(beforeBase===undefined)delete process.env.OAI_BASE_URL;else process.env.OAI_BASE_URL=beforeBase;});
-  const object={reason:'Evidence.',decision:{mode:'tutoring',instruction:'explanation'},response:'A response.'};
+  const object={reason:'Evidence.',decision:{guard_mode:false,instruction:'explanation'},response:'A response.'};
   const messages=[{role:'system',content:'Policy.'},{role:'user',content:'Context.'}];
   const settings={model:'offline',target_temperature:0.3,target_max_tokens:100,target_enable_thinking:false,target_format_attempts:2,transport_attempts:1,timeout_ms:1000};
   for(const first of [{text:JSON.stringify(object),finish:'length'},{text:JSON.stringify({...object,reasoning:'Legacy field.'}),finish:'stop'},{text:JSON.stringify({...object,response:'[agent:tutor] A response.'}),finish:'stop'}]){

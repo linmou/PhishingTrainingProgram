@@ -435,7 +435,7 @@ defineFeature(feature, test => {
             const observerUser = createMockUser('Test Observer', 'observer');
             mockAuthAs(observerUser);
             
-            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString() };
+            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString(), assessment_timing: 'exit' };
             mockRoomsData = [mockRoom];
             setupSupabaseForTable('rooms', mockRoomsData);
             
@@ -494,7 +494,7 @@ defineFeature(feature, test => {
             const observerUser = createMockUser('Test Observer', 'observer');
             mockAuthAs(observerUser);
             
-            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString() };
+            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString(), assessment_timing: 'exit' };
             mockRoomsData = [mockRoom];
             mockMessagesData = [];
             
@@ -547,7 +547,7 @@ defineFeature(feature, test => {
                 
                 // Force re-render with updated messages by updating the mock
                 const observerUser = createMockUser('Test Observer', 'observer');
-                const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString() };
+                const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString(), assessment_timing: 'exit' };
                 mockUseRoom.mockReturnValue({
                     currentRoom: mockRoom,
                     messages: [...mockMessagesData], // Create new array to trigger re-render
@@ -605,7 +605,7 @@ defineFeature(feature, test => {
                 
                 // Update RoomContext mock with new message
                 const observerUser = createMockUser('Test Observer', 'observer');
-                const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString() };
+                const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString(), assessment_timing: 'exit' };
                 mockUseRoom.mockReturnValue({
                     currentRoom: mockRoom,
                     messages: [...mockMessagesData], // Create new array to trigger re-render
@@ -695,7 +695,7 @@ defineFeature(feature, test => {
             const observerUser = createMockUser('Test Observer', 'observer');
             mockAuthAs(observerUser);
             
-            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString() };
+            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString(), assessment_timing: 'exit' };
             mockRoomsData = [mockRoom];
             mockMessagesData = [
                 { id: 'message-1', content: 'Welcome to the training', user_role: 'tutor', created_at: new Date().toISOString() },
@@ -894,7 +894,7 @@ defineFeature(feature, test => {
             const observerUser = createMockUser('Test Observer', 'observer');
             mockAuthAs(observerUser);
             
-            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString() };
+            const mockRoom = { id: 'r-1', title: 'Live Phishing Demo', is_active: true, created_at: new Date().toISOString(), assessment_timing: 'exit' };
             mockRoomsData = [mockRoom];
             setupSupabaseForTable('rooms', mockRoomsData);
             

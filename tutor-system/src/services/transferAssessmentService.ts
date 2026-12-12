@@ -2,6 +2,7 @@
 
 import { getApplicationUserId } from './applicationIdentity';
 import type { Room } from '../types';
+import { roomAssessmentCondition, type AssessmentCondition } from '../contexts/assessmentCondition';
 import type { CoverageEvidence, LearningTargetInput } from '../types/checklist';
 import type { AssessmentEvent, AssessmentHistoryReadiness, AssessmentOption, AssessmentOptionId, PrivateAssessment, TransferAssessmentDraft } from '../types/assessment';
 import { parseAssessmentEvent } from './assessmentRendering';
@@ -359,10 +360,14 @@ export class TransferAssessmentService {
     return this.request('join_room', { room_id: roomId, ...(visitKey ? { visit_key: visitKey } : {}) });
   }
 
-  async configureAssessment(roomId: string, enabled: boolean): Promise<Room> {
-    const result = await this.request<{ room: Room }>('configure_assessment', { room_id: roomId, enabled });
+  async configureAssessment(roomId: string, input: { condition: AssessmentCondition }): Promise<Room> {
+    const result = await this.request<{ room: Room }>('configure_assessment', { room_id: roomId, condition: input.condition });
     if (!result.room || result.room.id !== roomId || typeof result.room.in_room_assessment_enabled !== 'boolean') {
       throw new Error('Invalid assessment configuration response');
+    }
+    roomAssessmentCondition(result.room);
+    if (typeof result.room.assessment_timing_locked !== 'boolean') {
+      throw new Error('ASSESSMENT_CONDITION_UNAVAILABLE');
     }
     return result.room;
   }

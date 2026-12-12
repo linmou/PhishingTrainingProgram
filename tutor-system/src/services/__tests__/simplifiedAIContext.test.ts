@@ -25,6 +25,7 @@ type Message = {
 };
 
 const room = {
+  assessment_timing: 'exit' as const,
   title: 'Phishing Email Detection Training',
   description: 'Learn to identify suspicious emails',
   pre_populated_dialogue: null,
@@ -65,6 +66,39 @@ function messages(count: number): Message[] {
 }
 
 describe('buildAIContextFromExistingData', () => {
+  // File: simplifiedAIContext.ts. Verify stored timing, not the enabled flag, owns open history visibility.
+  it.each([true, false])('keeps inline question, answers and results in causal order with enabled=%s', async enabled => {
+    const retry = assessmentResultMessage('retry', 1, deliveredAnswerRow.id);
+    const answer2 = { ...deliveredAnswerRow, id: 'answer-2', created_at: '2026-12-12T12:00:01Z' };
+    const failed = { ...assessmentResultMessage('failed', 2, answer2.id), id: 'result-2', created_at: '2026-12-12T12:00:02Z' };
+    mockRoom({ ...room, assessment_timing: 'in_dialogue', in_room_assessment_enabled: enabled });
+    mockPage([retry, deliveredAnswerRow, { ...deliveredQuestionRow, assessment_item_id: 'target-B' }, failed, answer2] as Message[]);
+    mockPage([]);
+    const context = await buildAIContextFromExistingData('room', [retry.id, failed.id], deliveredAnswerRow.user_id);
+    expect(context.slice(1).map(message => message.content)).toEqual([
+      expect.stringContaining(`question ${deliveredQuestionRow.id}`),
+      expect.stringContaining(`answer ${deliveredAnswerRow.id}`),
+      expect.stringContaining(`message ${retry.id}`),
+      expect.stringContaining(`answer ${answer2.id}`),
+      expect.stringContaining(`message ${failed.id}`)
+    ]);
+    expect(context[5].assessment).toMatchObject({ targetItemId: 'target-B', outcome: 'failed', terminal: true });
+  });
+
+  it.each([true, false])('keeps unfinished inline history and filters unfinished exit history with enabled=%s', async enabled => {
+    for (const timing of ['in_dialogue', 'exit'] as const) {
+      const retry = assessmentResultMessage('retry', 1, deliveredAnswerRow.id);
+      mockRoom({ ...room, assessment_timing: timing, in_room_assessment_enabled: enabled });
+      mockPage([retry, deliveredAnswerRow, deliveredQuestionRow] as Message[]); mockPage([]);
+      const context = await buildAIContextFromExistingData('room', [retry.id], deliveredAnswerRow.user_id);
+      expect(context).toHaveLength(timing === 'exit' ? 1 : 4);
+      expect(context.slice(1).map(message => message.content)).toEqual(timing === 'in_dialogue' ? [
+        expect.stringContaining(`question ${deliveredQuestionRow.id}`),
+        expect.stringContaining(`answer ${deliveredAnswerRow.id}`),
+        expect.stringContaining(`message ${retry.id}`)
+      ] : []);
+    }
+  });
   beforeEach(() => {
     jest.clearAllMocks();
     (transferAssessmentService.readAssessmentHistory as jest.Mock).mockResolvedValue({history_readiness:{

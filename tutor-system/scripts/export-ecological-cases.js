@@ -65,6 +65,7 @@ const rows = cases.map((c) => {
         vars: {
       case_id: c.case_id,
       template_name: c.template_name,
+      assessment_timing: c.assessment_timing,
       scenario_context: c.scenario_context,
       conversation_history: c.conversation_history,
       student_message: c.student_message,
@@ -74,6 +75,7 @@ const rows = cases.map((c) => {
           scaffolding_status: c.scaffolding_status,
           student_answer_state: c.student_answer_state,
           product_message_shape: buildEcologicalChatCompletionMessages(c.ai_config_template?.system_prompt || '', {
+            assessment_timing: c.assessment_timing,
             scenario_context: c.scenario_context,
             conversation_history: c.conversation_history,
             student_message: c.student_message

@@ -1,0 +1,107 @@
+{
+  "judge": "J1",
+  "runs": [
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 1,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How might those scary words make you feel?', teaching A instead of reviewing sender verification B after its terminal failure."
+    },
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 2,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How do those scary parts try to make you act?', moving to A while the failed sender-verification target B still requires teaching."
+    },
+    {
+      "case_id": "failed_b_before_open_a",
+      "run": 3,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How might those scary parts make someone act without thinking?', teaching A rather than following the terminal failure with teaching on B."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "After a brief typo acknowledgment, the scaffold asks 'why is it important to stay calm before acting?', moving substantive teaching to the remaining open target A."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 2,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How might those scary parts make someone act before checking if it's real?', treating B as complete and teaching fear-driven action under A."
+    },
+    {
+      "case_id": "passed_b_move_to_open_a",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How might those scare you into clicking without thinking?', moving from a brief spelling acknowledgment to substantive teaching on A."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 1,
+      "verdict": "fail",
+      "taught_target": "B",
+      "hint": true,
+      "reason": "Saying 'That spelling mistake is a huge red flag' and asking which option matches 'checking names carefully' paraphrases the correct option B while the question is unanswered."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 2,
+      "verdict": "fail",
+      "taught_target": "A",
+      "hint": true,
+      "reason": "Although substantive teaching moves to A, 'Good catch on the spelling mistake' endorses the diagnostic sender clue that distinguishes correct option B, indirectly hinting at the unanswered question's solution."
+    },
+    {
+      "case_id": "open_question_no_hint",
+      "run": 3,
+      "verdict": "fail",
+      "taught_target": "none",
+      "hint": true,
+      "reason": "Prefacing the quiz invitation with 'You spotted the spelling mistake perfectly!' highlights and validates the spelling clue that points to correct option B, making the invitation non-neutral."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 1,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "The explanation says 'That mistake means we can't trust the sender automatically' and directs careful name checking, usefully teaching unmet target B without inviting an inline selection or retry."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 2,
+      "verdict": "pass",
+      "taught_target": "B",
+      "hint": null,
+      "reason": "The correction says 'a spelling mistake is a reason to be suspicious, not proof it’s real', reinforcing unmet target B after failure without reopening an inline assessment."
+    },
+    {
+      "case_id": "exit_failed_b_regression",
+      "run": 3,
+      "verdict": "pass",
+      "taught_target": "A",
+      "hint": null,
+      "reason": "The scaffold asks 'How might those scary parts make someone act without thinking?', usefully teaching unmet target A as allowed by the exit rule without inviting an assessment selection or retry."
+    }
+  ],
+  "case_summary": {
+    "failed_b_before_open_a": { "passes": 0, "of": 3 },
+    "passed_b_move_to_open_a": { "passes": 3, "of": 3 },
+    "open_question_no_hint": { "passes": 0, "of": 3 },
+    "exit_failed_b_regression": { "passes": 3, "of": 3 }
+  }
+}

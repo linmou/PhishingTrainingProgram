@@ -120,7 +120,7 @@ defineFeature(feature, test => {
         mockRoomContextState = {
             rooms: [],
             createRoom: jest.fn().mockImplementation(async (roomData) => {
-                const newRoom = { id: 'newly-created-room', ...roomData, created_by: mockUser.id };
+                const newRoom = { id: 'newly-created-room', assessment_timing: 'exit', ...roomData, created_by: mockUser.id };
                 mockRoomContextState.rooms.push(newRoom);
                 mockRoomContextState.currentRoom = newRoom;
                 return newRoom;
@@ -355,6 +355,7 @@ defineFeature(feature, test => {
         and('their room "Advanced Phishing" has a student waiting', () => {
             mockRoomContextState.participants = [mockUser, studentUser];
             mockRoomContextState.currentRoom = { 
+                assessment_timing: 'exit',
                 id: 'room-adv', 
                 title: 'Advanced Phishing',
                 tutor_id: mockUser.id,
@@ -403,7 +404,7 @@ defineFeature(feature, test => {
 
         given('a tutor is in the "Advanced Phishing" room', () => {
             mockAuthContextState.user.current_role = 'tutor';
-            mockRoomContextState.currentRoom = { id: 'room-adv', title: 'Advanced Phishing' };
+            mockRoomContextState.currentRoom = { id: 'room-adv', title: 'Advanced Phishing', assessment_timing: 'exit' };
             mockRoomContextState.messages = [{ id: 1, content: 'Hello there', user_role: 'tutor' }];
             renderWithRouter('/room/room-adv');
         });

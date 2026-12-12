@@ -86,6 +86,8 @@ export const transferRoom: Room = {
   guard_mode: false,
   transfer_learning_enabled: true,
   in_room_assessment_enabled: true,
+  assessment_timing: 'exit',
+  assessment_timing_locked: false,
   guard_mode_changed_at: '2026-09-12T08:00:00Z',
   guard_mode_change_source: 'reviewed_response',
   created_at: '2026-09-12T08:00:00Z',

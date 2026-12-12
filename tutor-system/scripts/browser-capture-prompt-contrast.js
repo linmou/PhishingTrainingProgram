@@ -165,7 +165,8 @@ async function main() {
       const vars = buildEcologicalCaseVarsFromRoomDialogue(
         seed.title_template,
         seed.description_template,
-        seed.pre_populated_dialogue
+        seed.pre_populated_dialogue,
+        'exit'
       );
       vars.scenario_context = comparison.shared_scenario_context;
       const contextMessages = prePopulatedToContextMessages(

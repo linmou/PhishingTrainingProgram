@@ -1,7 +1,7 @@
 // Purpose: adapt component 102's transfer-assessment responses into React view state without
 // retaining private assessment material or inventing operation mapping.
 
-import type { Message, RoomParticipationMode } from '../types';
+import type { Message, Room, RoomParticipationMode } from '../types';
 import type { AssessmentOption, AssessmentOptionId, AssessmentSelectionType, TransferAssessmentDraft } from '../types/assessment';
 import { validateAssessmentDraft } from '../services/assessmentValidation';
 import { orderAssessmentMessages, parseAssessmentEvent } from '../services/assessmentRendering';
@@ -373,6 +373,11 @@ export function learnerConversationMessages(messages: Message[], studentId: stri
     !hiddenQuestions.has(message.assessment_event?.question_message_id ?? ''));
 }
 
+/** Existing questions follow their stored timing even when new assessments are switched off. */
+export function learnerVisibleMessages(messages: Message[], studentId: string, timing: Room['assessment_timing']): Message[] {
+  return timing === 'exit' ? learnerConversationMessages(messages, studentId) : messages;
+}
+
 /**
  * Build the teacher's review candidate from component 102's `prepareAssessment` result. Returns null
  * when required identity is missing, so a page cannot render an unidentified review surface.
@@ -484,6 +489,9 @@ export function classifyAssessmentFailure(error: unknown): { status: ReviewStatu
   const raw = error instanceof Error ? error.message : typeof error === 'string' ? error : '';
   const record = asRecord(error);
   const declaredCode = asNonEmptyString(record.code);
+  if (declaredCode === 'ASSESSMENT_ANSWER_PENDING') {
+    return { status: 'unavailable', message: "Waiting for the learner's answer to the open assessment." };
+  }
   const code = ERROR_STATUS.find(([candidate]) => candidate === declaredCode)?.[0] ??
     ERROR_STATUS.find(([candidate]) => raw === candidate || raw.startsWith(`${candidate}:`))?.[0] ?? null;
   const mappedStatus = code ? ERROR_STATUS.find(([candidate]) => candidate === code)?.[1] : null;

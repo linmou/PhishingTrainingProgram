@@ -136,7 +136,7 @@ export async function uploadAvatarImage(file: File): Promise<ImageUploadResult> 
         }
 
         // Upload to storage
-        const { data: uploadData, error: uploadError } = await supabase.storage
+        const { error: uploadError } = await supabase.storage
             .from('avatars')
             .upload(filePath, file, {
                 cacheControl: '3600',
@@ -153,7 +153,7 @@ export async function uploadAvatarImage(file: File): Promise<ImageUploadResult> 
             .getPublicUrl(filePath);
 
         // Update user avatar_url in database
-        const { data: userData, error: dbError } = await supabase
+        const { error: dbError } = await supabase
             .from('users')
             .update({ avatar_url: publicUrl })
             .eq('id', user.id)
@@ -217,7 +217,7 @@ export async function deleteAvatarImage(): Promise<ImageUploadResult> {
         }
 
         // Update user record to remove avatar_url
-        const { data: updatedUser, error: dbError } = await supabase
+        const { error: dbError } = await supabase
             .from('users')
             .update({ avatar_url: null })
             .eq('id', user.id)
@@ -285,7 +285,7 @@ export async function uploadTutorImage(file: File, roomId: string): Promise<Imag
         const filePath = `${user.id}/${timestamp}-${filename}${fileExtension}`;
 
         // Upload to storage
-        const { data: uploadData, error: uploadError } = await supabase.storage
+        const { error: uploadError } = await supabase.storage
             .from('tutor-images')
             .upload(filePath, file, {
                 cacheControl: '3600'
@@ -371,7 +371,7 @@ export async function deleteTutorImage(imageId: string): Promise<ImageUploadResu
         }
 
         // Mark as inactive in database (soft delete)
-        const { data: updatedImage, error: dbError } = await supabase
+        const { error: dbError } = await supabase
             .from('tutor_images')
             .update({ is_active: false })
             .eq('id', imageId)

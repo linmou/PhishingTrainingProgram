@@ -78,6 +78,8 @@ const ROOM: Room = {
   created_at: '2024-01-01T00:00:00.000Z',
   transfer_learning_enabled: false,
   in_room_assessment_enabled: false,
+  assessment_timing: 'exit',
+  assessment_timing_locked: false,
   ai_assistant_enabled: true,
   guard_mode: false,
 };
@@ -641,6 +643,7 @@ defineFeature(feature, (test) => {
     then('the file should include an "AI Assistant Summary" section', async () => {
       const content = await readBlobAsText(state.downloads[0].blob);
       expect(content).toContain('AI Assistant Summary:');
+      expect(content).toContain('Assessment condition: off');
       expect(content).toContain('Total AI suggestions: 10');
     });
     and('the summary should show total suggestions and usage breakdown', async () => {
@@ -678,6 +681,7 @@ defineFeature(feature, (test) => {
       const content = await readBlobAsText(state.downloads[0].blob);
       expect(content).not.toContain('ai_interactions');
       expect(content).not.toContain('Private tutor suggestion');
+      expect(content).not.toContain('Assessment condition:');
     });
     and('the file should only contain messages and basic room information', async () => {
       const content = await readBlobAsText(state.downloads[0].blob);
