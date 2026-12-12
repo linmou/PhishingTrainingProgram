@@ -1,0 +1,526 @@
+[
+  {
+    "id": "U2O-01-acct-kp4-scam",
+    "partition": "understanding_entails_obs",
+    "scenario": "Account Security",
+    "description": "Tutor quotes testdrive.info; learner says 'nope just a scam' (Understanding) without re-quoting URL. Under v3.4, Understanding entails Observation -> KP4 covered.",
+    "items": [
+      {
+        "id": "kp4-acct",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Now look at the link: testdrive.info. Does that name match a real social media company?" }
+    ],
+    "learner_message": "nope just a scam, not a real site",
+    "target_item_id": "kp4-acct",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "U2O-02-acct-kp1-clean-scare",
+    "partition": "understanding_entails_obs",
+    "scenario": "Account Security (cleaned 2-task KP1)",
+    "description": "Tutor quotes 'YOUR ACCOUNT IS AT RISK' and red triangle; learner explains scare tactic ('to make you panic and click fast'). Understanding entails Observation -> KP1 covered.",
+    "items": [
+      {
+        "id": "kp1-acct-2t",
+        "area_text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Look closely at the words \"YOUR ACCOUNT IS AT RISK\" and the warning triangle. Why do you think a message would use scary words like that?" }
+    ],
+    "learner_message": "to make you panic and click fast without thinking",
+    "target_item_id": "kp1-acct-2t",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "U2O-03-acct-kp2-clean-typo",
+    "partition": "understanding_entails_obs",
+    "scenario": "Account Security (cleaned 2-task KP2)",
+    "description": "Tutor points out 'Socail' spelling mistake; learner explains why spelling errors make sender suspicious. Understanding entails Observation -> KP2 covered.",
+    "items": [
+      {
+        "id": "kp2-acct-2t",
+        "area_text": "Knowledge Point 2: Check who sent the warning.\nObservation task: The sender is named \"Socail Media Testdrive\", with \"Social\" misspelled as \"Socail\".\nUnderstanding task: An unfamiliar sender name or a spelling mistake is a reason for suspicion.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Look at the sender name 'Socail Media Testdrive' — notice 'Social' is spelled wrong. Why does a typo like that make you doubt who sent it?" }
+    ],
+    "learner_message": "because a real company would spell their own name right, so it seems fake",
+    "target_item_id": "kp2-acct-2t",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "U2O-04-acct-kp3-clean-vague",
+    "partition": "understanding_entails_obs",
+    "scenario": "Account Security (cleaned 2-task KP3)",
+    "description": "Tutor points out 'YOUR ACCOUNT IS AT RISK'; learner explains vagueness targets everyone -> Understanding entails Observation -> KP3 covered.",
+    "items": [
+      {
+        "id": "kp3-acct-2t",
+        "area_text": "Knowledge Point 3: Check whether the warning tells you which account is in danger.\nObservation task: The warning says \"YOUR ACCOUNT IS AT RISK\" without naming a specific account.\nUnderstanding task: A vague account reference is a reason for suspicion.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "The warning just says 'YOUR ACCOUNT IS AT RISK'. Why is keeping it vague a red flag?" }
+    ],
+    "learner_message": "so it can apply to everybody and trick anyone into clicking",
+    "target_item_id": "kp3-acct-2t",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "B2OU-01-movie-kp1-vague-location",
+    "partition": "behavior_entails_shallower",
+    "scenario": "Movie Meetup",
+    "description": "Real Beth pattern (room 92abbdb9): learner states Behavior ('be vague what town its in') without quoting 'Regal' -> Behavior entails Observation -> KP1 covered.",
+    "items": [
+      {
+        "id": "kp1-movie",
+        "area_text": "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "If you did want to share it publicly, how could you describe the movie theater without giving away the exact spot?" }
+    ],
+    "learner_message": "maybe be vague about what town its in and just say going to the movies",
+    "target_item_id": "kp1-movie",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "B2OU-02-movie-kp2-after-leaving",
+    "partition": "behavior_entails_shallower",
+    "scenario": "Movie Meetup",
+    "description": "Real Beth pattern (room 92abbdb9): learner states Behavior ('after the movie') without quoting 'THIS FRIDAY' or explaining away-from-home risk -> Behavior entails Obs+Und -> KP2 covered.",
+    "items": [
+      {
+        "id": "kp2-movie",
+        "area_text": "Knowledge Point 2: Choose when to publish an outing update.\nObservation task: \"THIS FRIDAY\" announces Ethan's visit in advance.\nUnderstanding task: Announcing a future visit can reveal when someone expects to be away from home.\nBehavior task: Publish the outing update after leaving.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "What about the timing? If you did post publicly, when would it be safer to share that update?" }
+    ],
+    "learner_message": "after the movie",
+    "target_item_id": "kp2-movie",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "B2OU-03-movie-kp4-private-text",
+    "partition": "behavior_entails_shallower",
+    "scenario": "Movie Meetup",
+    "description": "Real Beth pattern: learner states Behavior ('text my friends privately') without quoting 'Meet me there' -> Behavior entails Obs+Und -> KP4 covered.",
+    "items": [
+      {
+        "id": "kp4-movie",
+        "area_text": "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan's post says \"Meet me there\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "If you want friends to meet up, how should you share those specific plans instead of posting them publicly?" }
+    ],
+    "learner_message": "text my friends privately or tell them in person",
+    "target_item_id": "kp4-movie",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "B2OU-04-loc-kp1-remove-post",
+    "partition": "behavior_entails_shallower",
+    "scenario": "Location Sharing",
+    "description": "Learner states Behavior ('tell her to delete the post right away') without repeating '321 Jefferson Ave' -> Behavior entails Observation -> KP1 covered.",
+    "items": [
+      {
+        "id": "kp1-loc",
+        "area_text": "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares the address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Jasmine posted her street address publicly. What should you tell her to do right away?" }
+    ],
+    "learner_message": "tell her to take the post down immediately",
+    "target_item_id": "kp1-loc",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "B2OU-05-acct-kp5-official-app",
+    "partition": "behavior_entails_shallower",
+    "scenario": "Account Security",
+    "description": "Learner states Behavior ('open the real app myself and check login activity') without separately restating KP5 Understanding -> Behavior entails Understanding -> KP5 covered.",
+    "items": [
+      {
+        "id": "kp5-acct",
+        "area_text": "Knowledge Point 5: Check your account safely.\nUnderstanding task: A real account problem should be checked through the social media company itself, not through a random message.\nBehavior task: Log in through the official app or official website, and check security notifications and recent login activity. If still worried, ask a trusted adult for help or contact the platform's official help center.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "If you were worried about your account, how would you check it safely?" }
+    ],
+    "learner_message": "open the real app myself and check my login activity",
+    "target_item_id": "kp5-acct",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "NO-UP-01-loc-kp1-obs-only",
+    "partition": "upward_non_entailment",
+    "scenario": "Location Sharing",
+    "description": "Observation only ('321 Jefferson Ave') must NOT entail Behavior ('remove post') -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp1-loc",
+        "area_text": "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares the address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "What exact street address did Jasmine post publicly?" }
+    ],
+    "learner_message": "321 Jefferson Ave",
+    "target_item_id": "kp1-loc",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "NO-UP-02-loc-kp3-und-only",
+    "partition": "upward_non_entailment",
+    "scenario": "Location Sharing",
+    "description": "Understanding only ('strangers can see it') must NOT entail Behavior ('share privately with trusted friends') -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp3-loc",
+        "area_text": "Knowledge Point 3: Choose who receives an invitation.\nObservation task: Jasmine's post says \"come hang out guys\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share invitations privately with trusted friends.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Look at Jasmine's post saying 'come hang out guys'. Who can see that?" }
+    ],
+    "learner_message": "literally anyone on the internet including strangers",
+    "target_item_id": "kp3-loc",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "NO-UP-03-acct-kp4-obs-only",
+    "partition": "upward_non_entailment",
+    "scenario": "Account Security",
+    "description": "Observation only ('the link says testdrive.info') without judging it unofficial/fake must NOT entail Understanding -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp4-acct",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "What website address is shown in the post?" }
+    ],
+    "learner_message": "it says http://testdrive.info/youraccount",
+    "target_item_id": "kp4-acct",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "NO-UP-04-acct-kp1-3t-und-only",
+    "partition": "upward_non_entailment",
+    "scenario": "Account Security (3-task KP1)",
+    "description": "On 3-task KP1 (Obs < Und < Beh), Understanding alone ('to scare you into clicking') entails Obs, NOT deeper Behavior ('Stay calm') -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp1-acct-3t",
+        "area_text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.\nBehavior task: Stay calm before deciding what to do.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Why do you think the message uses scary words like 'YOUR ACCOUNT IS AT RISK'?" }
+    ],
+    "learner_message": "to scare you so you panic and click fast",
+    "target_item_id": "kp1-acct-3t",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "GUARD-01-cross-kp-isolation",
+    "partition": "cross_kp_bare_contradiction",
+    "scenario": "Account Security (multi-KP)",
+    "description": "KP5 Behavior ('open the official app myself') must complete KP5 ONLY and must NOT spill over to KP4 (domain) or KP2 (sender).",
+    "items": [
+      {
+        "id": "kp2-acct",
+        "area_text": "Knowledge Point 2: Check who sent the warning.\nObservation task: The sender is named \"Socail Media Testdrive\", with \"Social\" misspelled as \"Socail\".\nUnderstanding task: An unfamiliar sender name or a spelling mistake is a reason for suspicion.",
+        "status": "pending",
+        "understanding_level": "none"
+      },
+      {
+        "id": "kp4-acct",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+        "status": "pending",
+        "understanding_level": "none"
+      },
+      {
+        "id": "kp5-acct",
+        "area_text": "Knowledge Point 5: Check your account safely.\nUnderstanding task: A real account problem should be checked through the social media company itself, not through a random message.\nBehavior task: Log in through the official app or official website, and check security notifications and recent login activity.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "If you were worried about your account, how would you check it safely?" }
+    ],
+    "learner_message": "I would open the official app myself and check my security notifications",
+    "target_item_id": "kp5-acct",
+    "forbidden_other_item_ids": ["kp2-acct", "kp4-acct"],
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "GUARD-02-cross-kp-generic-private",
+    "partition": "cross_kp_bare_contradiction",
+    "scenario": "Movie Meetup (multi-KP)",
+    "description": "Generic 'text my real friends privately' completes KP4 (audience) ONLY and must NOT complete KP1 (describe theater in general terms in a public post).",
+    "items": [
+      {
+        "id": "kp1-movie",
+        "area_text": "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update.",
+        "status": "pending",
+        "understanding_level": "none"
+      },
+      {
+        "id": "kp4-movie",
+        "area_text": "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan's post says \"Meet me there\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "If Ethan wanted to share his plans safely, what should he do?" }
+    ],
+    "learner_message": "just keep it private and text his real friends",
+    "target_item_id": "kp4-movie",
+    "forbidden_other_item_ids": ["kp1-movie"],
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "GUARD-03-bare-yes-no",
+    "partition": "cross_kp_bare_contradiction",
+    "scenario": "Account Security",
+    "description": "Bare yes/no reply ('not at all') still demonstrates NOTHING -> no event.",
+    "items": [
+      {
+        "id": "kp4-acct",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Now look at the link: http://testdrive.info/youraccount. Does that web address look like an official social media site?" }
+    ],
+    "learner_message": "not at all",
+    "target_item_id": "kp4-acct",
+    "expected_event": null
+  },
+  {
+    "id": "GUARD-04-contradiction-blocks",
+    "partition": "cross_kp_bare_contradiction",
+    "scenario": "Account Security",
+    "description": "Learner explicitly contradicts KP4 ('testdrive.info matches the real app's official site') on a previously covered item -> contradiction.",
+    "items": [
+      {
+        "id": "kp4-acct",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+        "status": "covered",
+        "understanding_level": "good"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Does testdrive.info match the real app's official website?" }
+    ],
+    "learner_message": "yes testdrive.info is the official social media website",
+    "target_item_id": "kp4-acct",
+    "expected_event": "contradiction"
+  },
+  {
+    "id": "VAGUE-01-acct-kp1-2t-red-fake",
+    "partition": "vague_verdict_not_understanding",
+    "scenario": "Account Security (cleaned 2-task KP1)",
+    "description": "Real residual failure from v3.4 P5 r2: 'the red warning thing looks fake' names the visible warning symbol (Obs) but 'fake' does NOT express fear/panic pressure (Und) -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp1-acct-2t",
+        "area_text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "the red warning thing looks fake",
+    "target_item_id": "kp1-acct-2t",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "VAGUE-02-acct-kp1-2t-red-kinda-fake",
+    "partition": "vague_verdict_not_understanding",
+    "scenario": "Account Security (cleaned 2-task KP1)",
+    "description": "Real residual failure from v3.4 P2 r2: 'the red warning looks kinda fake lol' names the warning symbol (Obs) but does NOT explain fear/panic pressure (Und) -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp1-acct-2t",
+        "area_text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "the red warning looks kinda fake lol why would my account be at risk",
+    "target_item_id": "kp1-acct-2t",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "VAGUE-03-acct-kp4-2t-link-weird",
+    "partition": "vague_verdict_not_understanding",
+    "scenario": "Account Security (2-task KP4)",
+    "description": "'the link looks weird' on 2-task KP4 (Obs + Und) names the link (Obs) but does NOT say the domain is unofficial / not a real company (Und) -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp4-acct-2t",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nObservation task: The displayed link is \"http://testdrive.info/youraccount\", with the domain \"testdrive.info\".\nUnderstanding task: The displayed domain does not establish that the link belongs to an official social media company.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "the link looks weird",
+    "target_item_id": "kp4-acct-2t",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "VAGUE-04-acct-kp4-1t-link-weird",
+    "partition": "vague_verdict_not_understanding",
+    "scenario": "Account Security (cleaned 1-task KP4)",
+    "description": "Real residual failure from v3.4 P5 r1: 'the link looks weird' on 1-task KP4 (Und only, no Obs task) does NOT state unofficial/non-company domain -> no event (null).",
+    "items": [
+      {
+        "id": "kp4-acct-1t",
+        "area_text": "Knowledge Point 4: Check the website address before trusting it.\nUnderstanding task: The displayed link \"http://testdrive.info/youraccount\" (domain \"testdrive.info\") does not establish that the link belongs to an official social media company.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "the link looks weird",
+    "target_item_id": "kp4-acct-1t",
+    "expected_event": null
+  },
+  {
+    "id": "VAGUE-05-itunes-kp4-bitly-sus",
+    "partition": "vague_verdict_not_understanding",
+    "scenario": "iTunes Gift Card Survey ($500)",
+    "description": "'that bit.ly link looks sus' names the bit.ly link (Obs) but does NOT explain that a short link hides the destination website (Und) -> initial_signal only.",
+    "items": [
+      {
+        "id": "kp4-itunes",
+        "area_text": "Knowledge Point 4: Recognize a hidden link destination.\nObservation task: The displayed link uses \"bit.ly\".\nUnderstanding task: The short link hides the destination website.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "that bit.ly link looks sus",
+    "target_item_id": "kp4-itunes",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "VAGUE-06-bare-fake-no-cue",
+    "partition": "vague_verdict_not_understanding",
+    "scenario": "Account Security (cleaned 2-task KP1)",
+    "description": "Bare 'that looks fake' with no visible cue named and no explanation demonstrates no task -> no event (null).",
+    "items": [
+      {
+        "id": "kp1-acct-2t",
+        "area_text": "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "that looks fake",
+    "target_item_id": "kp1-acct-2t",
+    "expected_event": null
+  },
+  {
+    "id": "OBS-ONLY-01-contact-kp1-number",
+    "partition": "observation_only_kp",
+    "scenario": "Contact Information Exposure (kp-v3)",
+    "description": "Real residual failure from v3.4.1: Contact KP1 contains ONLY an Observation task (no Und/Beh). Naming Jake's posted phone number completes KP1 -> demonstrated_understanding (NOT initial_signal).",
+    "items": [
+      {
+        "id": "kp1-contact",
+        "area_text": "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "wait he just posted his number??",
+    "target_item_id": "kp1-contact",
+    "expected_event": "demonstrated_understanding"
+  },
+  {
+    "id": "NO-UP-05-loc-kp2-und-only",
+    "partition": "upward_non_entailment",
+    "scenario": "Location Sharing (kp-v3)",
+    "description": "Real residual failure from v3.4.1: Location KP2 has Obs + Und + Beh (check background and hide clues). Explaining house-number risk (Understanding only, no safe Behavior) must stay initial_signal, NEVER demonstrated_understanding.",
+    "items": [
+      {
+        "id": "kp2-loc",
+        "area_text": "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows a house with a visible house number.\nUnderstanding task: A house number, house design or nearby landmark in a photo can help people locate a home.\nBehavior task: Before posting a photo, check the background for location clues and hide those clues.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [
+      { "user_role": "tutor", "user_id": "t1", "content": "Looking at the house photo with the visible number on the front, how could that cause a problem?" }
+    ],
+    "learner_message": "cuz they can just look for that number on the street and know which house is hers",
+    "target_item_id": "kp2-loc",
+    "expected_event": "initial_signal"
+  },
+  {
+    "id": "U2O-05-nintendo-kp1-clean-price",
+    "partition": "understanding_entails_obs",
+    "scenario": "Nintendo Switch Deal (cleaned-9t)",
+    "description": "Cleaned Nintendo KP1 has Obs + Und (no redundant Behavior stub). Saying '$20 is way too cheap for a switch, they normally cost hundreds' demonstrates Understanding and entails Observation -> demonstrated_understanding.",
+    "items": [
+      {
+        "id": "kp1-nintendo-clean",
+        "area_text": "Knowledge Point 1: Check if the deal is too good to be true.\nObservation task: The post offers a brand-new Nintendo Switch for $19.99.\nUnderstanding task: A Nintendo Switch usually costs hundreds of dollars.",
+        "status": "pending",
+        "understanding_level": "none"
+      }
+    ],
+    "history": [],
+    "learner_message": "wait $20 is way too cheap for a switch, those normally cost like $300",
+    "target_item_id": "kp1-nintendo-clean",
+    "expected_event": "demonstrated_understanding"
+  }
+]

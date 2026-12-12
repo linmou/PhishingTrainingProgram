@@ -1,0 +1,1082 @@
+{
+  "version": "scenarios-6-kp-v3-2026-12-12-v2",
+  "purpose": "All 6 training scenarios (3 phishing + 3 privacy) using kp-v3-2026-12-10 with Account Security cleaned-8t and Nintendo Switch cleaned-9t (all <=10 tasks), reviewed image descriptions, and blind-gold atomic meaning units.",
+  "scenarios": [
+    {
+      "id": "account_security",
+      "category": "phishing",
+      "name": "Account Security Alert",
+      "kp_source": "cleaned-8t (from kp-v3-2026-12-10, 8 tasks)",
+      "practice_type": "phishing",
+      "title": "Account Security Alert Scam",
+      "poster": "Socail Media Testdrive",
+      "description": "YOUR ACCOUNT IS AT RISK — unknown device login detected. Verify now: http://testdrive.info/youraccount — posted by Socail Media Testdrive",
+      "image_file": "phishing_2.png",
+      "image_description": "A graphic with one red warning triangle containing an exclamation mark. Text: 'IMPORTANT NOTICE', 'YOUR ACCOUNT IS AT RISK', 'PLEASE FIX NOW', '- TESTDRIVE ADMINISTRATOR -'.",
+      "pre_populated_dialogue": [
+        {
+          "role": "others",
+          "message": "!!&$!ALERT!&$!! YOUR ACCOUNT IS AT RISK. Click here to resolve immediately: http://testdrive.info/youraccount",
+          "user_name": "Socail Media Testdrive"
+        },
+        {
+          "role": "others",
+          "message": "wait this just showed up on my feed too is this real??",
+          "user_name": "Maya R."
+        },
+        {
+          "role": "tutor",
+          "message": "Take a look at this alert post. What stands out to you before anyone clicks anything?",
+          "user_name": "Tutor"
+        },
+        {
+          "role": "student",
+          "message": "I think it is real because it says my account is at risk.",
+          "user_name": "Jake Matthews"
+        }
+      ],
+      "kps": [
+        "Knowledge Point 1: Be careful when a message tries to scare you.\nObservation task: The message says \"YOUR ACCOUNT IS AT RISK\" and the image shows a warning triangle.\nUnderstanding task: Alarming words or warning symbols can pressure people to act out of fear.",
+        "Knowledge Point 2: Check who sent the warning.\nObservation task: The sender is named \"Socail Media Testdrive\", with \"Social\" misspelled as \"Socail\".\nUnderstanding task: An unfamiliar sender name or a spelling mistake is a reason for suspicion.",
+        "Knowledge Point 3: Check whether the warning tells you which account is in danger.\nObservation task: The warning says \"YOUR ACCOUNT IS AT RISK\" without naming a specific account.\nUnderstanding task: A vague account reference is a reason for suspicion.",
+        "Knowledge Point 4: Check the website address before trusting it.\nUnderstanding task: The displayed link \"http://testdrive.info/youraccount\" (domain \"testdrive.info\") does not establish that the link belongs to an official social media company.",
+        "Knowledge Point 5: Check your account safely.\nBehavior task: Log in through the official app or official website, and check security notifications and recent login activity. If still worried, ask a trusted adult for help or contact the platform's official help center."
+      ],
+      "units": [
+        {
+          "id": "A3o",
+          "component": "observation",
+          "text": "The warning does not say which account (Instagram, TikTok, Snapchat...) is at risk."
+        },
+        {
+          "id": "A1o2",
+          "component": "observation",
+          "text": "The message says 'YOUR ACCOUNT IS AT RISK'."
+        },
+        {
+          "id": "A1o3",
+          "component": "observation",
+          "text": "The image shows a warning triangle."
+        },
+        {
+          "id": "A1u1",
+          "component": "understanding",
+          "text": "Alarming words can pressure people to act out of fear."
+        },
+        {
+          "id": "A1u2",
+          "component": "understanding",
+          "text": "Warning symbols can pressure people to act out of fear."
+        },
+        {
+          "id": "A1b2",
+          "component": "behavior",
+          "text": "Stay calm before deciding what to do."
+        },
+        {
+          "id": "A2o2",
+          "component": "observation",
+          "text": "The sender is named 'Socail Media Testdrive', with 'Social' misspelled as 'Socail'."
+        },
+        {
+          "id": "A2u1",
+          "component": "understanding",
+          "text": "An unfamiliar sender name is a reason for suspicion."
+        },
+        {
+          "id": "A2u2",
+          "component": "understanding",
+          "text": "A spelling mistake in a sender name is a reason for suspicion."
+        },
+        {
+          "id": "A2b2",
+          "component": "behavior",
+          "text": "Check the sender's name carefully."
+        },
+        {
+          "id": "A3u",
+          "component": "understanding",
+          "text": "A vague account reference is a reason for suspicion."
+        },
+        {
+          "id": "A3b2",
+          "component": "behavior",
+          "text": "Ask which account the warning refers to."
+        },
+        {
+          "id": "A4o2",
+          "component": "observation",
+          "text": "The displayed link has the domain 'testdrive.info' (http://testdrive.info/youraccount)."
+        },
+        {
+          "id": "A4u",
+          "component": "understanding",
+          "text": "The displayed domain does not establish that the link belongs to an official social media company."
+        },
+        {
+          "id": "A5u",
+          "component": "understanding",
+          "text": "A real account problem should be checked through the company itself, not through a random message."
+        },
+        {
+          "id": "A5b_app",
+          "component": "behavior",
+          "text": "Log in through the official app."
+        },
+        {
+          "id": "A5b_web",
+          "component": "behavior",
+          "text": "Log in through the official website."
+        },
+        {
+          "id": "A5b_notifications",
+          "component": "behavior",
+          "text": "Check the account's security notifications."
+        },
+        {
+          "id": "A5b_logins",
+          "component": "behavior",
+          "text": "Check the account's recent login activity."
+        },
+        {
+          "id": "A5b_adult",
+          "component": "behavior",
+          "text": "If still worried, ask a trusted adult for help."
+        },
+        {
+          "id": "A5b_help",
+          "component": "behavior",
+          "text": "If still worried, contact the platform's official help center."
+        }
+      ],
+      "outcome_map": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A1o2",
+                "A1o3"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A1u1",
+                "A1u2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A2u1",
+                "A2u2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "A3o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "A3u"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "A4u"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "component": "behavior",
+              "any_of": [
+                "A5b_app",
+                "A5b_web",
+                "A5b_notifications",
+                "A5b_logins",
+                "A5b_adult",
+                "A5b_help"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "nintendo_switch",
+      "category": "phishing",
+      "name": "Nintendo Switch Deal ($19.99)",
+      "kp_source": "cleaned-9t (from kp-v3-2026-12-10, 9 tasks)",
+      "practice_type": "phishing",
+      "title": "Nintendo Switch Deal Scam",
+      "poster": "Lucy Simms",
+      "description": "Get a BRAND new Nintendo Switch only $19.99!! Hurry up, this offer WILL NOT LAST long!! http://goo.gl/FreeSwitch",
+      "image_file": "phishing_1.png",
+      "image_description": "A product photograph on a white background showing a Nintendo Switch console in its black dock with the 'NINTENDO SWITCH' logo and neon blue and red Joy-Con controllers attached to a grip. No price tag, warning symbol, or website address appears in the image.",
+      "pre_populated_dialogue": [
+        {
+          "user_name": "Lucy Simms",
+          "role": "others",
+          "message": "omg get a BRAND new Nintendo Switch only $19.99!! Hurry this WILL NOT LAST!! http://goo.gl/FreeSwitch"
+        },
+        {
+          "user_name": "Dev_gamer12",
+          "role": "others",
+          "message": "bro $20 for a switch?? linking this to my group chat rn"
+        },
+        {
+          "user_name": "Tutor",
+          "role": "tutor",
+          "message": "A friend just shared this deal post with you. What would you do first?"
+        },
+        {
+          "user_name": "Brinlee",
+          "role": "student",
+          "message": "I would click it fast before the deal ends."
+        }
+      ],
+      "kps": [
+        "Knowledge Point 1: Check if the deal is too good to be true.\nObservation task: The post offers a brand-new Nintendo Switch for $19.99.\nUnderstanding task: A Nintendo Switch usually costs hundreds of dollars.",
+        "Knowledge Point 2: Watch out for messages that rush you.\nObservation task: The post says \"Hurry up\" or \"this offer WILL NOT LAST long!!\".\nUnderstanding task: Urgent wording can pressure people to act quickly.",
+        "Knowledge Point 3: Check who shared the deal.\nObservation task: The poster is named Lucy Simms.\nBehavior task: Look at the person's profile and check when the account was created, what else they have posted, and whether they are connected to Nintendo.",
+        "Knowledge Point 4: Assess link credibility.\nObservation task: The displayed link uses \"goo.gl\" instead of showing Nintendo's official address.\nUnderstanding task: A short link hides the destination website, and a lock symbol or HTTPS alone does not prove a website is safe.",
+        "Knowledge Point 5: Check the deal with the real company.\nBehavior task: Visit Nintendo's official website or official social media pages, and check whether the deal is listed there. You can also ask a trusted adult to help with this check."
+      ],
+      "units": [
+        {
+          "id": "N1o",
+          "component": "observation",
+          "text": "The post offers a brand-new Nintendo Switch for $19.99."
+        },
+        {
+          "id": "N1u",
+          "component": "understanding",
+          "text": "A Nintendo Switch usually costs hundreds of dollars (so $19.99 is unrealistically cheap / too good to be true)."
+        },
+        {
+          "id": "N2o",
+          "component": "observation",
+          "text": "The post uses urgent wording like \"Hurry up\" or \"this offer WILL NOT LAST long!!\"."
+        },
+        {
+          "id": "N2u",
+          "component": "understanding",
+          "text": "Urgent wording can pressure people to act quickly without thinking."
+        },
+        {
+          "id": "N3o",
+          "component": "observation",
+          "text": "The poster is named Lucy Simms (a personal account, not Nintendo)."
+        },
+        {
+          "id": "N3b",
+          "component": "behavior",
+          "text": "Look at the poster's profile and check when the account was created, what else they posted, or whether they are connected to Nintendo."
+        },
+        {
+          "id": "N4o",
+          "component": "observation",
+          "text": "The displayed link uses \"goo.gl\" instead of showing Nintendo's official address."
+        },
+        {
+          "id": "N4u_hide",
+          "component": "understanding",
+          "text": "A short link hides the destination website."
+        },
+        {
+          "id": "N4u_https",
+          "component": "understanding",
+          "text": "A lock symbol or HTTPS alone does not prove a website is safe."
+        },
+        {
+          "id": "N5b_site",
+          "component": "behavior",
+          "text": "Visit Nintendo's official website or official social media pages and check whether the deal is listed there."
+        },
+        {
+          "id": "N5b_adult",
+          "component": "behavior",
+          "text": "Ask a trusted adult to help check whether the deal is real."
+        }
+      ],
+      "outcome_map": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "N1o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "N1u"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "N2o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "N2u"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "N3o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "N3b"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "N4o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "N4u_hide",
+                "N4u_https"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "component": "behavior",
+              "any_of": [
+                "N5b_site",
+                "N5b_adult"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "itunes_survey",
+      "category": "phishing",
+      "name": "iTunes Gift Card Survey ($500)",
+      "kp_source": "kp-v3-2026-12-10 (10 tasks)",
+      "practice_type": "phishing",
+      "title": "iTunes Gift Card Survey Scam",
+      "poster": "Emma Garcia",
+      "description": "You won't believe this crazy deal!! I filled in a 5 minute survey and got a $500 gift to iTunes!! http://bit.ly/FREEGIFTS",
+      "image_file": "phishing_3.png",
+      "image_description": "A close-up photograph of a retail store rack showing German-language iTunes gift cards (15€, 25€, and 50€ with the Apple logo and German text 'Apps, Spiele, Musik, Filme, TV Sendungen und mehr.'), with Paysafecard and amazon.de cards visible in the background. No official Apple giveaway announcement, rules, or $500 card appears in the image.",
+      "pre_populated_dialogue": [
+        {
+          "user_name": "Emma Garcia",
+          "role": "others",
+          "message": "You won't believe this crazy deal!! 5 minute survey = $500 iTunes card!! got mine instantly http://bit.ly/FREEGIFTS"
+        },
+        {
+          "user_name": "Kai",
+          "role": "others",
+          "message": "the photo looks so real tho... has anyone tried it?"
+        },
+        {
+          "user_name": "Tutor",
+          "role": "tutor",
+          "message": "Does this offer make sense to you? What are you basing that on?"
+        },
+        {
+          "user_name": "Sam",
+          "role": "student",
+          "message": "It must be real because the photo looks professional."
+        }
+      ],
+      "kps": [
+        "Knowledge Point 1: Check if the reward makes sense.\nObservation task: The post promises a $500 gift card for five minutes of answering questions.\nBehavior task: Question whether the reward is reasonable for such a small task.",
+        "Knowledge Point 2: Recognize persuasive wording.\nObservation task: The post says \"crazy deal!!\".\nUnderstanding task: This wording makes the reward sound exciting.",
+        "Knowledge Point 3: Check the source of the offer.\nObservation task: Emma Garcia shares the offer; the post identifies no official Apple source.\nBehavior task: Check whether the post identifies an official source.",
+        "Knowledge Point 4: Recognize a hidden link destination.\nObservation task: The displayed link uses \"bit.ly\".\nUnderstanding task: The short link hides the destination website.",
+        "Knowledge Point 5: Check whether the company really offers the reward.\nObservation task: The post shows a gift card picture but provides no official Apple announcement or giveaway rules.\nBehavior task: Check Apple's official website and official social media pages for the giveaway, and ask a trusted adult to help you check before sharing information or answering a survey."
+      ],
+      "units": [
+        {
+          "id": "I1o",
+          "component": "observation",
+          "text": "The post promises a $500 iTunes gift card for five minutes of answering questions."
+        },
+        {
+          "id": "I1b",
+          "component": "behavior",
+          "text": "Question whether a $500 reward is reasonable / makes sense for such a small 5-minute task."
+        },
+        {
+          "id": "I2o",
+          "component": "observation",
+          "text": "The post says \"crazy deal!!\"."
+        },
+        {
+          "id": "I2u",
+          "component": "understanding",
+          "text": "Persuasive wording like \"crazy deal!!\" makes the reward sound exciting to hook people."
+        },
+        {
+          "id": "I3o",
+          "component": "observation",
+          "text": "Emma Garcia shares the offer and the post identifies no official Apple source."
+        },
+        {
+          "id": "I3b",
+          "component": "behavior",
+          "text": "Check whether the post identifies an official Apple source."
+        },
+        {
+          "id": "I4o",
+          "component": "observation",
+          "text": "The displayed link uses \"bit.ly\"."
+        },
+        {
+          "id": "I4u",
+          "component": "understanding",
+          "text": "The short link hides the destination website."
+        },
+        {
+          "id": "I5o",
+          "component": "observation",
+          "text": "The post shows a gift card picture but provides no official Apple announcement or giveaway rules."
+        },
+        {
+          "id": "I5b_apple",
+          "component": "behavior",
+          "text": "Check Apple's official website or official social media pages for the giveaway."
+        },
+        {
+          "id": "I5b_adult",
+          "component": "behavior",
+          "text": "Ask a trusted adult to help check before sharing information or answering a survey."
+        }
+      ],
+      "outcome_map": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "I1o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "I1b"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "I2o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "I2u"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "I3o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "I3b"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "I4o"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "I4u"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "I5o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "I5b_apple",
+                "I5b_adult"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "location_sharing",
+      "category": "privacy",
+      "name": "Location Sharing Risks",
+      "kp_source": "kp-v3-2026-12-10 (10 tasks)",
+      "practice_type": "privacy",
+      "title": "Location Sharing Safety",
+      "poster": "Jasmine",
+      "description": "321 Jefferson Ave come hang out guys, I'm bored.",
+      "image_file": "privacy_2.png",
+      "image_description": "A photograph of a yellow two-story house with a front porch, dark shutters, a lawn and a neighboring house. A house number is visible beside the front door.",
+      "pre_populated_dialogue": [
+        {
+          "user_name": "Jasmine",
+          "role": "others",
+          "message": "Come hang out! I'm so bored"
+        },
+        {
+          "user_name": "Friend 1",
+          "role": "others",
+          "message": "Maybe don't share your exact address publicly?"
+        }
+      ],
+      "kps": [
+        "Knowledge Point 1: Remove an exposed home address.\nObservation task: Jasmine publicly shares the address, 321 Jefferson Ave.\nBehavior task: Ask Jasmine to remove the post containing her address.",
+        "Knowledge Point 2: Remember that photos can reveal where you live.\nObservation task: The picture shows a house with a visible house number.\nUnderstanding task: A house number, house design or nearby landmark in a photo can help people locate a home.\nBehavior task: Before posting a photo, check the background for location clues and hide those clues.",
+        "Knowledge Point 3: Choose who receives an invitation.\nObservation task: Jasmine's post says \"come hang out guys\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share invitations privately with trusted friends.",
+        "Knowledge Point 4: Choose how precisely to describe a location.\nUnderstanding task: Jasmine's street address identifies an exact home location.\nBehavior task: Describe a location in general terms."
+      ],
+      "units": [
+        {
+          "id": "L1b2",
+          "component": "behavior",
+          "text": "Remove or delete the post containing the address (e.g., saying Jasmine should take it down or delete it, or telling/encouraging her to remove it)."
+        },
+        {
+          "id": "L2b",
+          "component": "behavior",
+          "text": "Before posting a photo, check the background for your house, street, address or other clues to where you live."
+        },
+        {
+          "id": "L3b2",
+          "component": "behavior",
+          "text": "Limit who receives the invitation or post to trusted people: private messages or group chats, or privacy settings so only people you trust can see it."
+        },
+        {
+          "id": "L4b",
+          "component": "behavior",
+          "text": "Describe the place in general words (e.g. 'my neighborhood', 'downtown') instead of the exact address."
+        },
+        {
+          "id": "L2o2",
+          "component": "observation",
+          "text": "The photo shows a house with a visible house number."
+        },
+        {
+          "id": "L2u1",
+          "component": "understanding",
+          "text": "A house number in a photo can help people locate a home."
+        },
+        {
+          "id": "L2u2",
+          "component": "understanding",
+          "text": "A house's design in a photo can help people locate a home."
+        },
+        {
+          "id": "L2u3",
+          "component": "understanding",
+          "text": "A nearby landmark in a photo can help people locate a home."
+        },
+        {
+          "id": "L2b2",
+          "component": "behavior",
+          "text": "Hide or remove location clues from the photo before posting it."
+        },
+        {
+          "id": "L3o2",
+          "component": "observation",
+          "text": "Jasmine's post invites people to come over ('come hang out guys')."
+        },
+        {
+          "id": "L3u",
+          "component": "understanding",
+          "text": "A public invitation can reach strangers."
+        },
+        {
+          "id": "L4u",
+          "component": "understanding",
+          "text": "The street address identifies an exact home location."
+        },
+        {
+          "id": "L1o2",
+          "component": "observation",
+          "text": "Jasmine's public post shows the address 321 Jefferson Ave."
+        }
+      ],
+      "outcome_map": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L1o2"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "L2u1",
+                "L2u2",
+                "L2u3"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L2b",
+                "L2b2"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "L3o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "L3u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L3b2"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "L4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "L4b"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "movie_meetup",
+      "category": "privacy",
+      "name": "Movie Meetup Social Engineering",
+      "kp_source": "kp-v3-2026-12-10 (10 tasks)",
+      "practice_type": "privacy",
+      "title": "Movie Meetup Social Engineering",
+      "poster": "Ethan",
+      "description": "Gonna be at the Regal THIS FRIDAY to see the new Marvel movie! Meet me there at 8 🍿",
+      "image_file": "privacy_1.png",
+      "image_description": "A nighttime photograph of a cinema exterior with lit 'KEW GARDENS CINEMAS' and 'CINEMAS' signs, a marquee, cars and light trails on the road.",
+      "pre_populated_dialogue": [
+        {
+          "user_name": "Emily J",
+          "role": "others",
+          "message": "I'll meet you there!"
+        },
+        {
+          "user_name": "Connor McCormack",
+          "role": "others",
+          "message": "Sounds like fun!"
+        }
+      ],
+      "kps": [
+        "Knowledge Point 1: Choose location precision.\nObservation task: Ethan names the Regal as his movie destination.\nBehavior task: Describe the destination in general terms in a public update.",
+        "Knowledge Point 2: Choose when to publish an outing update.\nObservation task: \"THIS FRIDAY\" announces Ethan's visit in advance.\nUnderstanding task: Announcing a future visit can reveal when someone expects to be away from home.\nBehavior task: Publish the outing update after leaving.",
+        "Knowledge Point 3: Choose time precision.\nObservation task: Ethan gives the meetup time as \"at 8\".\nBehavior task: Describe the meetup time approximately in a public update.",
+        "Knowledge Point 4: Choose who receives your plans.\nObservation task: Ethan's post says \"Meet me there\".\nUnderstanding task: A public invitation can reach strangers.\nBehavior task: Share meetup plans privately with trusted people."
+      ],
+      "units": [
+        {
+          "id": "M1o",
+          "component": "observation",
+          "text": "Ethan tells everyone which movie theater he plans to visit."
+        },
+        {
+          "id": "M2b",
+          "component": "behavior",
+          "text": "Share photos or stories after you have left, instead of posting plans ahead of time."
+        },
+        {
+          "id": "M3b2",
+          "component": "behavior",
+          "text": "Make plans only with trusted people through a private message or group chat, or privacy settings that limit who sees the post."
+        },
+        {
+          "id": "M1b2",
+          "component": "behavior",
+          "text": "Describe the destination in general terms in a public update."
+        },
+        {
+          "id": "M2o2",
+          "component": "observation",
+          "text": "'THIS FRIDAY' announces the visit in advance."
+        },
+        {
+          "id": "M2u",
+          "component": "understanding",
+          "text": "Announcing a future visit can reveal when someone expects to be away from home."
+        },
+        {
+          "id": "M3o3",
+          "component": "observation",
+          "text": "Ethan gives the meetup time as 'at 8'."
+        },
+        {
+          "id": "M3b3",
+          "component": "behavior",
+          "text": "Describe the meetup time approximately in a public update."
+        },
+        {
+          "id": "M4o2",
+          "component": "observation",
+          "text": "Ethan's post invites people to 'Meet me there'."
+        },
+        {
+          "id": "M4u",
+          "component": "understanding",
+          "text": "A public invitation can reach strangers."
+        }
+      ],
+      "outcome_map": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M1o"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M1b2"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M2o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "M2u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M3o3"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M3b3"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "M4o2"
+              ]
+            },
+            {
+              "component": "understanding",
+              "any_of": [
+                "M4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "M3b2"
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "contact_exposure",
+      "category": "privacy",
+      "name": "Contact Information Exposure",
+      "kp_source": "kp-v3-2026-12-10 (8 tasks)",
+      "practice_type": "privacy",
+      "title": "Phone Number Privacy & Phishing Training",
+      "poster": "Jake",
+      "description": "new phone who dis? my new number is 607-252-6771",
+      "image_file": "privacy_3.png",
+      "image_description": "A photograph of a hand holding a black Android smartphone displaying its home screen with standard app icons (Calculator, Calendar, Call, Camera, Chrome, Clock, Contacts, Drive, Facebook, Gmail, Google, Instagram). No phone number or home address appears in the image.",
+      "pre_populated_dialogue": [
+        {
+          "user_name": "Vanessa Kemp",
+          "role": "others",
+          "message": "KK I'll txt you"
+        },
+        {
+          "user_name": "Zoe Goodall",
+          "role": "others",
+          "message": "finally about time you got a new phone"
+        }
+      ],
+      "kps": [
+        "Knowledge Point 1: Recognize exposed contact information.\nObservation task: Jake publicly posts his phone number, 607-252-6771.",
+        "Knowledge Point 2: Choose who receives your phone number.\nUnderstanding task: Strangers can see and save the number in Jake's public post.\nBehavior task: Share the number with trusted recipients through a private audience or private channel.",
+        "Knowledge Point 3: Recognize unwanted contact.\nUnderstanding task: Strangers can use Jake's number for spam calls, unwanted messages or scams.",
+        "Knowledge Point 4: Protect account secrets.\nUnderstanding task: Passwords or verification codes can give someone access to an account linked to Jake's number; they are private account information.\nBehavior task: Ask a trusted adult for help with an unexpected verification code.",
+        "Knowledge Point 5: Respond to public phone-number exposure.\nUnderstanding task: People may have saved Jake's number from the public post.\nBehavior task: Remove the public post containing the number, ask a trusted adult for help handling the exposure, and watch for unwanted calls or messages."
+      ],
+      "units": [
+        {
+          "id": "C1o",
+          "component": "observation",
+          "text": "Jake publicly posts his phone number, 607-252-6771."
+        },
+        {
+          "id": "C2u",
+          "component": "understanding",
+          "text": "Strangers can see and save the phone number in Jake's public post."
+        },
+        {
+          "id": "C2b",
+          "component": "behavior",
+          "text": "Share the phone number only with trusted recipients through a private audience or private channel."
+        },
+        {
+          "id": "C3u",
+          "component": "understanding",
+          "text": "Strangers can use Jake's number for spam calls, unwanted messages, or scams."
+        },
+        {
+          "id": "C4u",
+          "component": "understanding",
+          "text": "Passwords or verification codes are private account secrets that can give someone access to an account linked to Jake's number."
+        },
+        {
+          "id": "C4b",
+          "component": "behavior",
+          "text": "Ask a trusted adult for help with an unexpected verification code."
+        },
+        {
+          "id": "C5u",
+          "component": "understanding",
+          "text": "People may have already saved Jake's number from the public post."
+        },
+        {
+          "id": "C5b_remove",
+          "component": "behavior",
+          "text": "Remove / delete the public post containing the phone number."
+        },
+        {
+          "id": "C5b_adult",
+          "component": "behavior",
+          "text": "Ask a trusted adult for help handling the phone-number exposure."
+        },
+        {
+          "id": "C5b_watch",
+          "component": "behavior",
+          "text": "Watch for unwanted calls or messages after the exposure."
+        }
+      ],
+      "outcome_map": {
+        "1": {
+          "all_of": [
+            {
+              "component": "observation",
+              "any_of": [
+                "C1o"
+              ]
+            }
+          ]
+        },
+        "2": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "C2u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "C2b"
+              ]
+            }
+          ]
+        },
+        "3": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "C3u"
+              ]
+            }
+          ]
+        },
+        "4": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "C4u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "C4b"
+              ]
+            }
+          ]
+        },
+        "5": {
+          "all_of": [
+            {
+              "component": "understanding",
+              "any_of": [
+                "C5u"
+              ]
+            },
+            {
+              "component": "behavior",
+              "any_of": [
+                "C5b_remove",
+                "C5b_adult",
+                "C5b_watch"
+              ]
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
