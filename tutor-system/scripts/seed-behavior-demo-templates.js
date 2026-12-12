@@ -7,7 +7,7 @@
  * Usage (from tutor-system/):
  *   node scripts/seed-behavior-demo-templates.js
  *   node scripts/seed-behavior-demo-templates.js --case-id=<case_id>
- * Existing KP v3 rows: apply reviewed database/2026-12-11-generous-credit-templates.sql
+ * Existing KP v3 rows: apply reviewed database/2026-12-12-within-kp-hierarchy-templates.sql
  * through the coordinated release process; this seeder consumes the same canonical inventory.
  */
 

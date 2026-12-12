@@ -43,13 +43,14 @@ describe('ecologicalTutorCall', () => {
     expect(() => buildEcologicalCaseVarsFromRoomDialogue('room', '', [], timing as any))
       .toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
   });
-  // File: ecologicalTutorCall.ts. Preserve the exact legacy exit policy and phase-0 assembly.
+  // File: ecologicalTutorCall.ts. Preserve the exact v3.4.2 exit policy bytes and phase-0 assembly.
   it('preserves the exit prompt bytes', () => {
     const prompt = buildEcologicalChatCompletionMessages(ACTIVE_TUTOR_AGENT_PROMPT, {
       scenario_context: '', conversation_history: '', student_message: '', assessment_timing: 'exit'
     })[0].content;
+    expect(prompt).toBe(ACTIVE_TUTOR_AGENT_PROMPT);
     expect(createHash('sha256').update(prompt).digest('hex'))
-      .toBe('6a934281493f2a3301da95c3d6a2f2091d87378e9f76f43315403bec122078dd');
+      .toBe('a12c940b1e5c90d6a47f9469780ac7fd93c3251dbfe2cf3e7d4b5e02248070d4');
     expect(buildPhase0ChatCompletionMessages('SYSTEM', 'history', 'exit')[0].content)
       .toBe(`SYSTEM\n\n${ASSESSMENT_RULES}`);
     expect(buildPhase0ChatCompletionMessages('SYSTEM', 'history', 'in_dialogue')[0].content)
