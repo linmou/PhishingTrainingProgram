@@ -2,7 +2,7 @@
 -- Test responsibility: 20261212100000_private_generation_provenance.sql; both write paths/practices,
 -- historical backfill, private permissions, owner reads, update interception, validation and deletion.
 -- Red: run without migration_file on an unmigrated disposable baseline.
--- Green: same baseline with -v migration_file=tutor-system/supabase/migrations/20261212100000_private_generation_provenance.sql.
+-- Green: same baseline with -v migration_file=tutor-system/supabase/archived_migrations/20261212100000_private_generation_provenance.sql (archived after the 2026-12-12 release).
 \set ON_ERROR_STOP on
 
 \if :{?migration_file}
