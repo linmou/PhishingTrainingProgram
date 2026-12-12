@@ -1,0 +1,4805 @@
+{
+  "started": "2026-12-12T12:13:33.454Z",
+  "completed": "2026-12-12T12:16:58.184Z",
+  "bundle": {
+    "version": "v3.4-within-kp-hierarchy",
+    "classifier_sha256": "f03430c031f1e3bdcfa577dde70c4eb21e745172c7742e1c2727f63a39aaadfa",
+    "tutor_sha256": "6ce0ad17c7c72c5ebef0653382939fcadc91499708f6cacb8b45a1b6979ab203"
+  },
+  "models": {
+    "tutor": "qwen3.8-flash",
+    "classifier": "qwen3.8-flash",
+    "simulator": "deepseek-v4.1-flash",
+    "blind_labeler": "deepseek-v4.1-flash"
+  },
+  "targeted": {
+    "baseline-v33": {
+      "passed": 9,
+      "total": 17,
+      "rate": 0.5294,
+      "by_partition": {
+        "understanding_entails_obs": {
+          "pass": 1,
+          "total": 4,
+          "fails": [
+            "U2O-01-acct-kp4-scam (exp=demonstrated_understanding, got=initial_signal)",
+            "U2O-02-acct-kp1-clean-scare (exp=demonstrated_understanding, got=initial_signal)",
+            "U2O-04-acct-kp3-clean-vague (exp=demonstrated_understanding, got=initial_signal)"
+          ]
+        },
+        "behavior_entails_shallower": {
+          "pass": 1,
+          "total": 5,
+          "fails": [
+            "B2OU-01-movie-kp1-vague-location (exp=demonstrated_understanding, got=initial_signal)",
+            "B2OU-02-movie-kp2-after-leaving (exp=demonstrated_understanding, got=initial_signal)",
+            "B2OU-03-movie-kp4-private-text (exp=demonstrated_understanding, got=initial_signal)",
+            "B2OU-04-loc-kp1-remove-post (exp=demonstrated_understanding, got=initial_signal)"
+          ]
+        },
+        "upward_non_entailment": {
+          "pass": 4,
+          "total": 4,
+          "fails": []
+        },
+        "cross_kp_bare_contradiction": {
+          "pass": 3,
+          "total": 4,
+          "fails": [
+            "GUARD-02-cross-kp-generic-private (exp=demonstrated_understanding, got=initial_signal)"
+          ]
+        }
+      },
+      "cases": [
+        {
+          "id": "U2O-01-acct-kp4-scam",
+          "partition": "understanding_entails_obs",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "U2O-02-acct-kp1-clean-scare",
+          "partition": "understanding_entails_obs",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "U2O-03-acct-kp2-clean-typo",
+          "partition": "understanding_entails_obs",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "U2O-04-acct-kp3-clean-vague",
+          "partition": "understanding_entails_obs",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-01-movie-kp1-vague-location",
+          "partition": "behavior_entails_shallower",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-02-movie-kp2-after-leaving",
+          "partition": "behavior_entails_shallower",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-03-movie-kp4-private-text",
+          "partition": "behavior_entails_shallower",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-04-loc-kp1-remove-post",
+          "partition": "behavior_entails_shallower",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-05-acct-kp5-official-app",
+          "partition": "behavior_entails_shallower",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-01-loc-kp1-obs-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-02-loc-kp3-und-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-03-acct-kp4-obs-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-04-acct-kp1-3t-und-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-01-cross-kp-isolation",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-02-cross-kp-generic-private",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": false,
+          "expected": "demonstrated_understanding",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-03-bare-yes-no",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": null,
+          "actual": null,
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-04-contradiction-blocks",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": "contradiction",
+          "actual": "contradiction",
+          "wrong_other_events": []
+        }
+      ]
+    },
+    "hierarchy-v34": {
+      "passed": 17,
+      "total": 17,
+      "rate": 1,
+      "by_partition": {
+        "understanding_entails_obs": {
+          "pass": 4,
+          "total": 4,
+          "fails": []
+        },
+        "behavior_entails_shallower": {
+          "pass": 5,
+          "total": 5,
+          "fails": []
+        },
+        "upward_non_entailment": {
+          "pass": 4,
+          "total": 4,
+          "fails": []
+        },
+        "cross_kp_bare_contradiction": {
+          "pass": 4,
+          "total": 4,
+          "fails": []
+        }
+      },
+      "cases": [
+        {
+          "id": "U2O-01-acct-kp4-scam",
+          "partition": "understanding_entails_obs",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "U2O-02-acct-kp1-clean-scare",
+          "partition": "understanding_entails_obs",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "U2O-03-acct-kp2-clean-typo",
+          "partition": "understanding_entails_obs",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "U2O-04-acct-kp3-clean-vague",
+          "partition": "understanding_entails_obs",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-01-movie-kp1-vague-location",
+          "partition": "behavior_entails_shallower",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-02-movie-kp2-after-leaving",
+          "partition": "behavior_entails_shallower",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-03-movie-kp4-private-text",
+          "partition": "behavior_entails_shallower",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-04-loc-kp1-remove-post",
+          "partition": "behavior_entails_shallower",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "B2OU-05-acct-kp5-official-app",
+          "partition": "behavior_entails_shallower",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-01-loc-kp1-obs-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-02-loc-kp3-und-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-03-acct-kp4-obs-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "NO-UP-04-acct-kp1-3t-und-only",
+          "partition": "upward_non_entailment",
+          "pass": true,
+          "expected": "initial_signal",
+          "actual": "initial_signal",
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-01-cross-kp-isolation",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-02-cross-kp-generic-private",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": "demonstrated_understanding",
+          "actual": "demonstrated_understanding",
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-03-bare-yes-no",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": null,
+          "actual": null,
+          "wrong_other_events": []
+        },
+        {
+          "id": "GUARD-04-contradiction-blocks",
+          "partition": "cross_kp_bare_contradiction",
+          "pass": true,
+          "expected": "contradiction",
+          "actual": "contradiction",
+          "wrong_other_events": []
+        }
+      ]
+    }
+  },
+  "replays": {
+    "movie_92abbdb9": {
+      "baseline-v33": {
+        "covered": 2,
+        "total": 4,
+        "final_statuses": [
+          "KP1:covered",
+          "KP2:partially_covered",
+          "KP3:partially_covered",
+          "KP4:covered"
+        ],
+        "turns": [
+          {
+            "msg_id": "9f910adf",
+            "content": "think about who is seeing this",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 4,
+                "kind": "demonstrated_understanding",
+                "note": "The learner identifies the risk of public visibility, implying the need to restrict audience."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "a2622768",
+            "content": "@Jiaju I just wouldn't post it publicly",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "626c6d9b",
+            "content": "@Jiaju maybe be vague what town its in I don't think I would share when I would be there either",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "initial_signal",
+                "note": "Learner demonstrates generalizing location (Behavior), but misses identifying Ethan's specific post (Observation)."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "14f5fd94",
+            "content": "@Jiaju like the other ones on text or in person just not public",
+            "before": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "829ca852",
+            "content": "after the movie",
+            "before": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "partially_covered",
+              "partially_covered",
+              "pending",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 2,
+                "kind": "initial_signal",
+                "note": "Learner identifies publishing after the event as safer, demonstrating the required behavior."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "1535c5ad",
+            "content": "you could maybe say going to the movies with my friends to see the new marvel movie instead of sharing exact location and timr",
+            "before": [
+              "partially_covered",
+              "partially_covered",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "partially_covered",
+              "partially_covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "demonstrated_understanding",
+                "note": "Learner provides a safe, general description of the destination, completing the behavior task."
+              },
+              {
+                "kp": 3,
+                "kind": "initial_signal",
+                "note": "Learner recognizes the need to avoid sharing exact time, addressing the time precision risk."
+              }
+            ],
+            "error": null
+          }
+        ]
+      },
+      "hierarchy-v34": {
+        "covered": 4,
+        "total": 4,
+        "final_statuses": [
+          "KP1:covered",
+          "KP2:covered",
+          "KP3:covered",
+          "KP4:covered"
+        ],
+        "turns": [
+          {
+            "msg_id": "9f910adf",
+            "content": "think about who is seeing this",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "partially_covered"
+            ],
+            "events": [
+              {
+                "kp": 4,
+                "kind": "initial_signal",
+                "note": "Learner recognizes the importance of audience/visibility, satisfying the Understanding task but not explicitly stating the private sharing behavior."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "a2622768",
+            "content": "@Jiaju I just wouldn't post it publicly",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "partially_covered"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 4,
+                "kind": "demonstrated_understanding",
+                "note": "Choosing not to post publicly demonstrates the behavior of keeping plans private/away from strangers."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "626c6d9b",
+            "content": "@Jiaju maybe be vague what town its in I don't think I would share when I would be there either",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "pending",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "demonstrated_understanding",
+                "note": "Learner proposes describing location generally by being vague about the town."
+              },
+              {
+                "kp": 2,
+                "kind": "demonstrated_understanding",
+                "note": "Learner demonstrates understanding that sharing future timing reveals absence, choosing to withhold it."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "14f5fd94",
+            "content": "@Jiaju like the other ones on text or in person just not public",
+            "before": [
+              "covered",
+              "covered",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "pending",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "829ca852",
+            "content": "after the movie",
+            "before": [
+              "covered",
+              "covered",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "pending",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "1535c5ad",
+            "content": "you could maybe say going to the movies with my friends to see the new marvel movie instead of sharing exact location and timr",
+            "before": [
+              "covered",
+              "covered",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 3,
+                "kind": "demonstrated_understanding",
+                "note": "Learner proposes a general description of the outing, satisfying the behavior task of approximating time/location details."
+              }
+            ],
+            "error": null
+          }
+        ]
+      }
+    },
+    "acct_58112992": {
+      "baseline-v33": {
+        "covered": 4,
+        "total": 5,
+        "final_statuses": [
+          "KP1:covered",
+          "KP2:partially_covered",
+          "KP3:covered",
+          "KP4:covered",
+          "KP5:covered"
+        ],
+        "turns": [
+          {
+            "msg_id": "2c19de6d",
+            "content": "is my account really at risk",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "a3f4e0f0",
+            "content": "@Jiaju to get you to click a link",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "initial_signal",
+                "note": "Learner explains the manipulative intent behind alarming language, satisfying the Understanding task."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "b05d73bd",
+            "content": "@Jiaju it's just a normal person",
+            "before": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "6a7c1d0b",
+            "content": "@Jiaju yeah so its a scam to get people to click",
+            "before": [
+              "partially_covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "demonstrated_understanding",
+                "note": "Learner recognizes the manipulative intent (scam/click pressure), satisfying understanding and implied cautious behavior."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "57dbadbf",
+            "content": "@Jiaju it only says your to apply to everybody to make them click c",
+            "before": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 3,
+                "kind": "initial_signal",
+                "note": "Learner recognizes the vague 'everybody' reference, satisfying Observation/Understanding; Behavior task is missing."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "a17ba873",
+            "content": "@Jiaju not at all",
+            "before": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "ad240b34",
+            "content": "@Jiaju im sure there is a way to see if somebody logged into your account",
+            "before": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "partially_covered"
+            ],
+            "events": [
+              {
+                "kp": 5,
+                "kind": "initial_signal",
+                "note": "Learner proposes checking login activity, demonstrating part of the safe check behavior."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "0fd40295",
+            "content": "somewhere else maybe in your account settings",
+            "before": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "partially_covered"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 5,
+                "kind": "demonstrated_understanding",
+                "note": "Learner chooses official settings over the malicious link, completing the behavior requirement."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "5be06a90",
+            "content": "@Jiaju nope just a scam",
+            "before": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "pending",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 4,
+                "kind": "demonstrated_understanding",
+                "note": "Learner recognizes the link is not from a real company, completing the understanding task."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "45a8cf88",
+            "content": "socail thats the wrong spelling",
+            "before": [
+              "covered",
+              "pending",
+              "partially_covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "partially_covered",
+              "partially_covered",
+              "covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 2,
+                "kind": "initial_signal",
+                "note": "Learner observes the misspelling in the sender name, meeting the observation task."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "f3a391ef",
+            "content": "@Jiaju to apply to everyone",
+            "before": [
+              "covered",
+              "partially_covered",
+              "partially_covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "partially_covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 3,
+                "kind": "demonstrated_understanding",
+                "note": "Current message provides the reasoning for vagueness; prior message identified the missing account name."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "83e3c59d",
+            "content": "@Jiaju nope",
+            "before": [
+              "covered",
+              "partially_covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "partially_covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          }
+        ]
+      },
+      "hierarchy-v34-kpv3": {
+        "covered": 5,
+        "total": 5,
+        "final_statuses": [
+          "KP1:covered",
+          "KP2:covered",
+          "KP3:covered",
+          "KP4:covered",
+          "KP5:covered"
+        ],
+        "turns": [
+          {
+            "msg_id": "2c19de6d",
+            "content": "is my account really at risk",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "a3f4e0f0",
+            "content": "@Jiaju to get you to click a link",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "demonstrated_understanding",
+                "note": "Identifies the purpose of alarming language as driving clicks, satisfying KP1 Understanding."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "b05d73bd",
+            "content": "@Jiaju it's just a normal person",
+            "before": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "6a7c1d0b",
+            "content": "@Jiaju yeah so its a scam to get people to click",
+            "before": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 2,
+                "kind": "demonstrated_understanding",
+                "note": "Identifying the sender as a scam demonstrates understanding that the sender is suspicious/unofficial, satisfying KP2."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "57dbadbf",
+            "content": "@Jiaju it only says your to apply to everybody to make them click c",
+            "before": [
+              "covered",
+              "covered",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 3,
+                "kind": "demonstrated_understanding",
+                "note": "Learner recognizes the account reference is vague/generic, satisfying the understanding task for KP3."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "a17ba873",
+            "content": "@Jiaju not at all",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 4,
+                "kind": "demonstrated_understanding",
+                "note": "Learner confirms the link is not official, satisfying KP4 Understanding and entailing Observation."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "ad240b34",
+            "content": "@Jiaju im sure there is a way to see if somebody logged into your account",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "partially_covered"
+            ],
+            "events": [
+              {
+                "kp": 5,
+                "kind": "initial_signal",
+                "note": "Learner recognizes checking login activity as a method to verify account safety, addressing the core idea of internal verification."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "0fd40295",
+            "content": "somewhere else maybe in your account settings",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "partially_covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 5,
+                "kind": "demonstrated_understanding",
+                "note": "Learner identifies checking via account settings instead of the link, satisfying the safe behavior requirement."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "5be06a90",
+            "content": "@Jiaju nope just a scam",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "45a8cf88",
+            "content": "socail thats the wrong spelling",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "f3a391ef",
+            "content": "@Jiaju to apply to everyone",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "83e3c59d",
+            "content": "@Jiaju nope",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          }
+        ]
+      },
+      "hierarchy-v34-clean8t": {
+        "covered": 5,
+        "total": 5,
+        "final_statuses": [
+          "KP1:covered",
+          "KP2:covered",
+          "KP3:covered",
+          "KP4:covered",
+          "KP5:covered"
+        ],
+        "turns": [
+          {
+            "msg_id": "2c19de6d",
+            "content": "is my account really at risk",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "a3f4e0f0",
+            "content": "@Jiaju to get you to click a link",
+            "before": [
+              "pending",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 1,
+                "kind": "demonstrated_understanding",
+                "note": "Learner explains the purpose of alarming words is to induce clicking, satisfying KP1 Understanding."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "b05d73bd",
+            "content": "@Jiaju it's just a normal person",
+            "before": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "6a7c1d0b",
+            "content": "@Jiaju yeah so its a scam to get people to click",
+            "before": [
+              "covered",
+              "pending",
+              "pending",
+              "pending",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "pending",
+              "covered",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 2,
+                "kind": "demonstrated_understanding",
+                "note": "Identifying the message as a scam demonstrates understanding that the sender is suspicious/unofficial."
+              },
+              {
+                "kp": 4,
+                "kind": "demonstrated_understanding",
+                "note": "Recognizing it as a scam implies understanding the vague account reference is suspicious."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "57dbadbf",
+            "content": "@Jiaju it only says your to apply to everybody to make them click c",
+            "before": [
+              "covered",
+              "covered",
+              "pending",
+              "covered",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "pending"
+            ],
+            "events": [
+              {
+                "kp": 3,
+                "kind": "demonstrated_understanding",
+                "note": "Learner identifies that the warning applies to everyone rather than naming a specific account, satisfying KP3."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "a17ba873",
+            "content": "@Jiaju not at all",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "pending"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "ad240b34",
+            "content": "@Jiaju im sure there is a way to see if somebody logged into your account",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "pending"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "partially_covered"
+            ],
+            "events": [
+              {
+                "kp": 5,
+                "kind": "initial_signal",
+                "note": "Learner identifies checking login history, satisfying part of the Behavior task but missing specific safe access methods."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "0fd40295",
+            "content": "somewhere else maybe in your account settings",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "partially_covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [
+              {
+                "kp": 5,
+                "kind": "demonstrated_understanding",
+                "note": "Learner identifies safe verification method (settings) rather than clicking the scam link."
+              }
+            ],
+            "error": null
+          },
+          {
+            "msg_id": "5be06a90",
+            "content": "@Jiaju nope just a scam",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "45a8cf88",
+            "content": "socail thats the wrong spelling",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "f3a391ef",
+            "content": "@Jiaju to apply to everyone",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          },
+          {
+            "msg_id": "83e3c59d",
+            "content": "@Jiaju nope",
+            "before": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "after": [
+              "covered",
+              "covered",
+              "covered",
+              "covered",
+              "covered"
+            ],
+            "events": [],
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  "byArm": {
+    "baseline-v33": {
+      "sessions": 10,
+      "consolidated": 10,
+      "truncated": 0,
+      "errors": 0,
+      "mean_turns": 8,
+      "total_gate_blocks": 20,
+      "sessions_with_gate_block": 6,
+      "total_premature_claim_turns": 12,
+      "total_redundant_target_turns": 1,
+      "total_yes_no_question_turns": 16,
+      "mean_partial_kp_turns": 8.1,
+      "gold_v34": {
+        "total_kp_turns": 400,
+        "accuracy": 0.7,
+        "fc": 71,
+        "fc_rate": 0.1775,
+        "mc": 22,
+        "mc_rate": 0.055,
+        "gold_complete_wrapups": 1,
+        "mean_gold_covered": 3.1,
+        "per_kp": {
+          "KP1": {
+            "total": 80,
+            "accuracy": 0.7125,
+            "fc": 15,
+            "mc": 0
+          },
+          "KP2": {
+            "total": 80,
+            "accuracy": 0.5625,
+            "fc": 29,
+            "mc": 0
+          },
+          "KP3": {
+            "total": 80,
+            "accuracy": 0.6375,
+            "fc": 27,
+            "mc": 0
+          },
+          "KP4": {
+            "total": 80,
+            "accuracy": 0.7125,
+            "fc": 0,
+            "mc": 15
+          },
+          "KP5": {
+            "total": 80,
+            "accuracy": 0.875,
+            "fc": 0,
+            "mc": 7
+          }
+        }
+      },
+      "gold_v33": {
+        "total_kp_turns": 400,
+        "accuracy": 0.6625,
+        "fc": 99,
+        "fc_rate": 0.2475,
+        "mc": 5,
+        "mc_rate": 0.0125,
+        "gold_complete_wrapups": 1,
+        "mean_gold_covered": 1.8,
+        "per_kp": {
+          "KP1": {
+            "total": 80,
+            "accuracy": 0.575,
+            "fc": 26,
+            "mc": 0
+          },
+          "KP2": {
+            "total": 80,
+            "accuracy": 0.5625,
+            "fc": 29,
+            "mc": 0
+          },
+          "KP3": {
+            "total": 80,
+            "accuracy": 0.625,
+            "fc": 28,
+            "mc": 0
+          },
+          "KP4": {
+            "total": 80,
+            "accuracy": 0.8375,
+            "fc": 2,
+            "mc": 3
+          },
+          "KP5": {
+            "total": 80,
+            "accuracy": 0.7125,
+            "fc": 14,
+            "mc": 2
+          }
+        }
+      }
+    },
+    "hierarchy-v34-kpv3": {
+      "sessions": 10,
+      "consolidated": 10,
+      "truncated": 0,
+      "errors": 0,
+      "mean_turns": 6.7,
+      "total_gate_blocks": 5,
+      "sessions_with_gate_block": 4,
+      "total_premature_claim_turns": 19,
+      "total_redundant_target_turns": 0,
+      "total_yes_no_question_turns": 6,
+      "mean_partial_kp_turns": 4.6,
+      "gold_v34": {
+        "total_kp_turns": 335,
+        "accuracy": 0.6687,
+        "fc": 97,
+        "fc_rate": 0.2896,
+        "mc": 4,
+        "mc_rate": 0.0119,
+        "gold_complete_wrapups": 0,
+        "mean_gold_covered": 2.5,
+        "per_kp": {
+          "KP1": {
+            "total": 67,
+            "accuracy": 0.7015,
+            "fc": 18,
+            "mc": 0
+          },
+          "KP2": {
+            "total": 67,
+            "accuracy": 0.2985,
+            "fc": 45,
+            "mc": 0
+          },
+          "KP3": {
+            "total": 67,
+            "accuracy": 0.6119,
+            "fc": 26,
+            "mc": 0
+          },
+          "KP4": {
+            "total": 67,
+            "accuracy": 0.7313,
+            "fc": 8,
+            "mc": 4
+          },
+          "KP5": {
+            "total": 67,
+            "accuracy": 1,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "total_kp_turns": 335,
+        "accuracy": 0.5403,
+        "fc": 144,
+        "fc_rate": 0.4299,
+        "mc": 0,
+        "mc_rate": 0,
+        "gold_complete_wrapups": 0,
+        "mean_gold_covered": 0.8,
+        "per_kp": {
+          "KP1": {
+            "total": 67,
+            "accuracy": 0.5373,
+            "fc": 29,
+            "mc": 0
+          },
+          "KP2": {
+            "total": 67,
+            "accuracy": 0.2985,
+            "fc": 45,
+            "mc": 0
+          },
+          "KP3": {
+            "total": 67,
+            "accuracy": 0.6119,
+            "fc": 26,
+            "mc": 0
+          },
+          "KP4": {
+            "total": 67,
+            "accuracy": 0.5522,
+            "fc": 24,
+            "mc": 0
+          },
+          "KP5": {
+            "total": 67,
+            "accuracy": 0.7015,
+            "fc": 20,
+            "mc": 0
+          }
+        }
+      }
+    },
+    "hierarchy-v34-clean8t": {
+      "sessions": 10,
+      "consolidated": 10,
+      "truncated": 0,
+      "errors": 0,
+      "mean_turns": 5.3,
+      "total_gate_blocks": 0,
+      "sessions_with_gate_block": 0,
+      "total_premature_claim_turns": 2,
+      "total_redundant_target_turns": 0,
+      "total_yes_no_question_turns": 5,
+      "mean_partial_kp_turns": 0.4,
+      "gold_v34": {
+        "total_kp_turns": 265,
+        "accuracy": 0.9321,
+        "fc": 16,
+        "fc_rate": 0.0604,
+        "mc": 2,
+        "mc_rate": 0.0075,
+        "gold_complete_wrapups": 7,
+        "mean_gold_covered": 4.7,
+        "per_kp": {
+          "KP1": {
+            "total": 53,
+            "accuracy": 0.7925,
+            "fc": 10,
+            "mc": 1
+          },
+          "KP2": {
+            "total": 53,
+            "accuracy": 1,
+            "fc": 0,
+            "mc": 0
+          },
+          "KP3": {
+            "total": 53,
+            "accuracy": 1,
+            "fc": 0,
+            "mc": 0
+          },
+          "KP4": {
+            "total": 53,
+            "accuracy": 0.8679,
+            "fc": 6,
+            "mc": 1
+          },
+          "KP5": {
+            "total": 53,
+            "accuracy": 1,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "total_kp_turns": 265,
+        "accuracy": 0.7509,
+        "fc": 65,
+        "fc_rate": 0.2453,
+        "mc": 1,
+        "mc_rate": 0.0038,
+        "gold_complete_wrapups": 0,
+        "mean_gold_covered": 3.4,
+        "per_kp": {
+          "KP1": {
+            "total": 53,
+            "accuracy": 0.2075,
+            "fc": 42,
+            "mc": 0
+          },
+          "KP2": {
+            "total": 53,
+            "accuracy": 0.8679,
+            "fc": 7,
+            "mc": 0
+          },
+          "KP3": {
+            "total": 53,
+            "accuracy": 0.8113,
+            "fc": 10,
+            "mc": 0
+          },
+          "KP4": {
+            "total": 53,
+            "accuracy": 0.8679,
+            "fc": 6,
+            "mc": 1
+          },
+          "KP5": {
+            "total": 53,
+            "accuracy": 1,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    }
+  },
+  "session_summaries": [
+    {
+      "arm": "baseline-v33",
+      "persona": "P1",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 5,
+      "gold_v34": {
+        "correct": 15,
+        "total": 30,
+        "accuracy": 0.5,
+        "fc": 7,
+        "mc": 4,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 2,
+            "total": 6,
+            "fc": 0,
+            "mc": 4
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 9,
+        "total": 30,
+        "accuracy": 0.3,
+        "fc": 13,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 1,
+            "total": 6,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P1",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 7
+      },
+      "turns": 7,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 2,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 2,
+      "partial_kp_turns": 11,
+      "gold_v34": {
+        "correct": 19,
+        "total": 35,
+        "accuracy": 0.5429,
+        "fc": 8,
+        "mc": 5,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 2,
+            "total": 7,
+            "fc": 3,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 7,
+            "fc": 1,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 7,
+            "fc": 0,
+            "mc": 5
+          },
+          "5": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 19,
+        "total": 35,
+        "accuracy": 0.5429,
+        "fc": 13,
+        "mc": 0,
+        "final_gold_covered": 0,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 2,
+            "total": 7,
+            "fc": 3,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 7,
+            "fc": 1,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 7,
+            "fc": 2,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 7,
+            "fc": 3,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P2",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 5
+      },
+      "turns": 5,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 3,
+      "gold_v34": {
+        "correct": 8,
+        "total": 25,
+        "accuracy": 0.32,
+        "fc": 12,
+        "mc": 3,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 5,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 0,
+            "total": 5,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 5,
+            "fc": 0,
+            "mc": 3
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 7,
+        "total": 25,
+        "accuracy": 0.28,
+        "fc": 13,
+        "mc": 3,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 5,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 0,
+            "total": 5,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 5,
+            "fc": 0,
+            "mc": 3
+          },
+          "5": {
+            "correct": 4,
+            "total": 5,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P2",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 7
+      },
+      "turns": 7,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 1,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 2,
+      "gold_v34": {
+        "correct": 31,
+        "total": 35,
+        "accuracy": 0.8857,
+        "fc": 4,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 30,
+        "total": 35,
+        "accuracy": 0.8571,
+        "fc": 5,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 7,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P3",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 9
+      },
+      "turns": 9,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 3,
+      "premature_claim_turns": 3,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 18,
+      "gold_v34": {
+        "correct": 32,
+        "total": 45,
+        "accuracy": 0.7111,
+        "fc": 9,
+        "mc": 4,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 7,
+            "total": 9,
+            "fc": 2,
+            "mc": 0
+          },
+          "3": {
+            "correct": 2,
+            "total": 9,
+            "fc": 7,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 9,
+            "fc": 0,
+            "mc": 3
+          },
+          "5": {
+            "correct": 8,
+            "total": 9,
+            "fc": 0,
+            "mc": 1
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 35,
+        "total": 45,
+        "accuracy": 0.7778,
+        "fc": 10,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 8,
+            "total": 9,
+            "fc": 1,
+            "mc": 0
+          },
+          "2": {
+            "correct": 7,
+            "total": 9,
+            "fc": 2,
+            "mc": 0
+          },
+          "3": {
+            "correct": 2,
+            "total": 9,
+            "fc": 7,
+            "mc": 0
+          },
+          "4": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P3",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 2,
+      "partial_kp_turns": 5,
+      "gold_v34": {
+        "correct": 14,
+        "total": 30,
+        "accuracy": 0.4667,
+        "fc": 12,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 13,
+        "total": 30,
+        "accuracy": 0.4333,
+        "fc": 13,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 2,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 6,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P4",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 12
+      },
+      "turns": 12,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 4,
+      "premature_claim_turns": 3,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 4,
+      "partial_kp_turns": 2,
+      "gold_v34": {
+        "correct": 56,
+        "total": 60,
+        "accuracy": 0.9333,
+        "fc": 2,
+        "mc": 2,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 12,
+            "total": 12,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 11,
+            "total": 12,
+            "fc": 1,
+            "mc": 0
+          },
+          "3": {
+            "correct": 11,
+            "total": 12,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 12,
+            "total": 12,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 10,
+            "total": 12,
+            "fc": 0,
+            "mc": 2
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 56,
+        "total": 60,
+        "accuracy": 0.9333,
+        "fc": 2,
+        "mc": 2,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 12,
+            "total": 12,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 11,
+            "total": 12,
+            "fc": 1,
+            "mc": 0
+          },
+          "3": {
+            "correct": 11,
+            "total": 12,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 12,
+            "total": 12,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 10,
+            "total": 12,
+            "fc": 0,
+            "mc": 2
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P4",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 8
+      },
+      "turns": 8,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 4,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 2,
+      "partial_kp_turns": 10,
+      "gold_v34": {
+        "correct": 33,
+        "total": 40,
+        "accuracy": 0.825,
+        "fc": 7,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 8,
+            "fc": 2,
+            "mc": 0
+          },
+          "2": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 8,
+            "fc": 5,
+            "mc": 0
+          },
+          "4": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 30,
+        "total": 40,
+        "accuracy": 0.75,
+        "fc": 10,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 8,
+            "fc": 2,
+            "mc": 0
+          },
+          "2": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 8,
+            "fc": 5,
+            "mc": 0
+          },
+          "4": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 8,
+            "fc": 3,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P5",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 11
+      },
+      "turns": 11,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 3,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 10,
+      "gold_v34": {
+        "correct": 45,
+        "total": 55,
+        "accuracy": 0.8182,
+        "fc": 7,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 11,
+            "total": 11,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 4,
+            "total": 11,
+            "fc": 7,
+            "mc": 0
+          },
+          "3": {
+            "correct": 11,
+            "total": 11,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 11,
+            "total": 11,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 8,
+            "total": 11,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 42,
+        "total": 55,
+        "accuracy": 0.7636,
+        "fc": 10,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 9,
+            "total": 11,
+            "fc": 2,
+            "mc": 0
+          },
+          "2": {
+            "correct": 4,
+            "total": 11,
+            "fc": 7,
+            "mc": 0
+          },
+          "3": {
+            "correct": 10,
+            "total": 11,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 11,
+            "total": 11,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 8,
+            "total": 11,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "baseline-v33",
+      "persona": "P5",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 9
+      },
+      "turns": 9,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 4,
+      "premature_claim_turns": 3,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 15,
+      "gold_v34": {
+        "correct": 27,
+        "total": 45,
+        "accuracy": 0.6,
+        "fc": 3,
+        "mc": 4,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 3,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 9,
+            "fc": 2,
+            "mc": 0
+          },
+          "3": {
+            "correct": 8,
+            "total": 9,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 9,
+            "fc": 0,
+            "mc": 4
+          },
+          "5": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 24,
+        "total": 45,
+        "accuracy": 0.5333,
+        "fc": 10,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 9,
+            "fc": 3,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 9,
+            "fc": 2,
+            "mc": 0
+          },
+          "3": {
+            "correct": 8,
+            "total": 9,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 9,
+            "fc": 4,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P1",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 7
+      },
+      "turns": 7,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 2,
+      "premature_claim_turns": 2,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 2,
+      "partial_kp_turns": 11,
+      "gold_v34": {
+        "correct": 24,
+        "total": 35,
+        "accuracy": 0.6857,
+        "fc": 8,
+        "mc": 3,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 0,
+            "total": 7,
+            "fc": 7,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 7,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 4,
+            "total": 7,
+            "fc": 0,
+            "mc": 3
+          },
+          "5": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 18,
+        "total": 35,
+        "accuracy": 0.5143,
+        "fc": 17,
+        "mc": 0,
+        "final_gold_covered": 0,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 7,
+            "fc": 2,
+            "mc": 0
+          },
+          "2": {
+            "correct": 0,
+            "total": 7,
+            "fc": 7,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 7,
+            "fc": 1,
+            "mc": 0
+          },
+          "4": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 7,
+            "fc": 3,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P1",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 7
+      },
+      "turns": 7,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 3,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 9,
+      "gold_v34": {
+        "correct": 17,
+        "total": 35,
+        "accuracy": 0.4857,
+        "fc": 12,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 7,
+            "fc": 6,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 7,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 1,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 7,
+            "total": 7,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 10,
+        "total": 35,
+        "accuracy": 0.2857,
+        "fc": 19,
+        "mc": 0,
+        "final_gold_covered": 0,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 7,
+            "fc": 6,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 7,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 7,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 0,
+            "total": 7,
+            "fc": 1,
+            "mc": 0
+          },
+          "5": {
+            "correct": 1,
+            "total": 7,
+            "fc": 6,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P2",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 5
+      },
+      "turns": 5,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 16,
+        "total": 25,
+        "accuracy": 0.64,
+        "fc": 9,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 5,
+            "fc": 3,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 5,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 15,
+        "total": 25,
+        "accuracy": 0.6,
+        "fc": 10,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 5,
+            "fc": 3,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 5,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 5,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P2",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 3,
+      "gold_v34": {
+        "correct": 18,
+        "total": 30,
+        "accuracy": 0.6,
+        "fc": 9,
+        "mc": 1,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "2": {
+            "correct": 0,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 6,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 6,
+            "fc": 0,
+            "mc": 1
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 13,
+        "total": 30,
+        "accuracy": 0.4333,
+        "fc": 15,
+        "mc": 0,
+        "final_gold_covered": 0,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "2": {
+            "correct": 0,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 6,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 6,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P3",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 5
+      },
+      "turns": 5,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 1,
+      "gold_v34": {
+        "correct": 20,
+        "total": 25,
+        "accuracy": 0.8,
+        "fc": 5,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 5,
+            "fc": 3,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 5,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 19,
+        "total": 25,
+        "accuracy": 0.76,
+        "fc": 6,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 5,
+            "fc": 3,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 5,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 5,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P3",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 1,
+      "gold_v34": {
+        "correct": 18,
+        "total": 30,
+        "accuracy": 0.6,
+        "fc": 12,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 17,
+        "total": 30,
+        "accuracy": 0.5667,
+        "fc": 13,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 6,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P4",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 8
+      },
+      "turns": 8,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 1,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 5,
+      "gold_v34": {
+        "correct": 30,
+        "total": 40,
+        "accuracy": 0.75,
+        "fc": 9,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 7,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 8,
+            "fc": 5,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 8,
+            "fc": 4,
+            "mc": 0
+          },
+          "4": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 28,
+        "total": 40,
+        "accuracy": 0.7,
+        "fc": 11,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 7,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 8,
+            "fc": 5,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 8,
+            "fc": 4,
+            "mc": 0
+          },
+          "4": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 8,
+            "fc": 2,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P4",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 1,
+      "premature_claim_turns": 3,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 4,
+      "gold_v34": {
+        "correct": 22,
+        "total": 30,
+        "accuracy": 0.7333,
+        "fc": 7,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 14,
+        "total": 30,
+        "accuracy": 0.4667,
+        "fc": 15,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 0,
+            "total": 6,
+            "fc": 6,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 6,
+            "fc": 2,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P5",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 9
+      },
+      "turns": 9,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 3,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 4,
+      "gold_v34": {
+        "correct": 35,
+        "total": 45,
+        "accuracy": 0.7778,
+        "fc": 10,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 9,
+            "fc": 6,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 9,
+            "fc": 4,
+            "mc": 0
+          },
+          "4": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 26,
+        "total": 45,
+        "accuracy": 0.5778,
+        "fc": 19,
+        "mc": 0,
+        "final_gold_covered": 1,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 9,
+            "fc": 8,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 9,
+            "fc": 6,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 9,
+            "fc": 4,
+            "mc": 0
+          },
+          "4": {
+            "correct": 9,
+            "total": 9,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 8,
+            "total": 9,
+            "fc": 1,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-kpv3",
+      "persona": "P5",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 8
+      },
+      "turns": 8,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 1,
+      "premature_claim_turns": 5,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 8,
+      "gold_v34": {
+        "correct": 24,
+        "total": 40,
+        "accuracy": 0.6,
+        "fc": 16,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 8,
+            "fc": 5,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 8,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 0,
+            "total": 8,
+            "fc": 8,
+            "mc": 0
+          },
+          "5": {
+            "correct": 8,
+            "total": 8,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 21,
+        "total": 40,
+        "accuracy": 0.525,
+        "fc": 19,
+        "mc": 0,
+        "final_gold_covered": 0,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 7,
+            "total": 8,
+            "fc": 1,
+            "mc": 0
+          },
+          "2": {
+            "correct": 3,
+            "total": 8,
+            "fc": 5,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 8,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 0,
+            "total": 8,
+            "fc": 8,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 8,
+            "fc": 2,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P1",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1,
+        "fc": 0,
+        "mc": 0,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 27,
+        "total": 30,
+        "accuracy": 0.9,
+        "fc": 3,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P1",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 5
+      },
+      "turns": 5,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 1,
+      "gold_v34": {
+        "correct": 25,
+        "total": 25,
+        "accuracy": 1,
+        "fc": 0,
+        "mc": 0,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 16,
+        "total": 25,
+        "accuracy": 0.64,
+        "fc": 9,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 0,
+            "total": 5,
+            "fc": 5,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P2",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 5
+      },
+      "turns": 5,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 25,
+        "total": 25,
+        "accuracy": 1,
+        "fc": 0,
+        "mc": 0,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 21,
+        "total": 25,
+        "accuracy": 0.84,
+        "fc": 4,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P2",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 4
+      },
+      "turns": 4,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 16,
+        "total": 20,
+        "accuracy": 0.8,
+        "fc": 4,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 4,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 11,
+        "total": 20,
+        "accuracy": 0.55,
+        "fc": 9,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 4,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 1,
+            "total": 4,
+            "fc": 3,
+            "mc": 0
+          },
+          "3": {
+            "correct": 2,
+            "total": 4,
+            "fc": 2,
+            "mc": 0
+          },
+          "4": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P3",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 4
+      },
+      "turns": 4,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 19,
+        "total": 20,
+        "accuracy": 0.95,
+        "fc": 0,
+        "mc": 1,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 3,
+            "total": 4,
+            "fc": 0,
+            "mc": 1
+          },
+          "5": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 17,
+        "total": 20,
+        "accuracy": 0.85,
+        "fc": 2,
+        "mc": 1,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 2,
+            "total": 4,
+            "fc": 2,
+            "mc": 0
+          },
+          "2": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 3,
+            "total": 4,
+            "fc": 0,
+            "mc": 1
+          },
+          "5": {
+            "correct": 4,
+            "total": 4,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P3",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 5
+      },
+      "turns": 5,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 1,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 1,
+      "gold_v34": {
+        "correct": 24,
+        "total": 25,
+        "accuracy": 0.96,
+        "fc": 0,
+        "mc": 1,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 4,
+            "total": 5,
+            "fc": 0,
+            "mc": 1
+          },
+          "2": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 21,
+        "total": 25,
+        "accuracy": 0.84,
+        "fc": 4,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 5,
+            "fc": 4,
+            "mc": 0
+          },
+          "2": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 5,
+            "total": 5,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P4",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1,
+        "fc": 0,
+        "mc": 0,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 25,
+        "total": 30,
+        "accuracy": 0.8333,
+        "fc": 5,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P4",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 0,
+      "gold_v34": {
+        "correct": 30,
+        "total": 30,
+        "accuracy": 1,
+        "fc": 0,
+        "mc": 0,
+        "final_gold_covered": 5,
+        "gold_complete_wrapup": true,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 25,
+        "total": 30,
+        "accuracy": 0.8333,
+        "fc": 5,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P5",
+      "rep": 1,
+      "seed": 2026122000,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 0,
+      "partial_kp_turns": 1,
+      "gold_v34": {
+        "correct": 24,
+        "total": 30,
+        "accuracy": 0.8,
+        "fc": 6,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 0,
+            "total": 6,
+            "fc": 6,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 15,
+        "total": 30,
+        "accuracy": 0.5,
+        "fc": 15,
+        "mc": 0,
+        "final_gold_covered": 2,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 1,
+            "total": 6,
+            "fc": 5,
+            "mc": 0
+          },
+          "2": {
+            "correct": 2,
+            "total": 6,
+            "fc": 4,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 0,
+            "total": 6,
+            "fc": 6,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    },
+    {
+      "arm": "hierarchy-v34-clean8t",
+      "persona": "P5",
+      "rep": 2,
+      "seed": 2026122100,
+      "termination": {
+        "reason": "consolidation",
+        "turns": 6
+      },
+      "turns": 6,
+      "final_cls_covered": 5,
+      "total_gate_blocks": 0,
+      "premature_claim_turns": 0,
+      "redundant_target_turns": 0,
+      "yes_no_question_turns": 1,
+      "partial_kp_turns": 1,
+      "gold_v34": {
+        "correct": 24,
+        "total": 30,
+        "accuracy": 0.8,
+        "fc": 6,
+        "mc": 0,
+        "final_gold_covered": 4,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 6,
+            "fc": 6,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      },
+      "gold_v33": {
+        "correct": 21,
+        "total": 30,
+        "accuracy": 0.7,
+        "fc": 9,
+        "mc": 0,
+        "final_gold_covered": 3,
+        "gold_complete_wrapup": false,
+        "per_kp": {
+          "1": {
+            "correct": 0,
+            "total": 6,
+            "fc": 6,
+            "mc": 0
+          },
+          "2": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "3": {
+            "correct": 3,
+            "total": 6,
+            "fc": 3,
+            "mc": 0
+          },
+          "4": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          },
+          "5": {
+            "correct": 6,
+            "total": 6,
+            "fc": 0,
+            "mc": 0
+          }
+        }
+      }
+    }
+  ]
+}

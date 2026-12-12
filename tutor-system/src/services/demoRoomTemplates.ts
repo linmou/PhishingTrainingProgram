@@ -2,8 +2,9 @@
  * Purpose: Canonical global room-template definitions that ship the improved
  * casual_peer tutor prompt and realistic multi-turn discussion threads so
  * ecological evals and browser demos use the same room data as the website.
- * Account Security, Location Sharing and Movie Meetup use the approved KP v3
- * inventories in detectionTemplates.ts for newly materialized templates.
+ * All six teaching scenarios use the approved KP v3 inventories in detectionTemplates.ts
+ * (kp-v3-2026-12-10, with Account Security cleaned-8t and Nintendo Switch cleaned-9t)
+ * for newly materialized templates.
  */
 
 import { generateSystemPrompt, PRESET_CONFIGS } from './systemPrompts';
