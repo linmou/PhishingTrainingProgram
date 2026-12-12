@@ -365,8 +365,11 @@ are not subject to the catalog's four- or five-target sizes.
 
 Saved global templates must receive the matching knowledge configuration and
 prompt update before newly created hosted rooms inherit these targets. Existing
-rooms retain their authored inventories. Deployment status and verification are
-tracked in the [document-target release record](doc_update_record/documentation_update_record_v2026_11_12_document_learning_targets.md).
+rooms retain their authored inventories. Historical rollout is recorded in the
+[document-target release record](doc_update_record/documentation_update_record_v2026_11_12_document_learning_targets.md);
+current 6-scenario KP v3 and within-KP hierarchy v3.4.2 deployment status and
+verification are tracked in the
+[within-KP hierarchy release record](doc_update_record/documentation_update_record_v2026_12_12_within_kp_hierarchy_release.md).
 
 **Available Scenarios**:
 - **Phishing detection**: Email scam identification

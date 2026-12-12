@@ -19,14 +19,14 @@ Integrated release commit: pending; merge status: topic branch only.
   - `tutor-system/src/services/detectionTemplates.ts` updated so all six teaching scenarios use `kp-v3-2026-12-10` with cleaned entangled tasks:
     - `Account Security Alert`: 5 KPs, 8 tasks (`cleaned-8t`, down from 13 entangled tasks).
     - `Nintendo Switch Deal ($19.99)`: 5 KPs, 9 tasks (`cleaned-9t`, updated from legacy KPs).
-    - `iTunes Gift Card Survey ($500)`: 5 KPs, 9 tasks (`kp-v3-2026-12-10`, updated from legacy KPs).
-    - `Contact Information Exposure`: 5 KPs, 9 tasks (`kp-v3-2026-12-10`, updated from legacy KPs).
-    - `Location Sharing Risks` (4 KPs, 7 tasks) and `Movie Meetup Social Engineering` (4 KPs, 8 tasks) already matched `kp-v3-2026-12-10`.
+    - `iTunes Gift Card Survey ($500)`: 5 KPs, 10 tasks (`kp-v3-2026-12-10`, updated from legacy KPs).
+    - `Contact Information Exposure`: 5 KPs, 8 tasks (`kp-v3-2026-12-10`, updated from legacy KPs).
+    - `Location Sharing Risks` (4 KPs, 10 tasks) and `Movie Meetup Social Engineering` (4 KPs, 10 tasks) already matched `kp-v3-2026-12-10`.
   - `tutor-system/src/services/demoRoomTemplates.ts` and `tutor-system/scripts/seed-behavior-demo-templates.js` inherit the updated inventories via `detectionTemplates.ts`.
 - **Hosted template data SQL:**
-  - `tutor-system/scripts/database/2026-12-12-within-kp-hierarchy-templates.sql` updates the 4 changed global `room_templates` rows (`Account Security Alert Scam`, `Nintendo Switch Deal Scam`, `iTunes Gift Card Survey Scam`, `Phone Number Phishing Training`) inside a single transaction with row-count, `prompt_config` shape, and single-occurrence old-prompt guards. No schema/DDL migration is required; `tutor-system/supabase/migrations/` is unchanged.
+  - `tutor-system/scripts/database/2026-12-12-within-kp-hierarchy-templates.sql` updates the 4 changed global `room_templates` rows (`Account Security Alert Scam`, `Nintendo Switch Deal Scam`, `iTunes Gift Card Survey Scam`, `Phone Number Phishing Training`) inside a single transaction with row-count, `prompt_config` shape, and single-occurrence old-prompt guards. Hosted `test_only` demo/comparison rows are intentionally out of scope of this 4-row teaching template SQL. No schema/DDL migration is required; `tutor-system/supabase/migrations/` is unchanged.
 - **Edge Function impact:**
-  - `assessment-api` bundles 17 files including `learningAnalysisPrompt.ts`, `activeTutorAgentPrompt.ts`, and `detectionTemplates.ts` (verified with `deploy-assessment-api.js --dry-run`) and must be deployed to staging and production.
+  - `assessment-api` bundles 17 files including `learningAnalysisPrompt.ts`, `activeTutorAgentPrompt.ts`, and `detectionTemplates.ts` (verified with `deploy-assessment-api.js --dry-run ciubrzggdqesgvfkpolj`) and must be deployed to staging and production.
   - `ai-api` imports none of the changed files and remains unchanged.
   - Server runtime settings remain unchanged: `OAI_MODEL` required in Edge secrets, tutor `temperature=0.3 / max_tokens=600 / enable_thinking=false`, classifier `temperature=0 / max_tokens=2400 / enable_thinking=false / 3-member strict quorum`.
 
@@ -36,9 +36,9 @@ Recorded in `evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hie
 
 - **Targeted classifier suite (26 cases, 3-vote Edge handler):** `hierarchy-v34.2` **26/26 (100.0%)** vs `baseline-v33` 15/26 (57.7%), passing all 6 categories (`understanding_entails_obs` 5/5, `behavior_entails_shallower` 5/5, `upward_non_entailment` 5/5, `cross_kp_bare_contradiction` 4/4, `vague_verdict_not_understanding` 6/6, `observation_only_kp` 1/1).
 - **6-scenario closed-loop simulation (120 sessions = 2 arms x 6 scenarios x 5 personas x 2 reps):**
-  - Overall blind-gold v3.4 accuracy: **91.9%** (`hierarchy-v34.2`) vs **78.6%** (`baseline-v33`).
-  - Phishing (30 sessions/arm): accuracy **93.4%** vs 78.3%, false-covered **1.67%** vs 5.38%, missed-covered **2.50%** vs 11.83%, gate blocks **15** vs 57, gold-complete wrap-ups **26/30** vs 16/30, mean turns **6.40** vs 7.33.
-  - Privacy (30 sessions/arm): accuracy **90.1%** vs 78.9%, missed-covered **1.00%** vs 11.19%, gate blocks **12** vs 29, mean turns **6.43** vs 7.87.
+  - Overall blind-gold v3.4 (`hierarchy-v34.2` vs `baseline-v33`, 60 sessions/arm): accuracy **91.9%** vs **78.6%**, false-covered **3.12%** (55/1764) vs **4.50%** (93/2068), missed-covered **1.81%** (32/1764) vs **11.51%** (238/2068), gate blocks **27** vs **86**, gold-complete wrap-ups **47/60** (59 consolidated, 1 error) vs **39/60** (57 consolidated, 1 truncated, 2 errors), mean turns **6.42** vs **7.60**.
+  - Phishing (30 sessions/arm): accuracy **93.4%** vs 78.3%, false-covered **1.67%** (16/960) vs 5.38% (56/1040), missed-covered **2.50%** (24/960) vs 11.83% (123/1040), gate blocks **15** vs 57, gold-complete wrap-ups **26/30** (30 consolidated, 0 errors) vs 16/30 (27 consolidated, 1 truncated, 2 errors), mean turns **6.40** vs 7.33.
+  - Privacy (30 sessions/arm): accuracy **90.1%** vs 78.9%, false-covered **4.85%** (39/804, of which 27 are `Contact Information Exposure` KP1 where the blind labeler required literal digits rather than "her phone number") vs 3.60% (37/1028), missed-covered **1.00%** (8/804) vs 11.19% (115/1028), gate blocks **12** vs 29, gold-complete wrap-ups **21/30** (29 consolidated, 1 transient error) vs 23/30 (30 consolidated, 0 errors), mean turns **6.43** vs 7.87.
 
 ## Local verification and code-smell evidence
 
@@ -50,7 +50,7 @@ Scope: **Interacting changes or shared orchestration**, per [Supabase release wo
 | Eval scoring unit tests (`node --test evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/scoring.test.cjs`) | PASS (7/7) |
 | Focused Jest suites (10 suites: `detectionTemplates`, `demoRoomTemplates`, `learningAnalysisPrompt` SHA-256 parity, `ecologicalTutorCall` SHA-256 parity, `aiService.guardMode`, `systemPrompts`, `parameterEffectiveness`, `promptfooBrevityScaffold`, `transferTutorRequestV3`, `tutor_behavior_contract`) | PASS (10 suites, 110 passed, 6 skipped, 0 failed) |
 | Regression tasks (`npm run test:tasks`) | PASS (exit 0) |
-| Edge Deno suites (`assessment-api/index.test.ts`, `assessment-api/classifierAudit.test.ts`, `ai-api/index.test.ts` with `--no-config --no-lock --unstable-sloppy-imports --allow-env --deny-net`) | PASS (120/120) |
+| Edge Deno suites (`deno test --no-config --no-lock --unstable-sloppy-imports --allow-env --deny-net --allow-run --allow-read tutor-system/supabase/functions/assessment-api/index.test.ts tutor-system/supabase/functions/assessment-api/classifierAudit.test.ts tutor-system/supabase/functions/ai-api/index.test.ts`) | PASS (120/120) |
 | Edge Deno type check (`deno check` on `assessment-api/index.ts`) | PASS (exit 0) |
 | Production frontend build (`npm run build` with inert env) | PASS (`main.c11f5277.js`, `main.3170ec88.css`) |
 | Whitespace check (`git diff --check`) | PASS (exit 0) |
