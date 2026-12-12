@@ -28,6 +28,7 @@ export function useRoomMembership(
     const [messages, setMessages] = useState<Message[]>([]);
     const [participants, setParticipants] = useState<User[]>([]);
     const [loading, setLoading] = useState(false);
+    const [generationProvenanceError, setGenerationProvenanceError] = useState<string | null>(null);
     const activeRoomId = useRef<string | null>(null);
     activeRoomId.current = currentRoom?.id ?? null;
     const joinEpoch = useRef(0);
@@ -131,6 +132,7 @@ export function useRoomMembership(
             if (roomError) throw roomError;
 
             setCurrentRoom(normalizeRoom(roomData));
+            setGenerationProvenanceError(null);
         } finally {
             setLoading(false);
         }
@@ -285,6 +287,7 @@ export function useRoomMembership(
             }
 
             let restoredAIInteractions: AIInteraction[] = [];
+            let provenanceErrorCode: string | null = null;
             if (user?.current_role === 'tutor') {
                 try {
                     const feedbackQuery = supabase
@@ -295,8 +298,27 @@ export function useRoomMembership(
                         ? await (feedbackQuery as any).order('created_at', { ascending: true })
                         : { data: [], error: null };
                     if (feedbackResult.error) {
-                        console.warn('Could not restore AI suggestion feedback:', feedbackResult.error);
+                        throw feedbackResult.error;
                     } else {
+                        const provenanceByFeedbackId = new Map<string, AIInteraction['generation_provenance']>();
+                        if (roomData.tutor_id === user.id) {
+                            try {
+                                const { data, error } = await supabase.rpc('get_room_generation_provenance_v1', {
+                                    p_room_id: roomId,
+                                    p_actor_id: user.id,
+                                });
+                                if (error) throw error;
+                                for (const row of data || []) {
+                                    provenanceByFeedbackId.set(row.suggestion_feedback_id, row.provenance);
+                                }
+                            } catch (provenanceLoadError) {
+                                console.warn('Could not restore private AI generation provenance:', provenanceLoadError);
+                                // An SDK network error carries code ''; it is still a failed read.
+                                provenanceErrorCode = (provenanceLoadError && typeof provenanceLoadError === 'object' &&
+                                    'code' in provenanceLoadError && typeof provenanceLoadError.code === 'string'
+                                    ? provenanceLoadError.code : '') || 'UNKNOWN_ERROR';
+                            }
+                        }
                         restoredAIInteractions = (feedbackResult.data || []).map((feedback: any) => ({
                             timestamp: feedback.created_at,
                             parent_message_id: feedback.parent_message_id,
@@ -314,11 +336,14 @@ export function useRoomMembership(
                             final_character: feedback.final_character,
                             tutor_id: feedback.tutor_id,
                             tutor_message_id: feedback.tutor_message_id,
-                            generation_provenance: feedback.generation_provenance,
+                            generation_provenance: provenanceByFeedbackId.get(feedback.id),
                         }));
                     }
                 } catch (feedbackLoadError) {
                     console.warn('Could not restore AI suggestion feedback:', feedbackLoadError);
+                    provenanceErrorCode = (feedbackLoadError && typeof feedbackLoadError === 'object' &&
+                        'code' in feedbackLoadError && typeof feedbackLoadError.code === 'string'
+                        ? feedbackLoadError.code : '') || 'FEEDBACK_READ_FAILED';
                 }
             }
 
@@ -333,6 +358,7 @@ export function useRoomMembership(
             ));
             setParticipants(participantsData || []);
             setAIInteractions(restoredAIInteractions);
+            setGenerationProvenanceError(provenanceErrorCode);
         } finally {
             if (epoch === joinEpoch.current) setLoading(false);
         }
@@ -346,10 +372,11 @@ export function useRoomMembership(
         setMessages([]);
         setParticipants([]);
         setAiConfig(null);
+        setGenerationProvenanceError(null);
     }, [setAiConfig]);
 
     return {
         currentRoom, setCurrentRoom, messages, setMessages, participants, loading,
-        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom,
+        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom, generationProvenanceError,
     };
 }

@@ -66,8 +66,8 @@ describe('AI Service provider failure behavior', () => {
     beforeEach(() => {
         jest.clearAllMocks();
         mockBuildAIContext.mockResolvedValue([
-            { role: 'system', content: 'You are helping a tutor guide a phishing discussion.' },
-            { role: 'user', content: 'Student: This Nintendo Switch offer looks suspicious.' }
+            { role: 'system', content: 'You are helping a tutor guide a phishing discussion.', timestamp: 1 },
+            { role: 'user', content: 'Student: This Nintendo Switch offer looks suspicious.', timestamp: 2 }
         ]);
         configureSupabaseMocks();
         mockSupabaseInvoke.mockResolvedValue({
@@ -89,14 +89,16 @@ describe('AI Service provider failure behavior', () => {
     });
 
     it('accepts a successful structured Qwen decision', async () => {
-        mockSupabaseInvoke.mockResolvedValue({
-            data: { content: JSON.stringify({
-                reason: 'The student is examining the sender address.',
-                decision: { guard_mode: false, instruction: 'scaffolding' },
-                response: 'What makes the sender address look suspicious to you?'
-            }) },
-            error: null
+        const content = JSON.stringify({
+            reason: 'The student is examining the sender address.',
+            decision: { guard_mode: false, instruction: 'scaffolding' },
+            response: 'What makes the sender address look suspicious to you?'
         });
+        mockSupabaseInvoke.mockImplementation(async (_name, { body }) => ({
+            data: { content, provenance_attempt: {
+                request: { ...body, model: OAI_MODEL }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
+            } }, error: null
+        }));
 
         const result = await generateTutorSuggestion('room-123', 'tutor-123');
         expect(result.success).toBe(true);

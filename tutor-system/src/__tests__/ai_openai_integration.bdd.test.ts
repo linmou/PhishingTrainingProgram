@@ -84,7 +84,11 @@ describe('Qwen API integration through Supabase', () => {
   it('sends the configured chat payload through ai-api without browser provider settings', async () => {
     const { supabase } = require('../services/supabase');
     const invoke = supabase.functions.invoke as jest.Mock;
-    invoke.mockResolvedValue({ data: { content: DECISION, model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null });
+    invoke.mockImplementation(async (_name: string, { body }: { body: Record<string, unknown> }) => {
+      const request = { model: 'qwen3.5-flash', ...body };
+      const output = { choices: [{ message: { content: DECISION }, finish_reason: 'stop' }] };
+      return { data: { content: DECISION, model: 'qwen3.5-flash', finish_reason: 'stop', provenance_attempt: { request, output } }, error: null };
+    });
 
     const { TutorSuggestionService } = await import('../services/aiService');
     const result = await TutorSuggestionService.generateSuggestion([

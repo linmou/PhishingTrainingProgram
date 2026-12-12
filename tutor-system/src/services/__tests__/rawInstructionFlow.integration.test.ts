@@ -41,7 +41,7 @@ describe('raw tutor instruction integration flow', () => {
       finalResponse: parsedDecision.suggested_response,
       tutorAction: 'accepted',
       responseTimeMs: 250,
-      contextMessages: ['student-message-1']
+      contextMessages: ['student-message-1'], generationProvenance: { model: 'fixture', attempts: [] }
     });
 
     expect(parsedDecision.instruction).toBe('correction');

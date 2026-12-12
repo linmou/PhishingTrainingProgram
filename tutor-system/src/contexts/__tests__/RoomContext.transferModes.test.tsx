@@ -383,9 +383,13 @@ describe('RoomContext transfer turn modes', () => {
       };
       return query;
     });
-    (supabase.functions.invoke as jest.Mock).mockResolvedValue({ data: { content: JSON.stringify({
-      reason: 'Fixture evidence', decision: { guard_mode: false, instruction: 'scaffolding' }, response: 'Fixture response',
-    }) }, error: null });
+    (supabase.functions.invoke as jest.Mock).mockImplementation(async (_name: string, { body }: any) => {
+      const content = JSON.stringify({
+        reason: 'Fixture evidence', decision: { guard_mode: false, instruction: 'scaffolding' }, response: 'Fixture response',
+      });
+      const request = { model: 'provider-model', ...body };
+      return { data: { content, provenance_attempt: { request, output: { choices: [{ message: { content } }] } } }, error: null };
+    });
     (generateTutorSuggestion as jest.Mock).mockImplementation(
       jest.requireActual('../../services/aiService').generateTutorSuggestion);
     await act(async () => { await room!.generateAIResponse(); });

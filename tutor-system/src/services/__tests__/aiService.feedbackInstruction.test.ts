@@ -34,7 +34,7 @@ describe('AI feedback raw instruction persistence', () => {
       false,
       'correction',
       'The learner made a false inference.',
-      true
+      true, { generationProvenance: { model: 'fixture', attempts: [] } }
     );
 
     expect(mockInsert).toHaveBeenCalledWith(expect.objectContaining({
@@ -61,7 +61,7 @@ describe('AI feedback raw instruction persistence', () => {
       true,
       null,
       'The learner deliberately repeated unrelated content.',
-      true
+      true, { generationProvenance: { model: 'fixture', attempts: [] } }
     );
 
     expect(mockInsert).toHaveBeenCalledWith(expect.objectContaining({
@@ -87,7 +87,7 @@ describe('AI feedback raw instruction persistence', () => {
       false,
       'protective_instruction',
       'The learner proposed an unsafe action.',
-      false
+      false, { generationProvenance: { model: 'fixture', attempts: [] } }
     );
 
     expect(mockInsert).toHaveBeenCalledWith(expect.objectContaining({

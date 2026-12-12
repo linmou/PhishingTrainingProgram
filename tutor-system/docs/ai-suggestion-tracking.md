@@ -1,8 +1,8 @@
 # AI Suggestion Tracking Implementation
 
 > Intent: Document how AI suggestions are displayed, transferred to the composer, and tracked after the Guard Mode UI update.
-> Updated: 2026-10-14
-> Commit ID (baseline): `83690fe59f26b8b4edd89255d410775bd2424d1d`
+> Updated: 2026-12-12
+> Commit ID (baseline): `7da3956d`
 
 ## Overview
 This implementation modifies the AI assistant to only provide suggestions (not create posts), tracks how tutors interact with these suggestions, and records the Guard Mode decision separately from the reviewed wording.
@@ -10,7 +10,7 @@ This implementation modifies the AI assistant to only provide suggestions (not c
 ## Key Changes
 
 ### 1. Database Schema
-The `ai_suggestion_feedback` table tracks tutor interactions with AI suggestions. The canonical current migrations are `023_guard_mode.sql` and `024_raw_instruction.sql`; the earlier `004_ai_suggestion_feedback.sql` definition is retained below as historical context:
+The public `ai_suggestion_feedback` table tracks tutor review metadata. Raw generation requests and responses for phishing and cyberbullying belong in `private.ai_generation_provenance`, keyed by feedback ID. Pending migration `20261212100000_private_generation_provenance.sql` moves existing payloads, intercepts future inserts/updates, and constrains the public transport column to NULL. Deleting either the feedback row or its room cascades to the private payload. The earlier `004_ai_suggestion_feedback.sql` definition below is historical context:
 
 ```sql
 -- Run this migration in Supabase SQL Editor
@@ -52,6 +52,12 @@ Guard Mode uses `supabase/migrations/023_guard_mode.sql`. Migration `024_raw_ins
 - Stores the tutor's final response for comparison
 - Maintains context of which messages were used to generate the suggestion
 - Preserves the model's raw instructional decision for accepted, modified, rejected, and ignored suggestions
+- Stores `generation_provenance` for each reviewed phishing suggestion: `{ model, attempts: [{ ordinal, request, output?, error? }] }`. `request` is the exact JSON payload sent by `ai-api`, including its configured model and normalized messages; `output` retains the full provider response (or the raw text when it is not JSON). Invalid/truncated completions retain both output and the validation error. Provider HTTP/network failures retain the request and `AI_PROVIDER_ERROR`, without credential headers or provider error details.
+- One ordered attempt list includes the first draft, every consolidation-gate redraft, and format-repair retries. Client prompt version/source commit are omitted because arbitrary saved room prompts have no authoritative version metadata. Cyberbullying keeps its existing versioned provenance.
+- Accepted/modified sends pass provenance through `send_reviewed_tutor_response.p_generation_provenance`; rejected/ignored feedback inserts it directly. Both paths use one BEFORE row trigger to store the object privately and clear the public column before storage/RETURNING. Character-review validation runs first. The pending suggestion and local interaction export retain the same object. Missing provenance blocks a review write. For both practices, a failed feedback write keeps the draft and surfaces through the page's existing notice. Reject/Dismiss explains that the rejection could not be saved and invites retry; generation/regeneration use their existing error path.
+- A failed generation returns its collected attempts with `success: false`; it creates no suggestion row. Browser-to-Edge transport failures cannot supply an exact provider payload. Debug dummy suggestions identify `model: "debug-dummy"` with no provider attempts.
+
+The private table requires a JSON object with an `attempts` array. Historical non-null objects are copied exactly; malformed historical shapes abort the migration. Historical null records cannot be reconstructed. The client requires the updated `ai-api` for tutoring suggestions and the private-storage migration for owner provenance reloads. Local verification and delivery limitations are recorded in [the issue #148 record](doc_update_record/documentation_update_record_v2026_12_12_phishing_provenance.md#private-storage-nfr-3ad-12).
 
 ### 4. Export Functionality
 The download feature now supports two formats:
@@ -69,12 +75,16 @@ The download feature now supports two formats:
 - Full AI interaction history
 - Summary statistics
 
+On room reload, the owner calls `get_room_generation_provenance_v1(p_room_id, p_actor_id)` once and merges `{ suggestion_feedback_id, provenance, created_at }` rows into feedback by ID. The SECURITY DEFINER RPC checks that the supplied actor is the room's active tutor, following the cooperative identity convention in NFR-4/R9; other actors receive `FORBIDDEN`. Anon/authenticated roles have RPC execution permission but no direct private-table access. Other room viewers receive no provenance. An empty or failed RPC leaves ordinary interaction history available without raw payloads.
+
+Owner JSON exports report `generation_provenance_status: "complete"` only after both the feedback read and private provenance RPC succeed, including empty results. A failure in either read is logged and reports `"unavailable"` with `generation_provenance_error_code` (or `FEEDBACK_READ_FAILED` for feedback failures and `UNKNOWN_ERROR` for RPC failures if no code was supplied); TXT exports include the same status and error code on one line. A successful room reload clears the failure marker. This status describes the read outcome, not whether historical records originally contained provenance. Local repair verification is recorded in [the audit-fix record](doc_update_record/documentation_update_record_v2026_12_12_provenance_audit_fixes.md).
+
 ## How to Apply the Migration
 
-1. **Against a configured Supabase endpoint**:
-   - Apply migrations through `024_raw_instruction.sql`
-   - Verify the old RPC overload is absent and the new 12-argument signature is callable
-   - Hosted test-room/template writes are permitted for the browser evaluation when explicitly authorized; hosted schema migration still requires separate authorization
+1. **Database prerequisites**:
+   - Follow the release workflow and first validate `20261212100000_private_generation_provenance.sql` against a disposable local baseline.
+   - The practice write gate stays open: the client contract is unchanged, management sessions bypass the gate, and an exclusive lock (5-second lock timeout) drains feedback writers during the backfill.
+   - Verify public provenance is NULL, both write paths retain private payloads, owner RPC reads succeed and room/feedback deletion removes those payloads. The reviewed-send RPC signature is unchanged.
 
 2. **Test the Features**:
    - Login as a tutor

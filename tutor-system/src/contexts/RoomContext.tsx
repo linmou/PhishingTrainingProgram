@@ -83,6 +83,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         startTime: number;
         contextMessages: string[];
         aiConfigSnapshot?: AIAssistantConfigSnapshot;
+        generationProvenance?: Record<string, unknown>;
     } | null>(null);
     // True while a reviewed delivery is in flight, so one tab cannot deliver twice.
     const deliveryInFlightRef = useRef(false);
@@ -91,7 +92,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { user } = useAuth();
     const {
         currentRoom, setCurrentRoom, messages, setMessages, participants, loading,
-        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom,
+        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom, generationProvenanceError,
     } = useRoomMembership(user, setAIInteractions, setAiConfig);
     // The messages on screen right now, read when a learner action starts.
     const messagesRef = useRef(messages);
@@ -315,7 +316,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 contextMessages: currentSuggestionContext.contextMessages,
                 rawCharacter: cyberbullyingDraft?.raw_character,
                 finalCharacter: currentRoom.practice_type === 'cyberbullying' ? finalCharacter : null,
-                generationProvenance: cyberbullyingDraft?.generation_provenance,
+                generationProvenance: currentSuggestionContext.generationProvenance,
             });
 
             setMessages(prev => mergeRoomMessages(prev, [addDisplayNameToMessage(reviewedResult.message, participants)]));
@@ -338,7 +339,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 final_character: cyberbullyingDraft ? finalCharacter : undefined,
                 tutor_id: user.id,
                 tutor_message_id: reviewedResult.message.id,
-                generation_provenance: cyberbullyingDraft?.generation_provenance,
+                generation_provenance: currentSuggestionContext.generationProvenance,
             }]);
             clearAISuggestion();
             return;
@@ -414,7 +415,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         suggestion: string,
         parentMessageId: string,
         parentMessageContent: string,
-        result: { contextMessages: string[]; appliedConfig?: AIAssistantConfigSnapshot; cyberbullyingDraft?: CyberbullyingSuggestion }
+        result: { contextMessages: string[]; appliedConfig?: AIAssistantConfigSnapshot; cyberbullyingDraft?: CyberbullyingSuggestion; generation_provenance?: Record<string, unknown> }
     ) => {
         const finalGuardMode = decision.guard_mode;
         setCyberbullyingDraft(result.cyberbullyingDraft ?? null);
@@ -430,7 +431,8 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
             parentMessageContent,
             startTime: Date.now(),
             contextMessages: result.contextMessages,
-            aiConfigSnapshot: result.appliedConfig
+            aiConfigSnapshot: result.appliedConfig,
+            generationProvenance: result.cyberbullyingDraft?.generation_provenance ?? result.generation_provenance,
         });
     };
 
@@ -939,6 +941,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 messageFeedbackStats,
                 feedbackSummary,
                 aiInteractions,
+                generationProvenanceError,
                 participants,
                 userRole,
                 userId,
@@ -961,6 +964,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 messages,
                 messageFeedbackStats,
                 aiInteractions,
+                generationProvenanceError,
                 userRole,
                 userId,
             });
@@ -1106,7 +1110,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     rawCharacter: cyberbullyingDraft.raw_character,
                     finalCharacter,
                     generationProvenance: cyberbullyingDraft.generation_provenance,
-                } : undefined
+                } : { generationProvenance: currentSuggestionContext.generationProvenance! }
             );
 
             // Add to local interactions for export
@@ -1127,13 +1131,13 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 raw_character: cyberbullyingDraft?.raw_character,
                 final_character: cyberbullyingDraft ? finalCharacter : undefined,
                 tutor_id: user.id,
-                generation_provenance: cyberbullyingDraft?.generation_provenance,
+                generation_provenance: currentSuggestionContext.generationProvenance,
             };
 
             setAIInteractions(prev => [...prev, interaction]);
         } catch (error) {
             console.error('Failed to record AI feedback:', error);
-            // Don't throw - we don't want to interrupt the user flow
+            throw error;
         }
     };
 

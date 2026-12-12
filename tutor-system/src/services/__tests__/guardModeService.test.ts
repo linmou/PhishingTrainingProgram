@@ -51,7 +51,7 @@ describe('guardModeService', () => {
             finalResponse: 'Stop and verify the destination.',
             tutorAction: 'accepted',
             responseTimeMs: 321,
-            contextMessages: ['student-message-1']
+            contextMessages: ['student-message-1'], generationProvenance: { model: 'fixture', attempts: [] }
         })).resolves.toEqual(response);
 
         expect(supabase.rpc).toHaveBeenCalledWith('send_reviewed_tutor_response', expect.objectContaining({
@@ -84,7 +84,7 @@ describe('guardModeService', () => {
             finalResponse: 'Please stop and verify first.',
             tutorAction: 'modified',
             responseTimeMs: 100,
-            contextMessages: []
+            contextMessages: [], generationProvenance: { model: 'fixture', attempts: [] }
         })).rejects.toThrow('transaction failed');
 
         expect(supabase.rpc).toHaveBeenCalledWith('send_reviewed_tutor_response',

@@ -326,11 +326,14 @@ defineFeature(feature, (test) => {
       const responseText = prompt.includes('Focus on practical examples')
         ? 'For example, a fake delivery notice may ask you to enter a password on a copied website.'
         : nextSuggestion;
-      return { data: { content: JSON.stringify({
-          reason: 'The student asked a learning question.',
-          decision: { guard_mode: false, instruction: 'explanation' },
-          response: responseText,
-        }), model: OAI_MODEL, finish_reason: 'stop' }, error: null };
+      const content = JSON.stringify({
+        reason: 'The student asked a learning question.',
+        decision: { guard_mode: false, instruction: 'explanation' },
+        response: responseText,
+      });
+      const request = { model: OAI_MODEL, ...body };
+      const output = { choices: [{ message: { content }, finish_reason: 'stop' }] };
+      return { data: { content, model: OAI_MODEL, finish_reason: 'stop', provenance_attempt: { request, output } }, error: null };
     });
   });
 
@@ -435,6 +438,7 @@ defineFeature(feature, (test) => {
     });
     then('the system should track the suggestion as "accepted"', () => {
       expect(reviewedRows[0]).toMatchObject({ p_tutor_action: 'accepted', p_content: nextSuggestion, p_ai_suggestion: nextSuggestion });
+      expect(reviewedRows[0].p_generation_provenance.attempts.length).toBeGreaterThan(0);
     });
   });
 
@@ -447,7 +451,10 @@ defineFeature(feature, (test) => {
     });
     when('the tutor clicks the "Reject" button', () => fireEvent.click(screen.getByRole('button', { name: 'Reject' })));
     then('the suggestion box should disappear', async () => waitFor(() => expect(screen.queryByText(nextSuggestion)).not.toBeInTheDocument()));
-    and('the system should track the suggestion as "rejected"', () => expect(feedbackRows).toContainEqual(expect.objectContaining({ tutor_action: 'rejected', ai_suggestion: nextSuggestion })));
+    and('the system should track the suggestion as "rejected"', () => {
+      expect(feedbackRows).toContainEqual(expect.objectContaining({ tutor_action: 'rejected', ai_suggestion: nextSuggestion }));
+      expect(feedbackRows[0].generation_provenance.attempts.length).toBeGreaterThan(0);
+    });
     and('the message input should remain empty', () => expect(screen.getByPlaceholderText('Write a comment...')).toHaveValue(''));
   });
 
@@ -467,7 +474,10 @@ defineFeature(feature, (test) => {
       fireEvent.click(screen.getByTitle('Send comment'));
       await waitFor(() => expect(reviewedRows).toHaveLength(1));
     });
-    then('the system should track the suggestion as "modified"', () => expect(reviewedRows[0]).toMatchObject({ p_tutor_action: 'modified', p_content: 'Phishing is a type of cyber attack where...' }));
+    then('the system should track the suggestion as "modified"', () => {
+      expect(reviewedRows[0]).toMatchObject({ p_tutor_action: 'modified', p_content: 'Phishing is a type of cyber attack where...' });
+      expect(reviewedRows[0].p_generation_provenance.attempts.length).toBeGreaterThan(0);
+    });
     and('the final response should be recorded', () => expect(messages).toContainEqual(expect.objectContaining({ content: 'Phishing is a type of cyber attack where...', user_role: 'tutor' })));
   });
 
@@ -508,6 +518,7 @@ defineFeature(feature, (test) => {
       const rawExport = await captureDownload('json');
       const exported = JSON.parse(String(rawExport));
       expect(exported.ai_interactions).toHaveLength(6);
+      exported.ai_interactions.forEach((row: any) => expect(row.generation_provenance.attempts.length).toBeGreaterThan(0));
       expect([...feedbackRows, ...reviewedRows]).toHaveLength(6);
     });
     and('each interaction should include response time metrics', async () => {

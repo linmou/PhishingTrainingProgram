@@ -57,6 +57,7 @@ const renderPublicQuestionLines = (message: Message): string[] => {
 };
 
 interface BuildRoomExportDataArgs {
+  generationProvenanceError?: string | null;
   room: Room;
   messages: Message[];
   messageFeedbackStats: Record<string, MessageFeedbackStats>;
@@ -69,6 +70,7 @@ interface BuildRoomExportDataArgs {
 }
 
 interface BuildRoomTextExportArgs {
+  generationProvenanceError?: string | null;
   room: Room;
   messages: Message[];
   messageFeedbackStats: Record<string, MessageFeedbackStats>;
@@ -195,6 +197,7 @@ export const buildTutorInteractionText = (interaction: AIInteraction, index: num
 };
 
 export const buildRoomTextExport = ({
+  generationProvenanceError,
   room,
   messages,
   messageFeedbackStats,
@@ -235,6 +238,9 @@ export const buildRoomTextExport = ({
   return [
     `Room: ${room.title}`,
     `Created: ${new Date(room.created_at).toISOString()}`,
+    ...(isTutor && room.tutor_id === userId ? [generationProvenanceError
+      ? `Generation provenance: unavailable (could not be loaded; error code: ${generationProvenanceError}).`
+      : 'Generation provenance: complete.'] : []),
     ...(isTutor ? [
       `Assessment condition: ${roomAssessmentCondition(room)}`,
       `AI Assistant: ${room.ai_assistant_enabled ? 'Enabled' : 'Disabled'}`,
@@ -272,6 +278,7 @@ export const buildRoomTextExport = ({
 };
 
 export const buildRoomExportData = ({
+  generationProvenanceError,
   room,
   messages,
   messageFeedbackStats,
@@ -342,6 +349,10 @@ export const buildRoomExportData = ({
   exportData.room.ai_enabled = room.ai_assistant_enabled;
   exportData.room.ai_model = room.ai_assistant_model;
   exportData.ai_interactions = aiInteractions;
+  if (room.tutor_id === userId) {
+    exportData.generation_provenance_status = generationProvenanceError ? 'unavailable' : 'complete';
+    if (generationProvenanceError) exportData.generation_provenance_error_code = generationProvenanceError;
+  }
   exportData.export_metadata.total_ai_interactions = aiInteractions.length;
 
   return exportData;

@@ -42,8 +42,8 @@ function response(body: unknown, status = 200): Response {
   });
 }
 
-function fail(code: string, status: number): Response {
-  return response({ error: { code } }, status);
+function fail(code: string, status: number, attempt?: Record<string, unknown>): Response {
+  return response({ error: { code }, ...(attempt?.request ? { data: { provenance_attempt: { ...attempt, error: code } } } : {}) }, status);
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -120,8 +120,10 @@ function providerPayload(request: ChatRequest, model: string): Record<string, un
   };
 }
 
-async function generateChat(deps: AiApiDependencies, request: ChatRequest): Promise<Record<string, unknown>> {
+async function generateChat(deps: AiApiDependencies, request: ChatRequest, attempt?: Record<string, unknown>): Promise<Record<string, unknown>> {
   const provider = providerConfig(deps);
+  const payload = providerPayload(request, provider.model);
+  if (attempt) attempt.request = payload;
   let providerResponse: Response;
   try {
     providerResponse = await deps.fetch(`${provider.baseUrl}/chat/completions`, {
@@ -130,15 +132,18 @@ async function generateChat(deps: AiApiDependencies, request: ChatRequest): Prom
         'Content-Type': 'application/json',
         Authorization: `Bearer ${provider.key}`,
       },
-      body: JSON.stringify(providerPayload(request, provider.model)),
+      body: JSON.stringify(payload),
     });
   } catch {
     throw new Error('AI_PROVIDER_ERROR');
   }
   if (!providerResponse.ok) throw new Error('AI_PROVIDER_ERROR');
 
-  const payload = await providerResponse.json().catch(() => null);
-  const choice = isRecord(payload) && Array.isArray(payload.choices) ? payload.choices[0] : null;
+  const rawOutput = await providerResponse.text();
+  let output: unknown = rawOutput;
+  try { output = JSON.parse(rawOutput); } catch { /* Retain malformed provider output for the audit. */ }
+  if (attempt) attempt.output = output;
+  const choice = isRecord(output) && Array.isArray(output.choices) ? output.choices[0] : null;
   const message = isRecord(choice) ? choice.message : null;
   const content = isRecord(message) ? message.content : null;
   if (!isRecord(choice) || typeof content !== 'string') throw new Error('AI_OUTPUT_INVALID');
@@ -240,24 +245,26 @@ export function createAiApiHandler(deps: AiApiDependencies) {
       return fail('INVALID_REQUEST', 400);
     }
 
+    const attempt: Record<string, unknown> = {};
     try {
       if (isRecord(body) && body.operation !== undefined) {
         return response({ ok: true, data: await cyberbullyingOperation(deps, request, body) });
       }
       const chatRequest = parseChatRequest(body);
-      return response({ ok: true, data: await generateChat(deps, chatRequest) });
+      const completion = await generateChat(deps, chatRequest, attempt);
+      return response({ ok: true, data: { ...completion, provenance_attempt: attempt } });
     } catch (error) {
       const code = error instanceof Error ? error.message : 'AI_PROVIDER_ERROR';
       if (code === 'INVALID_REQUEST') return fail(code, 400);
       if (code === 'AI_PROVIDER_NOT_CONFIGURED') return fail(code, 503);
-      if (code === 'AI_OUTPUT_INVALID') return fail(code, 502);
+      if (code === 'AI_OUTPUT_INVALID') return fail(code, 502, attempt);
       if (code === 'AI_OUTPUT_TRUNCATED') return fail(code, 502);
       if (code === 'CONTEXT_TOO_LARGE') return fail(code, 413);
       if (code === 'FORBIDDEN' || code === 'UNAUTHORIZED') return fail(code, 403);
       if (code === 'CLIENT_RELOAD_REQUIRED' || code === 'PRACTICE_MAINTENANCE') return fail(code, 409);
       if (['INVALID_CHARACTER', 'LEARNER_MESSAGE_REQUIRED', 'AI_DISABLED'].includes(code)) return fail(code, 400);
       if (code === 'PERSISTENCE_FAILED' || code === 'APPLICATION_DATA_NOT_CONFIGURED') return fail(code, 503);
-      return fail('AI_PROVIDER_ERROR', 502);
+      return fail('AI_PROVIDER_ERROR', 502, attempt);
     }
   };
 }

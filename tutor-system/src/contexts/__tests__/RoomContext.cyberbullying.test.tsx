@@ -1,7 +1,10 @@
+// Test responsibility: RoomContext.tsx drafts and review persistence; RoomPagePost.tsx/AISuggestionBox.tsx failure notices and retry.
 import { renderRoomProvider } from '../../test-support/renderRoomProvider';
-// // Test responsibility: RoomContext.tsx browser drafts, shared review logging, saved comments, and character projection.
 import React from 'react';
-import { act, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import RoomPagePost from '../../pages/RoomPagePost';
 import { useRoom } from '../RoomContext';
 import { useAuth } from '../AuthContext';
 import { supabase } from '../../services/supabase';
@@ -15,7 +18,7 @@ import { resolveMessagePresentation } from '../../utils/messagePresentation';
 import { projectRoomMessage } from '../transferAssessmentUiAdapter';
 
 jest.mock('../../services/supabase', () => ({
-  supabase: { channel: jest.fn(), from: jest.fn(), functions: { invoke: jest.fn() } }, validateRoomPassword: jest.fn(),
+  supabase: { channel: jest.fn(), removeChannel: jest.fn(), from: jest.fn(), rpc: jest.fn(), functions: { invoke: jest.fn() } }, validateRoomPassword: jest.fn(),
   getMessageFeedbackStats: jest.fn(), getUserMessageFeedback: jest.fn(), getRoomFeedbackSummary: jest.fn(),
 }));
 jest.mock('../../services/aiService', () => ({
@@ -27,8 +30,15 @@ jest.mock('../../services/checklistService', () => ({
 }));
 jest.mock('../../services/guardModeService', () => ({ sendReviewedTutorResponse: jest.fn(), setRoomGuardMode: jest.fn() }));
 jest.mock('../AuthContext', () => ({ useAuth: jest.fn() }));
+jest.mock('../../components/ChecklistPanel', () => () => null);
+jest.mock('../../components/AIAssistantSettings', () => () => null);
+jest.mock('../../components/StudentAIToneControl', () => () => null);
+jest.mock('../../components/RoomPost', () => () => null);
+jest.mock('../../components/CommentInput', () => () => null);
 
 const cyberRoom: Room = { ...transferRoom, practice_type: 'cyberbullying', transfer_learning_enabled: false };
+let fixtureRoom = cyberRoom;
+const insertFeedback = jest.fn();
 const learnerMessage = { ...learnerAMessageRow, content: 'I can check how Dylan feels.' };
 const draft: CyberbullyingSuggestion = {
   room_id: cyberRoom.id, parent_message_id: learnerMessage.id,
@@ -51,13 +61,15 @@ const realAnalyzeStudentMessages = jest.requireActual('../../services/checklistS
 
 beforeEach(() => {
   jest.clearAllMocks();
+  fixtureRoom = cyberRoom;
   window.localStorage.clear();
   window.sessionStorage.clear();
   (useAuth as jest.Mock).mockReturnValue({ user: tutorUser, loading: false });
   (getAIConfig as jest.Mock).mockResolvedValue(null);
   (supabase.channel as jest.Mock).mockReturnValue({ on: jest.fn().mockReturnThis(), subscribe: jest.fn().mockReturnThis(), unsubscribe: jest.fn() });
   (supabase.from as jest.Mock).mockImplementation((table: string) => {
-    const result = table === 'rooms' ? cyberRoom : table === 'messages' ? [learnerMessage] : table === 'users' ? [tutorUser, learnerAUser] : [];
+    if (table === 'ai_suggestion_feedback') return { insert: insertFeedback };
+    const result = table === 'rooms' ? fixtureRoom : table === 'messages' ? [learnerMessage] : table === 'users' ? [tutorUser, learnerAUser] : [];
     const query: any = {
       select: jest.fn(() => query), eq: jest.fn(() => query), in: jest.fn(() => query), order: jest.fn(() => query),
       limit: jest.fn(() => query), abortSignal: jest.fn(() => query), gt: jest.fn(() => query),
@@ -80,6 +92,56 @@ async function mount() {
   await act(async () => { await room.joinRoom(cyberRoom.id); });
   await waitFor(() => expect(room.currentRoom?.id).toBe(cyberRoom.id));
 }
+
+// Real page, suggestion controls and provider: a failed write must remain retryable in either practice.
+test.each(['phishing', 'cyberbullying'].flatMap(practice =>
+  ['Reject', 'Dismiss', 'Generate', 'Regenerate'].map(action => [practice, action])
+))('%s %s keeps the draft and shows a failure until retry succeeds', async (practice, action) => {
+  fixtureRoom = { ...cyberRoom, practice_type: practice as Room['practice_type'],
+    assessment_timing: 'exit', in_room_assessment_enabled: false };
+  if (practice === 'phishing') {
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      ...response(), cyberbullyingDraft: undefined, generation_provenance: { model: 'fixture' },
+    });
+  }
+  Object.defineProperty(window.HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: jest.fn() });
+  jest.spyOn(window, 'alert').mockImplementation(() => {});
+  jest.spyOn(console, 'error').mockImplementation(() => {});
+  renderRoomProvider(<MemoryRouter initialEntries={[`/room/${cyberRoom.id}`]}>
+    <Probe />
+    <Routes><Route path="/room/:roomId" element={<RoomPagePost />} /></Routes>
+  </MemoryRouter>);
+  await waitFor(() => expect(room.currentRoom?.id).toBe(cyberRoom.id));
+  await act(async () => { await room.generateAIResponse(); });
+  if (practice === 'cyberbullying') await act(async () => { room.updateFinalCharacter('educator'); });
+  const savedDraft = room.cyberbullyingDraft;
+  const savedDecision = room.aiDecision;
+  (recordAISuggestionFeedback as jest.Mock).mockRejectedValueOnce(new Error('write failed'));
+  const control = () => action === 'Dismiss' ? screen.getByTitle('Dismiss suggestion')
+    : action === 'Generate' ? screen.getByTitle(/Generate AI Response/)
+    : screen.getByRole('button', { name: action });
+
+  fireEvent.click(control());
+  await waitFor(() => expect(document.querySelector('.transfer-turn-status [role="status"]')).toBeVisible());
+  expect(room.aiSuggestion).toBe(draft.raw_response);
+  expect(room.aiDecision).toEqual(savedDecision);
+  expect(room.cyberbullyingDraft).toEqual(savedDraft);
+  if (practice === 'cyberbullying') expect(room.finalCharacter).toBe('educator');
+  expect(room.loadingAI).toBe(false);
+  expect(generateTutorSuggestion).toHaveBeenCalledTimes(1);
+  expect(recordAISuggestionFeedback).toHaveBeenCalledTimes(1);
+
+  fireEvent.click(control());
+  await waitFor(() => expect(recordAISuggestionFeedback).toHaveBeenCalledTimes(2));
+  if (action === 'Reject' || action === 'Dismiss') {
+    await waitFor(() => expect(room.aiSuggestion).toBeNull());
+    expect(screen.queryByRole('button', { name: 'Reject' })).not.toBeInTheDocument();
+  } else {
+    await waitFor(() => expect(generateTutorSuggestion).toHaveBeenCalledTimes(2));
+    expect(room.aiSuggestion).toBe(draft.raw_response);
+  }
+  expect(document.querySelector('.transfer-turn-status [role="status"]')).not.toBeInTheDocument();
+});
 
 test.each(['missing', 'another user', 'unreadable'])('generates with the active tutor identity when browser storage is %s', async (storageState) => {
   await mount();
@@ -254,4 +316,66 @@ test('discard invalidates a late generation result without publishing or restori
   expect(room.cyberbullyingDraft).toBeNull();
   expect(room.aiSuggestion).toBeNull();
   expect(sendReviewedTutorResponse).not.toHaveBeenCalled();
+});
+
+// Covers RoomContext.tsx -> guardModeService.ts / aiService.ts: real persistence adapters keep phishing provenance for every review action.
+describe('phishing review provenance', () => {
+  const provenance = {
+    model: 'provider-model', attempts: [{ ordinal: 1,
+      request: { model: 'provider-model', messages: [{ role: 'user', content: 'Check this link.' }], max_tokens: 600 },
+      output: { choices: [{ message: { content: 'Raw provider response' }, finish_reason: 'stop' }] },
+    }],
+  };
+  beforeEach(() => {
+    fixtureRoom = { ...cyberRoom, practice_type: 'phishing', assessment_timing: 'exit', in_room_assessment_enabled: false };
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      success: true, suggestion: 'Check the sender.', contextMessages: [learnerMessage.id], generation_provenance: provenance,
+      decision: { guard_mode: false, instruction: 'scaffolding', guard_reason: 'Fixture', suggested_response: 'Check the sender.' },
+    });
+    (sendReviewedTutorResponse as jest.Mock).mockImplementation(jest.requireActual('../../services/guardModeService').sendReviewedTutorResponse);
+    (recordAISuggestionFeedback as jest.Mock).mockImplementation(jest.requireActual('../../services/aiService').recordAISuggestionFeedback);
+    (supabase.rpc as jest.Mock).mockResolvedValue({ data: {
+      message: { ...learnerMessage, id: 'reviewed', user_id: tutorUser.id, user_role: 'tutor' }, room: fixtureRoom,
+    }, error: null });
+    insertFeedback.mockResolvedValue({ error: null });
+  });
+
+  test.each(['accepted', 'modified', 'rejected', 'ignored'])('%s persists the original provenance', async action => {
+    await mount();
+    await act(async () => { await room.generateAIResponse(); });
+    await act(async () => {
+      if (action === 'accepted' || action === 'modified') await room.sendMessage(action === 'accepted' ? 'Check the sender.' : 'Edited reply.');
+      else await room.recordAIFeedback(action as 'rejected' | 'ignored');
+    });
+    if (action === 'accepted' || action === 'modified') {
+      expect(supabase.rpc).toHaveBeenCalledWith('send_reviewed_tutor_response', expect.objectContaining({
+        p_tutor_action: action, p_generation_provenance: provenance, p_raw_character: null, p_final_character: null,
+      }));
+    } else {
+      expect(insertFeedback).toHaveBeenCalledWith(expect.objectContaining({ tutor_action: action, generation_provenance: provenance }));
+      expect(insertFeedback.mock.calls[0][0]).not.toHaveProperty('contract_version', 'cyberbullying_v1');
+    }
+  });
+
+  test.each(['accepted', 'rejected'])('missing provenance blocks %s persistence and retains the draft', async action => {
+    const result = await (generateTutorSuggestion as jest.Mock)();
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({ ...result, generation_provenance: undefined });
+    await mount();
+    await act(async () => { await room.generateAIResponse(); });
+    await act(async () => {
+      await expect(action === 'accepted' ? room.sendMessage('Check the sender.') : room.recordAIFeedback('rejected'))
+        .rejects.toThrow('provenance is required');
+    });
+    expect(supabase.rpc).not.toHaveBeenCalled();
+    expect(insertFeedback).not.toHaveBeenCalled();
+    expect(room.aiSuggestion).toBe('Check the sender.');
+  });
+
+  test('a failed rejection write surfaces the error and retains the suggestion', async () => {
+    insertFeedback.mockResolvedValue({ error: { message: 'write failed' } });
+    await mount();
+    await act(async () => { await room.generateAIResponse(); });
+    await act(async () => { await expect(room.recordAIFeedback('rejected')).rejects.toThrow('write failed'); });
+    expect(room.aiSuggestion).toBe('Check the sender.');
+  });
 });

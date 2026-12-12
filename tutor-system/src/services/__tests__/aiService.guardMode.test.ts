@@ -3,6 +3,7 @@
  * Test responsible for the AI provider boundary preserving structured Guard decisions,
  * request controls, and verified assessment feedback inputs.
  */
+export {};
 
 jest.mock('../simplifiedAIContext', () => ({
     buildAIContextFromExistingData: jest.fn().mockResolvedValue([
@@ -32,6 +33,13 @@ jest.mock('../checklistService', () => ({ ChecklistService: {
     getActiveTransferChecklistForRoom: jest.fn().mockResolvedValue(null)
 } }));
 
+// The Edge boundary supplies the payload actually sent to the provider.
+function completion(body: Record<string, unknown>, content: string, finish_reason = 'stop') {
+    const request = { ...body, model: 'provider-model' };
+    const output = { choices: [{ message: { content }, finish_reason }] };
+    return { data: { content, model: request.model, finish_reason, provenance_attempt: { request, output } }, error: null };
+}
+
 describe('Guard Mode AI decision contract', () => {
     const originalEnvironment = process.env.REACT_APP_ENVIRONMENT;
 
@@ -59,10 +67,7 @@ describe('Guard Mode AI decision contract', () => {
             decision: { guard_mode: true, instruction: null },
             response: 'Stop repeating that behavior and make a relevant attempt.'
         };
-        const invokeMock = jest.fn().mockResolvedValue({
-            data: { content: JSON.stringify(providerDecision), model: 'qwen3.5-flash', finish_reason: 'stop' },
-            error: null
-        } as Response);
+        const invokeMock = jest.fn().mockImplementation(async (_name, { body }) => completion(body, JSON.stringify(providerDecision)));
 
         const { supabase } = await import('../supabase');
         (supabase.functions.invoke as jest.Mock).mockImplementation(invokeMock);
@@ -237,8 +242,8 @@ describe('Guard Mode AI decision contract', () => {
         };
         const invokeMock = jest
             .fn()
-            .mockResolvedValueOnce({ data: { content: '{"guard_mode":true', model: 'qwen3.5-flash' }, error: null })
-            .mockResolvedValueOnce({ data: { content: JSON.stringify(validDecision), model: 'qwen3.5-flash' }, error: null });
+            .mockImplementationOnce(async (_name, { body }) => completion(body, '{"guard_mode":true'))
+            .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(validDecision)));
         const { supabase } = await import('../supabase');
         (supabase.functions.invoke as jest.Mock).mockImplementation(invokeMock);
 
@@ -270,6 +275,9 @@ describe('Guard Mode AI decision contract', () => {
             }
         });
         expect(invokeMock).toHaveBeenCalledTimes(2);
+        expect(result.generation_provenance.attempts).toHaveLength(2);
+        expect(result.generation_provenance.attempts[0]).toMatchObject({ ordinal: 1, error: expect.any(String) });
+        expect(result.generation_provenance.attempts[1]).not.toHaveProperty('error');
         invokeMock.mock.calls.forEach((call) => {
             expect(call[1].body.response_format).toEqual({ type: 'json_object' });
         });
@@ -295,7 +303,7 @@ describe('final generous tutor wrap-up gate', () => {
         const { supabase } = await import('../supabase');
         const invoke = supabase.functions.invoke as jest.Mock;
         invoke.mockReset();
-        responses.forEach(response => invoke.mockResolvedValueOnce({ data: { content: JSON.stringify(response), finish_reason: 'stop' }, error: null }));
+        responses.forEach(response => invoke.mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(response))));
         const { TutorSuggestionService } = await import('../aiService');
         const result = await TutorSuggestionService.generateSuggestion(
             [{ role: 'user', content: 'Learner turn', timestamp: 1 }], config,
@@ -309,6 +317,9 @@ describe('final generous tutor wrap-up gate', () => {
         expect(requests).toHaveLength(1);
         expect(result.decision?.instruction).toBe('consolidation');
         expect(result.gate).toMatchObject({ gate_events: [], gate_continuation: false });
+        expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: [{
+            ordinal: 1, ...completion(requests[0], JSON.stringify(draft('consolidation'))).data.provenance_attempt,
+        }] });
     });
 
     it.each(['pending', 'partially_covered', 'needs_review'] as const)('blocks %s and places the regeneration note after the conversation', async status => {
@@ -330,6 +341,9 @@ describe('final generous tutor wrap-up gate', () => {
         expect(result.gate?.gate_continuation).toBe(true);
         expect(result.gate?.gate_events.map(event => event.type === 'gate_blocked' && event.disposition)).toEqual(['regenerate', 'regenerate', 'continuation']);
         expect(requests[2].messages).toEqual(requests[1].messages);
+        expect(result.generation_provenance.attempts).toEqual(requests.map((request, index) => ({
+            ordinal: index + 1, ...completion(request, JSON.stringify(draft('consolidation'))).data.provenance_attempt,
+        })));
     });
 
     it.each([null, '', '  '])('uses scripted fallback after bounded JSON repair for empty instruction %p', async instruction => {

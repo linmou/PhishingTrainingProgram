@@ -74,8 +74,13 @@ describe('AI service Edge Function boundary', () => {
       response: 'Verify the sender through the official app.',
     };
     invoke
-      .mockResolvedValueOnce({ data: { content: '{"invalid":true}', model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null })
-      .mockResolvedValueOnce({ data: { content: JSON.stringify(validDecision), model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null });
+      .mockImplementationOnce(async (_name, { body }) => completion(body, '{"invalid":true'))
+      .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(validDecision)));
+    function completion(body: Record<string, unknown>, content: string) {
+      return { data: { content, model: 'qwen3.5-flash', finish_reason: 'stop', provenance_attempt: {
+        request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
+      } }, error: null };
+    }
 
     const { TutorSuggestionService } = await import('../aiService');
     const result = await TutorSuggestionService.generateSuggestion(

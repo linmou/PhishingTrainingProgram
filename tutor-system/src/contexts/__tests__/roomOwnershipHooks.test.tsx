@@ -1,4 +1,4 @@
-// useRoomMembership.ts and useRoomRealtime.ts: verify cancellation, ownership guards and channel lifetime independently.
+// useRoomMembership.ts and useRoomRealtime.ts: verify private provenance hydration, cancellation, ownership guards and channel lifetime.
 import { act, renderHook } from '@testing-library/react';
 import type { Room, User } from '../../types';
 import { supabase, validateRoomPassword } from '../../services/supabase';
@@ -8,7 +8,7 @@ import { useRoomRealtime } from '../useRoomRealtime';
 import { RealtimeClient } from '@supabase/realtime-js';
 
 jest.mock('../../services/supabase', () => ({
-    supabase: { from: jest.fn(), channel: jest.fn(), removeChannel: jest.fn(), realtime: { isConnected: jest.fn() } }, validateRoomPassword: jest.fn(),
+    supabase: { from: jest.fn(), rpc: jest.fn(), channel: jest.fn(), removeChannel: jest.fn(), realtime: { isConnected: jest.fn() } }, validateRoomPassword: jest.fn(),
 }));
 jest.mock('../../services/transferAssessmentService', () => ({ transferAssessmentService: {} }));
 jest.mock('../roomMessageSync', () => ({ readRoomMessagePages: jest.fn(), startRoomMessageSync: jest.fn() }));
@@ -17,6 +17,70 @@ const user = { id: 'student', current_role: 'student', display_name: 'Learner' }
 const room = { id: 'room', tutor_id: 'tutor', created_at: '2026-10-24T12:00:00Z' } as Room;
 
 beforeEach(() => { jest.clearAllMocks(); });
+
+// useRoomMembership.ts: owner history/export joins private payloads by feedback ID for both practices.
+it.each(['phishing', 'cyberbullying'])('restores %s provenance with one owner RPC and preserves feedback order', async practiceType => {
+    const tutor = { ...user, id: room.tutor_id, current_role: 'tutor' } as User;
+    const provenance = { model: 'fixture', attempts: [{ ordinal: 1, request: {}, output: {} }] };
+    const feedback = [
+        { id: 'first', ai_suggestion: 'First', generation_provenance: { public: 'must not be read' } },
+        { id: 'second', ai_suggestion: 'Second' },
+        { id: 'historical', ai_suggestion: 'Historical' },
+    ];
+    (readRoomMessagePages as jest.Mock).mockResolvedValue(undefined);
+    (supabase.from as jest.Mock).mockImplementation(() => {
+        const query: any = { select: jest.fn(() => query), eq: jest.fn(() => query),
+            single: jest.fn(async () => ({ data: { ...room, practice_type: practiceType }, error: null })),
+            in: jest.fn(async () => ({ data: [tutor], error: null })),
+            order: jest.fn(async () => ({ data: feedback, error: null })) };
+        return query;
+    });
+    (supabase.rpc as jest.Mock).mockResolvedValue({ data: [
+        { suggestion_feedback_id: 'second', provenance: { ...provenance, model: 'second' } },
+        { suggestion_feedback_id: 'first', provenance },
+    ], error: null });
+    const setInteractions = jest.fn();
+    const { result } = renderHook(() => useRoomMembership(tutor, setInteractions, jest.fn()));
+    await act(async () => { await result.current.joinRoom(room.id); });
+    expect(supabase.rpc).toHaveBeenCalledTimes(1);
+    expect(supabase.rpc).toHaveBeenCalledWith('get_room_generation_provenance_v1', { p_room_id: room.id, p_actor_id: tutor.id });
+    expect(setInteractions.mock.calls[0][0].map((entry: any) => [entry.ai_suggestion, entry.generation_provenance])).toEqual([
+        ['First', provenance], ['Second', { ...provenance, model: 'second' }], ['Historical', undefined],
+    ]);
+});
+
+// useRoomMembership.ts: role/owner boundaries and RPC failures never restore public raw payloads.
+it.each(['other tutor', 'student', 'observer', 'RPC error', 'RPC rejection', 'empty RPC'])(
+    'keeps provenance absent for %s while retaining ordinary history', async scenario => {
+        const actor = { ...user, id: scenario === 'other tutor' ? 'other' : room.tutor_id,
+            current_role: scenario === 'student' || scenario === 'observer' ? scenario : 'tutor' } as User;
+        (readRoomMessagePages as jest.Mock).mockResolvedValue(undefined);
+        (supabase.from as jest.Mock).mockImplementation(() => {
+            const query: any = { select: jest.fn(() => query), eq: jest.fn(() => query),
+                single: jest.fn(async () => ({ data: room, error: null })),
+                in: jest.fn(async () => ({ data: [actor], error: null })),
+                order: jest.fn(async () => ({ data: [{ id: 'feedback', ai_suggestion: 'Saved', generation_provenance: { leaked: true } }], error: null })) };
+            return query;
+        });
+        (supabase.rpc as jest.Mock).mockReset();
+        if (scenario === 'RPC rejection') (supabase.rpc as jest.Mock).mockRejectedValue(new Error('offline'));
+        else (supabase.rpc as jest.Mock).mockResolvedValue({ data: null, error: scenario === 'RPC error' ? { message: 'FORBIDDEN' } : null });
+        const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
+        const setInteractions = jest.fn();
+        try {
+            const { result } = renderHook(() => useRoomMembership(actor, setInteractions, jest.fn()));
+            await act(async () => { await result.current.joinRoom(room.id); });
+            expect(result.current.currentRoom?.id).toBe(room.id);
+            const interactions = setInteractions.mock.calls[0][0];
+            if (actor.current_role === 'tutor') {
+                expect(interactions).toHaveLength(1);
+                expect(interactions[0].ai_suggestion).toBe('Saved');
+                expect(interactions[0].generation_provenance).toBeUndefined();
+            } else expect(interactions).toEqual([]);
+            expect(supabase.rpc).toHaveBeenCalledTimes(scenario.startsWith('RPC') || scenario === 'empty RPC' ? 1 : 0);
+        } finally { warning.mockRestore(); }
+    }
+);
 
 // useRoomRealtime.ts: expiry ticks preserve state identity and clean up all owned typing timers.
 it('retains unchanged typing state, expires entries at five seconds and stops timers on unmount', () => {

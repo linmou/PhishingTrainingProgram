@@ -34,6 +34,8 @@ module.exports = async function cyberbullying(ctx) {
   let observerId;
   try {
     await openRoom(studentPage, appUrl, room.id);
+    // Direct links open read-only; enrollment is an explicit learner action (as in tutor-response.js).
+    await studentPage.getByRole('button', { name: 'Join as learner', exact: true }).click();
     await openRoom(tutorPage, appUrl, room.id);
     const imageChecks = await tutorPage.evaluate(async () => {
       const manifest = await (await fetch('/cyberbullying/asset-manifest.json')).json();
@@ -131,6 +133,16 @@ module.exports = async function cyberbullying(ctx) {
     assert.equal(publishedReview.tutor_id, ctx.tutor.id);
     assert.equal(publishedReview.tutor_action, 'modified');
     assert(reviews.some(row => row.tutor_action === 'modified' && row.tutor_message_id === null));
+    // #148: raw provenance never stays public; the owner reads every review's attempts privately.
+    assert(reviews.every(row => row.generation_provenance === null), 'Raw provenance persisted publicly');
+    const { data: privateRows, error: provenanceError } = await client.rpc('get_room_generation_provenance_v1', {
+      p_room_id: room.id, p_actor_id: ctx.tutor.id,
+    });
+    if (provenanceError) throw provenanceError;
+    for (const review of reviews) {
+      const stored = privateRows.find(row => row.suggestion_feedback_id === review.id)?.provenance;
+      assert(Array.isArray(stored?.attempts) && stored.attempts.length > 0, `Review ${review.id} has no private provenance`);
+    }
     await studentPage.reload({ waitUntil: 'domcontentloaded' });
     await studentPage.getByText(edited, { exact: true }).waitFor({ timeout: TIMEOUT });
     assert(await studentPage.locator('.comment-author-name').filter({ hasText: 'Tom' }).count() > 0);
