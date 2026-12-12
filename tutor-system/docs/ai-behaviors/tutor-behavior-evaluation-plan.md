@@ -100,6 +100,7 @@ Each increment has its own plan or README, frozen package and report in its dire
 | [contextual completion](../../../evals/promptfoo/scaffolding-diagnostics/2026-11-13-contextual-completion/plan.md) | T02, T02.1, T02.2 contextual completion | Generalize the reported repeated-tutoring case into requirements and cross-scenario checks. |
 | [full response history](../../../evals/promptfoo/scaffolding-diagnostics/2026-11-14-full-response-history/plan.md) | T02.2 progression with structured history | — |
 | [Class A cleanup](../../../evals/promptfoo/scaffolding-diagnostics/2026-11-14-class-a-cleanup/) | T02.1, T02.2, T01.1 under prompt cleanup | Independent refinement audit not recorded. |
+| `within_kp_hierarchy_20261212`, [within-kp-hierarchy](../../../evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/) | TA01–TA02, T02, T02.1, T02.2 (evidence rule 6: within-KP `Observation < Understanding < Behavior` downward entailment + one-way progress alignment) | Owner-requested 2026-12-12 spec → rubric (`v3.4`) → prompt/test → experiment cycle; includes targeted 4-partition classifier cases, real-room replays (`58112992`, `92abbdb9`), and 3-arm closed-loop Account Security comparison. |
 
 A focused increment does not establish full behavior acceptance: broad regression, eligible holdouts and release checks remain outstanding.
 
