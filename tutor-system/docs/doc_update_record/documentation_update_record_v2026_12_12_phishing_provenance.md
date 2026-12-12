@@ -242,6 +242,17 @@ The only remaining regression failure is the known `promptfooSingleEvaluator.tes
 
 SHA-256 of the Codex candidate (superseded): migration `e24b3f3c…86baf` (before the orchestrator removed the closed-gate precondition). The validated migration is `c23773a8…cdc218`; the SQL assertions are `8c25d53c…6e87`. Hashes are recorded in the fresh-baseline section and must match the artifacts applied to staging and production.
 
+### Staging release of private storage (2026-12-12)
+
+- **Lease:** taken for candidate `c4a24586`, then released and taken again for `c983a8aa`. The runner refuses a lease for a different commit, and `tutor-system/supabase` is identical between the two commits. It was held through acceptance and then released; no `verification-locks` tag remains.
+- **Preconditions:** the parity fingerprint on staging (Management API) matches production/local for the trigger functions, triggers, policy, constraints, ACLs, private schema and gate. The `rooms` columns and default ACLs differ only in hash ordering: their line-by-line comparison is identical.
+- **SQL:** migration sha256 `c23773a8…cdc218` applied via the Management API `database/query` at 2026-12-12T11:06:58Z, HTTP 201. Verified: 10 private rows (backfill), 0 public non-null, CHECK present, triggers `practice_write_gate, validate_character_review, zz_move_ai_generation_provenance`, anon has no SELECT on the private table and no EXECUTE on the trigger function, anon can EXECUTE the owner RPC, gate `false cyberbullying-v2` unchanged.
+- **Edge:** `ai-api` v11 (deployed earlier from `576e37e9`) has source sha256 `30d1b814…48f09`, identical to `c983a8aa`; no redeploy was needed.
+- **Journeys** (local app from this worktree at `c983a8aa`, port 3148, against staging):
+  - `tutor-response` **pass**: accepted suggestion, public `generation_provenance` NULL, owner RPC returns 1 attempt matching the `ai-api` request. Evidence: `tmp/browser_demo_runs/staging-template-20261212111104-0d1a5745`.
+  - `cyberbullying`: it first **failed** at "Timed out waiting for canonical learner checklist" on both this branch and unmodified `no_sign_up` (`cb19751d`, app on port 3149; evidence `...111123-0936c58c` and `...111256-12fe154d`). The workflow opened the learner page without the explicit "Join as learner" step that direct links now require. After adding that step plus #148 assertions (all reviews public NULL; owner RPC has attempts for each review), it **passed**. Evidence: `...111404-52a73729`, workflow sha256 `e1ea0fb4…5e4e`.
+  - Fixture cleanup passed for every run.
+
 ### Release control (review finding c6)
 
 Render deploys `no_sign_up` automatically, and the new client requires the new `ai-api` (`provenance_attempt`) and the owner RPC. Build timing is not a control, so production follows this order:
