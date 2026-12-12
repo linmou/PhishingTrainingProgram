@@ -639,7 +639,8 @@ export function buildEcologicalCaseFromSeed(seed: DemoRoomTemplateSeed): Ecologi
   const vars = buildEcologicalCaseVarsFromRoomDialogue(
     seed.title_template,
     seed.description_template,
-    seed.pre_populated_dialogue
+    seed.pre_populated_dialogue,
+    'exit'
   );
   return {
     case_id: seed.case_id,

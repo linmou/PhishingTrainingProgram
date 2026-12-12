@@ -18,7 +18,6 @@ const EXP = __dirname;
 const AI = 'tutor-system/src/services/aiService.ts';
 const CONTEXT = 'tutor-system/src/services/simplifiedAIContext.ts';
 const MODEL = 'qwen3.8-flash';
-const ENV_FILE = '/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram/tutor-system/.env';
 const read = file => JSON.parse(fs.readFileSync(file, 'utf8'));
 const plain = value => JSON.parse(JSON.stringify(value));
 
@@ -151,8 +150,17 @@ function resumeSkip(saved, fingerprint) {
   return saved.completed === true;
 }
 
-function credentials() {
-  const env = require(path.join(ROOT, 'tutor-system/node_modules/dotenv')).parse(fs.readFileSync(ENV_FILE));
+function resolveEnvFile(envFile) {
+  if (typeof envFile !== 'string' || !envFile.trim()) throw new Error('Provide --env-file <path> or OQ23_ENV_FILE');
+  return path.resolve(envFile);
+}
+
+function credentials(envFile) {
+  const selectedFile = resolveEnvFile(envFile);
+  let contents;
+  try { contents = fs.readFileSync(selectedFile); }
+  catch { throw new Error('Cannot read the selected environment file'); }
+  const env = require(path.join(ROOT, 'tutor-system/node_modules/dotenv')).parse(contents);
   const key = env.OAI_API_KEY?.trim(), base = env.OAI_BASE_URL?.trim();
   if (!key || !base) throw new Error('Missing OAI_API_KEY or OAI_BASE_URL');
   return { key, base: base.replace(/\/+$/, '') };
@@ -174,16 +182,16 @@ function sourceManifest() {
   return [...files].sort().map(file => ({ file: path.relative(ROOT, file), sha256: sha(fs.readFileSync(file)) }));
 }
 
-async function run({ numWorkers, resultsDir = path.join(EXP, 'results'), transport, log = console.log }) {
+async function run({ numWorkers, envFile, resultsDir = path.join(EXP, 'results'), transport, log = console.log }) {
   if (!Number.isInteger(numWorkers) || numWorkers < 1 || numWorkers > 12) throw new Error('--num-workers must be an integer from 1 to 12');
+  envFile = resolveEnvFile(envFile);
+  const auth = transport ? null : credentials(envFile);
   const suite = loadCases();
   const prepared = await Promise.all(suite.cases.map(item => buildRequest(suite, item)));
   const sources = sourceManifest();
   const gitCommit = execFileSync('rtk', ['proxy', 'git', 'rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim();
   const gitStatus = execFileSync('rtk', ['proxy', 'git', 'status', '--short'], { cwd: ROOT, encoding: 'utf8' }).trim();
-  let auth;
   const provider = transport || (async request => {
-    auth ||= credentials();
     let response;
     try {
       response = await fetch(auth.base + '/chat/completions', {
@@ -202,13 +210,14 @@ async function run({ numWorkers, resultsDir = path.join(EXP, 'results'), transpo
     while (cursor < jobs.length) {
       const { item, rep, prepared: input } = jobs[cursor++];
       const file = path.join(resultsDir, 'runs', `${item.case_id}_${rep}.json`);
-      const fingerprint = sha({ case: item, input, sources, gitCommit, node: process.version });
+      const fingerprint = sha({ case: item, input, sources, gitCommit, node: process.version, envFile });
       let record = fs.existsSync(file) ? read(file) : null;
       if (resumeSkip(record, fingerprint)) {
         skipped++; records.push(record); log(`[${++done}/12] SKIP ${item.case_id} run ${rep}`); continue;
       }
       record ||= { case_id: item.case_id, run: rep, fingerprint, completed: false, model: suite.model,
         git_commit: gitCommit, git_status: gitStatus, node: process.version, sources,
+        configuration_source: { env_file: envFile, transport: transport ? 'injected' : 'provider' },
         prompt_sha256: sha(input.request.messages[0].content), policy_sha256: sha(activeTutorAgentPrompt(item.assessment_timing)),
         case_sha256: sha(item), cases_sha256: sha(suite), request: input.request,
         context_messages: input.context_messages, input_fixture: input.fixture,
@@ -254,15 +263,25 @@ async function run({ numWorkers, resultsDir = path.join(EXP, 'results'), transpo
     prompt_hashes: Object.fromEntries(records.map(r => [r.case_id, r.prompt_sha256])) };
 }
 
-function parseArgs(args) {
-  if (args.length !== 2 || args[0] !== '--num-workers' || !/^\d+$/.test(args[1])) throw new Error('Usage: node run.cjs --num-workers <1..12>');
-  const numWorkers = Number(args[1]);
-  if (numWorkers < 1 || numWorkers > 12) throw new Error('--num-workers must be an integer from 1 to 12');
-  return { numWorkers };
+function parseArgs(args, env = process.env) {
+  const options = new Map();
+  for (let i = 0; i < args.length; i += 2) {
+    const flag = args[i], value = args[i + 1];
+    if (!['--num-workers', '--env-file'].includes(flag) || options.has(flag) ||
+        !value || value.startsWith('--')) {
+      throw new Error('Usage: node run.cjs --num-workers <1..12> [--env-file <path>]; otherwise set OQ23_ENV_FILE');
+    }
+    options.set(flag, value);
+  }
+  const workers = options.get('--num-workers');
+  if (!/^\d+$/.test(workers || '') || Number(workers) < 1 || Number(workers) > 12) {
+    throw new Error('--num-workers must be an integer from 1 to 12');
+  }
+  return { numWorkers: Number(workers), envFile: resolveEnvFile(options.get('--env-file') ?? env.OQ23_ENV_FILE) };
 }
 
-module.exports = { EXP, MODEL, loadCases, materialize, generate, buildRequest, resumeSkip, parseArgs, run };
-if (require.main === module) run(parseArgs(process.argv.slice(2))).then(summary => {
+module.exports = { EXP, MODEL, loadCases, materialize, generate, buildRequest, resumeSkip, parseArgs, credentials, run };
+if (require.main === module) Promise.resolve().then(() => run(parseArgs(process.argv.slice(2)))).then(summary => {
   console.log(JSON.stringify(summary, null, 2));
   if (summary.errors) process.exitCode = 1;
 }).catch(error => { console.error(error.message); process.exitCode = 1; });

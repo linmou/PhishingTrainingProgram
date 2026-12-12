@@ -49,7 +49,7 @@ for (const variant of read('evals/promptfoo/cases/v1/guard-persistence.json').ca
     transition: variant.evaluation.transition, partitions: [], legacy: [], provenance: variant.provenance });
 }
 for (const c of cases) {
-  c.baseline_messages = buildEcologicalChatCompletionMessages(c.baseline_system, c.input);
+  c.baseline_messages = buildEcologicalChatCompletionMessages(c.baseline_system, { ...c.input, assessment_timing: 'exit' });
   c.baseline_messages[1].content += '\nKnown prior participation mode: ' + (c.input.prior_mode || 'unknown');
 }
 const out = path.join(__dirname, 'development.json');

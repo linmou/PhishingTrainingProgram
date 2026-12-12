@@ -58,7 +58,7 @@ describe('System Prompts', () => {
 
             expect(prompt).toContain('Visible source clue: sender name is misspelled');
             expect(prompt).toContain('Safety-critical check: review recent login activity');
-            const system = buildEcologicalChatCompletionMessages(prompt, { scenario_context: '', conversation_history: '', student_message: '' })[0].content;
+            const system = buildEcologicalChatCompletionMessages(prompt, { assessment_timing: 'exit', scenario_context: '', conversation_history: '', student_message: '' })[0].content;
             expect(system.split(ACTIVE_TUTOR_AGENT_PROMPT)).toHaveLength(2);
             expect(prompt).toContain(ROLE_PARAMETERS.role.low);
             expect(prompt).not.toContain(ROLE_PARAMETERS.role.high);

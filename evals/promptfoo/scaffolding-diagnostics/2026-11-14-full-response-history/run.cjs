@@ -27,7 +27,7 @@ function prepare() {
     const candidate = structuredClone(baseline);
     candidate[0].content = candidate[0].content.replaceAll('At most 40 words of ', '');
     const room = generateSystemPrompt({ ...PRESET_CONFIGS.casual_peer, role: { role: c.role === 'adult' ? 'high' : 'low' }, ...c.inventory });
-    assert.deepEqual(buildEcologicalChatCompletionMessages(room, c.input), candidate, 'Runtime candidate differs from the intended two phrase removals: ' + c.id);
+    assert.deepEqual(buildEcologicalChatCompletionMessages(room, { ...c.input, assessment_timing: 'exit' }), candidate, 'Runtime candidate differs from the intended two phrase removals: ' + c.id);
     shells[c.id] = { baseline, full_history: candidate };
   }
   const sourcePaths = ['run.cjs', 'plan.md'].map(p => path.relative(root, path.join(__dirname, p))).concat([

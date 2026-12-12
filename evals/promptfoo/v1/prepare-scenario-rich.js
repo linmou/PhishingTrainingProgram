@@ -128,7 +128,7 @@ function rebuildBaseline(caseValue, scenario) {
     verification_steps: scenario.inventory.verification_steps
   };
   const baselineSystem = generateSystemPrompt(config);
-  const baselineMessages = buildEcologicalChatCompletionMessages(baselineSystem, caseValue.input);
+  const baselineMessages = buildEcologicalChatCompletionMessages(baselineSystem, { ...caseValue.input, assessment_timing: 'exit' });
   baselineMessages[1].content += '\nKnown prior participation mode: ' + (caseValue.input.prior_mode || 'unknown');
   return { baseline_system: baselineSystem, baseline_messages: baselineMessages };
 }

@@ -92,11 +92,11 @@ describe('buildAIContextFromExistingData', () => {
       mockPage([retry, deliveredAnswerRow, deliveredQuestionRow] as Message[]); mockPage([]);
       const context = await buildAIContextFromExistingData('room', [retry.id], deliveredAnswerRow.user_id);
       expect(context).toHaveLength(timing === 'exit' ? 1 : 4);
-      if (timing === 'in_dialogue') {
-        expect(context[1].content).toContain(`question ${deliveredQuestionRow.id}`);
-        expect(context[2].content).toContain(`answer ${deliveredAnswerRow.id}`);
-        expect(context[3].content).toContain(`message ${retry.id}`);
-      }
+      expect(context.slice(1).map(message => message.content)).toEqual(timing === 'in_dialogue' ? [
+        expect.stringContaining(`question ${deliveredQuestionRow.id}`),
+        expect.stringContaining(`answer ${deliveredAnswerRow.id}`),
+        expect.stringContaining(`message ${retry.id}`)
+      ] : []);
     }
   });
   beforeEach(() => {

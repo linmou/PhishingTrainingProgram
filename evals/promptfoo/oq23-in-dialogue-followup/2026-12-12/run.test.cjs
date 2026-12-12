@@ -89,14 +89,41 @@ test('resume skips completed saved runs but rejects changed inputs; CLI bounds w
   assert.equal(r.resumeSkip({ completed: false, fingerprint: 'a' }, 'a'), false);
   assert.equal(r.resumeSkip({ completed: true, fingerprint: 'a' }, 'a'), true);
   assert.throws(() => r.resumeSkip({ completed: true, fingerprint: 'a' }, 'b'), /drift/);
-  assert.deepEqual(r.parseArgs(['--num-workers', '3']), { numWorkers: 3 });
-  for (const args of [[], ['--num-workers', '0'], ['--num-workers', '13'], ['--num-workers', '1.5'], ['--model', 'other']]) assert.throws(() => r.parseArgs(args));
+  assert.deepEqual(r.parseArgs(['--num-workers', '3', '--env-file', 'selected.env'], {}),
+    { numWorkers: 3, envFile: path.resolve('selected.env') });
+  for (const args of [[], ['--num-workers', '0'], ['--num-workers', '13'], ['--num-workers', '1.5'], ['--model', 'other']]) assert.throws(() => r.parseArgs(args, {}));
+});
+
+// run.cjs: explicit configuration selection, CLI precedence and sanitized failures before any provider call.
+test('requires an environment file and validates it without exposing credentials', async () => {
+  assert.throws(() => r.parseArgs(['--num-workers', '3'], {}), /Provide --env-file <path> or OQ23_ENV_FILE/);
+  assert.throws(() => r.parseArgs(['--num-workers', '3'], { OQ23_ENV_FILE: '  ' }), /Provide --env-file/);
+  assert.deepEqual(r.parseArgs(['--num-workers', '3'], { OQ23_ENV_FILE: 'env-selected.env' }),
+    { numWorkers: 3, envFile: path.resolve('env-selected.env') });
+  assert.deepEqual(r.parseArgs(['--env-file', 'cli-selected.env', '--num-workers', '3'], { OQ23_ENV_FILE: 'ignored.env' }),
+    { numWorkers: 3, envFile: path.resolve('cli-selected.env') });
+  for (const args of [
+    ['--num-workers', '3', '--env-file'], ['--num-workers', '3', '--env-file', '--num-workers'],
+    ['--num-workers', '3', '--env-file', 'a', '--env-file', 'b'],
+    ['--num-workers', '3', '--num-workers', '4'], ['--num-workers', '3', '--unknown', 'value']
+  ]) assert.throws(() => r.parseArgs(args, {}));
+  await assert.rejects(r.run({ numWorkers: 1, transport: () => assert.fail('provider called') }), /Provide --env-file/);
+  const directory = fs.mkdtempSync(path.join(os.tmpdir(), 'oq23-env-test-'));
+  const envFile = path.join(directory, 'fixture.env');
+  assert.throws(() => r.credentials(envFile), { message: 'Cannot read the selected environment file' });
+  for (const content of ['', 'OAI_API_KEY=SECRET_CANARY', 'OAI_BASE_URL=https://endpoint.invalid']) {
+    fs.writeFileSync(envFile, content);
+    assert.throws(() => r.credentials(envFile), { message: 'Missing OAI_API_KEY or OAI_BASE_URL' });
+    await assert.rejects(r.run({ numWorkers: 1, envFile }), { message: 'Missing OAI_API_KEY or OAI_BASE_URL' });
+  }
+  fs.writeFileSync(envFile, 'OAI_API_KEY=SECRET_CANARY\nOAI_BASE_URL=https://endpoint.invalid///\n');
+  assert.deepEqual(r.credentials(envFile), { key: 'SECRET_CANARY', base: 'https://endpoint.invalid' });
 });
 
 test('runner preserves requests, raw responses and production decisions; second run makes zero calls', async () => {
   const resultsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'oq23-run-test-'));
   let calls = 0, active = 0, peak = 0;
-  const options = { numWorkers: 3, resultsDir, log() {}, transport: async request => {
+  const options = { numWorkers: 3, envFile: path.join(resultsDir, 'mock.env'), resultsDir, log() {}, transport: async request => {
     calls++; active++; peak = Math.max(peak, active);
     await new Promise(resolve => setImmediate(resolve)); active--;
     return { http_ok: true, http_status: 200, raw_response: JSON.stringify({ model: request.model,
@@ -106,10 +133,12 @@ test('runner preserves requests, raw responses and production decisions; second 
   assert.equal(first.errors, 0); assert.equal(calls, 12); assert.ok(peak <= 3);
   const receipt = JSON.parse(fs.readFileSync(path.join(resultsDir, 'runs', 'failed_b_before_open_a_1.json'), 'utf8'));
   assert.equal(receipt.calls[0].http_status, 200);
+  assert.deepEqual(receipt.configuration_source, { env_file: options.envFile, transport: 'injected' });
   assert.equal(receipt.parsed.decision.instruction, 'scaffolding');
   assert.equal(receipt.response_text, 'Fixture response.');
   assert.deepEqual(receipt.request, receipt.calls[0].request);
   assert.match(receipt.prompt_sha256, /^[a-f0-9]{64}$/);
   const second = await r.run({ ...options, transport: async () => assert.fail('resume called provider') });
   assert.equal(second.skipped, 12); assert.equal(calls, 12);
+  await assert.rejects(r.run({ ...options, envFile: path.join(resultsDir, 'different.env') }), /Resume input\/source drift/);
 });

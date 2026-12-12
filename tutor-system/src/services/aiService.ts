@@ -651,15 +651,16 @@ export class TutorSuggestionService {
     static async generateSuggestion(
         conversationHistory: AIContextMessage[],
         config: AIAssistantConfig,
-        options?: {
+        options: {
             focusStudentMessage?: string;
             scenarioContext?: string;
             priorMode?: boolean | 'unknown';
             learningProgress?: TutorGateContext;
-            assessmentTiming?: 'in_dialogue' | 'exit';
+            assessmentTiming: 'in_dialogue' | 'exit';
             focusStudentId?: string;
         }
     ): Promise<{ suggestion: string; decision?: TutorActionDecision; success: boolean; error?: string; gate?: TutorGateMetadata }> {
+        const assessmentTiming = roomAssessmentTiming({ assessment_timing: options?.assessmentTiming });
         try {
             const systemPrompt = config.system_prompt ||
                 'You are a helpful AI assistant in an educational tutoring session. Provide clear, educational responses to help students learn. Be encouraging, patient, and focus on building understanding.';
@@ -686,14 +687,14 @@ export class TutorSuggestionService {
                     systemPrompt,
                     [`Scenario context: ${comparisonScenario}`, conversationHistory
                         .map((message) => `${message.role}: ${message.content}`).join('\n')].filter(Boolean).join('\n'),
-                    options?.assessmentTiming
+                    assessmentTiming
                 )
                 : buildEcologicalChatCompletionMessages(systemPrompt, {
                     scenario_context: comparisonScenario,
                     conversation_history: conversationMessagesToHistoryText(conversationHistory),
                     student_message: studentMessage,
                     prior_guard_mode: options?.priorMode ?? 'unknown',
-                    assessment_timing: options?.assessmentTiming,
+                    assessment_timing: assessmentTiming,
                     interaction_mode: interactionMode
                 });
 
@@ -1068,12 +1069,12 @@ async function validateRoom(roomId: string): Promise<TutorSuggestionRoom> {
 async function generateSuggestionWithService(
     conversationHistory: AIContextMessage[],
     aiConfig: AIAssistantConfig,
-    options?: {
+    options: {
         focusStudentMessage?: string;
         scenarioContext?: string;
         priorMode?: boolean | 'unknown';
         learningProgress?: TutorGateContext;
-        assessmentTiming?: 'in_dialogue' | 'exit';
+        assessmentTiming: 'in_dialogue' | 'exit';
         focusStudentId?: string;
     }
 ): Promise<{

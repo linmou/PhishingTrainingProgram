@@ -25,7 +25,7 @@ const sha = v => crypto.createHash('sha256').update(typeof v === 'string' || Buf
 const save = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n', { flag: 'wx' }); };
 
 function armMessages(arm, room, input) {
-  return (arm === 'baseline' ? baselineEco : { buildEcologicalChatCompletionMessages }).buildEcologicalChatCompletionMessages(room, input);
+  return (arm === 'baseline' ? baselineEco : { buildEcologicalChatCompletionMessages }).buildEcologicalChatCompletionMessages(room, { ...input, assessment_timing: 'exit' });
 }
 const promptsFor = arm => (arm === 'baseline' ? baselinePrompts : candidatePrompts);
 function presetRoom(arm, role, inventory) {

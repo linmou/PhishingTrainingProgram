@@ -4,6 +4,8 @@ Intent: generate the four Slice 6 contexts through the application's tutor reque
 
 Updated: 2026-12-12. Production source baseline: `9d666d4ea1639732a60e86d1d759a6afee9bd81b`.
 
+Runner configuration repair: 2026-12-12, against worktree HEAD `fae22a2eb055e3a363a1d0053bf26eabacc0cb38`. Generation commands below now require explicit configuration selection; the historical results retain their original provenance.
+
 ## Cases and acceptance
 
 The Account Security Alert room template supplies the scenario, initial discussion, casual-peer prompt configuration and all five approved KP-v3 targets directly from `tutor-system/src/services/demoRoomTemplates.ts` and `detectionTemplates.ts`. The subsequent learner dialogue, checklist state and assessment are constructed fixtures, not observed production sessions or independent holdouts. Target A is KP1 (fear/pressure); B is KP2 (sender verification). KP3–5 are covered, with learner evidence in the shared dialogue.
@@ -33,10 +35,12 @@ From this worktree's repository root:
 
 ```sh
 rtk proxy node --test evals/promptfoo/oq23-in-dialogue-followup/2026-12-12/run.test.cjs
-rtk proxy node evals/promptfoo/oq23-in-dialogue-followup/2026-12-12/run.cjs --num-workers 3
+rtk proxy node evals/promptfoo/oq23-in-dialogue-followup/2026-12-12/run.cjs --num-workers 3 --env-file /absolute/path/to/selected.env
 ```
 
 Workers are bounded to 1–12. Progress reports each completed/skipped run. Repeating the generation command skips saved completed runs, including failures; changed sources/inputs/runtime/commit cause a resume-drift error. Each provider receipt is saved before parsing, so interrupted runs replay saved calls and continue only where needed. A process killed between provider completion and saving its receipt can still leave an unknowable request outcome.
+
+`--env-file` is required unless `OQ23_ENV_FILE` is set; the CLI argument takes precedence. The selected file must contain nonempty `OAI_API_KEY` and `OAI_BASE_URL`. Missing selection, unreadable files and missing values fail before generation. Each new receipt records the resolved file path and transport kind, without credential or endpoint values. Changing the selected path invalidates resume fingerprints. Offline tests use injected transport and synthetic environment files.
 
 ## Evidence
 

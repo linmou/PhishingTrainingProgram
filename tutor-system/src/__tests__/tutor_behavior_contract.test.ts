@@ -18,6 +18,7 @@ const systemPrompt = generateSystemPrompt({
 describe('Tutor behavior production contract', () => {
   it('builds one system and one user request without evaluator labels', () => {
     const messages = buildEcologicalChatCompletionMessages(systemPrompt, {
+      assessment_timing: 'exit',
       scenario_context: 'Account alert with a suspicious link.',
       conversation_history: 'Tutor/AI: What would you do?\nParticipant: Student: I would click it.',
       student_message: 'I would click it.',

@@ -77,8 +77,7 @@ describe('transferAssessmentUiAdapter projections', () => {
       currentUserId: userId, currentUserRole: role, assessmentTiming: timing,
       onSubmitAssessment: jest.fn(),
     }));
-    if (canAnswer) expect(screen.getByRole('button', { name: 'Submit answer' })).toBeInTheDocument();
-    else expect(screen.queryByRole('button', { name: 'Submit answer' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Submit answer' }) !== null).toBe(canAnswer);
     expect(screen.getAllByRole('radio').every(option => (option as HTMLInputElement).disabled)).toBe(!canAnswer);
   });
 

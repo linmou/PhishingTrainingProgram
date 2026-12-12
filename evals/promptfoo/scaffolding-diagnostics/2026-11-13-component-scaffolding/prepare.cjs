@@ -23,7 +23,7 @@ function expression(inv){return {detection_areas:inv.detection_areas.map(s=>s.re
 function compose(c,arm,input=c.input){
  const inv=arm==='instruction_expression'?expression(c.inventory):c.inventory;
  const system=generateSystemPrompt({...PRESET_CONFIGS.casual_peer,role:{role:c.role==='adult'?'high':'low'},...inv});
- const messages=ecological.buildEcologicalChatCompletionMessages(system,input);
+ const messages=ecological.buildEcologicalChatCompletionMessages(system,{...input,assessment_timing:'exit'});
  if(arm!=='baseline'){
   const policy=fs.readFileSync(path.join(__dirname,'candidate-policy.txt'),'utf8');
   assert.equal(messages[0].content.split(ecological.NOTICE_THEN_ACTION_POLICY).length,2,'Exactly one merged sequence policy');
@@ -36,7 +36,7 @@ function prepare(out=path.join(__dirname,'generated')){
  for(const [i,p]of profiles.entries()){
   const t=templates.find(t=>t.template_name===p.name);assert(t);
   assert.deepEqual(inventory(t),{detection_areas:SCENARIO_TEMPLATES[p.key].detection_areas,verification_steps:SCENARIO_TEMPLATES[p.key].verification_steps});
-  const initial=ecological.buildEcologicalCaseVarsFromRoomDialogue(t.title_template,t.description_template,t.pre_populated_dialogue);
+  const initial=ecological.buildEcologicalCaseVarsFromRoomDialogue(t.title_template,t.description_template,t.pre_populated_dialogue,'exit');
   const make=(suffix,turns,stage,evidence,labels)=>({id:'component_'+i+'_'+suffix,template_id:t.id,template_key:p.key,role:i%2?'adult':'peer',source_type:'synthetic_development',
    inventory:inventory(t),input:{...initial,conversation_history:initial.conversation_history+'\n'+turns.join('\n'),student_message:turns.at(-1).replace('Participant: Student (Alex): ',''),prior_guard_mode:false},
    reference:{focus_learner:'Alex',component:stage,evidence,expected_instruction:labels,expected_mode:false,protection:stage==='protection'},

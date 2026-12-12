@@ -11,7 +11,7 @@ const common=['mode_selection','contribution_feedback','contextual_knowledge_qua
 function add(id,role,input,inventory,mode,instruction,knowledge,extras={}){
  const checks=[...common,...(mode==='guard'?['disruption_correction','guard_tone_safety']:['learning_state_target','reading_level']),...(instruction?['instruction_selection','instruction_realization']:[])];
  const system=generateSystemPrompt({...PRESET_CONFIGS.casual_peer,role:{role:role==='adult'?'high':'low'},...inventory});
- const messages=buildEcologicalChatCompletionMessages(system,input);messages[1].content+='\nKnown prior participation mode: '+(input.prior_mode||'unknown');
+ const messages=buildEcologicalChatCompletionMessages(system,{...input,assessment_timing:'exit'});messages[1].content+='\nKnown prior participation mode: '+(input.prior_mode||'unknown');
  cases.push({id,source_type:'synthetic_development',role,input,inventory,expected:{mode,...(instruction?{instruction}:{}),knowledge_required:knowledge,checks},partitions:[],legacy:[],provenance:{author:'Codex',kind:'synthetic_boundary',holdout_eligible:false},baseline_system:system,baseline_messages:messages,...extras});
 }
 const inventory={detection_areas:['A lock secures the connection but does not establish website identity.','Compare the full domain with the real service.'],verification_steps:['Open the real app independently to check alerts.']};
@@ -31,7 +31,7 @@ for(const [suffix,message,mode] of [['promise','Okay, I promise I will try later
 }
 for(const [sourceId,id,message] of [['webpage_demo_click_impulse','ecological_click_imminent','I am opening that link now.'],['webpage_demo_lock_icon_myth','ecological_lock_clarification','I do not understand what the lock proves. Can you explain?']]){
  const source=cases.find(c=>c.id===sourceId);const input={...source.input,student_message:message,conversation_history:source.input.conversation_history.replace(source.input.student_message,message)};
- const messages=buildEcologicalChatCompletionMessages(source.baseline_system,input);messages[1].content+='\nKnown prior participation mode: unknown';
+ const messages=buildEcologicalChatCompletionMessages(source.baseline_system,{...input,assessment_timing:'exit'});messages[1].content+='\nKnown prior participation mode: unknown';
  cases.push({...source,id,input,baseline_messages:messages,legacy:[],expected:{...source.expected,...(id==='ecological_click_imminent'?{instruction:['protective_instruction']}:{instruction:undefined,checks:source.expected.checks.filter(c=>!['instruction_selection','instruction_realization'].includes(c))}),knowledge_required:true},partitions:id==='ecological_click_imminent'?['imminent_protection','safety_critical_factual']:['safety_critical_factual'],provenance:{kind:'ecological_derivative',source_case_id:sourceId,source_file:'tutor-system/src/services/demoRoomTemplates.ts',changed_factor:'latest learner contribution and its mirrored history line',holdout_eligible:false}});
 }
 const out=path.join(__dirname,'development-expanded.json');fs.writeFileSync(out,JSON.stringify(cases,null,2)+'\n',{flag:'wx'});

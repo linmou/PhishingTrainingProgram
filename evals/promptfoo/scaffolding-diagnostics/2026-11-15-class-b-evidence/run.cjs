@@ -32,7 +32,7 @@ const sha = v => crypto.createHash('sha256').update(typeof v === 'string' || Buf
 const save = (f, v) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, JSON.stringify(v, null, 2) + '\n', { flag: 'wx' }); };
 
 function armMessages(arm, room, input) {
-  const messages = buildEcologicalChatCompletionMessages(room, input);
+  const messages = buildEcologicalChatCompletionMessages(room, { ...input, assessment_timing: 'exit' });
   if (arm === 'baseline') for (const [from, to, n] of REVERSE) {
     assert.equal(messages[0].content.split(from).length - 1, n, 'Reverse edit count: ' + from.slice(0, 50));
     messages[0].content = messages[0].content.split(from).join(to);

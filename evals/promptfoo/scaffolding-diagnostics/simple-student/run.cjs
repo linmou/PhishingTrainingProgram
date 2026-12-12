@@ -56,7 +56,7 @@ async function main() {
   const transcript = [];
   console.log('Saved student: ' + input.student_message);
   for (let turn = 1; turn <= turns; turn++) {
-    const tutor = await call(`tutor-${turn}`, buildEcologicalChatCompletionMessages(frozen.system, input), 0.3, parseTutorDecision);
+    const tutor = await call(`tutor-${turn}`, buildEcologicalChatCompletionMessages(frozen.system, { ...input, assessment_timing: 'exit' }), 0.3, parseTutorDecision);
     const visibleHistory = input.conversation_history + '\nTutor: ' + tutor.response;
     const student = await call(`student-${turn}`, studentMessages(persona, input.scenario_context, visibleHistory), 0.7, text => {
       const value = JSON.parse(text); assert(typeof value.message === 'string' && value.message.trim(), 'Missing student reply'); return value.message.trim();

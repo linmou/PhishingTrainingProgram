@@ -384,7 +384,8 @@ describe('RoomPagePost transfer lifecycle states', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(view.container).not.toHaveTextContent(/in.dialogue assessment|end.of.room assessment|assessment condition/i);
     fireEvent.click(screen.getByRole('radio', { name: /A\./ }));
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Submit answer' })));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Submit answer' })).toBeEnabled());
     expect(sendMessage).toHaveBeenLastCalledWith('A', {
       replyToMessageId: question.id, assessmentId: DELIVERED_QUESTION_ID, selectedOptionIds: ['A'],
     });
@@ -403,7 +404,8 @@ describe('RoomPagePost transfer lifecycle states', () => {
     expect(screen.getByRole('textbox')).toBeDisabled();
     expect(screen.getByRole('radio', { name: /B\./ })).toBeEnabled();
     fireEvent.click(screen.getByRole('radio', { name: /B\./ }));
-    await act(async () => fireEvent.click(screen.getByRole('button', { name: 'Submit answer' })));
+    fireEvent.click(screen.getByRole('button', { name: 'Submit answer' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Submit answer' })).toBeEnabled());
     expect(sendMessage).toHaveBeenLastCalledWith('B', {
       replyToMessageId: question.id, assessmentId: DELIVERED_QUESTION_ID, selectedOptionIds: ['B'],
     });

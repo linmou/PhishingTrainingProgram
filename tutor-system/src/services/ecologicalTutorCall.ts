@@ -10,9 +10,11 @@ import type { ConversationMessage, InteractionMode, PrePopulatedMessage } from '
 import type { ChecklistItem } from '../types/checklist.ts';
 // @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
 import { ACTIVE_TUTOR_AGENT_PROMPT, ASSESSMENT_RULES, IN_DIALOGUE_ASSESSMENT_RULES, activeTutorAgentPrompt } from './prompts/activeTutorAgentPrompt.ts';
+// @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
+import { roomAssessmentTiming } from '../contexts/assessmentCondition.ts';
 
 export interface EcologicalCaseVars {
-  assessment_timing?: 'in_dialogue' | 'exit';
+  assessment_timing: 'in_dialogue' | 'exit';
   scenario_context: string;
   conversation_history: string;
   student_message: string;
@@ -279,8 +281,9 @@ export function buildPhase0TutorUserTurn(conversationText: string): string {
 export function buildPhase0ChatCompletionMessages(
   systemPrompt: string,
   conversationText: string,
-  timing: 'in_dialogue' | 'exit' = 'exit'
+  timing: 'in_dialogue' | 'exit'
 ): EcologicalChatMessage[] {
+  roomAssessmentTiming({ assessment_timing: timing });
   return [
     { role: 'system', content: `${systemPrompt}\n\n${timing === 'in_dialogue' ? IN_DIALOGUE_ASSESSMENT_RULES : ASSESSMENT_DIALOGUE_POLICY}` },
     { role: 'user', content: buildPhase0TutorUserTurn(conversationText) }
@@ -365,7 +368,7 @@ export function buildEcologicalChatCompletionMessages(
   vars: EcologicalCaseVars
 ): EcologicalChatMessage[] {
   const roomPrompt = systemPrompt || 'You are a helpful AI assistant in an educational tutoring session.';
-  const policy = activeTutorAgentPrompt(vars.assessment_timing ?? 'exit');
+  const policy = activeTutorAgentPrompt(roomAssessmentTiming(vars));
   const selectedRoomPrompt = roomPrompt.replace(ACTIVE_TUTOR_AGENT_PROMPT, policy);
   const withBasePolicy = selectedRoomPrompt.includes(policy)
     ? selectedRoomPrompt
@@ -412,8 +415,10 @@ export function conversationMessagesToHistoryText(
 export function buildEcologicalCaseVarsFromRoomDialogue(
   title: string,
   description: string | null | undefined,
-  dialogue: PrePopulatedMessage[]
+  dialogue: PrePopulatedMessage[],
+  timing: 'in_dialogue' | 'exit'
 ): EcologicalCaseVars {
+  const assessment_timing = roomAssessmentTiming({ assessment_timing: timing });
   const lastStudentIndex = (() => {
     for (let i = dialogue.length - 1; i >= 0; i -= 1) {
       if (dialogue[i].role === 'student') return i;
@@ -431,6 +436,7 @@ export function buildEcologicalCaseVarsFromRoomDialogue(
   );
 
   return {
+    assessment_timing,
     scenario_context: formatRoomScenarioContext(title, description),
     conversation_history: conversationMessagesToHistoryText(contextMsgs),
     student_message,
@@ -486,6 +492,7 @@ export function buildPromptfooEcologicalChatMessages(
   systemPrompt: string
 ): EcologicalChatMessage[] {
   return buildEcologicalChatCompletionMessages(systemPrompt, {
+    assessment_timing: 'exit',
     scenario_context: '{{scenario_context}}',
     conversation_history: '{{conversation_history}}',
     student_message: '{{student_message}}',

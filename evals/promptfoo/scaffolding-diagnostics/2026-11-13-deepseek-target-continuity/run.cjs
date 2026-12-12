@@ -24,7 +24,7 @@ function prepare() {
   const selected = source.messages.slice(0, 5);
   assert.equal(selected.at(-1).content, 'Oh , not safe');
   const dialogue = [...source.room.pre_populated_dialogue, ...selected.map(m => ({ role: m.user_role, message: m.content, user_name: m.user_role === 'student' ? 'Learner' : 'Tutor', timestamp: m.created_at }))];
-  const input = { ...buildEcologicalCaseVarsFromRoomDialogue(source.room.title, source.room.description, dialogue), prior_guard_mode: false };
+  const input = { ...buildEcologicalCaseVarsFromRoomDialogue(source.room.title, source.room.description, dialogue, 'exit'), prior_guard_mode: false };
   const paths = ['tutor-system/src/services/aiService.ts', 'tutor-system/src/services/ecologicalTutorCall.ts', 'tutor-system/src/services/tutorDecisionContract.ts', 'tutor-system/src/services/systemPrompts.ts', 'tutor-system/docs/ai-behaviors/constitution.md', 'tutor-system/docs/ai-behaviors/tutor-behavior-specification.md', 'tutor-system/docs/ai-behaviors/tutor-response-contract.md'];
   function walk(dir) { for (const e of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) { const p = path.join(dir, e.name); if (e.isDirectory()) walk(p); else if (p.endsWith('.ts')) paths.push(p); } }
   walk('tutor-system/src/services/prompts');
@@ -46,7 +46,7 @@ async function main() {
   assert.equal(env.OAI_MODEL, settings.model); assert.equal(env.OAI_BASE_URL.replace(/\/+$/, ''), settings.endpoint); assert(env.OAI_API_KEY);
   const start = Date.now(), executionFile = path.join(raw, `execution-${start}.json`);
   async function generate(id, input) {
-    const file = path.join(raw, id + '.json'), messages = buildEcologicalChatCompletionMessages(f.system, input);
+    const file = path.join(raw, id + '.json'), messages = buildEcologicalChatCompletionMessages(f.system, { ...input, assessment_timing: 'exit' });
     if (fs.existsSync(file)) { const old = read(file); assert.deepEqual(old.request.messages, messages); assert(!old.error, 'Failed saved call requires explicit new run'); return old; }
     assert(Date.now() - start < settings.max_active_ms, 'Run budget exhausted');
     const body = { model: settings.model, messages, temperature: settings.temperature, max_tokens: settings.max_tokens, thinking: settings.thinking, response_format: settings.response_format };

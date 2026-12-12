@@ -119,7 +119,6 @@ export const getConfigurationPreset = (preset: 'minimal' | 'standard' | 'advance
           // Keep all role options for minimal
           return;
         } else if (categoryConfig.parameters) {
-          const paramKeys = Object.keys(categoryConfig.parameters);
           Object.keys(categoryConfig.parameters).forEach((paramKey, index) => {
             categoryConfig.parameters[paramKey] = index === 0; // Only enable first parameter
           });

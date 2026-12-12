@@ -7,12 +7,13 @@ import {
   buildEcologicalCaseVarsFromRoomDialogue,
   buildEcologicalChatCompletionMessages,
   buildEcologicalTutorUserTurn,
+  buildPhase0ChatCompletionMessages,
   formatPrePopulatedConversationHistory,
   formatRoomScenarioContext,
   prePopulatedToContextMessages
 } from '../ecologicalTutorCall';
 import { getDemoRoomTemplateSeeds } from '../demoRoomTemplates';
-import { ACTIVE_TUTOR_AGENT_PROMPT, IN_DIALOGUE_ASSESSMENT_RULES, ASSESSMENT_RULES } from '../prompts/activeTutorAgentPrompt';
+import { ACTIVE_TUTOR_AGENT_PROMPT, IN_DIALOGUE_ASSESSMENT_RULES, ASSESSMENT_RULES, activeTutorAgentPrompt } from '../prompts/activeTutorAgentPrompt';
 import { roomAssessmentTiming } from '../../contexts/assessmentCondition';
 import { createHash } from 'crypto';
 import fs from 'fs';
@@ -26,21 +27,40 @@ describe('ecologicalTutorCall', () => {
       const prompt = buildEcologicalChatCompletionMessages(ACTIVE_TUTOR_AGENT_PROMPT, {
         scenario_context: '', conversation_history: '', student_message: '', assessment_timing: selectedTiming
       })[0].content;
-      if (timing === 'exit') {
-        expect(prompt).toBe(ACTIVE_TUTOR_AGENT_PROMPT);
-        expect(createHash('sha256').update(prompt).digest('hex')).toBe('6a934281493f2a3301da95c3d6a2f2091d87378e9f76f43315403bec122078dd');
-      } else {
-        expect(prompt).toContain(IN_DIALOGUE_ASSESSMENT_RULES);
-        expect(prompt).not.toContain(ASSESSMENT_RULES);
-        expect(prompt.split('TUTOR POLICY')).toHaveLength(2);
-      }
+      expect(prompt).toBe(activeTutorAgentPrompt(timing));
+      expect(prompt.includes(IN_DIALOGUE_ASSESSMENT_RULES)).toBe(timing === 'in_dialogue');
+      expect(prompt.includes(ASSESSMENT_RULES)).toBe(timing === 'exit');
+      expect(prompt.split('TUTOR POLICY')).toHaveLength(2);
     }
+  });
+  // File: ecologicalTutorCall.ts. Required timing must fail closed at both builder boundaries.
+  it.each([undefined, null, '', 'off', 'EXIT', true, 1])('rejects missing or invalid timing %s', timing => {
+    expect(() => buildPhase0ChatCompletionMessages('SYSTEM', 'history', timing as any))
+      .toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    expect(() => buildEcologicalChatCompletionMessages('SYSTEM', {
+      scenario_context: '', conversation_history: '', student_message: '', assessment_timing: timing as any
+    })).toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    expect(() => buildEcologicalCaseVarsFromRoomDialogue('room', '', [], timing as any))
+      .toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+  });
+  // File: ecologicalTutorCall.ts. Preserve the exact legacy exit policy and phase-0 assembly.
+  it('preserves the exit prompt bytes', () => {
+    const prompt = buildEcologicalChatCompletionMessages(ACTIVE_TUTOR_AGENT_PROMPT, {
+      scenario_context: '', conversation_history: '', student_message: '', assessment_timing: 'exit'
+    })[0].content;
+    expect(createHash('sha256').update(prompt).digest('hex'))
+      .toBe('6a934281493f2a3301da95c3d6a2f2091d87378e9f76f43315403bec122078dd');
+    expect(buildPhase0ChatCompletionMessages('SYSTEM', 'history', 'exit')[0].content)
+      .toBe(`SYSTEM\n\n${ASSESSMENT_RULES}`);
+    expect(buildPhase0ChatCompletionMessages('SYSTEM', 'history', 'in_dialogue')[0].content)
+      .toBe(`SYSTEM\n\n${IN_DIALOGUE_ASSESSMENT_RULES}`);
   });
   // File: ecologicalTutorCall.ts. Verify transport formatting of both inventory copies without changing learner evidence.
   it('formats saved inventory and progress labels while preserving headings, payloads, and user input', () => {
     const target = 'Knowledge Point 3: Original heading. (Harder)\nWhat to notice: observed detail\nWhat to do: action detail';
     const expected = 'Knowledge Point 3: Original heading. (Harder)\nObservation task: observed detail\nBehavior task: action detail';
     const vars = {
+      assessment_timing: 'exit' as const,
       scenario_context: 'room',
       conversation_history: 'What to notice: learner quote',
       student_message: 'What to do: learner question'
@@ -56,6 +76,7 @@ describe('ecologicalTutorCall', () => {
   it('keeps preformatted labels and includes the base policy only once', () => {
     const target = 'Knowledge Point 1\nObservation task: detail\nBehavior task: action';
     const messages = buildEcologicalChatCompletionMessages(`${target}\n\n${ACTIVE_TUTOR_AGENT_PROMPT}`, {
+      assessment_timing: 'exit',
       scenario_context: '', conversation_history: '', student_message: ''
     });
     expect(messages[0].content.startsWith(target)).toBe(true);
@@ -110,7 +131,8 @@ describe('ecologicalTutorCall', () => {
           role: 'student',
           message: 'If it has a lock icon it is safe, right?'
         }
-      ]
+      ],
+      'exit'
     );
     expect(vars.scenario_context).toContain('Demo: Lock Icon Myth');
     expect(vars.student_message).toContain('lock icon');
@@ -121,6 +143,7 @@ describe('ecologicalTutorCall', () => {
 
   it('builds a full tutor-response user turn (not follow-up-question co-pilot)', () => {
     const turn = buildEcologicalTutorUserTurn({
+      assessment_timing: 'exit',
       scenario_context: 'Demo: Lock Icon Myth — practice',
       conversation_history: 'Tutor [TUTOR]: Look at the link.',
       student_message: 'If it has a lock it is safe, right?',
@@ -135,6 +158,7 @@ describe('ecologicalTutorCall', () => {
 
   it('builds chat messages matching product + promptfoo shape', () => {
     const messages = buildEcologicalChatCompletionMessages('SYSTEM', {
+      assessment_timing: 'exit',
       scenario_context: 'room',
       conversation_history: 'history',
       student_message: 'student line',
@@ -154,12 +178,13 @@ describe('ecologicalTutorCall', () => {
       'utf8'
     ).trim();
     expect(evaluatedPrompt).toBeTruthy();
-    expect(buildEcologicalChatCompletionMessages('SYSTEM', { scenario_context: 'room', conversation_history: '', student_message: 'hello' })[0].content).toContain(ACTIVE_TUTOR_AGENT_PROMPT);
+    expect(buildEcologicalChatCompletionMessages('SYSTEM', { assessment_timing: 'exit', scenario_context: 'room', conversation_history: '', student_message: 'hello' })[0].content).toContain(ACTIVE_TUTOR_AGENT_PROMPT);
     expect(ACTIVE_TUTOR_AGENT_PROMPT).not.toContain('MULTI-AGENT');
   });
 
   it('normalizes a legacy multi-agent request to the single-agent contract', () => {
     const base = {
+      assessment_timing: 'exit' as const,
       scenario_context: 'room',
       conversation_history: 'history',
       student_message: 'student line',

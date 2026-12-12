@@ -296,7 +296,7 @@ const ImageUpload: React.FC<ImageUploadProps> = ({
                     </div>
                     <img
                         src={currentImageUrl}
-                        alt="Current image"
+                        alt={uploadType === 'avatar' ? 'Current avatar' : 'Current upload'}
                         style={{
                             width: uploadType === 'avatar' ? '100px' : '200px',
                             height: uploadType === 'avatar' ? '100px' : '150px',

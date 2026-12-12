@@ -89,7 +89,7 @@ describe('Qwen API integration through Supabase', () => {
     const { TutorSuggestionService } = await import('../services/aiService');
     const result = await TutorSuggestionService.generateSuggestion([
       { role: 'user', content: 'Student: Is this message safe?' },
-    ], CONFIG);
+    ], CONFIG, { assessmentTiming: 'exit' });
 
     expect(result).toMatchObject({ success: true, suggestion: RESPONSE });
     expect(invoke).toHaveBeenCalledWith('ai-api', {

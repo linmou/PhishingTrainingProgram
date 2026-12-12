@@ -54,6 +54,7 @@ describe('Qwen prompt boundary behavior', () => {
     const history: ConversationMessage[] = [{ role: 'user', content: 'The alert looks real.', timestamp: 1 }];
     const direct = await aiService.QwenService.generateResponse('What should I check?', history, config('DIRECT'));
     const suggestion = await aiService.TutorSuggestionService.generateSuggestion(history, config('SUGGESTION'), {
+      assessmentTiming: 'exit',
       focusStudentMessage: 'The alert looks real?',
       scenarioContext: 'Account Security Alert',
       priorMode: false,
@@ -80,7 +81,7 @@ describe('Qwen prompt boundary behavior', () => {
     const result = await aiService.QwenService.generateResponse('Check this.', [], config('ERROR'));
     expect(result).toMatchObject({ success: false, content: '', error: 'AI provider returned HTTP 502' });
 
-    const suggestion = await aiService.TutorSuggestionService.generateSuggestion([], config('ERROR'));
+    const suggestion = await aiService.TutorSuggestionService.generateSuggestion([], config('ERROR'), { assessmentTiming: 'exit' });
     expect(suggestion).toMatchObject({ success: false, suggestion: '', error: 'AI provider returned HTTP 502' });
   });
 });

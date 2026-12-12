@@ -60,6 +60,7 @@ describe('controlled prompt comparison integration', () => {
 
     const { TutorSuggestionService } = await import('../aiService');
     const options = {
+      assessmentTiming: 'exit' as const,
       focusStudentMessage: 'If the site has a lock icon, it should be safe, right?',
       scenarioContext: 'UI label should be replaced by shared scenario',
     };

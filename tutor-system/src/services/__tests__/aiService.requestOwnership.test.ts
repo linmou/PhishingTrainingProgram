@@ -179,7 +179,8 @@ describe('suggestion learning-progress ownership', () => {
     expect(payload.conversation_history).toContain(resultMessage.id);
     const progress = JSON.parse(request.messages[0].content.split(packaging.TUTOR_WRAPUP_GATE.progress_instruction + '\n')[1]);
     expect(progress.per_kp[1].status).toBe('needs_review');
-    if (timing === 'in_dialogue') expect(progress.per_kp[1].latest_assessment).toMatchObject({ targetItemId: 'B', outcome: 'failed' });
+    expect(progress.per_kp[1].latest_assessment).toEqual(timing === 'in_dialogue'
+      ? expect.objectContaining({ targetItemId: 'B', outcome: 'failed' }) : undefined);
   });
 
   it('carries a passed result and covered target into the tutor payload and leaves only the next target open', async () => {
@@ -301,6 +302,17 @@ describe('suggestion learning-progress ownership', () => {
 });
 
 describe('suggestion history packaging', () => {
+  // File: aiService.ts. Invalid timing rejects before either request builder can invoke transport.
+  it.each(['phase0', 'ecological'] as const)('rejects missing/invalid %s timing before transport', async version => {
+    for (const assessmentTiming of [undefined, null, '', 'off', 'EXIT']) {
+      await expect(TutorSuggestionService.generateSuggestion([], {
+        ...config, prompt_config: { prompt_comparison: { version } } as AIAssistantConfig['prompt_config']
+      }, { assessmentTiming: assessmentTiming as any })).rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    }
+    await expect(TutorSuggestionService.generateSuggestion([], config, undefined as any))
+      .rejects.toThrow('ASSESSMENT_CONDITION_UNAVAILABLE');
+    expect(invoke).not.toHaveBeenCalled();
+  });
   const mixedHistory: ConversationMessage[] = [
     { role: 'system', content: 'Scenario from history', timestamp: 1 },
     { role: 'user', content: 'First learner entry', timestamp: 2 },
@@ -316,7 +328,7 @@ describe('suggestion history packaging', () => {
     const ecologicalBuilder = jest.spyOn(packaging, 'buildEcologicalChatCompletionMessages');
     const result = await TutorSuggestionService.generateSuggestion(history, {
       ...config, prompt_config: { prompt_comparison: { version } } as AIAssistantConfig['prompt_config']
-    }, { focusStudentMessage: 'Explicit focus', priorMode: true });
+    }, { focusStudentMessage: 'Explicit focus', priorMode: true, assessmentTiming: 'exit' });
 
     expect(result.success).toBe(true);
     const request = invoke.mock.calls[0][1].body;
@@ -345,7 +357,7 @@ describe('suggestion history packaging', () => {
     ['whitespace focus', mixedHistory, '  ', 'Last learner entry'],
     ['empty', [], undefined, 'What should I look for in this post?']
   ])('packages %s student focus without changing history', async (_name, history, focusStudentMessage, expectedFocus) => {
-    await TutorSuggestionService.generateSuggestion(history, config, { focusStudentMessage });
+    await TutorSuggestionService.generateSuggestion(history, config, { focusStudentMessage, assessmentTiming: 'exit' });
     const payload = JSON.parse(invoke.mock.calls[0][1].body.messages[1].content.split('\n').pop());
     expect(payload.student_message).toBe(expectedFocus);
     expect(payload.conversation_history).toBe(history.length ? packaging.conversationMessagesToHistoryText(history) : '(no prior turns)');
@@ -354,7 +366,7 @@ describe('suggestion history packaging', () => {
   it('packages an empty phase0 history with scenario only', async () => {
     await TutorSuggestionService.generateSuggestion([], {
       ...config, prompt_config: { prompt_comparison: { version: 'phase0' } } as AIAssistantConfig['prompt_config']
-    });
+    }, { assessmentTiming: 'exit' });
     expect(invoke.mock.calls[0][1].body.messages[1].content).toContain('Recent conversation:\nScenario context: Phishing training room\n\n');
   });
 });
