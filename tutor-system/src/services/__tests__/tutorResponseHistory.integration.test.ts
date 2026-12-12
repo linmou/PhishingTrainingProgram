@@ -7,7 +7,7 @@ import { supabase } from '../supabase';
 jest.mock('../supabase', () => ({ supabase: { from: jest.fn() } }));
 jest.mock('../transferAssessmentService', () => ({ transferAssessmentService: { readReview: jest.fn() } }));
 
-const room = { title: 'Example', description: 'A suspicious offer', created_at: '2026-11-14T12:00:00Z' };
+const room = { assessment_timing: 'exit' as const, title: 'Example', description: 'A suspicious offer', created_at: '2026-11-14T12:00:00Z' };
 const posted = {
   id: 'tutor-message', content: 'What would you do next?', user_role: 'tutor', user_id: 'tutor-1',
   response_mode: 'tutoring', created_at: room.created_at

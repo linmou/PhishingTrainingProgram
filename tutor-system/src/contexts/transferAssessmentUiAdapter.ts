@@ -1,7 +1,7 @@
 // Purpose: adapt component 102's transfer-assessment responses into React view state without
 // retaining private assessment material or inventing operation mapping.
 
-import type { Message, RoomParticipationMode } from '../types';
+import type { Message, Room, RoomParticipationMode } from '../types';
 import type { AssessmentOption, AssessmentOptionId, AssessmentSelectionType, TransferAssessmentDraft } from '../types/assessment';
 import { validateAssessmentDraft } from '../services/assessmentValidation';
 import { orderAssessmentMessages, parseAssessmentEvent } from '../services/assessmentRendering';
@@ -371,6 +371,11 @@ export function learnerConversationMessages(messages: Message[], studentId: stri
     !(hiddenQuestions.has(message.parent_message_id ?? '') &&
       Boolean(readAssessmentId(message) || readAnswerLifecycle(message))) &&
     !hiddenQuestions.has(message.assessment_event?.question_message_id ?? ''));
+}
+
+/** Existing questions follow their stored timing even when new assessments are switched off. */
+export function learnerVisibleMessages(messages: Message[], studentId: string, timing: Room['assessment_timing']): Message[] {
+  return timing === 'exit' ? learnerConversationMessages(messages, studentId) : messages;
 }
 
 /**

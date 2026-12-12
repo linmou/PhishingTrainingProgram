@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { ChevronDown, ChevronRight, ThumbsUp, ThumbsDown, Reply, MoreHorizontal } from 'lucide-react';
-import { Message, MessageFeedbackStats } from '../types';
+import { Message, MessageFeedbackStats, Room } from '../types';
 import AvatarDisplay from './AvatarDisplay';
 import FeedbackRating from './FeedbackRating';
 import PublicAssessmentQuestion from './PublicAssessmentQuestion';
@@ -36,6 +36,7 @@ interface PostCommentProps {
         selectedOptionIds: AssessmentOptionId[]
     ) => Promise<void> | void;
     assessmentAttempts?: AssessmentAnswerAttempt[];
+    assessmentTiming?: Room['assessment_timing'];
 }
 
 const PostComment: React.FC<PostCommentProps> = ({
@@ -57,7 +58,8 @@ const PostComment: React.FC<PostCommentProps> = ({
     onSubmitFeedback,
     feedbackStats,
     onSubmitAssessment,
-    assessmentAttempts = []
+    assessmentAttempts = [],
+    assessmentTiming
 }) => {
     // A delivered assessment message renders its public question; every other message renders
     // its plain content.
@@ -230,7 +232,9 @@ const PostComment: React.FC<PostCommentProps> = ({
                                         attempts={currentUserRole === 'student' && currentUserId === publicQuestion.studentId
                                             ? assessmentAttempts
                                             : []}
-                                        canAnswer={false}
+                                        canAnswer={assessmentTiming === 'in_dialogue' &&
+                                            currentUserRole === 'student' && currentUserId === publicQuestion.studentId &&
+                                            publicQuestion.lifecycle === 'delivered' && !answerLifecycle?.terminal}
                                         onSubmit={onSubmitAssessment
                                             ? (ids) => onSubmitAssessment(message.id, publicQuestion.id, ids)
                                             : undefined}

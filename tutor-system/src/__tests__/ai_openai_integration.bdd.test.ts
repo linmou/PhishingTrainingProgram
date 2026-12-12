@@ -28,6 +28,7 @@ const DECISION = JSON.stringify({
   response: RESPONSE,
 });
 const ROOM = {
+  assessment_timing: 'exit' as const,
   id: ROOM_ID,
   title: 'Qwen Integration Room',
   description: 'Cybersecurity education',

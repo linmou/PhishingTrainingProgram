@@ -9,9 +9,10 @@ import type { ConversationMessage, InteractionMode, PrePopulatedMessage } from '
 // @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
 import type { ChecklistItem } from '../types/checklist.ts';
 // @ts-ignore TypeScript 4.9 needs extensionless imports; Deno needs explicit extensions.
-import { ACTIVE_TUTOR_AGENT_PROMPT, ASSESSMENT_RULES } from './prompts/activeTutorAgentPrompt.ts';
+import { ACTIVE_TUTOR_AGENT_PROMPT, ASSESSMENT_RULES, IN_DIALOGUE_ASSESSMENT_RULES, activeTutorAgentPrompt } from './prompts/activeTutorAgentPrompt.ts';
 
 export interface EcologicalCaseVars {
+  assessment_timing?: 'in_dialogue' | 'exit';
   scenario_context: string;
   conversation_history: string;
   student_message: string;
@@ -277,10 +278,11 @@ export function buildPhase0TutorUserTurn(conversationText: string): string {
 
 export function buildPhase0ChatCompletionMessages(
   systemPrompt: string,
-  conversationText: string
+  conversationText: string,
+  timing: 'in_dialogue' | 'exit' = 'exit'
 ): EcologicalChatMessage[] {
   return [
-    { role: 'system', content: `${systemPrompt}\n\n${ASSESSMENT_DIALOGUE_POLICY}` },
+    { role: 'system', content: `${systemPrompt}\n\n${timing === 'in_dialogue' ? IN_DIALOGUE_ASSESSMENT_RULES : ASSESSMENT_DIALOGUE_POLICY}` },
     { role: 'user', content: buildPhase0TutorUserTurn(conversationText) }
   ];
 }
@@ -363,9 +365,11 @@ export function buildEcologicalChatCompletionMessages(
   vars: EcologicalCaseVars
 ): EcologicalChatMessage[] {
   const roomPrompt = systemPrompt || 'You are a helpful AI assistant in an educational tutoring session.';
-  const withBasePolicy = roomPrompt.includes(ACTIVE_TUTOR_AGENT_PROMPT)
-    ? roomPrompt
-    : `${roomPrompt}\n\n${ACTIVE_TUTOR_AGENT_PROMPT}`;
+  const policy = activeTutorAgentPrompt(vars.assessment_timing ?? 'exit');
+  const selectedRoomPrompt = roomPrompt.replace(ACTIVE_TUTOR_AGENT_PROMPT, policy);
+  const withBasePolicy = selectedRoomPrompt.includes(policy)
+    ? selectedRoomPrompt
+    : `${selectedRoomPrompt}\n\n${policy}`;
   // Format the entire tutor system message, including saved-room progress targets.
   const taskPrompt = withBasePolicy
     .split('What to notice:').join('Observation task:')

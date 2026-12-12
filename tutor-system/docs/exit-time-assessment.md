@@ -1,6 +1,6 @@
 # Exit-time transfer assessment (temporary)
 
-<!-- Intent: define the temporary exit-assessment replacement and how it integrates with the existing transfer-assessment system. Updated: 2026-11-03. Production release commit: 4bb5b1b; archived in-dialogue baseline: ebc03d1. -->
+<!-- Intent: define the exit-assessment lifecycle and its integration with transfer assessment. Updated: 2026-12-12. OQ-23 local source baseline: 610d919b; production exit release: 4bb5b1b; archived in-dialogue baseline: ebc03d1. -->
 
 Status: production verified on 2026-11-03 in release `4bb5b1b` (PR #54); PRD gap G-78 is closed. Staging and production lifecycle, real-model delivery and cleanup evidence: [release record](doc_update_record/documentation_update_record_v2026_10_31_exit_time_assessment.md). Exact SQL is retained in `supabase/archived_migrations/20261031000000_exit_assessment.sql`. Requirements: PRD FR-54 and the "While exit assessment is in force" consequences of FR-16 and FR-31–FR-43. Decisions and their sources: PRD addendum §G (EA-1 to EA-21).
 
@@ -8,7 +8,7 @@ Status: production verified on 2026-11-03 in release `4bb5b1b` (PR #54); PRD gap
 
 In-dialogue timing of transfer assessments was not accurate enough. The room owner still reviews and sends transfer assessments during the conversation, but the learner answers all of them in a pop-up when leaving the room. The mode is temporary and built with minimum changes.
 
-There is no runtime switch. Exit assessment replaces in-dialogue answering in place on `no_sign_up`. The in-dialogue implementation is archived unchanged on branch `assess-in-dialogue` (commit `ebc03d1`) as the reference. Restoring it is a forward change on `no_sign_up`, never a deploy of the archived branch: see Rollback below.
+OQ-23 update (local implementation): this lifecycle applies to rooms whose stored `assessment_timing` is `exit`, including rooms with new assessments switched off. In-dialogue rooms answer inline and retain their assessment dialogue in AI context. Timing is chosen before the first learner post and stays locked afterwards. The archived implementation at `ebc03d1` supplies the reference for the forward port.
 
 ## What changes and what does not
 

@@ -1,6 +1,6 @@
 # Browser E2E Testing
 
-<!-- OQ-23 delivery workflow updated: 2026-12-12 UTC; source baseline cc70cd78. -->
+<!-- Intent: select reproducible browser acceptance journeys. OQ-23 workflow updated: 2026-12-12 UTC; source baseline 610d919b. -->
 
 For OQ-23, `--workflow=assessment-delivery --condition=in_dialogue` selects the
 inline delivery journey. It configures the empty fixture before learner evidence,
@@ -9,9 +9,13 @@ checks public and private lifecycles, then requests the D10 ordinary follow-up
 before preparing the next target. It drains every due target after each learning
 stage and restores the original room settings; the runner cleans its fixture rows.
 `--condition=exit` (the default) retains the queued exit journey.
-The in-dialogue workflow requires the inline answer UI and D10 implementation from
-Slices 4–5. Its local harness checks pass; the hosted journey is not yet verified.
-See [Slices 2–3 local evidence](../../plan/oq23-assessment-timing/validation/slices2-3-validation.md).
+The inline answer UI and D10 sequencing are implemented in Slices 4–5. The separate
+`--workflow=in-dialogue-assessment` journey uses controlled Pending→Covered and
+Partial→Covered delivery fixtures, browser option selection and hosted grading.
+It verifies composer locking, pass/unlock, retry/failure, Needs review and persisted
+lifecycles. The runner cleans its fixture rows. Local harness checks cover workflow
+registration; hosted execution remains outstanding.
+See [Slices 4–5 local evidence](../../plan/oq23-assessment-timing/validation/slices4-5-validation.md).
 
 <!-- Realtime acceptance updated: 2026-11-12; baseline 33aaeec. -->
 

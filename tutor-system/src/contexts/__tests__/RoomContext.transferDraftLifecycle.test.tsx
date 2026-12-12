@@ -261,6 +261,7 @@ describe('RoomContext teacher transfer review lifecycle', () => {
         focusStudentMessage: learnerAMessageRow.content,
         focusStudentId:learnerAMessageRow.user_id,
         expectedAssessmentResultIds:['saved-result'],
+        assessmentTiming: 'exit',
       }
     );
 

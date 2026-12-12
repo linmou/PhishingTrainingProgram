@@ -12,11 +12,30 @@ import {
   prePopulatedToContextMessages
 } from '../ecologicalTutorCall';
 import { getDemoRoomTemplateSeeds } from '../demoRoomTemplates';
-import { ACTIVE_TUTOR_AGENT_PROMPT } from '../prompts/activeTutorAgentPrompt';
+import { ACTIVE_TUTOR_AGENT_PROMPT, IN_DIALOGUE_ASSESSMENT_RULES, ASSESSMENT_RULES } from '../prompts/activeTutorAgentPrompt';
+import { roomAssessmentTiming } from '../../contexts/assessmentCondition';
+import { createHash } from 'crypto';
 import fs from 'fs';
 import path from 'path';
 
 describe('ecologicalTutorCall', () => {
+  // File: activeTutorAgentPrompt.ts / ecologicalTutorCall.ts. Stored timing selects policy even while disabled.
+  it.each([true, false])('selects the policy by stored timing with enabled=%s and preserves exit bytes', enabled => {
+    for (const timing of ['exit', 'in_dialogue'] as const) {
+      const selectedTiming = roomAssessmentTiming({ in_room_assessment_enabled: enabled, assessment_timing: timing });
+      const prompt = buildEcologicalChatCompletionMessages(ACTIVE_TUTOR_AGENT_PROMPT, {
+        scenario_context: '', conversation_history: '', student_message: '', assessment_timing: selectedTiming
+      })[0].content;
+      if (timing === 'exit') {
+        expect(prompt).toBe(ACTIVE_TUTOR_AGENT_PROMPT);
+        expect(createHash('sha256').update(prompt).digest('hex')).toBe('6a934281493f2a3301da95c3d6a2f2091d87378e9f76f43315403bec122078dd');
+      } else {
+        expect(prompt).toContain(IN_DIALOGUE_ASSESSMENT_RULES);
+        expect(prompt).not.toContain(ASSESSMENT_RULES);
+        expect(prompt.split('TUTOR POLICY')).toHaveLength(2);
+      }
+    }
+  });
   // File: ecologicalTutorCall.ts. Verify transport formatting of both inventory copies without changing learner evidence.
   it('formats saved inventory and progress labels while preserving headings, payloads, and user input', () => {
     const target = 'Knowledge Point 3: Original heading. (Harder)\nWhat to notice: observed detail\nWhat to do: action detail';

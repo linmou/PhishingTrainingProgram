@@ -30,6 +30,7 @@ const workflows = {
   'assessment-configuration': require('./browser-e2e/workflows/assessment-configuration'),
   'assessment-replay': require('./browser-e2e/workflows/assessment-replay'),
   'exit-assessment': require('./browser-e2e/workflows/exit-assessment'),
+  'in-dialogue-assessment': require('./browser-e2e/workflows/in-dialogue-assessment'),
   'transfer-status-events': require('./browser-e2e/workflows/transfer-status-events'),
   'early-message-recheck': require('./browser-e2e/workflows/early-message-recheck')
 };
@@ -43,7 +44,7 @@ function selectWorkflows(argv) {
     }
     argv = argv.filter(arg => !arg.startsWith('--condition='));
   }
-  if (argv.length === 0) return Object.keys(workflows).filter(name => !['assessment-switch', 'assessment-security', 'assessment-privacy', 'assessment-configuration', 'assessment-replay', 'exit-assessment'].includes(name));
+  if (argv.length === 0) return Object.keys(workflows).filter(name => !['assessment-switch', 'assessment-security', 'assessment-privacy', 'assessment-configuration', 'assessment-replay', 'exit-assessment', 'in-dialogue-assessment'].includes(name));
   if (argv.length !== 1 || !argv[0].startsWith('--workflow=')) {
     throw new Error(`Use --workflow=<name>; available: ${Object.keys(workflows).join(', ')}`);
   }

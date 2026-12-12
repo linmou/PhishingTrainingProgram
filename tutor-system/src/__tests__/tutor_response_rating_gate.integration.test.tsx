@@ -67,6 +67,7 @@ const buildMessage = (
 });
 
 const room = {
+  assessment_timing: 'exit',
   id: 'room-1',
   tutor_id: 'tutor-1',
   title: 'Rating Gate Room',

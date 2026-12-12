@@ -89,7 +89,7 @@ describe('RoomPagePost direct learner entry', () => {
     it('does not query a new route using ownership inferred from the previous room', () => {
         (useAuth as jest.Mock).mockReturnValue({ user: { id: 'owner', current_role: 'tutor' } });
         const previous = (useRoom as jest.Mock)();
-        (useRoom as jest.Mock).mockReturnValue({ ...previous, currentRoom: { id: 'previous-room', tutor_id: 'owner' } });
+        (useRoom as jest.Mock).mockReturnValue({ ...previous, currentRoom: { id: 'previous-room', tutor_id: 'owner', assessment_timing: 'exit' } });
         render(<MemoryRouter initialEntries={['/room/room-1']}><Routes><Route path="/room/:roomId" element={<RoomPagePost />} /></Routes></MemoryRouter>);
         expect(useRoomLearningStatus).toHaveBeenLastCalledWith([], undefined);
     });

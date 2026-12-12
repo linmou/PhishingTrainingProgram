@@ -99,7 +99,7 @@ ALTER FUNCTION public.set_room_assessment_condition_v1(uuid,text,uuid) OWNER TO 
 REVOKE ALL ON FUNCTION public.set_room_assessment_condition_v1(uuid,text,uuid) FROM PUBLIC,anon,authenticated;
 GRANT EXECUTE ON FUNCTION public.set_room_assessment_condition_v1(uuid,text,uuid) TO service_role;
 
--- Live body e0b3c1119418f6acae8f8522c81a40db plus the successful learner-post lock only.
+-- Live body e0b3c1119418f6acae8f8522c81a40db plus the learner-post lock and inline answer gate.
 CREATE OR REPLACE FUNCTION public.post_assessment_message_v2(p_room_id uuid, p_content text, p_parent_message_id uuid, p_assessment_id uuid, p_selected_option_ids text[], p_actor_id uuid, p_request_id uuid)
  RETURNS jsonb
  LANGUAGE plpgsql
@@ -125,6 +125,11 @@ BEGIN
   IF btrim(COALESCE(p_content,'')) = '' THEN RAISE EXCEPTION 'INVALID_REQUEST'; END IF;
   IF p_parent_message_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.messages WHERE id = p_parent_message_id AND room_id = p_room_id)
     THEN RAISE EXCEPTION 'INVALID_SCOPE'; END IF;
+  IF v_role = 'student' AND p_assessment_id IS NULL AND v_room.assessment_timing = 'in_dialogue'
+    AND EXISTS (SELECT 1 FROM private.transfer_assessments
+      WHERE room_id = p_room_id AND student_id = p_actor_id AND lifecycle = 'open') THEN
+    RAISE EXCEPTION 'ASSESSMENT_ANSWER_REQUIRED';
+  END IF;
   IF p_assessment_id IS NOT NULL THEN
     SELECT * INTO v_assessment FROM private.transfer_assessments WHERE id = p_assessment_id FOR UPDATE;
     IF NOT FOUND OR v_assessment.room_id IS DISTINCT FROM p_room_id OR v_assessment.student_id IS DISTINCT FROM p_actor_id

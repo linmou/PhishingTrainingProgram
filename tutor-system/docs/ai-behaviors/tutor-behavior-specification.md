@@ -2,7 +2,7 @@
 
 Intent: define the tutor's observable requirements and annotate each requirement with its constitutional basis.
 
-Updated: 2026-12-11. Source baseline: `978cda3e`.
+Updated: 2026-12-12. OQ-23 Slices 4–5 source baseline: `610d919b` (local implementation).
 Behavior ID: `current_tutor_behavior`
 Status: working specification; no experimental version has been registered.
 Constitution reference: [phishing_tutor_constitution 1.2](constitution.md) (SHA-256 `a0a8ab34…`); [human decision record](constitution.md#human-decision-record-and-revision-authority). Version 1.2 widens the scope to learning tracing and changes no principle, constraint or rule; version 1.1 (`93dd671a…`) added R6; reviews below that predate it were made against 1.0 (`33ddd10b…`).
@@ -131,6 +131,10 @@ Experimental linkage: the analysis evaluation plan and executed run record pin t
 | T08 | Every generated suggestion in either mode. | Non-empty `suggested_response`, at most three English sentence segments and 50 word-like segments; exact boundaries pass. | Counts only parsed suggestion text, not JSON, `mode_reason`, or `reasoning`. Preserve the existing limit; no unapproved exception for teaching or supervision. | Any wording within the stated non-empty, sentence, and word limits. | The human tutor receives a bounded-length suggestion to review and send. | Implementation constraint from [responsePolicy.ts](../../src/services/prompts/responsePolicy.ts) and [the length check](../../scripts/response-length-rubric.js); the constitution does not prescribe these numeric limits. It grants no exception to [H1–H4](constitution.md#non-negotiable-constraints). |
 
 ### T09: Transfer assessment and verification lifecycle
+
+OQ-23 timing revision (2026-12-12, Slices 4–5): the room's stored `assessment_timing` selects the question lifecycle and tutor policy, including when new assessments are switched off. In `in_dialogue`, learners answer the delivered question in the conversation; ordinary posting stays locked until it ends. The tutor context retains the question, answers and attributed results in order. While a question is open, the tutor must not reveal or hint the correct options. After failure, keep teaching its target in Needs review; after pass, treat that target as complete and move to the next open target. The latest failed target is first in the open-target list used by the action gate and forced continuation. Stored `exit` timing retains its existing prompt and context filter.
+
+For in-dialogue post-assessment sequencing, the newest terminal result receives one ordinary AI suggestion before another assessment is prepared when no tutor has posted after that result. Successful generation consumes this follow-up in component state; sending, editing and discarding do not affect it. Failed generation leaves it available for retry. A tutor post after the result permits preparation directly. Reloading may allow one extra follow-up. This revision replaces the historical T09.6 requirement for a posted feedback reply. Deterministic tests verify policy selection, context and sequencing; real-model adherence remains Slice 6 work.
 
 Assessment dialogue revision approved 2026-10-17 (baseline `c6d5129`): [saved result messages](../assessment-result-messages.md) extend T09.3's publication exception only after a second incorrect attempt. T09.4 records each authoritative grade as an attributed automatic message; T09.6 continues to require a human tutor feedback reply before a later assessment. Automatic result messages carry the facts through ordinary dialogue and are separate from that tutor reply. Retry/pass do not publish the stored answer/explanation. Implementation and release evidence are tracked in the linked record.
 

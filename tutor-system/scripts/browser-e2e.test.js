@@ -16,6 +16,7 @@ const { templateChecklistItems } = require('./browser-e2e/workflows/transfer-sta
 const { assertAssessmentGate, assertBoundAnswers, assertFirstPassResult, openExitAssessment, assertExitResult } = require('./browser-e2e/workflows/assessment-browser-checks');
 const assessmentDelivery = require('./browser-e2e/workflows/assessment-delivery');
 const exitAssessment = require('./browser-e2e/workflows/exit-assessment');
+const inDialogueAssessment = require('./browser-e2e/workflows/in-dialogue-assessment');
 const assessmentAnswer = require('./browser-e2e/workflows/assessment-answer');
 const assessmentSwitch = require('./browser-e2e/workflows/assessment-switch');
 require('./browser-e2e/cleanup.test');
@@ -238,11 +239,34 @@ test('selects the transfer status workflow alongside the existing browser workfl
   assert.deepEqual(selectWorkflows(['--workflow=room-assessment-setup']), ['room-assessment-setup']);
   assert.deepEqual(selectWorkflows(['--workflow=assessment-answer']), ['assessment-answer']);
   assert.deepEqual(selectWorkflows(['--workflow=exit-assessment']), ['exit-assessment']);
+  assert.deepEqual(selectWorkflows(['--workflow=in-dialogue-assessment']), ['in-dialogue-assessment']);
   assert.deepEqual(selectWorkflows(['--workflow=transfer-status-events']), ['transfer-status-events']);
   assert.deepEqual(selectWorkflows(['--workflow=early-message-recheck']), ['early-message-recheck']);
   assert.deepEqual(selectWorkflows(['--workflow=learning-progress-realtime']), ['learning-progress-realtime']);
   assert.throws(() => selectWorkflows(['--workflow=unknown']), /Unknown workflow/);
   assert.throws(() => selectWorkflows(['--workflow=tutor-response', '--workflow=assessment-answer']), /Use --workflow/);
+});
+
+// Responsibility: in-dialogue-assessment.js checks terminal identity, attempts and target progress for pass/fail.
+test('inline outcome oracle rejects incomplete results and incorrect target progress', () => {
+  const delivered = { assessment_id: 'assessment', question_message_id: 'question' };
+  for (const lifecycle of ['passed', 'failed']) {
+    const expected = { lifecycle, attempts: lifecycle === 'passed' ? 1 : 2, itemId: 'target' };
+    const row = { id: 'assessment', question_message_id: 'question', item_id: 'target', lifecycle,
+      attempt_count: expected.attempts, terminal_result: lifecycle, closed_at: '2026-12-12T00:00:00Z' };
+    const progress = { id: 'target', status: lifecycle === 'passed' ? 'covered' : 'needs_review',
+      understanding_level: lifecycle === 'passed' ? 'good' : 'basic' };
+    const verify = (rows = [row], item = progress) => inDialogueAssessment.assertInlineOutcome(rows, delivered, item, expected);
+    assert.doesNotThrow(() => verify());
+    assert.throws(() => verify([]));
+    for (const mutation of [{ id: 'other' }, { question_message_id: 'other' }, { item_id: 'other' },
+      { lifecycle: 'open' }, { attempt_count: 0 }, { terminal_result: null }, { closed_at: null }]) {
+      assert.throws(() => verify([{ ...row, ...mutation }]));
+    }
+    for (const mutation of [{ id: 'other' }, { status: 'pending' }, { understanding_level: 'none' }]) {
+      assert.throws(() => verify([row], { ...progress, ...mutation }));
+    }
+  }
 });
 
 // Responsibility: exit-assessment.js must reject queue identity, attempt and lifecycle mismatches.

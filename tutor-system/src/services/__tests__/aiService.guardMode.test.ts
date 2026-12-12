@@ -74,6 +74,7 @@ describe('Guard Mode AI decision contract', () => {
                     single: jest.fn().mockResolvedValue({
                         data: {
                             id: 'room-guard',
+                            assessment_timing: 'exit',
                             ai_assistant_enabled: true,
                             ai_assistant_model: 'qwen3.5-flash',
                             ai_assistant_prompt: 'Use the room phishing-training guidance.',
@@ -190,6 +191,7 @@ describe('Guard Mode AI decision contract', () => {
                     single: jest.fn().mockResolvedValue({
                         data: {
                             id: 'room-dummy',
+                            assessment_timing: 'exit',
                             ai_assistant_enabled: true,
                             ai_assistant_model: 'qwen3.5-flash',
                             ai_assistant_prompt: 'Debug tutor prompt.',

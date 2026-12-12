@@ -32,7 +32,7 @@ jest.mock('../../services/supabase', () => ({
 }));
 
 const USER_KEY = 'tutor_system_user';
-const room = { id: 'room-1', tutor_id: 'tutor-1', title: 'Room', description: '', is_active: true, guard_mode: false, practice_type: 'phishing' };
+const room = { id: 'room-1', tutor_id: 'tutor-1', title: 'Room', description: '', is_active: true, guard_mode: false, practice_type: 'phishing', assessment_timing: 'exit' };
 const tutor = { id: 'tutor-1', display_name: 'T', current_role: 'tutor', status: 'active' };
 const student = { id: 'student-9', display_name: 'Test Student', current_role: 'student', status: 'active' };
 

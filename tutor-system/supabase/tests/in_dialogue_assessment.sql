@@ -31,6 +31,30 @@ BEGIN
 END;
 $function$;
 
+-- Test responsibility: post_assessment_message_v2 enforces the ordinary-post gate by stored timing.
+CREATE FUNCTION pg_temp.expect_ordinary_post(room_id uuid, actor_id uuid, blocked boolean)
+RETURNS void LANGUAGE plpgsql AS $function$
+DECLARE
+  denied boolean := false;
+  request_id uuid := gen_random_uuid();
+  result jsonb;
+BEGIN
+  BEGIN
+    result := public.post_assessment_message_v2(room_id,'An ordinary conversation post',NULL,NULL,NULL,actor_id,request_id);
+  EXCEPTION WHEN raise_exception THEN
+    IF SQLERRM <> 'ASSESSMENT_ANSWER_REQUIRED' THEN RAISE; END IF;
+    denied := true;
+  END;
+  IF denied IS DISTINCT FROM blocked THEN RAISE EXCEPTION 'Unexpected ordinary-post gate: blocked %, got %',blocked,denied; END IF;
+  IF blocked AND EXISTS(SELECT 1 FROM public.messages WHERE assessment_request_id=request_id) THEN
+    RAISE EXCEPTION 'Rejected ordinary post persisted';
+  END IF;
+  IF NOT blocked AND result->'message'->>'content' IS DISTINCT FROM 'An ordinary conversation post' THEN
+    RAISE EXCEPTION 'Ordinary post did not persist';
+  END IF;
+END;
+$function$;
+
 CREATE FUNCTION pg_temp.expect_final_due(
   room_id uuid, focus_id uuid, checklist_id uuid, tutor_id uuid, expected_item uuid, label text
 ) RETURNS void LANGUAGE plpgsql AS $function$
@@ -76,7 +100,7 @@ DECLARE
   room uuid; checklist uuid; item uuid; second_item uuid;
   focus uuid; evidence uuid; question uuid; assessment uuid; answer uuid;
   result jsonb; again jsonb; original_hash text; consumed_event uuid;
-  timing text; scenario text; denied boolean;
+  timing text; scenario text; denied boolean; enabled boolean;
 BEGIN
   INSERT INTO public.users(id,email,display_name,"current_role",status) VALUES
     (tutor,tutor||'@example.invalid','Due tutor','tutor','active'),
@@ -145,6 +169,15 @@ BEGIN
       SELECT id INTO STRICT assessment FROM private.transfer_assessments WHERE question_message_id=question;
       -- RPCs normally run in separate transactions. Match their ordering inside this atomic test.
       UPDATE private.transfer_assessments SET created_at=clock_timestamp() WHERE id=assessment;
+      IF scenario IN ('pass','fail') THEN
+        FOREACH enabled IN ARRAY ARRAY[true,false] LOOP
+          UPDATE public.rooms SET in_room_assessment_enabled=enabled WHERE id=room;
+          PERFORM pg_temp.expect_ordinary_post(room,student,timing='in_dialogue');
+          PERFORM pg_temp.expect_ordinary_post(room,tutor,false);
+        END LOOP;
+        -- Existing questions remain answerable when new assessments are switched off.
+        RAISE NOTICE 'PASS: % % open-question ordinary-post gate on/off and tutor exemption',timing,scenario;
+      END IF;
       IF scenario='two_targets' THEN
         PERFORM pg_temp.expect_final_due(room,focus,checklist,tutor,
           CASE WHEN timing='exit' THEN second_item ELSE NULL END,'Open question gate');
@@ -166,8 +199,10 @@ BEGIN
         CONTINUE;
       END IF;
       IF scenario='cancelled' THEN
+        PERFORM pg_temp.expect_ordinary_post(room,student,timing='in_dialogue');
         UPDATE private.transfer_assessments SET lifecycle='cancelled',closed_at=clock_timestamp() WHERE id=assessment;
         UPDATE public.messages SET assessment_lifecycle='cancelled' WHERE id=question;
+        PERFORM pg_temp.expect_ordinary_post(room,student,false);
         PERFORM pg_temp.expect_final_due(room,focus,checklist,tutor,item,'Cancelled does not consume due');
         RAISE NOTICE 'PASS: % cancelled replacement due',timing;
         CONTINUE;
@@ -178,6 +213,7 @@ BEGIN
         result := public.process_assessment_message_v2(assessment,answer,student,gen_random_uuid(),0,'open','retry',ARRAY['A'],
           '{"status":"covered","understanding_level":"good"}',NULL);
         IF result->>'processing_state' IS DISTINCT FROM 'applied' THEN RAISE EXCEPTION 'Retry failed: %',result; END IF;
+        PERFORM pg_temp.expect_ordinary_post(room,student,timing='in_dialogue');
       END IF;
       result := public.post_assessment_message_v2(room,CASE WHEN scenario='fail' THEN 'A' ELSE 'B' END,
         question,assessment,CASE WHEN scenario='fail' THEN ARRAY['A'] ELSE ARRAY['B'] END,student,gen_random_uuid());
@@ -189,6 +225,13 @@ BEGIN
           ELSE '{"status":"covered","understanding_level":"good"}'::jsonb END,
         CASE WHEN scenario='fail' THEN 'assessment_fail' ELSE 'assessment_pass' END);
       IF result->>'processing_state' IS DISTINCT FROM 'applied' THEN RAISE EXCEPTION 'Grading failed: %',result; END IF;
+      IF scenario IN ('pass','fail') THEN
+        FOREACH enabled IN ARRAY ARRAY[false,true] LOOP
+          UPDATE public.rooms SET in_room_assessment_enabled=enabled WHERE id=room;
+          PERFORM pg_temp.expect_ordinary_post(room,student,false);
+        END LOOP;
+        RAISE NOTICE 'PASS: % % answer accepted while off; terminal result unlocks ordinary posts on/off',timing,scenario;
+      END IF;
       PERFORM pg_temp.expect_final_due(room,focus,checklist,tutor,NULL,'Result consumes due');
       IF scenario='fail' AND (SELECT status FROM public.checklist_items WHERE id=item)<>'needs_review' THEN
         RAISE EXCEPTION 'Failure did not move progress to needs_review';

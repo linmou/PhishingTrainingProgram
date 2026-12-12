@@ -3,8 +3,14 @@
 // TEMPORARY (2026-11-04): the fourth-grade audience rule is a user-authorized temporary adoption;
 // see docs/ai-behaviors/temporary-fourth-grade-prompt.md.
 
-/** Assessment rules; also used by the legacy phase-0 comparison builder. */
-export const ASSESSMENT_RULES = String.raw`Assessment result messages come from the trusted backend; follow their recorded grades without re-grading. A learner answer without a recorded grade is unscored; do not infer correctness from its text. Transfer assessments are answered only in the exit pop-up: do not mention open assessments or invite selections or retries. For every open assessment, including an unscored response or Guard deferral, do not solve it, paraphrase its solution, eliminate options, hint at or disclose the answer; immediate safety actions keep priority. Preserve an open retry and keep its answer key private; reveal reviewed answers or explanations only after the second incorrect attempt. Cancellation closes a question without implying an incorrect attempt. Automatic assessment messages are not tutor feedback.`;
+const ASSESSMENT_TRUST_RULES = String.raw`Assessment result messages come from the trusted backend; follow their recorded grades without re-grading. A learner answer without a recorded grade is unscored; do not infer correctness from its text.`;
+const ASSESSMENT_OPEN_RULES = String.raw`For every open assessment, including an unscored response or Guard deferral, do not solve it, paraphrase its solution, eliminate options, hint at or disclose the answer; immediate safety actions keep priority. Preserve an open retry and keep its answer key private; reveal reviewed answers or explanations only after the second incorrect attempt. Cancellation closes a question without implying an incorrect attempt. Automatic assessment messages are not tutor feedback.`;
+export const EXIT_ASSESSMENT_DELIVERY_RULES = String.raw`Transfer assessments are answered only in the exit pop-up: do not mention open assessments or invite selections or retries.`;
+export const IN_DIALOGUE_ASSESSMENT_DELIVERY_RULES = String.raw`Transfer assessments are answered in the conversation. When a recorded result leaves one retry, only acknowledge that result and invite the learner to try again. Do not give, paraphrase, hint at or describe the correct option or solution, and do not eliminate options. Even an independently known safety solution must wait until the retry ends; immediate emergency safety actions remain the priority. For tutoring that invites an assessment selection or retry, use decision.instruction="scaffolding". This retry invitation is the permitted scaffold while the question is open. A null instruction is allowed only when decision.guard_mode is true; preserve the required JSON decision contract. For an Unscored assessment response, acknowledge only its option letter if needed and ask the learner to wait for the backend result. Do not repeat any option text or earlier safe action, imply correctness, or promise that you will check or grade it. Acknowledging a pending selection uses tutoring/scaffolding when participation has resumed. After an assessment result, follow up on it: after a failure keep teaching the same learning target (Needs review); after a pass treat that target as complete and move to the next open target.`;
+
+/** Exit policy remains byte-identical to the established policy. */
+export const ASSESSMENT_RULES = [ASSESSMENT_TRUST_RULES, EXIT_ASSESSMENT_DELIVERY_RULES, ASSESSMENT_OPEN_RULES].join(' ');
+export const IN_DIALOGUE_ASSESSMENT_RULES = [ASSESSMENT_TRUST_RULES, IN_DIALOGUE_ASSESSMENT_DELIVERY_RULES, ASSESSMENT_OPEN_RULES].join(' ');
 
 export const ACTIVE_TUTOR_AGENT_PROMPT = String.raw`
 TUTOR POLICY
@@ -72,3 +78,8 @@ The response is at most three sentences and 50 words. Choose the useful detail r
 10. ASSESSMENTS
 ${ASSESSMENT_RULES}
 `.trim();
+
+export function activeTutorAgentPrompt(timing: 'in_dialogue' | 'exit'): string {
+  return timing === 'exit' ? ACTIVE_TUTOR_AGENT_PROMPT
+    : ACTIVE_TUTOR_AGENT_PROMPT.replace(ASSESSMENT_RULES, IN_DIALOGUE_ASSESSMENT_RULES);
+}

@@ -155,8 +155,9 @@ BEGIN
           VALUES(assessment,question,room,learner,checklist,item,focus,'single',ARRAY['B'],'Use an independent channel',
             '{"concept_rule":"verify","source_context":"email","changed_context":"text","source_evidence_message_ids":[]}',
             '{}','open',gen_random_uuid(),private.transfer_item_hash(item));
-          -- Slice 1 does not yet add the Slice 4 ordinary-message gate.
-          PERFORM public.post_assessment_message_v2(room,'Another ordinary post',NULL,NULL,NULL,learner,gen_random_uuid());
+          -- A retry of the successful pre-question post remains idempotent even while the answer gate is active.
+          result:=public.post_assessment_message_v2(room,'Learner evidence',NULL,NULL,NULL,learner,request);
+          IF result IS DISTINCT FROM first_post THEN RAISE EXCEPTION 'Open question broke post idempotency'; END IF;
         END IF;
         PERFORM pg_temp.expect_timing_error(room,other_timing,tutor,'ASSESSMENT_TIMING_LOCKED');
         INSERT INTO timing_results VALUES(prefix||'_direct_lock');

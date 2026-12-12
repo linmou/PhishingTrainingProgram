@@ -91,6 +91,7 @@ const createMockUser = (overrides = {}) => ({
 });
 
 const createMockRoom = (overrides = {}) => ({
+  assessment_timing: 'exit',
   id: '1',
   title: 'Test Room',
   description: 'Test Description',
@@ -346,6 +347,7 @@ describe('Feature: Room Discovery and Joining', () => {
         const mockRoom = {
           id: '3',
           title: 'Chemistry Lab',
+          assessment_timing: 'exit',
           tutor_id: 'tutor-123',
           is_active: true,
           created_at: new Date().toISOString(),
@@ -470,6 +472,7 @@ describe('Feature: Room Discovery and Joining', () => {
         const mockRoom = {
           id: '4',
           title: 'English Literature',
+          assessment_timing: 'exit',
           description: 'Study of classic literature',
           tutor_id: 'tutor-123',
           is_active: true,
@@ -553,6 +556,7 @@ describe('Feature: Room Discovery and Joining', () => {
         const mockRoom = {
           id: '5',
           title: 'Science Lab',
+          assessment_timing: 'exit',
           description: 'Hands-on science experiments',
           tutor_id: 'tutor-123',
           is_active: true,
@@ -799,6 +803,7 @@ describe('Feature: Room Discovery and Joining', () => {
         const mockRoom = {
           id: '7',
           title: 'Programming 101',
+          assessment_timing: 'exit',
           description: 'Learn programming basics',
           tutor_id: 'tutor-123',
           is_active: true,
@@ -917,6 +922,7 @@ describe('Feature: Room Discovery and Joining', () => {
         const mockRoom = {
           id: '6',
           title: 'Art History',
+          assessment_timing: 'exit',
           description: 'Study of classical art',
           tutor_id: 'tutor-123',
           image_url: 'https://storage.supabase.co/images/art-history.jpg',

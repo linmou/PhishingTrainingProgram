@@ -26,6 +26,7 @@ function configureSupabaseMocks() {
             const roomResult = {
                 id: 'room-123',
                 ai_assistant_enabled: true,
+                assessment_timing: 'exit',
                 ai_assistant_model: 'gpt-4o-mini',
                 ai_assistant_prompt: 'Use room-level tutor guidance.',
                 created_at: '2026-03-20T00:00:00Z',

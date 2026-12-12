@@ -1755,18 +1755,24 @@ Deno.test('assessment condition rejects learners and foreign rooms before persis
   }
 });
 
-// Covers assessment-api/index.ts: durable timing and future answer gates survive RPC error projection.
+// Covers assessment-api/index.ts: durable timing and ordinary learner answer gates survive RPC error projection.
 Deno.test('assessment timing and answer gates return explicit non-retryable conflicts', async () => {
   for (const code of ['ASSESSMENT_TIMING_LOCKED', 'ASSESSMENT_ANSWER_REQUIRED']) {
-    const handler = createAssessmentApiHandler(dependencies({ rpc: async (name) =>
-      name === 'join_room_v1' ? { data: { room_role: 'student' }, error: null }
-        : { data: null, error: { message: code } },
+    const calls: string[] = [];
+    const handler = createAssessmentApiHandler(dependencies({ rpc: async (name) => {
+      calls.push(name);
+      return name === 'join_room_v1' ? { data: { room_role: 'student' }, error: null }
+        : { data: null, error: { message: code } };
+    },
     }));
     const response = await handler(code === 'ASSESSMENT_TIMING_LOCKED'
       ? request('configure_assessment', { room_id: 'room-1', condition: 'in_dialogue' })
       : request('post_message', { room_id: 'room-1', content: 'An ordinary message' }));
     assertEquals(response.status, 409);
     assertEquals((await response.json()).error, { code, message: code, retryable: false });
+    if (code === 'ASSESSMENT_ANSWER_REQUIRED') {
+      assertEquals(calls, ['join_room_v1', 'post_assessment_message_v2']);
+    }
   }
 });
 

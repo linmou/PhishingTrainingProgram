@@ -57,6 +57,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const [learningProgressError, setLearningProgressError] = useState<string | null>(null);
     const [aiSuggestion, setAiSuggestion] = useState<string | null>(null);
     const [aiDecision, setAiDecision] = useState<TutorActionDecision | null>(null);
+    const [followedUpResultIds, setFollowedUpResultIds] = useState<Set<string>>(() => new Set());
     const [cyberbullyingDraft, setCyberbullyingDraft] = useState<CyberbullyingSuggestion | null>(null);
     const [finalCharacter, setFinalCharacter] = useState<CyberbullyingCharacter | null>(null);
     const generationEpoch = useRef(0);
@@ -174,9 +175,11 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
 
         if (user.current_role === 'student') {
-            if (options?.assessmentId || options?.selectedOptionIds) {
-                const activeQuestion = findOpenLearnerAssessments(messages, user.id).find(message =>
-                    message.publicQuestion?.id === options.assessmentId && message.id === options.replyToMessageId);
+            const openQuestions = findOpenLearnerAssessments(messagesRef.current, user.id);
+            const inlineQuestion = roomAssessmentTiming(currentRoom) === 'in_dialogue' ? openQuestions[0] : undefined;
+            if (inlineQuestion || options?.assessmentId || options?.selectedOptionIds) {
+                const activeQuestion = inlineQuestion ?? openQuestions.find(message =>
+                    message.publicQuestion?.id === options?.assessmentId && message.id === options?.replyToMessageId);
                 const question = activeQuestion?.publicQuestion;
                 const selected = options?.selectedOptionIds;
                 const canonicalSelection = question?.options
@@ -536,6 +539,16 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 throw new Error('No student message found to respond to');
             }
 
+            const assessmentTiming = roomAssessmentTiming(currentRoom);
+            const newestResult = assessmentTiming === 'in_dialogue'
+                ? [...messages].reverse().find(message =>
+                    message.assessment_event?.kind === 'result' && message.assessment_event.terminal)
+                : undefined;
+            const followUpResult = newestResult && !followedUpResultIds.has(newestResult.id) &&
+                !messages.slice(messages.indexOf(newestResult) + 1).some(message =>
+                    message.user_role === 'tutor' && !message.assessment_event)
+                ? newestResult : undefined;
+
             let expectedAssessmentResultIds: string[] = [];
             let transferChecklist: Awaited<ReturnType<typeof ChecklistService.getActiveTransferChecklistForRoom>> | null = null;
             try {
@@ -569,7 +582,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 parentMessageId = checklistOwnerMessage.id;
                 parentStudentId = checklistOwnerMessage.user_id;
                 parentMessageContent = checklistOwnerMessage.content;
-                // Exit answers stay in the grading lifecycle; focus only ordinary conversation.
+                // Assessment answers stay in the grading lifecycle; focus only ordinary conversation.
                 const readinessAssessmentId = [...messages].reverse().map(message =>
                     (message as Partial<RoomMessageView>).publicQuestion
                 ).find(question => question?.studentId === checklistOwnerId)?.id;
@@ -588,7 +601,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     expectedAssessmentResultIds = readiness.result_message_ids;
                 }
                 await ChecklistService.analyzeStudentMessages(currentRoom.id, checklistOwnerMessage.user_id, parentMessageId);
-                const prepared = roomAssessmentCondition(currentRoom) === 'off' ? null : await transferAssessmentService.prepareAssessment({
+                const prepared = roomAssessmentCondition(currentRoom) === 'off' || followUpResult ? null : await transferAssessmentService.prepareAssessment({
                     roomId: currentRoom.id,
                     focusStudentMessageId: parentMessageId,
                   checklistId: transferChecklist.id,
@@ -634,6 +647,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     focusStudentMessage: parentMessageContent || prompt,
                     focusStudentId:parentStudentId,
                     expectedAssessmentResultIds,
+                    assessmentTiming,
                 }
             );
 
@@ -649,6 +663,9 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
             // Store the AI suggestion for the tutor
             if (result.suggestion) {
                 applySingleAgentSuggestion(result.decision, result.suggestion, parentMessageId, parentMessageContent, result);
+                if (followUpResult) {
+                    setFollowedUpResultIds(previous => new Set(previous).add(followUpResult.id));
+                }
             }
         } catch (error) {
             console.error('Failed to generate AI response:', error);
@@ -707,6 +724,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 {
                     focusStudentMessage: currentSuggestionContext.parentMessageContent,
                     focusStudentId:messages.find(message=>message.id===currentSuggestionContext.parentMessageId)?.user_id,
+                    assessmentTiming: roomAssessmentTiming(currentRoom),
                 }
             );
 

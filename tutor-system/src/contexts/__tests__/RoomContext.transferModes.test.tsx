@@ -17,10 +17,11 @@ import { generateTutorSuggestion, getAIConfig } from '../../services/aiService';
 import { ChecklistService } from '../../services/checklistService';
 import { AssessmentApiRequestError, transferAssessmentService } from '../../services/transferAssessmentService';
 import * as guardModeService from '../../services/guardModeService';
-import { CHECKLIST_ITEM_ID, DELIVERED_QUESTION_ID, LEARNER_A_MESSAGE_ID, TRANSFER_ROOM_ID, learnerAMessageRow, preparedCandidate, preparedTurnResult, reviewedDelivery, transferChecklist, transferRoom,  } from '../../test-support/transferRoomFixtures';
+import { TUTOR_WRAPUP_GATE } from '../../services/ecologicalTutorCall';
+import { CHECKLIST_ITEM_ID, DELIVERED_QUESTION_ID, LEARNER_A_MESSAGE_ID, TRANSFER_ROOM_ID, learnerAMessageRow, preparedCandidate, preparedTurnResult, reviewedDelivery, transferChecklist, transferRoom, assessmentResultMessage, deliveredQuestionRow, deliveredAnswerRow } from '../../test-support/transferRoomFixtures';
 
 jest.mock('../../services/supabase', () => ({
-  supabase: { channel: jest.fn(), from: jest.fn(), storage: { from: jest.fn() } },
+  supabase: { channel: jest.fn(), from: jest.fn(), functions: { invoke: jest.fn() }, storage: { from: jest.fn() } },
   validateRoomPassword: jest.fn(),
   submitMessageFeedback: jest.fn(),
   getMessageFeedbackStats: jest.fn(),
@@ -53,6 +54,7 @@ describe('RoomContext transfer turn modes', () => {
   let sendReviewed: jest.SpyInstance;
   let room: ReturnType<typeof useRoom> | null;
   let roomRow: typeof transferRoom;
+  let initialMessages: Array<Record<string, unknown>>;
 
   beforeEach(() => {
     jest.clearAllMocks();
@@ -60,6 +62,7 @@ describe('RoomContext transfer turn modes', () => {
       transferAssessmentService.analyzeMessage(focusId, roomId));
     room = null;
     roomRow = { ...transferRoom };
+    initialMessages = [learnerAMessageRow];
     (useAuth as jest.Mock).mockReturnValue({
       user: {
         id: 'tutor-1',
@@ -101,7 +104,7 @@ describe('RoomContext transfer turn modes', () => {
           select: jest.fn().mockReturnValue({
             eq: jest.fn().mockReturnValue({
               limit: jest.fn().mockReturnThis(), abortSignal: jest.fn().mockReturnThis(), gt: jest.fn().mockReturnThis(),
-              order: jest.fn().mockResolvedValue({ data: [learnerAMessageRow], error: null }),
+              order: jest.fn().mockImplementation(async () => ({ data: initialMessages, error: null })),
             }),
           }),
           insert: jest.fn().mockReturnValue({
@@ -187,6 +190,118 @@ describe('RoomContext transfer turn modes', () => {
       await room!.generateAIResponse();
     });
   };
+
+  // RoomContext.tsx D10: one successful suggestion consumes a result follow-up,
+  // even without a tutor post; unsuccessful generation leaves it available for retry.
+  const mountAfterResult = async (outcome: 'passed' | 'failed' = 'failed', tutorAfter = false) => {
+    roomRow = { ...transferRoom, assessment_timing: 'in_dialogue' };
+    const result = assessmentResultMessage(outcome, outcome === 'failed' ? 2 : 1, deliveredAnswerRow.id);
+    initialMessages = [learnerAMessageRow, deliveredQuestionRow, { ...deliveredAnswerRow }, { ...result }];
+    if (tutorAfter) initialMessages.push({
+      ...learnerAMessageRow, id: 'tutor-after-result', user_role: 'tutor',
+      user_id: transferRoom.tutor_id, created_at: '2026-09-12T09:20:00Z',
+    });
+    const checklist = { ...transferChecklist, detection_areas: [
+      { ...transferChecklist.detection_areas[0], status: outcome === 'failed' ? 'needs_review' : 'covered',
+        latest_assessment: { status: outcome } },
+      { ...transferChecklist.detection_areas[0], id: 'second-due-target', status: 'covered' },
+    ] };
+    (ChecklistService.getActiveTransferChecklistForRoom as jest.Mock).mockResolvedValue(checklist);
+    (ChecklistService.getChecklistForStudent as jest.Mock).mockResolvedValue(checklist);
+    jest.spyOn(transferAssessmentService, 'readAssessmentHistory').mockResolvedValue({
+      history_readiness: { ready: true, result_message_ids: [result.id],
+        pending_answer_message_ids: [], unavailable_assessment_ids: [] },
+    } as never);
+    const prepare = jest.spyOn(transferAssessmentService, 'prepareAssessment').mockResolvedValue({
+      ...preparedTurnResult, item_id: 'second-due-target',
+      assessment_draft: { ...preparedCandidate, target_item_id: 'second-due-target' },
+    });
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      success: true, suggestion: 'Fixture follow-up.',
+      decision: { guard_mode: false, instruction: 'tutoring', suggested_response: 'Fixture follow-up.' },
+      contextMessages: initialMessages.map(message => message.id),
+    });
+    await mountRoom();
+    return { prepare, result };
+  };
+
+  it.each(['passed', 'failed'] as const)('follows up the %s result once before preparing the second due target', async outcome => {
+    const { prepare, result } = await mountAfterResult(outcome);
+    // Exercise the production context builder, checklist mapping, prompt and transport packaging.
+    // Only database/network ports are mocked; generated wording is not asserted.
+    const pages = [initialMessages, []];
+    (supabase.from as jest.Mock).mockImplementation((table: string) => {
+      const query: any = {
+        select: jest.fn(() => query), eq: jest.fn(() => query), order: jest.fn(() => query),
+        or: jest.fn(() => query),
+        single: jest.fn().mockResolvedValue({ data: table === 'rooms' ? roomRow :
+          { prompt_config: null, temperature: 0.6, max_tokens: 150 }, error: null }),
+        range: jest.fn().mockImplementation(async () => ({ data: pages.shift() ?? [], error: null })),
+        limit: jest.fn().mockResolvedValue({ data: [{ id: LEARNER_A_MESSAGE_ID }], error: null }),
+      };
+      return query;
+    });
+    (supabase.functions.invoke as jest.Mock).mockResolvedValue({ data: { content: JSON.stringify({
+      reason: 'Fixture evidence', decision: { guard_mode: false, instruction: 'scaffolding' }, response: 'Fixture response',
+    }) }, error: null });
+    (generateTutorSuggestion as jest.Mock).mockImplementation(
+      jest.requireActual('../../services/aiService').generateTutorSuggestion);
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).toHaveBeenCalledWith(TRANSFER_ROOM_ID, 'tutor-1', undefined,
+      expect.objectContaining({ assessmentTiming: 'in_dialogue', expectedAssessmentResultIds: [result.id],
+        focusStudentMessage: learnerAMessageRow.content }));
+    const request = (supabase.functions.invoke as jest.Mock).mock.calls[0][1].body;
+    expect(request.messages[1].content).toContain(result.id);
+    const progress = JSON.parse(request.messages[0].content.split(TUTOR_WRAPUP_GATE.progress_instruction + '\n')[1]);
+    expect(progress.per_kp[0]).toMatchObject({
+      status: outcome === 'failed' ? 'needs_review' : 'covered',
+      latest_assessment: { targetItemId: CHECKLIST_ITEM_ID, outcome, terminal: true },
+    });
+    expect(room!.transferDraft).toBeNull();
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(generateTutorSuggestion).toHaveBeenCalledTimes(1);
+    expect(room!.transferDraft?.itemId).toBe('second-due-target');
+  });
+
+  it('prepares after the owner discards the successful follow-up', async () => {
+    const { prepare } = await mountAfterResult();
+    await act(async () => { await room!.generateAIResponse(); });
+    await act(async () => { room!.clearAISuggestion(); });
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(room!.transferDraft?.itemId).toBe('second-due-target');
+  });
+
+  it('retries the follow-up after failed generation, consuming it only after success', async () => {
+    const { prepare } = await mountAfterResult();
+    (generateTutorSuggestion as jest.Mock).mockResolvedValueOnce({ success: false, error: 'Fixture failure' });
+    await act(async () => { await expect(room!.generateAIResponse()).rejects.toThrow('Fixture failure'); });
+    expect(prepare).not.toHaveBeenCalled();
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).toHaveBeenCalledTimes(2);
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+  });
+
+  it('prepares directly when a tutor posted after the result', async () => {
+    const { prepare } = await mountAfterResult('failed', true);
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+  });
+
+  it('keeps exit preparation unchanged after a terminal result', async () => {
+    const { prepare } = await mountAfterResult();
+    await act(async () => { await room!.leaveRoom(); });
+    roomRow = { ...roomRow, assessment_timing: 'exit' };
+    await act(async () => { await room!.joinRoom(TRANSFER_ROOM_ID); });
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+  });
 
   // RoomContext.tsx: generation and regeneration prepare only for enabled conditions.
   it.each(['off', 'in_dialogue', 'exit'] as const)('gates preparation and regeneration for %s', async condition => {

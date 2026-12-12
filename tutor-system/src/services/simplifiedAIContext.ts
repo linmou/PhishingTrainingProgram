@@ -15,12 +15,24 @@ import type { AssessmentEvent, AssessmentOption } from '../types/assessment';
 import { transferAssessmentService } from './transferAssessmentService';
 import { parseTutorDecision } from './tutorDecisionContract';
 import { formatTutorResponseHistory } from './tutorResponseHistory';
+import { roomAssessmentTiming } from '../contexts/assessmentCondition';
 
-const HISTORY_COLUMNS='id, content, user_role, user_id, parent_message_id, response_mode, character, persona_id, persona_name, created_at, assessment_id, assessment_options, assessment_selection_type, assessment_student_id, assessment_event';
+const HISTORY_COLUMNS='id, content, user_role, user_id, parent_message_id, response_mode, character, persona_id, persona_name, created_at, assessment_id, assessment_item_id, assessment_options, assessment_selection_type, assessment_student_id, assessment_event';
 
-export type AIContextRoom = Pick<Room, 'title' | 'description' | 'created_at'> & {
+export type AIContextRoom = Pick<Room, 'title' | 'description' | 'created_at' | 'assessment_timing'> & {
     pre_populated_dialogue?: PrePopulatedMessage[] | { posts?: any[] } | null;
 };
+
+export interface AIContextMessage extends ConversationMessage {
+    assessment?: {
+        id: string;
+        targetItemId: string | null;
+        studentId: string;
+        outcome: AssessmentEvent['outcome'];
+        terminal: boolean;
+        lifecycle: AssessmentEvent['lifecycle'];
+    };
+}
 
 /**
  * Build AI conversation context directly from existing tables
@@ -30,7 +42,7 @@ export type AIContextRoom = Pick<Room, 'title' | 'description' | 'created_at'> &
  * rows are not yet in `messages`. Include it so the model sees the same
  * discussion the tutor sees when pressing ✨ AI.
  */
-export async function buildAIContextFromExistingData(roomId: string, expectedAssessmentResultIds: ReadonlyArray<string> = [], focusStudentId?:string, roomSnapshot?: AIContextRoom, includeTutorOutputs = false): Promise<ConversationMessage[]> {
+export async function buildAIContextFromExistingData(roomId: string, expectedAssessmentResultIds: ReadonlyArray<string> = [], focusStudentId?:string, roomSnapshot?: AIContextRoom, includeTutorOutputs = false): Promise<AIContextMessage[]> {
     try {
         console.log('🔄 Building AI context from existing room and message data');
 
@@ -40,12 +52,13 @@ export async function buildAIContextFromExistingData(roomId: string, expectedAss
         if (!room) {
             const { data, error } = await supabase
                 .from('rooms')
-                .select('title, description, pre_populated_dialogue, created_at')
+                .select('title, description, pre_populated_dialogue, created_at, assessment_timing')
                 .eq('id', roomId)
                 .single();
             if (error) throw error;
             room = data;
         }
+        const timing = roomAssessmentTiming(room);
 
         // Read the full discussion in pages, including rooms beyond the server row cap.
         const pageSize = 1000;
@@ -61,6 +74,7 @@ export async function buildAIContextFromExistingData(roomId: string, expectedAss
             user_id: string;
             parent_message_id: string | null;
             assessment_id: string | null;
+            assessment_item_id?: string | null;
             assessment_options: AssessmentOption[] | null;
             assessment_selection_type: 'single' | 'multiple' | null;
             assessment_student_id: string | null;
@@ -172,8 +186,8 @@ export async function buildAIContextFromExistingData(roomId: string, expectedAss
                 feedbackCursor = page[page.length - 1];
             }
         }
-        const context: ConversationMessage[] = [];
-        // Only ended assessments belong to the learner's conversation. Determine
+        const context: AIContextMessage[] = [];
+        // Exit timing exposes only ended assessments to the tutor. Determine
         // completion from trusted persisted events, after checking result readiness.
         const endedAssessmentIds = new Set(messages.flatMap(message => {
             const event = message.assessment_event;
@@ -206,11 +220,14 @@ export async function buildAIContextFromExistingData(roomId: string, expectedAss
         if (messages && messages.length > 0) {
             orderAssessmentMessages(messages).forEach(msg => {
                 const assessmentId = msg.assessment_event?.assessment_id ?? msg.assessment_id;
-                if (assessmentId && !endedAssessmentIds.has(assessmentId)) return;
+                if (timing === 'exit' && assessmentId && !endedAssessmentIds.has(assessmentId)) return;
                 if (msg.response_mode==='assessment' && msg.assessment_student_id!==learnerId && !msg.assessment_options) return;
                 if (msg.assessment_event) {
                     const event = msg.assessment_event;
+                    const question = messages.find(message => message.id === event.question_message_id);
                     context.push({role:'assistant',timestamp:new Date(msg.created_at).getTime()/1000,
+                        assessment: { id: event.assessment_id, targetItemId: question?.assessment_item_id ?? null,
+                            studentId: event.student_id, outcome: event.outcome, terminal: event.terminal, lifecycle: event.lifecycle },
                         content:`Assessment ${event.kind === 'closure' ? 'closure' : 'result'} [message ${msg.id}; assessment ${event.assessment_id}; learner ${event.student_id}; answer ${event.answer_message_id ?? 'none'}; attempt ${event.attempt_number ?? 'none'}; attempts remaining ${event.attempts_remaining}; lifecycle ${event.lifecycle}; progress deferred ${event.progress_deferred}]: ${msg.content}`});
                     return;
                 }
