@@ -2,7 +2,7 @@
 
 Intent: hold the volatile facts about how well this epic's rules are guarded by tests, so the epic itself stays stable. Each row links up to a rule in `_bmad-output/initiative-platform-baseline/tickets/epic-transfer-assessment/epic-transfer-assessment.md`.
 
-Updated: 2026-10-27. Sources: the guard audit (each guard runs the part that owns its clause, unmocked, and asserts the rule) and the P6 triage audit, both in the git-ignored `audits/` folder (`guard_transfer_assessment_*`, `guardp6_transfer_assessment_*`). Tests were read, not run; the 'Why the guard fails' column comes from criteria c2 and c3 of the guard audit.
+Updated: 2026-12-12. OQ-23 source commits: `df98bc94..de0eb8b2`; current guards are in §E. Historical audit provenance: 2026-10-27. Sources: the guard audit (each guard runs the part that owns its clause, unmocked, and asserts the rule) and the P6 triage audit, both in the git-ignored `audits/` folder (`guard_transfer_assessment_*`, `guardp6_transfer_assessment_*`). Tests were read, not run; the 'Why the guard fails' column comes from criteria c2 and c3 of the guard audit.
 
 ## A. Test debt needed for the pilot
 
@@ -51,3 +51,21 @@ These guards also failed the guard audit, but a failure of their clause is a lim
 | Rule | Change | Source | Status |
 | --- | --- | --- | --- |
 | R1, R5, R6, R9, R10, R12, R15 | Temporary exit assessment. R1: every learner-owned route to Covered is due; only Guard blocks; one open assessment per learning target; a target whose assessment was sent and not cancelled, or ended as passed or failed, in the learner's current visit is not offered again in that visit, while a cancelled one may be replaced in the same visit. R5, R6: the learner answers in an exit pop-up; open questions are hidden from the learner's conversation, ended ones reappear there with their results, and the composer is not locked. R9: a passed target is due again at the next visit. R10: no tutor-feedback gate. R12: exit assessment creates questions only where transfer assessments are on; turning in-room assessment off keeps open exit questions hidden from the conversation and still answered and graded in the pop-up (FR-31). R15: the AI assistant's history leaves out open transfer assessments and non-final results (EA-20). R2–R4, R7, R8, R11, R13 and R16 are kept. The in-dialogue implementation is archived on branch `assess-in-dialogue` (`ebc03d1`). The epic's invariants and guards now describe this behavior. | PRD FR-54; `tutor-system/docs/exit-time-assessment.md`; owner, 2026-10-29/30; issue #46 | Released and production verified on 2026-11-03, release `4bb5b1b` / PR #54; G-78 closed |
+
+## E. OQ-23 timing guards (2026-12-12)
+
+Local implementation through `de0eb8b2`; these guard files were checked against the commit diff. Execution results below are carried from the saved validation records, not a new test run. Hosted browser acceptance remains pending. Earlier audit/release sections are historical snapshots; this section governs OQ-23's changed clauses.
+
+| Rule | Current guard | Coverage |
+| --- | --- | --- |
+| R1, R4, R9 | `tutor-system/supabase/tests/in_dialogue_assessment.sql`; `tutor-system/supabase/tests/transfer_assessment_race_in_dialogue.js` | Covered from Pending/Partial/spontaneous transfer, manual-evidence exclusion, event consumption, cancellation/recovery, Guard, one open per learner and concurrent sends. |
+| R1, R9, R10 | `tutor-system/supabase/tests/exit_assessment.sql` | Existing visit eligibility, stable hashes and exit regression. |
+| R6, R11, R12 | `tutor-system/src/pages/__tests__/RoomPagePost.transferLifecycle.test.tsx`; `tutor-system/src/contexts/__tests__/RoomContext.transferAnswer.test.tsx`; `tutor-system/src/contexts/__tests__/transferAssessmentUiAdapter.test.ts`; `tutor-system/supabase/tests/in_dialogue_assessment.sql` | Inline answer binding, composer/Reply lock through retry and unresolved grading, closure, navigation and off-room stored timing; SQL ordinary-post refusal. |
+| R10, R15 | `tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx`; `tutor-system/src/pages/__tests__/RoomPagePost.transferDraft.test.tsx` | One successful follow-up, second request without tutor post, discard, failed generation/retry and prior tutor post; open-question generation/regeneration refusal and owner waiting message. |
+| R12 | `tutor-system/supabase/tests/assessment_timing_condition.sql`; `tutor-system/supabase/functions/assessment-api/index.test.ts`; `tutor-system/src/components/__tests__/AIAssistantSettings.test.tsx`; `tutor-system/src/contexts/__tests__/assessmentCondition.test.ts`; `tutor-system/src/contexts/__tests__/roomExportBuilder.transfer.test.ts` | Owner setting, durable first-post lock and backfill, post→clear→refused switch directly/through off, Edge errors, invalid timing and owner export. |
+| R15 | `tutor-system/src/services/__tests__/simplifiedAIContext.test.ts`; `tutor-system/src/services/__tests__/ecologicalTutorCall.test.ts`; `tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts` | Ordered inline history, four enabled/timing policy combinations, unchanged exit prompt and failed-target priority. |
+| R1, R6, R9–R12 | `tutor-system/scripts/browser-e2e/workflows/in-dialogue-assessment.js`; `assessment-delivery.js`; `assessment-switch.js` in the same folder; `tutor-system/scripts/browser-e2e.test.js` | Inline pass/retry/fail, next-target sequencing and durable switch lock journeys; local harness checks pass, hosted journeys pending. |
+
+The historical R10 feedback-gate debt (including G-53) is superseded: neither condition requires a posted tutor reply. R10 now guards generation-consumed follow-up. Other historical gaps are not closed by this documentation update.
+
+Evidence: [OQ-23 documentation and validation record](../../../../tutor-system/docs/doc_update_record/documentation_update_record_v2026_12_12_oq23_assessment_timing.md); [owner decisions](../../../../plan/oq23-assessment-timing/run_status.md#owner-decision-refuse-suggestions-during-open-inline-assessments-2026-12-12).

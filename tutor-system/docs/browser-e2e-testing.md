@@ -1,21 +1,26 @@
 # Browser E2E Testing
 
-<!-- Intent: select reproducible browser acceptance journeys. OQ-23 workflow updated: 2026-12-12 UTC; source baseline 610d919b. -->
+<!-- Intent: select reproducible browser acceptance journeys. OQ-23 workflow updated: 2026-12-12 UTC; source commits df98bc94..de0eb8b2 (local implementation). -->
 
-For OQ-23, `--workflow=assessment-delivery --condition=in_dialogue` selects the
-inline delivery journey. It configures the empty fixture before learner evidence,
-reviews and delivers one due question, answers inline with composer/Reply locked,
-checks public and private lifecycles, then requests the D10 ordinary follow-up
-before preparing the next target. It drains every due target after each learning
-stage and restores the original room settings; the runner cleans its fixture rows.
-`--condition=exit` (the default) retains the queued exit journey.
-The inline answer UI and D10 sequencing are implemented in Slices 4–5. The separate
-`--workflow=in-dialogue-assessment` journey uses controlled Pending→Covered and
-Partial→Covered delivery fixtures, browser option selection and hosted grading.
-It verifies composer locking, pass/unlock, retry/failure, Needs review and persisted
-lifecycles. The runner cleans its fixture rows. Local harness checks cover workflow
-registration; hosted execution remains outstanding.
-See [Slices 4–5 local evidence](../../plan/oq23-assessment-timing/validation/slices4-5-validation.md).
+For OQ-23, select the workflow for the lifecycle being verified:
+
+| Selection | Behavior and evidence |
+| --- | --- |
+| `--workflow=assessment-delivery --condition=in_dialogue` | Configures the empty fixture, delivers and answers each due question inline with composer/Reply locked, checks public/private lifecycles, then requests the one-result AI follow-up before the next due draft. Drains every due target and restores original settings. |
+| `--workflow=assessment-delivery --condition=exit` | Default delivery condition: queues due questions during conversation and answers them at exit. |
+| `--workflow=in-dialogue-assessment` | Controlled Pending→Covered and Partial→Covered delivery fixtures, real browser option selection and hosted grading. Verifies inline visibility, composer/Reply lock, navigation without exit interception, pass/unlock, retry/failure, Needs review and persisted lifecycles. |
+
+`--condition` is accepted only with `--workflow=assessment-delivery`, once, with value `exit` or `in_dialogue`; it is not an off-room selector. The opt-in `in-dialogue-assessment` workflow configures its own timing and takes no `--condition`.
+
+After the environment and staging lease setup below, run from `tutor-system/`:
+
+```bash
+rtk npm run test:e2e:staging -- --workflow=in-dialogue-assessment
+rtk npm run test:e2e:staging -- --workflow=assessment-delivery --condition=in_dialogue
+rtk npm run test:e2e:staging -- --workflow=assessment-delivery --condition=exit
+```
+
+The runner cleans fixture rows; timing workflows restore the fixture's original settings. Local harness checks cover registration, arguments and lifecycle assertions; hosted execution remains pending. The controlled inline workflow does not yet request an AI follow-up or assert its persisted request context; the delivery workflow exercises follow-up sequencing. Open-question refusal is covered locally by `RoomContext.transferModes.test.tsx` and `RoomPagePost.transferDraft.test.tsx`. See the [OQ-23 evidence record](doc_update_record/documentation_update_record_v2026_12_12_oq23_assessment_timing.md).
 
 <!-- Realtime acceptance updated: 2026-11-12; baseline 33aaeec. -->
 
@@ -46,7 +51,7 @@ export checks expect `cyberbullying_doc_20261112`.
 
 The learner-send helper waits for a draft resumed by a required rating to finish or show the next rating before attempting another submit. The local Chromium regression covers asynchronous auto-send with an empty disabled composer, consecutive ratings and manual submission. Failed hosted evidence remains in the release record; a helper timeout after successful persistence does not establish a failed learner send.
 
-Exit-assessment verification uses `assessment-answer` for hidden questions, the unlocked composer, exit pop-up retries/results, unload confirmation and read-only history on re-entry. `assessment-delivery` prepares the full due-target queue during conversation and answers it at one exit, so reloads do not accidentally create reassessment loops. The answer fixture uses deterministic reviewed questions with real Edge grading; the delivery workflow exercises real-provider generation. Fixed-room cleanup removes learner visits as well as generated assessment rows. See the [open release record](doc_update_record/documentation_update_record_v2026_10_31_exit_time_assessment.md) for current evidence; older in-dialogue descriptions below are historical.
+Exit-assessment verification uses `assessment-answer` for hidden questions, the unlocked composer, exit pop-up retries/results, unload confirmation and read-only history on re-entry. `assessment-delivery --condition=exit` prepares the full due-target queue during conversation and answers it at one exit, so reloads do not accidentally create reassessment loops. The answer fixture uses deterministic reviewed questions with real Edge grading; the delivery workflow exercises real-provider generation. Fixed-room cleanup removes learner visits as well as generated assessment rows. See the [historical exit release record](doc_update_record/documentation_update_record_v2026_10_31_exit_time_assessment.md) for current evidence; older in-dialogue descriptions below are historical.
 
 Opt-in staging `--workflow=exit-assessment` adds a controlled two-target lifecycle: Partial and direct Pending routes to Covered, hidden questions during ordinary chat, actual browser Back into the ordered pop-up, a Guard-held answer without an attempt, release and pass, a two-attempt failure, resumed navigation and read-only results on re-entry. It verifies idempotent/keyless joins, same-visit suppression and next-visit eligibility against persisted visit and assessment rows. Question delivery and learning events are controlled fixtures; browser input, hosted grading and visit handling remain real. Run with `rtk npm run test:e2e:staging -- --workflow=exit-assessment` under the release owner's staging lease.
 
@@ -116,8 +121,8 @@ Use the [verification scope](supabase-release-workflow.md#verification-scope) an
 
 | Changed behavior | Relevant existing browser checks |
 | --- | --- |
-| Assessment option controls, binding or retry/terminal chat gate | `assessment-answer` |
-| Assessment scheduling, eligibility or tutoring across targets | `assessment-delivery`, plus `assessment-answer` if answer/lifecycle behavior changes |
+| Assessment option controls, binding or retry/terminal chat gate | `in-dialogue-assessment` for inline timing; `assessment-answer` for exit timing |
+| Assessment scheduling, eligibility or tutoring across targets | `assessment-delivery` for each affected `--condition`; `in-dialogue-assessment` for inline answers; `assessment-answer` / `exit-assessment` for exit lifecycle changes |
 | Learner evidence judgments or status transitions | `transfer-status-events`; add the relevant semantic evaluation cases |
 | Tutor suggestion and reviewed ordinary send | `tutor-response` |
 | Room assessment setup | `room-assessment-setup` |
@@ -215,7 +220,7 @@ Earlier staging findings are recorded in [staging runtime evidence](doc_update_r
 
 ## Assessment switch regression (#100)
 
-Run the opt-in `--workflow=assessment-switch` against the selected project and candidate app. It saves assessment off through the tutor dialog, saves again untouched, verifies the legacy flag is preserved, sends ordinary learner evidence, checks per-message analysis markers and visible target progress, generates ordinary tutoring without `prepare_turn`, and checks explicit preparation/delivery rejection. It restores the fixture assessment setting before the runner cleans its generated rows. Run an assessment-on delivery/answer journey alongside this check.
+Run the opt-in `--workflow=assessment-switch` against the selected project and candidate app. It saves assessment off through the tutor dialog, saves again untouched, verifies the legacy flag is preserved, sends ordinary learner evidence, checks per-message analysis markers and visible target progress, generates ordinary tutoring without `prepare_turn`, and checks explicit preparation/delivery rejection. OQ-23 also selects timing before the first post and checks `ASSESSMENT_TIMING_LOCKED` after posting and after Clear Chat History, directly and through off, with persisted timing unchanged. It restores the fixture settings before runner cleanup. Run an assessment-on delivery/answer journey alongside this check.
 
 
 ### Tutor learner/target status regression (#118/#119)

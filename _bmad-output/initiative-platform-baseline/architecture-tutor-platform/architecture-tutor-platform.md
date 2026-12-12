@@ -7,13 +7,15 @@ paradigm: 'Server-authoritative state behind a trusted gateway (Edge Function, t
 scope: 'The tutor platform: phishing and cyberbullying practice, shared state, progress and assessment state machine, identity, routing, module contracts'
 status: final
 created: '2026-10-22'
-updated: '2026-11-02'
+updated: '2026-12-12'
 binds: ['prd-tutor-platform FR-1..FR-53', 'NFR-1..NFR-12', 'constitution-product C1, C2, C4, C6']
 sources: ['prd-tutor-platform/prd-tutor-platform.md', 'constitution-product/constitution-product.md', 'code-sweep-1-state-machine.md', 'code-sweep-2-client.md', 'code-sweep-3-server-data.md']
 companions: ['architecture-seed-tutor-platform.md']
 ---
 
 # Architecture Spine — Tutor platform
+
+<!-- Updated: 2026-12-12. OQ-23 source commits: df98bc94..de0eb8b2; capability binding update. -->
 
 Intent: fix the cross-cutting decisions that keep independently built features compatible, so a new feature can be checked against how shared state is owned and changed. It holds only what stays true when the code is rearranged. The names behind each role, the stack, the structure and the diagrams are in the seed companion, which follows the code.
 
@@ -140,7 +142,7 @@ Dependency direction: pages → components → contexts and hooks → services �
 | Learning progress (FR-19..FR-23, FR-53) | AD-1, AD-2, AD-5, AD-10 |
 | Guard (FR-22, FR-30) | AD-5, AD-8 |
 | Supervision and AI drafts (FR-24..FR-30, FR-47, FR-48) | AD-8, AD-11, AD-13 |
-| Transfer assessment (FR-31..FR-43) | AD-1, AD-3, AD-4, AD-6, AD-7, AD-12 |
+| Transfer assessment (FR-31..FR-43) | AD-1, AD-3, AD-4, AD-6, AD-7, AD-8, AD-12 |
 | Cyberbullying rooms (FR-7, FR-44..FR-49) | AD-2, AD-9 |
 | Exports (FR-50, FR-51) | AD-8, AD-12 |
 
