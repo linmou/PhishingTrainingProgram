@@ -37,9 +37,19 @@ module.exports = async function tutorResponse(ctx) {
   assert.equal(await tutorPage.locator('textarea.comment-input-field').inputValue(), suggestion);
   await tutorPage.locator('form.comment-input-form button[type="submit"]').click();
   const audit = (await waitForMatch(
-    () => query(client, 'ai_suggestion_feedback', 'id,room_id,tutor_action,ai_suggestion,tutor_final_response', 'room_id', room.id),
+    () => query(client, 'ai_suggestion_feedback', 'id,room_id,tutor_action,ai_suggestion,tutor_final_response,generation_provenance', 'room_id', room.id),
     (rows) => rows.some((row) => !priorAudits.has(row.id)), 'new tutor feedback'
   )).find((row) => !priorAudits.has(row.id));
   assert.equal(audit.tutor_final_response, suggestion);
+  // #148: every ai-api attempt is persisted with the exact provider request it reported.
+  const sent = calls.filter((call) => call.url.includes('/functions/v1/ai-api'))
+    .map((call) => (call.response?.data ?? call.response)?.provenance_attempt).filter(Boolean);
+  const attempts = audit.generation_provenance?.attempts;
+  assert(Array.isArray(attempts) && attempts.length > 0, 'Suggestion feedback has no generation_provenance attempts');
+  assert.equal(attempts.length, sent.length, 'Provenance attempt count differs from ai-api calls');
+  attempts.forEach((attempt, index) => {
+    assert.equal(attempt.ordinal, index + 1);
+    assert.deepEqual(attempt.request, sent[index].request);
+  });
   return { room_id: room.id, provider_calls: calls, suggestion, audit, screenshot: await screenshot(tutorPage, evidenceDir, 'tutor-response') };
 };

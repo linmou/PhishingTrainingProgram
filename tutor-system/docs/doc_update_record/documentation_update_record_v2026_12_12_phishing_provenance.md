@@ -91,6 +91,14 @@ Release order: the Edge function is backward compatible with the current client 
 
 The implementing sandbox could not commit; the orchestrator committed from this worktree. `RoomContext.transferModes.test.tsx` was missing from the focused run and failed 2 tests because its Edge mock lacked `provenance_attempt`; the mock was updated to return it. Comparison over `src/contexts/__tests__/RoomContext*` and `src/services/__tests__` (`CI=true OAI_MODEL=qwen3.8-flash npx react-scripts test --watchAll=false ...`): baseline `bdea2080` 6 failed / 869 passed; candidate 6 failed / 884 passed; the failing test set is identical (pre-existing environment-dependent suites). `npx tsc --noEmit`: zero diagnostics in changed files.
 
+## Staging release (2026-12-12)
+
+- Lease: `scripts/staging-coordination.js acquire` (run `issue148-1797064312`), held through acceptance, then released; no `verification-locks` tag remains.
+- Edge: `ai-api` from commit `576e37e9` (`index.ts` sha256 `30d1b814…48f09`) deployed with `supabase functions deploy ai-api --project-ref ciubrzggdqesgvfkpolj --no-verify-jwt --use-api`. Staging moved from v10 to v11 (ezbr `2568753a…cc00`), `verify_jwt=false` unchanged. Before deploy, staging and production both ran ezbr `746a8003…8c67`.
+- API check: plain chat returned HTTP 200 with `data.provenance_attempt.request` keys `enable_thinking, max_tokens, messages, model(qwen3.8-flash), response_format, temperature` and the full provider `output` (`choices, created, id, model, object, usage`). A `max_tokens: 1` call returned the truncated raw output as well.
+- Browser journey: `npm run test:e2e:staging -- --workflow=tutor-response` (app on port 3148 from this worktree, `OAI_MODEL=qwen3.8-flash`) **passed**. The workflow now asserts that the feedback row has `generation_provenance` attempts matching every `ai-api` `provenance_attempt.request`. Observed: `tutor_action=accepted`, model `qwen3.8-flash`, 1 attempt (ordinal 1, no error). Fixture room `3630671f-…` cleanup passed. Evidence: `tmp/browser_demo_runs/staging-template-20261212083649-ccc65cb0/`.
+- Edited suggestions use the same `send_reviewed_tutor_response` RPC as accepted ones. Rejected and ignored suggestions use the direct `ai_suggestion_feedback` insert that cyberbullying already uses live with `generation_provenance`. Both paths are covered by the Jest persistence tests above.
+
 ## Changed file inventory
 
 Paths relative to `tutor-system/`:
@@ -102,6 +110,7 @@ docs/doc_update_record/documentation_update_record_v2026_12_12_phishing_provenan
 src/contexts/RoomContext.tsx
 src/contexts/__tests__/RoomContext.cyberbullying.test.tsx
 src/contexts/__tests__/RoomContext.transferModes.test.tsx
+scripts/browser-e2e/workflows/tutor-response.js
 src/services/aiService.ts
 src/services/guardModeService.ts
 src/services/__tests__/aiService.authFallback.test.ts
