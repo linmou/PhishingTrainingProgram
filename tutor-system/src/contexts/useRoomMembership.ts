@@ -313,9 +313,10 @@ export function useRoomMembership(
                                 }
                             } catch (provenanceLoadError) {
                                 console.warn('Could not restore private AI generation provenance:', provenanceLoadError);
-                                provenanceErrorCode = provenanceLoadError && typeof provenanceLoadError === 'object' &&
+                                // An SDK network error carries code ''; it is still a failed read.
+                                provenanceErrorCode = (provenanceLoadError && typeof provenanceLoadError === 'object' &&
                                     'code' in provenanceLoadError && typeof provenanceLoadError.code === 'string'
-                                    ? provenanceLoadError.code : 'UNKNOWN_ERROR';
+                                    ? provenanceLoadError.code : '') || 'UNKNOWN_ERROR';
                             }
                         }
                         restoredAIInteractions = (feedbackResult.data || []).map((feedback: any) => ({
@@ -340,9 +341,9 @@ export function useRoomMembership(
                     }
                 } catch (feedbackLoadError) {
                     console.warn('Could not restore AI suggestion feedback:', feedbackLoadError);
-                    provenanceErrorCode = feedbackLoadError && typeof feedbackLoadError === 'object' &&
+                    provenanceErrorCode = (feedbackLoadError && typeof feedbackLoadError === 'object' &&
                         'code' in feedbackLoadError && typeof feedbackLoadError.code === 'string'
-                        ? feedbackLoadError.code : 'FEEDBACK_READ_FAILED';
+                        ? feedbackLoadError.code : '') || 'FEEDBACK_READ_FAILED';
                 }
             }
 

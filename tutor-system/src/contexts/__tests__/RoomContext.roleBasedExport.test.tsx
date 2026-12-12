@@ -228,6 +228,7 @@ describe('RoomContext - Role-based Export Filtering', () => {
             ['returned error without code', { message: 'read failed' }, false, 'FEEDBACK_READ_FAILED'],
             ['thrown error', new Error('offline'), true, 'FEEDBACK_READ_FAILED'],
             ['thrown error with code', { code: 'FETCH_FAILED' }, true, 'FETCH_FAILED'],
+            ['returned SDK network error with empty code', { code: '', message: 'TypeError: Failed to fetch' }, false, 'FEEDBACK_READ_FAILED'],
             ['empty successful read', null, false, null],
         ])('reports feedback %s in owner JSON and TXT downloads', async (_scenario, error, throws, code) => {
             const tutor: User = {
@@ -271,7 +272,7 @@ describe('RoomContext - Role-based Export Filtering', () => {
             }
         });
 
-        it.each(['success', 'RPC error', 'RPC rejection'])('reports provenance %s in owner JSON and TXT downloads and retains history', async scenario => {
+        it.each(['success', 'RPC error', 'RPC rejection', 'RPC network error'])('reports provenance %s in owner JSON and TXT downloads and retains history', async scenario => {
             const tutor: User = {
                 id: 'tutor-123', display_name: 'Tutor', current_role: 'tutor', status: 'active',
                 created_at: mockRoom.created_at, updated_at: mockRoom.updated_at,
@@ -280,8 +281,10 @@ describe('RoomContext - Role-based Export Filtering', () => {
             mockFeedbackResponse = [{ id: 'feedback-1', parent_message_id: 'msg-1', ai_suggestion: 'Saved draft',
                 tutor_action: 'rejected', created_at: mockRoom.created_at, tutor_id: tutor.id }];
             const error = { code: '42501', message: 'permission denied' };
+            const networkError = { code: '', message: 'TypeError: Failed to fetch' };
             if (scenario === 'RPC error') (supabase.rpc as jest.Mock).mockResolvedValue({ data: null, error });
             else if (scenario === 'RPC rejection') (supabase.rpc as jest.Mock).mockRejectedValue(new Error('offline'));
+            else if (scenario === 'RPC network error') (supabase.rpc as jest.Mock).mockResolvedValue({ data: null, error: networkError });
             else (supabase.rpc as jest.Mock).mockResolvedValue({ data: [{ suggestion_feedback_id: 'feedback-1', provenance }], error: null });
             const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
             const { result } = await renderJoinedRoom(tutor);
@@ -305,7 +308,7 @@ describe('RoomContext - Role-based Export Filtering', () => {
             } else {
                 const code = scenario === 'RPC error' ? error.code : 'UNKNOWN_ERROR';
                 expect(warning).toHaveBeenCalledWith('Could not restore private AI generation provenance:',
-                    scenario === 'RPC error' ? error : expect.any(Error));
+                    scenario === 'RPC error' ? error : scenario === 'RPC network error' ? networkError : expect.any(Error));
                 expect(exported.generation_provenance_status).toBe('unavailable');
                 expect(exported.generation_provenance_error_code).toBe(code);
                 expect(exported.ai_interactions[0]).not.toHaveProperty('generation_provenance');
