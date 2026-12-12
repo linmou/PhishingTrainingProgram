@@ -5,7 +5,7 @@ created: 2026-10-22
 updated: 2026-12-12
 ---
 
-<!-- Intent: state platform contracts and their requirement lineage. Updated: 2026-12-12. OQ-23 source commits: df98bc94..de0eb8b2 (local implementation). -->
+<!-- Intent: state platform contracts and their requirement lineage. Updated: 2026-12-12 (FR-51 generation provenance, issue #148 / PR #150). Earlier the same day: OQ-23 source commits df98bc94..de0eb8b2 (local implementation). -->
 
 # PRD: Online Safety Tutor Platform
 *Working title — confirm.*
@@ -383,12 +383,15 @@ Any participant can download the room's export as TXT or JSON.
 - No export contains private transfer-assessment material beyond what result messages publish.
 
 #### FR-51: Record tutor review of AI drafts
-The system records, for every AI suggestion, assessment draft and character draft, the suggestion action, the original and final text, the response time, the context messages, the original and final Guard state, and the instruction label or character.
-**Grounding:** P8.
+The system records, for every AI suggestion, assessment draft and character draft, the suggestion action, the original and final text, the response time, the context messages, the original and final Guard state, and the instruction label or character. For every AI suggestion and character draft it also records the generation provenance: the model and, for each provider attempt in order (first draft, consolidation-gate redrafts, format repairs and failed attempts), the exact request sent to the provider and the raw output or error.
+**Grounding:** P8, P7.
 
 **Consequences (testable):**
 - No IP address or browser information is recorded.
 - The records are kept with the room after use.
+- Generation provenance is recorded whatever the room owner does with the draft (accepted, edited, rejected or ignored), and a suggestion record is never written without it.
+- Generation provenance is kept in the private schema, never in a public table (NFR-3, AD-12). Only the room owner can read it, through a server function, for example in their export.
+- Provenance contains no provider credentials.
 
 # Part B — Phishing Practice
 

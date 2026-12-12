@@ -15,7 +15,7 @@ companions: ['architecture-seed-tutor-platform.md']
 
 # Architecture Spine — Tutor platform
 
-<!-- Updated: 2026-12-12. OQ-23 source commits: df98bc94..de0eb8b2; capability binding update. -->
+<!-- Updated: 2026-12-12. AD-12 realized for generation provenance (#148, PR #150). Earlier the same day: OQ-23 source commits df98bc94..de0eb8b2; capability binding update. -->
 
 Intent: fix the cross-cutting decisions that keep independently built features compatible, so a new feature can be checked against how shared state is owned and changed. It holds only what stays true when the code is rearranged. The names behind each role, the stack, the structure and the diagrams are in the seed companion, which follows the code.
 
@@ -104,6 +104,7 @@ Dependency direction: pages → components → contexts and hooks → services �
 ### AD-12 — Nothing secret in a public table; one source for assessment state [TARGET]
 
 - **Binds:** FR-39, FR-42, FR-51, NFR-3
+- **Realized for generation provenance (#148):** `private.ai_generation_provenance`, filled by a row trigger on `ai_suggestion_feedback` that moves any submitted `generation_provenance` out of the public row, so the reviewed-send RPC, the direct review insert and older clients all take one path. The public column is constrained to null. The room owner reads provenance only through `get_room_generation_provenance_v1`. It is deleted with its room or feedback row (C4).
 - **Prevents:** an answer key, learner explanation or raw AI output readable by any client with the anon key; two copies of assessment state that disagree.
 - **Rule:** public tables are open to every client. The answer key, learner explanation and raw AI output live in the private schema; the answer key and explanation reach the public messages only inside the result message written by the database function at the publication point. The assessment lifecycle in the private schema is the source; any lifecycle value on a public message is a projection written in the same transaction and never read back as truth. Result and closure messages are inserted only by database functions.
 
