@@ -92,7 +92,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const { user } = useAuth();
     const {
         currentRoom, setCurrentRoom, messages, setMessages, participants, loading,
-        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom,
+        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom, generationProvenanceError,
     } = useRoomMembership(user, setAIInteractions, setAiConfig);
     // The messages on screen right now, read when a learner action starts.
     const messagesRef = useRef(messages);
@@ -941,6 +941,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 messageFeedbackStats,
                 feedbackSummary,
                 aiInteractions,
+                generationProvenanceError,
                 participants,
                 userRole,
                 userId,
@@ -963,6 +964,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 messages,
                 messageFeedbackStats,
                 aiInteractions,
+                generationProvenanceError,
                 userRole,
                 userId,
             });
@@ -1135,7 +1137,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
             setAIInteractions(prev => [...prev, interaction]);
         } catch (error) {
             console.error('Failed to record AI feedback:', error);
-            if (!cyberbullyingDraft) throw error;
+            throw error;
         }
     };
 

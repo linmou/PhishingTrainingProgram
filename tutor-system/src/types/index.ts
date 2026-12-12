@@ -511,6 +511,8 @@ export interface AIInteraction {
 }
 
 export interface ChatExportData {
+    generation_provenance_status?: 'complete' | 'unavailable';
+    generation_provenance_error_code?: string;
     learning_progress?: import('./checklist').SessionChecklist | null;
     room: {
         id: string;

@@ -1,4 +1,4 @@
-/** Test responsible for RoomContext export role filtering using state reached through public provider actions. */
+/** Test responsible for RoomContext/useRoomMembership/roomExportBuilder export role filtering and private provenance load status through public provider actions. */
 
 import React, { act } from 'react';
 import { renderHook } from '@testing-library/react';
@@ -17,6 +17,7 @@ let mockAuthUser: User | null = null;
 let mockRoomResponse: any;
 let mockMessagesResponse: any[] = [];
 let mockParticipantsResponse: User[] = [];
+let mockFeedbackResponse: any[] = [];
 
 jest.mock('../AuthContext', () => ({
     useAuth: () => ({ user: mockAuthUser, loading: false }),
@@ -27,6 +28,7 @@ jest.mock('../../services/supabase', () => ({
     supabase: {
         from: jest.fn(),
         channel: jest.fn(),
+        rpc: jest.fn(),
     },
     validateRoomPassword: jest.fn(),
     submitMessageFeedback: jest.fn(),
@@ -158,13 +160,15 @@ describe('RoomContext - Role-based Export Filtering', () => {
         mockRoomResponse = null;
         mockMessagesResponse = [];
         mockParticipantsResponse = [];
+        mockFeedbackResponse = [];
+        (supabase.rpc as jest.Mock).mockReset().mockResolvedValue({ data: [], error: null });
         (supabase.from as jest.Mock).mockImplementation((table: string) => {
             const query: any = {};
             query.select = jest.fn().mockReturnValue(query);
             query.eq = jest.fn().mockReturnValue(query);
             query.single = jest.fn().mockResolvedValue({ data: mockRoomResponse, error: null });
             query.order = jest.fn().mockResolvedValue({
-                data: table === 'messages' ? mockMessagesResponse : [],
+                data: table === 'messages' ? mockMessagesResponse : table === 'ai_suggestion_feedback' ? mockFeedbackResponse : [],
                 error: null,
             });
             query.in = jest.fn().mockResolvedValue({ data: mockParticipantsResponse, error: null });
@@ -218,6 +222,57 @@ describe('RoomContext - Role-based Export Filtering', () => {
     });
 
     describe('JSON Export', () => {
+        it.each(['success', 'RPC error', 'RPC rejection'])('reports provenance %s in owner JSON and TXT downloads and retains history', async scenario => {
+            const tutor: User = {
+                id: 'tutor-123', display_name: 'Tutor', current_role: 'tutor', status: 'active',
+                created_at: mockRoom.created_at, updated_at: mockRoom.updated_at,
+            };
+            const provenance = { model: 'fixture', attempts: [{ ordinal: 1, request: {}, output: {} }] };
+            mockFeedbackResponse = [{ id: 'feedback-1', parent_message_id: 'msg-1', ai_suggestion: 'Saved draft',
+                tutor_action: 'rejected', created_at: mockRoom.created_at, tutor_id: tutor.id }];
+            const error = { code: '42501', message: 'permission denied' };
+            if (scenario === 'RPC error') (supabase.rpc as jest.Mock).mockResolvedValue({ data: null, error });
+            else if (scenario === 'RPC rejection') (supabase.rpc as jest.Mock).mockRejectedValue(new Error('offline'));
+            else (supabase.rpc as jest.Mock).mockResolvedValue({ data: [{ suggestion_feedback_id: 'feedback-1', provenance }], error: null });
+            const warning = jest.spyOn(console, 'warn').mockImplementation(() => {});
+            const { result } = await renderJoinedRoom(tutor);
+            mockDownloadDom();
+            const download = async (format: 'json' | 'txt') => {
+                await act(async () => { await result.current.downloadChatHistory(format); });
+                return (global.Blob as unknown as jest.Mock).mock.calls.slice(-1)[0][0][0];
+            };
+            const exported = JSON.parse(await download('json'));
+            const text = await download('txt');
+            expect(exported.messages).toHaveLength(2);
+            expect(exported.ai_interactions).toHaveLength(1);
+            expect(exported.ai_interactions[0].ai_suggestion).toBe('Saved draft');
+            expect(text).toContain('Saved draft');
+            expect(text).toContain(mockMessages[0].content);
+            if (scenario === 'success') {
+                expect(exported.generation_provenance_status).toBe('complete');
+                expect(exported).not.toHaveProperty('generation_provenance_error_code');
+                expect(exported.ai_interactions[0].generation_provenance).toEqual(provenance);
+                expect(text).toContain('Generation provenance: complete.');
+            } else {
+                const code = scenario === 'RPC error' ? error.code : 'UNKNOWN_ERROR';
+                expect(warning).toHaveBeenCalledWith('Could not restore private AI generation provenance:',
+                    scenario === 'RPC error' ? error : expect.any(Error));
+                expect(exported.generation_provenance_status).toBe('unavailable');
+                expect(exported.generation_provenance_error_code).toBe(code);
+                expect(exported.ai_interactions[0]).not.toHaveProperty('generation_provenance');
+                expect(text).toContain(`Generation provenance: unavailable (could not be loaded; error code: ${code}).`);
+
+                // A successful reload replaces the failed read's status along with its history.
+                (supabase.rpc as jest.Mock).mockResolvedValue({ data: [{ suggestion_feedback_id: 'feedback-1', provenance }], error: null });
+                await act(async () => { await result.current.joinRoom(mockRoom.id); });
+                const reloaded = JSON.parse(await download('json'));
+                expect(reloaded.generation_provenance_status).toBe('complete');
+                expect(reloaded).not.toHaveProperty('generation_provenance_error_code');
+                expect(reloaded.ai_interactions[0].generation_provenance).toEqual(provenance);
+                expect(await download('txt')).toContain('Generation provenance: complete.');
+            }
+        });
+
         it('should include AI data for tutors', async () => {
             const tutorUser: User = {
                 id: 'tutor-123',

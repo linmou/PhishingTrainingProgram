@@ -389,7 +389,8 @@ The system records, for every AI suggestion, assessment draft and character draf
 **Consequences (testable):**
 - No IP address or browser information is recorded.
 - The records are kept with the room after use.
-- Generation provenance is recorded whatever the room owner does with the draft (accepted, edited, rejected or ignored), and a suggestion record is never written without it.
+- Generation provenance is recorded whatever the room owner does with the draft (accepted, edited, rejected or ignored), and the current client never writes a suggestion record without it. A tab left open across a release is an accepted exception (addendum OQ-24).
+- If the review record cannot be saved, the draft stays and the room owner is told; if provenance cannot be read for an export, the export says so.
 - Generation provenance is kept in the private schema, never in a public table (NFR-3, AD-12). Only the room owner can read it, through a server function, for example in their export.
 - Provenance contains no provider credentials.
 

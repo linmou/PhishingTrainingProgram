@@ -1,7 +1,10 @@
+// Test responsibility: RoomContext.tsx drafts and review persistence; RoomPagePost.tsx/AISuggestionBox.tsx failure notices and retry.
 import { renderRoomProvider } from '../../test-support/renderRoomProvider';
-// // Test responsibility: RoomContext.tsx browser drafts, shared review logging, saved comments, and character projection.
 import React from 'react';
-import { act, waitFor } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor } from '@testing-library/react';
+import '@testing-library/jest-dom';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import RoomPagePost from '../../pages/RoomPagePost';
 import { useRoom } from '../RoomContext';
 import { useAuth } from '../AuthContext';
 import { supabase } from '../../services/supabase';
@@ -15,7 +18,7 @@ import { resolveMessagePresentation } from '../../utils/messagePresentation';
 import { projectRoomMessage } from '../transferAssessmentUiAdapter';
 
 jest.mock('../../services/supabase', () => ({
-  supabase: { channel: jest.fn(), from: jest.fn(), rpc: jest.fn(), functions: { invoke: jest.fn() } }, validateRoomPassword: jest.fn(),
+  supabase: { channel: jest.fn(), removeChannel: jest.fn(), from: jest.fn(), rpc: jest.fn(), functions: { invoke: jest.fn() } }, validateRoomPassword: jest.fn(),
   getMessageFeedbackStats: jest.fn(), getUserMessageFeedback: jest.fn(), getRoomFeedbackSummary: jest.fn(),
 }));
 jest.mock('../../services/aiService', () => ({
@@ -27,6 +30,11 @@ jest.mock('../../services/checklistService', () => ({
 }));
 jest.mock('../../services/guardModeService', () => ({ sendReviewedTutorResponse: jest.fn(), setRoomGuardMode: jest.fn() }));
 jest.mock('../AuthContext', () => ({ useAuth: jest.fn() }));
+jest.mock('../../components/ChecklistPanel', () => () => null);
+jest.mock('../../components/AIAssistantSettings', () => () => null);
+jest.mock('../../components/StudentAIToneControl', () => () => null);
+jest.mock('../../components/RoomPost', () => () => null);
+jest.mock('../../components/CommentInput', () => () => null);
 
 const cyberRoom: Room = { ...transferRoom, practice_type: 'cyberbullying', transfer_learning_enabled: false };
 let fixtureRoom = cyberRoom;
@@ -84,6 +92,56 @@ async function mount() {
   await act(async () => { await room.joinRoom(cyberRoom.id); });
   await waitFor(() => expect(room.currentRoom?.id).toBe(cyberRoom.id));
 }
+
+// Real page, suggestion controls and provider: a failed write must remain retryable in either practice.
+test.each(['phishing', 'cyberbullying'].flatMap(practice =>
+  ['Reject', 'Dismiss', 'Generate', 'Regenerate'].map(action => [practice, action])
+))('%s %s keeps the draft and shows a failure until retry succeeds', async (practice, action) => {
+  fixtureRoom = { ...cyberRoom, practice_type: practice as Room['practice_type'],
+    assessment_timing: 'exit', in_room_assessment_enabled: false };
+  if (practice === 'phishing') {
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      ...response(), cyberbullyingDraft: undefined, generation_provenance: { model: 'fixture' },
+    });
+  }
+  Object.defineProperty(window.HTMLElement.prototype, 'scrollIntoView', { configurable: true, value: jest.fn() });
+  jest.spyOn(window, 'alert').mockImplementation(() => {});
+  jest.spyOn(console, 'error').mockImplementation(() => {});
+  renderRoomProvider(<MemoryRouter initialEntries={[`/room/${cyberRoom.id}`]}>
+    <Probe />
+    <Routes><Route path="/room/:roomId" element={<RoomPagePost />} /></Routes>
+  </MemoryRouter>);
+  await waitFor(() => expect(room.currentRoom?.id).toBe(cyberRoom.id));
+  await act(async () => { await room.generateAIResponse(); });
+  if (practice === 'cyberbullying') await act(async () => { room.updateFinalCharacter('educator'); });
+  const savedDraft = room.cyberbullyingDraft;
+  const savedDecision = room.aiDecision;
+  (recordAISuggestionFeedback as jest.Mock).mockRejectedValueOnce(new Error('write failed'));
+  const control = () => action === 'Dismiss' ? screen.getByTitle('Dismiss suggestion')
+    : action === 'Generate' ? screen.getByTitle(/Generate AI Response/)
+    : screen.getByRole('button', { name: action });
+
+  fireEvent.click(control());
+  await waitFor(() => expect(document.querySelector('.transfer-turn-status [role="status"]')).toBeVisible());
+  expect(room.aiSuggestion).toBe(draft.raw_response);
+  expect(room.aiDecision).toEqual(savedDecision);
+  expect(room.cyberbullyingDraft).toEqual(savedDraft);
+  if (practice === 'cyberbullying') expect(room.finalCharacter).toBe('educator');
+  expect(room.loadingAI).toBe(false);
+  expect(generateTutorSuggestion).toHaveBeenCalledTimes(1);
+  expect(recordAISuggestionFeedback).toHaveBeenCalledTimes(1);
+
+  fireEvent.click(control());
+  await waitFor(() => expect(recordAISuggestionFeedback).toHaveBeenCalledTimes(2));
+  if (action === 'Reject' || action === 'Dismiss') {
+    await waitFor(() => expect(room.aiSuggestion).toBeNull());
+    expect(screen.queryByRole('button', { name: 'Reject' })).not.toBeInTheDocument();
+  } else {
+    await waitFor(() => expect(generateTutorSuggestion).toHaveBeenCalledTimes(2));
+    expect(room.aiSuggestion).toBe(draft.raw_response);
+  }
+  expect(document.querySelector('.transfer-turn-status [role="status"]')).not.toBeInTheDocument();
+});
 
 test.each(['missing', 'another user', 'unreadable'])('generates with the active tutor identity when browser storage is %s', async (storageState) => {
   await mount();

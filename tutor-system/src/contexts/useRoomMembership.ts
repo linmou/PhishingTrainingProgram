@@ -28,6 +28,7 @@ export function useRoomMembership(
     const [messages, setMessages] = useState<Message[]>([]);
     const [participants, setParticipants] = useState<User[]>([]);
     const [loading, setLoading] = useState(false);
+    const [generationProvenanceError, setGenerationProvenanceError] = useState<string | null>(null);
     const activeRoomId = useRef<string | null>(null);
     activeRoomId.current = currentRoom?.id ?? null;
     const joinEpoch = useRef(0);
@@ -131,6 +132,7 @@ export function useRoomMembership(
             if (roomError) throw roomError;
 
             setCurrentRoom(normalizeRoom(roomData));
+            setGenerationProvenanceError(null);
         } finally {
             setLoading(false);
         }
@@ -285,6 +287,7 @@ export function useRoomMembership(
             }
 
             let restoredAIInteractions: AIInteraction[] = [];
+            let provenanceErrorCode: string | null = null;
             if (user?.current_role === 'tutor') {
                 try {
                     const feedbackQuery = supabase
@@ -310,6 +313,9 @@ export function useRoomMembership(
                                 }
                             } catch (provenanceLoadError) {
                                 console.warn('Could not restore private AI generation provenance:', provenanceLoadError);
+                                provenanceErrorCode = provenanceLoadError && typeof provenanceLoadError === 'object' &&
+                                    'code' in provenanceLoadError && typeof provenanceLoadError.code === 'string'
+                                    ? provenanceLoadError.code : 'UNKNOWN_ERROR';
                             }
                         }
                         restoredAIInteractions = (feedbackResult.data || []).map((feedback: any) => ({
@@ -348,6 +354,7 @@ export function useRoomMembership(
             ));
             setParticipants(participantsData || []);
             setAIInteractions(restoredAIInteractions);
+            setGenerationProvenanceError(provenanceErrorCode);
         } finally {
             if (epoch === joinEpoch.current) setLoading(false);
         }
@@ -361,10 +368,11 @@ export function useRoomMembership(
         setMessages([]);
         setParticipants([]);
         setAiConfig(null);
+        setGenerationProvenanceError(null);
     }, [setAiConfig]);
 
     return {
         currentRoom, setCurrentRoom, messages, setMessages, participants, loading,
-        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom,
+        activeRoomId, joinRealtimeIds, addDisplayNameToMessage, createRoom, joinRoom, leaveRoom, generationProvenanceError,
     };
 }

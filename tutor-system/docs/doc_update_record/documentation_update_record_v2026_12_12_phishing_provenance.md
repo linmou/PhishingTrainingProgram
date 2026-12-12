@@ -45,7 +45,7 @@ rtk npx tsc --noEmit
 
 Exit 2 from repository-wide errors; **zero diagnostics in changed files**. Unrelated diagnostics are outside this change's scope. `rtk git diff --check` passes. This is a TypeScript change; Python/mypy is not applicable.
 
-`supabase/functions/ai-api/index.test.ts` adds normalization/defaults, exact sent payload, raw truncated output and malformed envelope coverage, and extends HTTP/network failure assertions. **Deno tests were not run: Deno is not installed.** There is no existing Jest import/harness for the ai-api handler; Jest covers the client boundary and persistence adapters instead.
+`supabase/functions/ai-api/index.test.ts` adds normalization/defaults, exact sent payload, raw truncated output and malformed envelope coverage, and extends HTTP/network failure assertions. **Deno tests were not run at this point (no system Deno). They were later run: 25 passed, 0 failed (see Release control).** There is no existing Jest import/harness for the ai-api handler; Jest covers the client boundary and persistence adapters instead.
 
 Local execution logs: `/private/tmp/issue-148-final-focused.log`, `/private/tmp/issue-148-tasks.log`, `/private/tmp/issue-148-tsc.log`. Intermediate fixture failures were resolved: missing provenance in old Edge mocks and assessment-enabled settings in the new phishing room fixture. Final counts above supersede those runs.
 
@@ -131,7 +131,7 @@ supabase/functions/ai-api/index.ts
 
 ## Private storage (NFR-3/AD-12)
 
-Date: 2026-12-12. Implementation baseline: `5fea60cb`. Endpoint: local implementation and verification. SQL status: **local setup blocked**. This implements the storage part of G-43; SQL behavior remains pending execution against a verified local baseline.
+Date: 2026-12-12. Implementation baseline: `5fea60cb`. Endpoint: local implementation and verification. SQL status: **local Red/Green passed on a fresh production baseline** (see "Fresh-baseline SQL validation" below; the earlier Codex sandbox block is superseded). This implements the storage part of G-43. Hosted staging/production acceptance is pending.
 
 The owner supplied production facts: 73 non-null public payloads, all cyberbullying; feedback has the statement `practice_write_gate` and row `validate_character_review` triggers; room deletion cascades feedback; anon/authenticated lack private-schema USAGE. These facts were used as supplied. The checked-in `20261021010000_cyberbullying_browser_draft.sql` definition checks provenance's object type inside `validate_character_review`; it must see the submitted value before it is cleared.
 
@@ -215,7 +215,7 @@ Expected Green coverage: exact historical and controlled backfill; both practice
 
 ### Local application checks
 
-All Jest database/provider responses are fixtures. SQL integration and the browser journey remain unexecuted. Use these environment values from `tutor-system/` for each npm command:
+All Jest database/provider responses are fixtures. SQL integration ran locally (fresh-baseline section). The private-storage browser journey has not yet run on staging. Use these environment values from `tutor-system/` for each npm command:
 
 ```sh
 export CI=true OAI_MODEL=ci-test-model
@@ -240,10 +240,21 @@ Final results:
 
 The only remaining regression failure is the known `promptfooSingleEvaluator.test.ts` timeout waiting for the temporary `qwen-port` file. The initial full run also exposed the old BDD reload fixture reading public provenance; it was corrected to model the trigger/private RPC. That BDD suite now passes, including accepted/rejected persistence through unmount, rejoin and JSON export. Initial run evidence remains in `/private/tmp/issue148-private-regression.log`; the intermediate privacy-fixture assertion failure is in `/private/tmp/issue148-private-focused-final.log`. No Python files changed, so mypy is not applicable.
 
-Final SHA-256 (computed with `rtk proxy env LC_ALL=C shasum -a 256 ...`):
+SHA-256 of the Codex candidate (superseded): migration `e24b3f3c…86baf` (before the orchestrator removed the closed-gate precondition). The validated migration is `c23773a8…cdc218`; the SQL assertions are `8c25d53c…6e87`. Hashes are recorded in the fresh-baseline section and must match the artifacts applied to staging and production.
 
-- Migration: `e24b3f3c264aa2e2dfae24903363f63450c0440f9b36e0e46b1782cdebc86baf`
-- SQL assertions: `8c25d53ca40cf2fa9677a22234c799ef3a15fea2dd718d94d89fc4715e456e87`
+### Release control (review finding c6)
+
+Render deploys `no_sign_up` automatically, and the new client requires the new `ai-api` (`provenance_attempt`) and the owner RPC. Build timing is not a control, so production follows this order:
+1. Suspend Render auto-deploy for `srv-d1pjtjnfte5s73ce0opg`.
+2. Merge PR #150.
+3. Apply the migration to production and verify it.
+4. Deploy production `ai-api` from the merged commit.
+5. Trigger the Render deploy of the merged commit and verify the production journey.
+6. Re-enable auto-deploy.
+
+SQL and Edge are both compatible with the old client: the trigger moves the provenance it submits, and the new response field is additive. Their only effect on the old client is OQ-24: its owner export lacks provenance until reload.
+
+The Deno `ai-api` suite was later run with the code-smell monitor's pinned Deno 2.9.6 (`deno test --allow-env --allow-net supabase/functions/ai-api/`): **25 passed, 0 failed**.
 
 ### Risks and remaining acceptance
 

@@ -693,8 +693,17 @@ const RoomPagePost: React.FC = () => {
     };
 
     const handleRejectAISuggestion = async () => {
-        await recordAIFeedback('rejected');
-        clearAISuggestion();
+        setTransferTurnStatus(null);
+        try {
+            await recordAIFeedback('rejected');
+            clearAISuggestion();
+        } catch (error) {
+            console.error('Failed to reject AI suggestion:', error);
+            setTransferTurnStatus({
+                status: 'feedback-error',
+                message: 'Could not save the rejection. Your draft has been kept. Try Reject or Dismiss again.',
+            });
+        }
     };
 
     const handleClearChatHistory = async () => {
