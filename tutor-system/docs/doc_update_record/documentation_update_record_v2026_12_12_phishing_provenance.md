@@ -4,6 +4,8 @@ Intent: record the local provenance contract, implementation scope and reproduci
 
 Date: 2026-12-12. Branch: `fix/issue-148-tutoring-provenance`. Baseline: `bdea2080` (`origin/no_sign_up` at task start). Working directory: `PhishingTrainingProgram-worktrees/issue-148-tutoring-provenance/tutor-system`.
 
+**Status: released and production-verified on 2026-12-12** (integrated release commit `2245e17c`, PR #150). See "Production release" at the end. The migration is archived at `supabase/archived_migrations/20261212100000_private_generation_provenance.sql`; earlier sections cite its pre-release path under `supabase/migrations/`.
+
 ## Behavior and artifacts
 
 - `supabase/functions/ai-api/index.ts` adds `data.provenance_attempt` to plain-chat completions and provider/output error responses. Its request is the same object serialized for the provider, after normalization/defaults and server model selection. Output retains all parsed provider fields, or non-JSON response text. HTTP/network errors use the existing sanitized error code.
@@ -275,3 +277,30 @@ The Deno `ai-api` suite was later run with the code-smell monitor's pinned Deno 
 - Identity remains cooperative: knowing another tutor's ID is outside the stronger authenticated-identity guarantees. The owner RPC follows NFR-4/R9 rather than introducing a different identity model.
 - User-supplied production row counts do not prove that every historical payload meets the new shape constraint. Baseline comparison and real SQL Red/Green are required before accepting the migration. A malformed historical value or a lock timeout aborts it atomically.
 - Owner reload depends on the new RPC. With that RPC absent or unavailable, normal feedback history loads without provenance and logs a warning. Existing client writes continue through the transport field; public reads return NULL after migration.
+
+## Review gates (2026-12-12)
+
+Multi-reviewer audits (3 Codex reviewers, `gpt-6-astra`) are in the git-ignored `audits/` folder:
+- **Phase `review`:** c1 and c2 converged on pass.
+- **Phase `rereview`:**
+  - c3 and c5 converged on pass in iteration 1, and c4 and c7 in iteration 3.
+  - Fixes in between: Reject/Dismiss error handling, the cyberbullying draft kept on failure, the export provenance status including empty SDK error codes, and epic OQ-24 wording.
+  - The phase gate rejected this phase as a whole: c6 and c7 had converged without passing in iteration 1, and the gate counts such criteria as settled, so re-reviewing them in iterations 2–3 was out of scope.
+- **Phase `release_gate`:** r1 (no credentials; atomic open-gate migration), r2 (old-client compatibility within OQ-24) and r3 (release control, staging, CI) were unanimous pass. `validate_audit_transition.py advance_phase release_gate → production` was accepted.
+
+## Production release (2026-12-12)
+
+1. **Render hold:** auto-deploy for `srv-d1pjtjnfte5s73ce0opg` set to `no` via the Render API. The live frontend stayed on `cb19751d`.
+2. **Merge:** PR #150 merged as `2245e17c`; `git diff 2245e17c cade9de2` is empty (CI-green head). Render did not deploy.
+3. **SQL preconditions:** the parity fingerprint on production was rechecked: 73 provenance rows, 0 malformed, private table absent. The `rooms` columns and default-ACL hashes equal the production/staging values already compared line by line.
+4. **SQL:** migration sha256 `c23773a8…cdc218` applied via the Management API at 2026-12-12T11:35:56Z, HTTP 201. Verified: 73 private rows, 0 public non-null, CHECK present, trigger order `practice_write_gate, validate_character_review, zz_move_ai_generation_provenance`, anon has no SELECT on the private table and no EXECUTE on the trigger function, anon can EXECUTE the owner RPC, gate `false cyberbullying-v2` unchanged.
+5. **Edge:** `ai-api` deployed from `2245e17c` (`index.ts` sha256 `30d1b814…`). Production moved to v10, ezbr `2568753a…cc00`, identical to the staging-tested bundle; `verify_jwt=false` is unchanged. A live call returned `provenance_attempt.request` without any authorization data.
+6. **Frontend:** Render deploy `dep-dcej3i6q1p3s73eo28k0` of `2245e17c` went live (bundle `main.9dac6c28.js`).
+7. **Production journeys** (local app from `2245e17c`, against production):
+   - `tutor-response` **pass**: accepted, public NULL, owner RPC returned 1 attempt (`qwen3.8-flash`) matching the `ai-api` request. Evidence: `tmp/browser_demo_runs/production-template-20261212113830-437244a9`.
+   - `cyberbullying` **pass** (all reviews public NULL with private attempts). Evidence: `...113847-b48e1d25`.
+   - Fixture cleanup passed for both.
+8. **Post-cleanup state:** 73 private rows, 0 public non-null, 0 orphan private rows, 0 feedback rows left in the fixture rooms.
+9. **Render auto-deploy** set back to `yes` (trigger `commit`).
+
+The migration is archived; `tutor-system/supabase/migrations/` is empty. Issue #148 is closed after this record merges.

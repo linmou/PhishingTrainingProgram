@@ -56,4 +56,4 @@ Test paths are from the repository root.
 ## Notes
 
 - Source conflict: R1 — prd FR-50 puts a summary of suggestion actions in the room owner's export; the JSON owner export has none (a test asserts it is undefined), and cyberbullying exports carry one learner's progress, not every participant's.
-- Issue #148 (2026-12-12, PR #150; PRD FR-51, NFR-3; architecture AD-12): R3 added. Phishing suggestions now record their generation provenance like cyberbullying character drafts, and the provenance for both practice types moves to the private schema. Hosted acceptance is pending.
+- Issue #148 (2026-12-12, PR #150; PRD FR-51, NFR-3; architecture AD-12): R3 added. Phishing suggestions now record their generation provenance like cyberbullying character drafts, and the provenance for both practice types moves to the private schema. Staging- and production-verified on 2026-12-12 (release commit `2245e17c`).
