@@ -55,6 +55,29 @@ test('in-dialogue follow-up requires ordinary generation without assessment prep
   ]), /prepared an assessment/);
 });
 
+// Responsibility: in-dialogue-assessment.js requires the exact saved result ID in the captured tutor request history.
+test('inline failed-result follow-up rejects missing, unrelated, or non-history result identity', () => {
+  const resultId = 'terminal-result-id';
+  const call = history => ({
+    url: 'http://localhost/functions/v1/ai-api', status: 200,
+    request: { messages: [{ content: JSON.stringify({ conversation_history: history }) }] },
+    response: { data: { content: 'Fixture response' } },
+  });
+  const valid = call(`Assessment result [message ${resultId}; assessment fixture]: Fixture result`);
+  const verify = calls => inDialogueAssessment.assertTutorResultContext(calls, resultId);
+  assert.equal(verify([valid]), valid);
+  for (const invalid of [
+    [], [{ ...valid, status: 500 }], [{ ...valid, url: 'http://localhost/functions/v1/assessment-api' }],
+    [{ ...valid, response: {} }], [call('')], [call('[message another-result;')],
+    [call(`[message ${resultId}-other;`)],
+    [{ ...valid, request: { messages: [{ content: JSON.stringify({ result_message_id: resultId }) }] } }],
+    [{ ...call('No result in history'), request: { messages: [
+      { content: `[message ${resultId};` }, ...call('No result in history').request.messages,
+    ] } }],
+  ]) assert.throws(() => verify(invalid));
+  assert.throws(() => inDialogueAssessment.assertTutorResultContext([valid], undefined));
+});
+
 // Responsibility: assessment-switch.js must verify the stored timing independently of the on/off flag.
 test('assessment condition oracle accepts three options and rejects timing or lock changes through off', () => {
   for (const timing of ['in_dialogue', 'exit']) {

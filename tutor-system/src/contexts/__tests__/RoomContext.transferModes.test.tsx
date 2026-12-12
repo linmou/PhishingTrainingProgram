@@ -267,10 +267,11 @@ describe('RoomContext transfer turn modes', () => {
 
   // RoomContext.tsx D10: one successful suggestion consumes a result follow-up,
   // even without a tutor post; unsuccessful generation leaves it available for retry.
-  const mountAfterResult = async (outcome: 'passed' | 'failed' = 'failed', tutorAfter = false) => {
+  const mountAfterResult = async (outcome: 'passed' | 'failed' = 'failed', tutorAfter = false, delayResult = false) => {
     roomRow = { ...transferRoom, assessment_timing: 'in_dialogue' };
     const result = assessmentResultMessage(outcome, outcome === 'failed' ? 2 : 1, deliveredAnswerRow.id);
     initialMessages = [learnerAMessageRow, deliveredQuestionRow, { ...deliveredAnswerRow }, { ...result }];
+    if (delayResult) initialMessages = initialMessages.filter(message => message.id !== result.id);
     if (tutorAfter) initialMessages.push({
       ...learnerAMessageRow, id: 'tutor-after-result', user_role: 'tutor',
       user_id: transferRoom.tutor_id, created_at: '2026-09-12T09:20:00Z',
@@ -298,6 +299,73 @@ describe('RoomContext transfer turn modes', () => {
     await mountRoom();
     return { prepare, result };
   };
+
+  // RoomContext.tsx: terminal realtime UPDATE before result INSERT must refuse, then follow up once before preparation.
+  it.each([
+    ['passed', true], ['failed', true], ['passed', false], ['failed', false],
+  ] as const)('waits for the local %s result (readiness names result: %s)', async (outcome, namesResult) => {
+    const { prepare, result } = await mountAfterResult(outcome, false, true);
+    const channel = (supabase.channel as jest.Mock).mock.results[0].value;
+    const receive = (event: string, row: Record<string, unknown>) => {
+      const subscription = channel.on.mock.calls.find((call: any[]) =>
+        call[1]?.table === 'messages' && call[1]?.event === event);
+      expect(subscription).toBeDefined();
+      subscription[2]({ new: row });
+    };
+    if (!namesResult) {
+      (transferAssessmentService.readAssessmentHistory as jest.Mock).mockResolvedValue({
+        history_readiness: { ready: true, result_message_ids: [],
+          pending_answer_message_ids: [], unavailable_assessment_ids: [] },
+      });
+    }
+    await act(async () => { receive('UPDATE', { ...deliveredQuestionRow, assessment_lifecycle: outcome }); });
+    await act(async () => {
+      await expect(room!.generateAIResponse()).rejects.toMatchObject({
+        code: 'ASSESSMENT_RESULT_UNAVAILABLE', retryable: true,
+      });
+    });
+    expect(prepare).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+    expect(ChecklistService.analyzeStudentMessages).not.toHaveBeenCalled();
+
+    await act(async () => { receive('INSERT', { ...result }); });
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).toHaveBeenCalledTimes(1);
+    expect(room!.transferDraft).toBeNull();
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(generateTutorSuggestion).toHaveBeenCalledTimes(1);
+    expect(room!.transferDraft?.itemId).toBe('second-due-target');
+  });
+
+  // RoomContext.tsx: every authoritative result must be local, even when the newest result is already present.
+  it('refuses when readiness names another result missing from local history', async () => {
+    const { prepare, result } = await mountAfterResult();
+    (transferAssessmentService.readAssessmentHistory as jest.Mock).mockResolvedValue({
+      history_readiness: { ready: true, result_message_ids: ['missing-earlier-result', result.id],
+        pending_answer_message_ids: [], unavailable_assessment_ids: [] },
+    });
+    await act(async () => {
+      await expect(room!.generateAIResponse()).rejects.toMatchObject({
+        code: 'ASSESSMENT_RESULT_UNAVAILABLE', retryable: true,
+      });
+    });
+    expect(prepare).not.toHaveBeenCalled();
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+  });
+
+  // RoomContext.tsx: exit timing keeps preparation independent of local result arrival.
+  it('keeps exit preparation unchanged while a terminal result is not local', async () => {
+    const { prepare } = await mountAfterResult('failed', false, true);
+    await act(async () => { await room!.leaveRoom(); });
+    roomRow = { ...roomRow, assessment_timing: 'exit' };
+    initialMessages = [learnerAMessageRow, { ...deliveredQuestionRow, assessment_lifecycle: 'failed' }];
+    await act(async () => { await room!.joinRoom(TRANSFER_ROOM_ID); });
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(1);
+    expect(generateTutorSuggestion).not.toHaveBeenCalled();
+  });
 
   it.each(['passed', 'failed'] as const)('follows up the %s result once before preparing the second due target', async outcome => {
     const { prepare, result } = await mountAfterResult(outcome);

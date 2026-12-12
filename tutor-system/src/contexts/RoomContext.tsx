@@ -598,9 +598,9 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 parentStudentId = checklistOwnerMessage.user_id;
                 parentMessageContent = checklistOwnerMessage.content;
                 // Assessment answers stay in the grading lifecycle; focus only ordinary conversation.
-                const readinessAssessmentId = [...messages].reverse().map(message =>
-                    (message as Partial<RoomMessageView>).publicQuestion
-                ).find(question => question?.studentId === checklistOwnerId)?.id;
+                const newestAssessment = [...messages].reverse().map(readPublicQuestion)
+                    .find(question => question?.studentId === checklistOwnerId);
+                const readinessAssessmentId = newestAssessment?.id;
                 if (readinessAssessmentId) {
                     const review = await transferAssessmentService.readAssessmentHistory(currentRoom.id, readinessAssessmentId);
                     const readiness = review.history_readiness;
@@ -614,6 +614,21 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                         );
                     }
                     expectedAssessmentResultIds = readiness.result_message_ids;
+                }
+                // Realtime may deliver the terminal question UPDATE before its result INSERT.
+                // Keep preparation behind local history so it cannot bypass the D10 follow-up.
+                if (assessmentTiming === 'in_dialogue' && (
+                    expectedAssessmentResultIds.some(id => !messages.some(message => message.id === id)) ||
+                    ((newestAssessment?.lifecycle === 'passed' || newestAssessment?.lifecycle === 'failed') &&
+                        !messages.some(message => message.assessment_event?.kind === 'result' &&
+                            message.assessment_event.assessment_id === newestAssessment.id &&
+                            message.assessment_event.terminal))
+                )) {
+                    throw createTransferPreparationError(
+                        'ASSESSMENT_RESULT_UNAVAILABLE',
+                        'Assessment results are still processing or unavailable. Refresh the room and retry.',
+                        true
+                    );
                 }
                 await ChecklistService.analyzeStudentMessages(currentRoom.id, checklistOwnerMessage.user_id, parentMessageId);
                 const prepared = roomAssessmentCondition(currentRoom) === 'off' || followUpResult ? null : await transferAssessmentService.prepareAssessment({

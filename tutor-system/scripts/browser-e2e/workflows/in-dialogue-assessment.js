@@ -8,7 +8,8 @@ const { assessmentRoom, deliverFixedAssessment } = require('./assessment-fixture
 const { assertAssessmentGate, assertBoundAnswers, assertReadOnlyAssessment } = require('./assessment-browser-checks');
 const { assertSavedResult } = require('./assessment-result-checks');
 const { assertQueueState } = require('./exit-assessment');
-const { openRoom, insert, query, requestId, managementQuery, waitForMatch, writeJson, screenshot, TIMEOUT } = require('../browser-e2e-support');
+const { assertInDialogueFollowUp } = require('./assessment-delivery');
+const { openRoom, insert, query, requestId, managementQuery, waitForMatch, captureResponses, writeJson, screenshot, TIMEOUT } = require('../browser-e2e-support');
 
 function assertInlineOutcome(rows, delivered, progress, expected) {
   assertQueueState(rows, [delivered], [{ lifecycle: expected.lifecycle, attempts: expected.attempts }]);
@@ -18,6 +19,19 @@ function assertInlineOutcome(rows, delivered, progress, expected) {
   assert.equal(progress.id, expected.itemId, 'Progress belongs to another learning target');
   assert.equal(progress.status, expected.lifecycle === 'passed' ? 'covered' : 'needs_review');
   assert.equal(progress.understanding_level, expected.lifecycle === 'passed' ? 'good' : 'basic');
+}
+
+function assertTutorResultContext(calls, resultMessageId) {
+  assert(resultMessageId, 'Missing terminal result message ID');
+  const tutorCall = calls.find(call => call.url.includes('/ai-api') && call.status === 200 && call.response?.data?.content);
+  assert(tutorCall, 'Failed-result follow-up did not reach the tutor provider');
+  const ecological = tutorCall.request.messages.flatMap(message => message.content.split('\n')).flatMap(line => {
+    try { return [JSON.parse(line)]; } catch { return []; }
+  }).find(value => typeof value?.conversation_history === 'string');
+  assert(ecological, 'Tutor request omitted ordinary dialogue history');
+  assert(ecological.conversation_history.includes(`[message ${resultMessageId};`),
+    'Tutor request history omitted the exact terminal result message ID');
+  return tutorCall;
 }
 
 module.exports = async function inDialogueAssessment(ctx) {
@@ -137,6 +151,26 @@ module.exports = async function inDialogueAssessment(ctx) {
     const failedItem = ctx.tutorPage.locator('.checklist-item').filter({ hasText: partialTarget.area_text });
     await failedItem.locator('.checklist-item-header').click();
     assert.equal(await failedItem.locator('.status-select').inputValue(), 'needs_review', 'Tutor did not show Needs review');
+    evidence.stage = 'failed_result_follow_up';
+    const failedResult = evidence.answers.at(-1).results.at(-1);
+    assert.equal(failedResult.assessment_event.outcome, 'failed');
+    assert.equal(failedResult.assessment_event.terminal, true);
+    evidence.follow_up_result_message_id = failedResult.id;
+    persist();
+    await ctx.tutorPage.getByTestId(`assessment-result-${failedResult.id}`).waitFor({ timeout: TIMEOUT });
+    await ctx.tutorPage.locator('.checklist-close').click();
+    const stop = await captureResponses(ctx.tutorPage, response =>
+      response.url().includes('/functions/v1/ai-api') || response.url().includes('/functions/v1/assessment-api'));
+    try {
+      await ctx.tutorPage.locator('button.ai-generate-btn').click();
+      await ctx.tutorPage.locator('.ai-suggestion-box .ai-suggestion-regenerate:not([disabled])').waitFor({ timeout: TIMEOUT });
+    } finally {
+      evidence.follow_up_function_calls = await stop();
+      persist();
+    }
+    assertInDialogueFollowUp(evidence.follow_up_function_calls);
+    evidence.follow_up_tutor_call = assertTutorResultContext(evidence.follow_up_function_calls, failedResult.id);
+    persist();
     evidence.screenshot = await screenshot(ctx.studentPage, ctx.evidenceDir, 'in-dialogue-assessment-ended');
     await ctx.studentPage.getByRole('link', { name: 'Back to Dashboard' }).click();
     await ctx.studentPage.waitForURL(url => !url.hash.startsWith('#/room/'), { timeout: TIMEOUT });
@@ -164,3 +198,4 @@ module.exports = async function inDialogueAssessment(ctx) {
 };
 
 module.exports.assertInlineOutcome = assertInlineOutcome;
+module.exports.assertTutorResultContext = assertTutorResultContext;
