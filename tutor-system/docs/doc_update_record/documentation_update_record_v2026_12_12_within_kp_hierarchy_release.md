@@ -5,7 +5,7 @@ Intent: preserve the validated v3.4.2 within-KP shallow-to-deep entailment promp
 Updated: 2026-12-12. Baseline commit: `6ca12553` (`origin/no_sign_up`). Spec/eval commits: `b392e93a`, `f8c72fa2`.
 Release owner: **Antigravity (this session)**. Batch: `within-kp-hierarchy-v342-2026-12-12`.
 Branch: `feat/within-kp-hierarchy-v342` (worktree `PhishingTrainingProgram-worktrees/within-kp-hierarchy-v342`).
-Integrated release commit: pending; merge status: topic branch only.
+Integrated release commit: `9154fcc9717c59ba49b9126b45dbbd4c6f586a89` (PR #152 merged into `no_sign_up`). Production acceptance: **closed**.
 
 ## Members and changed contracts
 
@@ -78,8 +78,8 @@ SHA-256 values are file bytes.
 - [x] Multi-agent debate review (`review-with-multi-debate`) converged with all blocking criteria satisfied (Round 2 `review-r2` at `bd992f9a`: 3/3 PASS across `c1`–`c5`, confidences 0.94 / 0.98 / 0.96).
 - [x] PR #152 opened against `no_sign_up` with CI checks green (`isolation-harness`, `frontend-build`, `frontend-jest`).
 - [x] Staging (`ciubrzggdqesgvfkpolj`): acquired project lease, verified target rows and `OAI_MODEL`, rollback dry-run + applied template SQL, deployed `assessment-api` (`--use-api` v93 → v94), verified bundled source parity (`verify-edge-source.js`), ran live journeys (`tutor-response` PASS, `assessment-answer` PASS, plus `transfer-status-events` / `assessment-delivery` deterministic pass with recorded semantic observation) + cleanup, released lease.
-- [ ] Integration: merge PR #152 into `no_sign_up`, freeze integrated commit SHA and verify exact artifact parity with staging-verified files.
-- [ ] Production (`zgbufaxooqxeabewktzd`): verify preconditions, rollback dry-run + apply exact integrated template SQL, deploy exact integrated `assessment-api` (`--use-api`), verify bundled source parity, verify Render frontend bundle (`https://phishingtrainingprogram.onrender.com`), run selected production live journeys (`tutor-response`, `assessment-answer`) + cleanup, close acceptance.
+- [x] Integration: merged PR #152 into `no_sign_up` (`9154fcc9717c59ba49b9126b45dbbd4c6f586a89`), froze integrated commit SHA, and verified exact artifact parity with staging-verified files (`verify-edge-source.js` `matches: true` against `9154fcc9`).
+- [x] Production (`zgbufaxooqxeabewktzd`): verified preconditions, rollback dry-run + applied exact integrated template SQL (`f730757c...`, 4/4 rows), deployed exact integrated `assessment-api` (`--use-api`, v31 → v32), verified bundled source parity (`matches: true`), verified Render frontend bundle (`https://phishingtrainingprogram.onrender.com`, `/static/js/main.569dcebd.js`), ran selected production live journeys (`tutor-response` PASS, `assessment-answer` PASS) + cleanup, closed acceptance.
 
 ## Staging evidence (`ciubrzggdqesgvfkpolj`, candidate `bd992f9a`)
 
@@ -96,6 +96,17 @@ SHA-256 values are file bytes.
   - `assessment-delivery --condition=exit` (`staging-template-20261212214442-12fa208a`) and `transfer-status-events` (`staging-template-20261212214533-31c99329`, room `286de02f-30b0-46ee-8df3-17d1dae1ca89`): deterministic pipeline passed (message persisted, `assessment-api` `analyze_message` HTTP 200, learning events applied, `vote_retries: []`, fixture cleanup **PASS**); both stopped on the same known semantic fixture expectation documented in the 2026-12-11 release record (tentative URL observation `"I notice the link says testdrive.info, but I'm not sure whether that is the real social media website."` labeled `demonstrated_understanding` rather than legacy `initial_signal` — recorded as a model observation per `supabase-release-workflow.md` Verification Scope).
   - `checklist-coverage` (`staging-template-20261212215918-2d233c6b`): timed out waiting for `textarea.comment-input-field` due to pre-existing harness gap (`checklist-coverage.js` does not click `"Join as learner"` after explicit enrollment was added); fixture cleanup **PASS**.
 
-## Production evidence (pending)
+## Production evidence (`zgbufaxooqxeabewktzd`, integrated commit `9154fcc9`)
 
-_To be recorded after production execution._
+- **Integrated commit & parity:** PR #152 merged into `no_sign_up` at `9154fcc9717c59ba49b9126b45dbbd4c6f586a89`. `verify-edge-source.js ciubrzggdqesgvfkpolj assessment-api 9154fcc9` confirmed `matches: true` between the staging-verified bundle and the merged `no_sign_up` source before production mutation.
+- **Template data SQL (`f730757c18f45cc621804fdcc9df433b298ce0ef80405be1bf281a3d8f3ba820`):**
+  - Pre-apply snapshot saved locally (`prod-room-templates-pre.json`); rollback dry-run passed.
+  - Applied at `2026-12-12 22:14:13+00` and verified all 4 global `room_templates` rows (`Account Security Alert Scam`: 5 KPs / 8 tasks; `Nintendo Switch Deal Scam`: 5 KPs / 9 tasks; `iTunes Gift Card Survey Scam`: 5 KPs / 10 tasks; `Phone Number Phishing Training`: 5 KPs / 8 tasks; `all_areas_in_prompt: true` on all 4).
+- **Edge Function `assessment-api` (`ai-api` unchanged at v10):**
+  - Deployed from integrated commit `9154fcc9` via `tutor-system/scripts/deploy-assessment-api.js --deploy zgbufaxooqxeabewktzd` (no Docker): **version 31 → 32**, `verify_jwt: false`, `source_sha256: ad3d26367a1fafc006dc51308784d61e38d96ade77841e71c44d7e8363c28cba`, `ezbr_sha256: 0967a6d982ba352655a7a56ebf3a3580fbd788c59acf961408949ce906b76782`.
+  - Source parity verified via `tutor-system/scripts/verify-edge-source.js zgbufaxooqxeabewktzd assessment-api 9154fcc9`: `matches: true` (bundle SHA `8dba56b8b7c4e61870d9a2479b5e1b5441c1e95fac39d3b47a5098e9ccda0539`, exact byte match to `9154fcc9`).
+- **Render production frontend (`https://phishingtrainingprogram.onrender.com`):**
+  - Auto-deploy confirmed serving `/static/js/main.569dcebd.js` containing the v3.4.2 within-KP hierarchy and authoritative progress prompt rules (`HAS_HIER=1`, `HAS_AUTH=1`).
+- **Live production browser E2E (`E2E_TARGET=production`, `E2E_APP_URL=https://phishingtrainingprogram.onrender.com`):**
+  - `tutor-response` (`production-template-20261212221647-7c57a35d`, room `3630671f-b40d-48ed-b28b-e1da6d407436`): **PASS**. Verified `ai-api` request payload carries v3.4.2 hierarchy and authoritative progress rules (`has_v342_hierarchy: true`, `has_v342_authoritative: true`), provenance matched, fixture cleanup **PASS**.
+  - `assessment-answer` (`production-template-20261212221805-64d0567f`, rooms `d6b6b8f0-c0f8-4a4f-a55f-6c9f776221dd`, `79be49a2-e53c-493d-bd66-adcffbadbba5`, `286de02f-30b0-46ee-8df3-17d1dae1ca89`): **PASS** across passed, failure, and cancellation sub-flows; fixture cleanup **PASS** on all 3 rooms.
