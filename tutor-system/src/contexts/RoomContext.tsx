@@ -39,7 +39,7 @@ import { useMessageFeedback } from '../hooks/useMessageFeedback';
 import { normalizeRoom, useRoomMembership } from './useRoomMembership';
 import { useRoomRealtime } from './useRoomRealtime';
 import { ActionRequestIds, learnerPostAction } from './actionRequestIds';
-import { roomAssessmentTiming, type AssessmentCondition } from './assessmentCondition';
+import { roomAssessmentCondition, roomAssessmentTiming, type AssessmentCondition } from './assessmentCondition';
 
 const RoomContext = createContext<RoomContextType | undefined>(undefined);
 
@@ -544,10 +544,10 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 };
                 transferChecklist = await checklistService.getActiveTransferChecklistForRoom?.(currentRoom.id) || null;
             } catch (transferError) {
-                if (currentRoom.in_room_assessment_enabled === true) throw transferError;
+                if (roomAssessmentCondition(currentRoom) !== 'off') throw transferError;
                 console.warn('Learning progress unavailable for tutor generation:', transferError);
             }
-            if (currentRoom.in_room_assessment_enabled === true || (transferChecklist &&
+            if (roomAssessmentCondition(currentRoom) !== 'off' || (transferChecklist &&
                 transferChecklist.detection_areas.length + transferChecklist.verification_steps.length > 0)) {
                 if (!transferChecklist ||
                     transferChecklist.detection_areas.length + transferChecklist.verification_steps.length === 0) {
@@ -588,7 +588,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                     expectedAssessmentResultIds = readiness.result_message_ids;
                 }
                 await ChecklistService.analyzeStudentMessages(currentRoom.id, checklistOwnerMessage.user_id, parentMessageId);
-                const prepared = currentRoom.in_room_assessment_enabled !== true ? null : await transferAssessmentService.prepareAssessment({
+                const prepared = roomAssessmentCondition(currentRoom) === 'off' ? null : await transferAssessmentService.prepareAssessment({
                     roomId: currentRoom.id,
                     focusStudentMessageId: parentMessageId,
                   checklistId: transferChecklist.id,
@@ -679,7 +679,7 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
             await generateCyberbullyingResponse(true);
             return;
         }
-        if (currentRoom.in_room_assessment_enabled === true) {
+        if (roomAssessmentCondition(currentRoom) !== 'off') {
             await generateAIResponse(undefined, currentSuggestionContext.parentMessageId, parameterOverrides);
             return;
         }

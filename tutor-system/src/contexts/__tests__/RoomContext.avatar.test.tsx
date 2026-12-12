@@ -121,6 +121,9 @@ describe('RoomContext - Avatar Display', () => {
                             title: 'Test Room',
                             description: 'Test Description',
                             is_active: true,
+                            assessment_timing: 'exit',
+                            assessment_timing_locked: false,
+                            in_room_assessment_enabled: false,
                             ai_assistant_enabled: false
                         },
                         error: null

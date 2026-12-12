@@ -1,5 +1,18 @@
 # Browser E2E Testing
 
+<!-- OQ-23 delivery workflow updated: 2026-12-12 UTC; source baseline cc70cd78. -->
+
+For OQ-23, `--workflow=assessment-delivery --condition=in_dialogue` selects the
+inline delivery journey. It configures the empty fixture before learner evidence,
+reviews and delivers one due question, answers inline with composer/Reply locked,
+checks public and private lifecycles, then requests the D10 ordinary follow-up
+before preparing the next target. It drains every due target after each learning
+stage and restores the original room settings; the runner cleans its fixture rows.
+`--condition=exit` (the default) retains the queued exit journey.
+The in-dialogue workflow requires the inline answer UI and D10 implementation from
+Slices 4–5. Its local harness checks pass; the hosted journey is not yet verified.
+See [Slices 2–3 local evidence](../../plan/oq23-assessment-timing/validation/slices2-3-validation.md).
+
 <!-- Realtime acceptance updated: 2026-11-12; baseline 33aaeec. -->
 
 `--workflow=learning-progress-realtime` checks two live browser viewers, remote

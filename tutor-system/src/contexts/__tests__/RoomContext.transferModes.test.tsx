@@ -52,12 +52,14 @@ jest.mock('../../services/checklistService', () => ({
 describe('RoomContext transfer turn modes', () => {
   let sendReviewed: jest.SpyInstance;
   let room: ReturnType<typeof useRoom> | null;
+  let roomRow: typeof transferRoom;
 
   beforeEach(() => {
     jest.clearAllMocks();
     (ChecklistService.analyzeStudentMessages as jest.Mock).mockImplementation((roomId, _studentId, focusId) =>
       transferAssessmentService.analyzeMessage(focusId, roomId));
     room = null;
+    roomRow = { ...transferRoom };
     (useAuth as jest.Mock).mockReturnValue({
       user: {
         id: 'tutor-1',
@@ -81,7 +83,7 @@ describe('RoomContext transfer turn modes', () => {
         return {
           select: jest.fn().mockReturnValue({
             eq: jest.fn().mockReturnValue({
-              eq: jest.fn().mockReturnValue({ single: jest.fn().mockResolvedValue({ data: { ...transferRoom }, error: null }) }),
+              eq: jest.fn().mockReturnValue({ single: jest.fn().mockImplementation(async () => ({ data: roomRow, error: null })) }),
             }),
           }),
         };
@@ -185,6 +187,24 @@ describe('RoomContext transfer turn modes', () => {
       await room!.generateAIResponse();
     });
   };
+
+  // RoomContext.tsx: generation and regeneration prepare only for enabled conditions.
+  it.each(['off', 'in_dialogue', 'exit'] as const)('gates preparation and regeneration for %s', async condition => {
+    roomRow = { ...transferRoom, in_room_assessment_enabled: condition !== 'off',
+      assessment_timing: condition === 'off' ? 'in_dialogue' : condition };
+    const prepare = jest.spyOn(transferAssessmentService, 'prepareAssessment').mockResolvedValue(null);
+    (generateTutorSuggestion as jest.Mock).mockResolvedValue({
+      success: true, suggestion: 'Fixture tutor suggestion.',
+      decision: { guard_mode: false, instruction: 'tutoring', suggested_response: 'Fixture tutor suggestion.' },
+      contextMessages: [],
+    });
+    await mountRoom();
+    await act(async () => { await room!.generateAIResponse(); });
+    expect(prepare).toHaveBeenCalledTimes(condition === 'off' ? 0 : 1);
+    await act(async () => { await room!.regenerateAIResponse({}); });
+    expect(prepare).toHaveBeenCalledTimes(condition === 'off' ? 0 : 2);
+    expect(generateTutorSuggestion).toHaveBeenCalledTimes(2);
+  });
 
   it('keeps the room in tutoring after delivering an assessment turn', async () => {
     await mountWithCandidate(preparedTurnResult);

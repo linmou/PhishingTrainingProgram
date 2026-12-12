@@ -216,8 +216,11 @@ describe('RoomPagePost transfer review surface', () => {
     expect(confirmTransferDraft).not.toHaveBeenCalled();
   });
 
-  it('surfaces an authoritative refusal and keeps the candidate for a fresh attempt', async () => {
-    confirmTransferDraft.mockRejectedValue(new Error('ASSESSMENT_ALREADY_OPEN: assessment already delivered'));
+  // RoomPagePost.tsx: show delivery refusal explicitly for either assessment timing.
+  it.each(['exit', 'in_dialogue'] as const)('surfaces an authoritative %s refusal and retains the candidate', async timing => {
+    (useRoom as jest.Mock)().currentRoom.assessment_timing = timing;
+    (useRoom as jest.Mock)().currentRoom.tutor_id = 'tutor-1';
+    confirmTransferDraft.mockRejectedValue(new Error('ASSESSMENT_NOT_ELIGIBLE'));
     renderPage();
 
     const originalMessageIds = visibleMessages.map((message) => message.id);
@@ -225,14 +228,17 @@ describe('RoomPagePost transfer review surface', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send assessment' }));
 
     await waitFor(() => {
-      expect(screen.getByRole('alert')).toHaveTextContent('ASSESSMENT_ALREADY_OPEN');
+      expect(screen.getByRole('alert')).toHaveTextContent('ASSESSMENT_NOT_ELIGIBLE');
     });
     expect(screen.getByRole('button', { name: 'Send assessment' })).toBeInTheDocument();
     expect(confirmTransferDraft).toHaveBeenCalledTimes(1);
     expect(visibleMessages.map((message) => message.id)).toEqual(originalMessageIds);
   });
 
-  it('sends a valid edited candidate directly from the room', async () => {
+  // RoomPagePost.tsx: owners see, edit and send drafts in either timing.
+  it.each(['exit', 'in_dialogue'] as const)('sends a valid edited %s candidate directly from the room', async timing => {
+    (useRoom as jest.Mock)().currentRoom.assessment_timing = timing;
+    (useRoom as jest.Mock)().currentRoom.tutor_id = 'tutor-1';
     renderPage();
 
     const editedQuestion = 'A revised question for the selected learner.';

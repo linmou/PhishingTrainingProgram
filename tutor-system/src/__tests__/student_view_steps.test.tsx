@@ -276,7 +276,7 @@ defineFeature(feature, test => {
             // Already handled by useAuth mock in beforeEach
         });
         and('the "Phishing 101" room is available and not full', () => {
-            mockRoomsData = [{ id: 'r-1', title: 'Phishing 101', is_active: true }];
+            mockRoomsData = [{ id: 'r-1', title: 'Phishing 101', is_active: true, assessment_timing: 'exit', assessment_timing_locked: false, in_room_assessment_enabled: false }];
             mockSessionsData = null;
             
             // Mock successful insert for joining

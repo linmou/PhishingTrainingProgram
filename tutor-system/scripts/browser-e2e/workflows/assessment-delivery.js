@@ -8,7 +8,7 @@ const { openRoom, captureResponses, managementQuery, query, waitForMatch, screen
 const { startStatusJourney } = require('./transfer-status-events');
 const { assertAssessmentGate, assertBoundAnswers, openExitAssessment, assertExitResult, assertReadOnlyAssessment } = require('./assessment-browser-checks');
 
-async function assessmentCycle(ctx, journey, target, label) {
+async function assessmentCycle(ctx, journey, target, label, condition = 'exit') {
   const priorMessageIds = (await query(ctx.client, 'messages', 'id', 'room_id', journey.room.id)).map(row => row.id);
   const focus = journey.observations.at(-1).message;
   writeJson(path.join(ctx.evidenceDir, `assessment-delivery-${label}-fixture.json`), {
@@ -60,17 +60,26 @@ async function assessmentCycle(ctx, journey, target, label) {
   );
   const questionMessage = publicMessages.find(row => row.id === deliveredAssessments[0].question_message_id);
   assert(questionMessage?.assessment_id, 'Delivered assessment has no matching public question');
-  assert.equal(await ctx.studentPage.getByTestId(`public-assessment-${questionMessage.assessment_id}`).count(), 0,
-    'Open assessment leaked into the learner conversation');
-  const inputGate = await assertAssessmentGate(ctx.studentPage, false);
+  if (condition === 'in_dialogue') {
+    assert.equal(questionMessage.assessment_lifecycle, 'delivered');
+    assert.equal(deliveredAssessments[0].lifecycle, 'open');
+    await ctx.studentPage.getByTestId(`public-assessment-${questionMessage.assessment_id}`).waitFor({ timeout: TIMEOUT });
+    assert.equal(await ctx.studentPage.getByRole('dialog', { name: 'Before you leave' }).count(), 0);
+  } else {
+    assert.equal(await ctx.studentPage.getByTestId(`public-assessment-${questionMessage.assessment_id}`).count(), 0,
+      'Open assessment leaked into the learner conversation');
+  }
+  const inputGate = await assertAssessmentGate(ctx.studentPage, condition === 'in_dialogue');
   return { label, priorMessageIds, focus, beforeAssessment, calls, prepared, providerAttempts,
     correctOptions, questionMessage, inputGate, assessed_item: target, assessment_id: questionMessage.assessment_id };
 }
 
-async function answerDeliveredAssessment(ctx, journey, delivered) {
+async function answerDeliveredAssessment(ctx, journey, delivered, condition = 'exit') {
   const { label, priorMessageIds, focus, beforeAssessment, calls, prepared, providerAttempts,
     correctOptions, questionMessage, inputGate } = delivered;
-  const question = await openExitAssessment(ctx.studentPage, questionMessage.assessment_id);
+  const question = condition === 'in_dialogue'
+    ? ctx.studentPage.getByTestId(`public-assessment-${questionMessage.assessment_id}`)
+    : await openExitAssessment(ctx.studentPage, questionMessage.assessment_id);
   assert.equal(await question.getByRole('button', { name: 'Submit answer' }).isDisabled(), true);
   const deliveredScreenshot = await screenshot(ctx.studentPage, ctx.evidenceDir, `assessment-delivery-${label}-learner`);
   if (process.env.E2E_RECORD_VIDEO === '1') await ctx.studentPage.waitForTimeout(2200);
@@ -84,7 +93,14 @@ async function answerDeliveredAssessment(ctx, journey, delivered) {
       rows => rows.some(row => row.assessment_event?.assessment_id === questionMessage.assessment_id && row.assessment_event.kind === 'result'),
       'saved assessment pass message');
     savedResult = saved.find(row => row.assessment_event?.assessment_id === questionMessage.assessment_id && row.assessment_event.kind === 'result');
-    await assertExitResult(ctx.studentPage, savedResult);
+    if (condition === 'in_dialogue') {
+      assert.equal(savedResult.assessment_event.terminal, true);
+      await ctx.studentPage.getByTestId(`assessment-result-${savedResult.id}`).waitFor({ timeout: TIMEOUT });
+      await assertReadOnlyAssessment(question);
+      assert.equal(await ctx.studentPage.getByRole('dialog', { name: 'Before you leave' }).count(), 0);
+    } else {
+      await assertExitResult(ctx.studentPage, savedResult);
+    }
   } finally {
     answerCalls = await answerStop();
     writeJson(path.join(ctx.evidenceDir, `assessment-delivery-${label}-answer-function.json`), answerCalls);
@@ -100,6 +116,10 @@ async function answerDeliveredAssessment(ctx, journey, delivered) {
     `select * from private.transfer_assessments where id='${questionMessage.assessment_id}'::uuid`);
   writeJson(path.join(ctx.evidenceDir, `assessment-delivery-${label}-persisted.json`), { public_messages: completed, private_assessment: privateAssessment });
   assert.equal(privateAssessment[0]?.terminal_result, 'passed');
+  if (condition === 'in_dialogue') {
+    assert.equal(privateAssessment[0]?.lifecycle, 'passed');
+    assert.equal(completed.find(row => row.id === questionMessage.id)?.assessment_lifecycle, 'passed');
+  }
   assert.equal(privateAssessment[0]?.attempt_count, 1);
   assert.equal(privateAssessment[0]?.student_id, ctx.student.id);
   assert.equal(privateAssessment[0]?.question_message_id, questionMessage.id);
@@ -234,7 +254,124 @@ async function completeAssessmentQueue(ctx, journey, label) {
   throw new Error('Assessment queue exceeded the room target inventory');
 }
 
+function assertInDialogueFollowUp(calls) {
+  assert(!calls.some(call => call.request?.operation === 'prepare_turn'),
+    'D10 follow-up prepared an assessment before following up on the result');
+  assert(calls.some(call => call.status === 200 && call.response?.data?.content),
+    'D10 follow-up did not generate an ordinary tutor suggestion');
+}
+
+async function inDialogueDelivery(ctx) {
+  const policy = await managementQuery(ctx.config, `select
+    exists(select 1 from information_schema.columns where table_schema='public'
+      and table_name='rooms' and column_name='assessment_timing') as timing_column,
+    exists(select 1 from pg_proc p join pg_namespace n on n.oid=p.pronamespace
+      where n.nspname='public' and p.proname='prepare_transfer_assessment_context_v1'
+      and pg_get_functiondef(p.oid) like '%in_dialogue%') as in_dialogue_prepare`);
+  writeJson(path.join(ctx.evidenceDir, 'assessment-delivery-policy-prerequisite.json'), {
+    project_ref: ctx.config.projectRef, expected_policy: 'in_dialogue_due_event', live_policy: policy
+  });
+  assert(policy[0]?.timing_column && policy[0]?.in_dialogue_prepare,
+    'Live prerequisite mismatch: deploy in-dialogue eligibility before this journey');
+  let fixture;
+  let before;
+  const cycles = [];
+  const readiness = [];
+  const followUps = [];
+  try {
+    const journey = await startStatusJourney({ ...ctx, existingRoom: async kind => {
+      fixture = await ctx.existingRoom(kind);
+      before = (await query(ctx.client, 'rooms',
+        'in_room_assessment_enabled,assessment_timing,assessment_timing_locked', 'id', fixture.id))[0];
+      assert(before && ['exit', 'in_dialogue'].includes(before.assessment_timing), 'Missing fixture timing');
+      // The empty, ownership-checked E2E fixture starts a fresh journey. Restore its exact settings below.
+      const configured = await ctx.client.from('rooms').update({
+        in_room_assessment_enabled: true, assessment_timing: 'in_dialogue', assessment_timing_locked: false
+      }).eq('id', fixture.id);
+      assert.equal(configured.error, null, 'Could not configure in-dialogue fixture');
+      const saved = (await query(ctx.client, 'rooms',
+        'in_room_assessment_enabled,assessment_timing,assessment_timing_locked', 'id', fixture.id))[0];
+      assert.deepEqual(saved, {
+        in_room_assessment_enabled: true, assessment_timing: 'in_dialogue', assessment_timing_locked: false
+      });
+      writeJson(path.join(ctx.evidenceDir, 'assessment-delivery-condition.json'), { before, configured: saved });
+      return fixture;
+    } });
+    async function drain(label) {
+      for (let ordinal = 0; ordinal <= journey.template_target_count; ordinal += 1) {
+        const focus = journey.observations.at(-1).message;
+        const { data, error } = await ctx.client.rpc('prepare_transfer_assessment_context_v1', {
+          p_room_id: journey.room.id, p_focus_student_message_id: focus.id,
+          p_checklist_id: journey.checklist_id, p_actor_id: ctx.tutor.id,
+          p_request_id: require('node:crypto').randomUUID()
+        });
+        if (error) throw new Error(`In-dialogue queue inspection: ${error.message}`);
+        readiness.push(data);
+        writeJson(path.join(ctx.evidenceDir, 'assessment-delivery-in-dialogue-queue.json'), readiness);
+        if (data.no_assessment_due) return;
+        assert(ordinal < journey.template_target_count, 'In-dialogue due queue failed to drain');
+        const target = data.context.checklist_items.find(item => item.id === data.selected_target_item_id);
+        assert(target && data.context.eligible_assessment_item_ids.includes(target.id), 'Selected target is not due');
+        assert(!cycles.some(cycle => cycle.assessed_item.id === target.id), 'Consumed target became due again');
+        const delivery = await assessmentCycle(ctx, journey, target, `${label}-${ordinal}`, 'in_dialogue');
+        const cycle = await answerDeliveredAssessment(ctx, journey, delivery, 'in_dialogue');
+        cycles.push(cycle);
+        assert.equal(cycle.room_assessments.length, cycles.length);
+        assert(cycle.room_assessments.every(row => row.lifecycle === 'passed'), 'An inline question remains open');
+        writeJson(path.join(ctx.evidenceDir, `assessment-delivery-${label}-${ordinal}-answered.json`), cycle);
+        const followUp = await tutoringStep(ctx, journey, {
+          label: `${label}-${ordinal}-follow-up`, focusMessageId: focus.id,
+          expectedAssessmentCount: cycles.length, terminalAssessment: cycle.assessment_id
+        });
+        assertInDialogueFollowUp(followUp.function_calls);
+        followUps.push(followUp);
+        // The next iteration prepares the next due target only after the result's D10 suggestion.
+      }
+    }
+    await journey.observe('testdrive.info is not the social media platform address. I would go to the real site myself instead of using that link.',
+      journey.explanation, 'demonstrated_understanding', 'covered', 'good');
+    await drain('in-dialogue-domain');
+    assert(cycles.some(cycle => cycle.assessed_item.id === journey.direct.id), 'Pending-to-Covered target was not assessed');
+    assert(cycles.some(cycle => cycle.assessed_item.id === journey.explanation.id), 'Partial-to-Covered target was not assessed');
+    const items = await query(ctx.client, 'checklist_items', '*', 'checklist_id', journey.checklist_id);
+    const supportTarget = items.find(item => item.area_text.startsWith('Official Support:'));
+    assert.equal(supportTarget?.status, 'pending', 'Missing untouched support target');
+    await journey.observe('I think I should contact the platform support team about the warning, but I do not know where to find their real contact details.',
+      supportTarget, 'initial_signal', 'partially_covered', 'basic');
+    await drain('in-dialogue-partial-support');
+    assert(!cycles.some(cycle => cycle.assessed_item.id === supportTarget.id), 'Partial target became due');
+    await journey.observe('I would open the official platform app myself and use its Help or Support section to report the warning. I would not use contact details from the suspicious message.',
+      supportTarget, 'demonstrated_understanding', 'covered', 'good');
+    await drain('in-dialogue-support');
+    assert(cycles.some(cycle => cycle.assessed_item.id === supportTarget.id), 'Support target was not assessed');
+    const finalProgress = await query(ctx.client, 'checklist_items', '*', 'checklist_id', journey.checklist_id);
+    for (const cycle of cycles) {
+      const progress = finalProgress.find(item => item.id === cycle.assessed_item.id);
+      assert.equal(progress?.status, 'covered');
+      assert.equal(progress?.understanding_level, 'good');
+    }
+    return { condition: 'in_dialogue', room_id: journey.room.id, checklist_id: journey.checklist_id,
+      cycles, readiness, follow_ups: followUps, final_progress: finalProgress, status_observations: journey.observations };
+  } finally {
+    if (fixture && before) {
+      try {
+        await ctx.detachRooms();
+        const restored = await ctx.client.from('rooms').update(before).eq('id', fixture.id);
+        assert.equal(restored.error, null, 'Failed to restore in-dialogue fixture settings');
+        const saved = (await query(ctx.client, 'rooms',
+          'in_room_assessment_enabled,assessment_timing,assessment_timing_locked', 'id', fixture.id))[0];
+        assert.deepEqual(saved, before, 'Fixture timing restoration differs');
+        writeJson(path.join(ctx.evidenceDir, 'assessment-delivery-condition-restored.json'), saved);
+      } catch (error) {
+        error.cleanupFailed = true;
+        throw error;
+      }
+    }
+  }
+}
+
 module.exports = async function assessmentDelivery(ctx) {
+  if (ctx.condition === 'in_dialogue') return inDialogueDelivery(ctx);
   const policy = await managementQuery(ctx.config, `select
     to_regprocedure('private.transfer_assessment_due_event(uuid)') is not null as final_policy_helper,
     to_regclass('private.learner_visits') is not null as visit_table,
@@ -310,3 +447,4 @@ module.exports = async function assessmentDelivery(ctx) {
 
 module.exports.assertTutorFocus = assertTutorFocus;
 module.exports.tutoringStep = tutoringStep;
+module.exports.assertInDialogueFollowUp = assertInDialogueFollowUp;

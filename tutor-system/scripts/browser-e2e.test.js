@@ -30,6 +30,30 @@ const env = (target = 'staging') => ({
   SUPABASE_ACCESS_TOKEN: 'management-token'
 });
 
+// Responsibility: browser-e2e.js selects the delivery timing explicitly and rejects ambiguous CLI input.
+test('assessment delivery condition selection preserves exit default and validates explicit branches', () => {
+  assert.deepEqual(selectWorkflows(['--workflow=assessment-delivery']), ['assessment-delivery']);
+  for (const condition of ['exit', 'in_dialogue']) {
+    assert.deepEqual(selectWorkflows(['--workflow=assessment-delivery', `--condition=${condition}`]), ['assessment-delivery']);
+  }
+  for (const args of [
+    ['--condition=in_dialogue'], ['--workflow=assessment-answer', '--condition=in_dialogue'],
+    ['--workflow=assessment-delivery', '--condition=off'],
+    ['--workflow=assessment-delivery', '--condition=exit', '--condition=in_dialogue']
+  ]) assert.throws(() => selectWorkflows(args), /condition/);
+});
+
+// Responsibility: assessment-delivery.js checks D10 sequencing through API operations, never tutor wording.
+test('in-dialogue follow-up requires ordinary generation without assessment preparation', () => {
+  const ordinary = { status: 200, response: { data: { content: 'Fixture response' } } };
+  assert.doesNotThrow(() => assessmentDelivery.assertInDialogueFollowUp([ordinary]));
+  assert.throws(() => assessmentDelivery.assertInDialogueFollowUp([]), /did not generate/);
+  assert.throws(() => assessmentDelivery.assertInDialogueFollowUp([{ ...ordinary, status: 500 }]), /did not generate/);
+  assert.throws(() => assessmentDelivery.assertInDialogueFollowUp([
+    ordinary, { status: 200, request: { operation: 'prepare_turn' } }
+  ]), /prepared an assessment/);
+});
+
 // Responsibility: assessment-switch.js must verify the stored timing independently of the on/off flag.
 test('assessment condition oracle accepts three options and rejects timing or lock changes through off', () => {
   for (const timing of ['in_dialogue', 'exit']) {
@@ -551,6 +575,30 @@ test('two-target assessment delivery rejects old hosted scheduling before creati
     const evidence = JSON.parse(fs.readFileSync(path.join(dir, 'assessment-delivery-policy-prerequisite.json'), 'utf8'));
     assert.equal(evidence.project_ref, 'test-project');
     assert.equal(evidence.live_policy[0].final_policy_helper, false);
+  } finally {
+    global.fetch = originalFetch;
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+// Responsibility: assessment-delivery.js selects the in-dialogue preflight before touching any room.
+test('in-dialogue delivery refuses missing timing or eligibility before fixture changes', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'browser-e2e-in-dialogue-'));
+  const originalFetch = global.fetch;
+  let fixtureTouched = false;
+  try {
+    for (const policy of [{ timing_column: false, in_dialogue_prepare: true },
+      { timing_column: true, in_dialogue_prepare: false }]) {
+      global.fetch = async () => ({ ok: true, json: async () => [policy] });
+      await assert.rejects(assessmentDelivery({
+        condition: 'in_dialogue', evidenceDir: dir,
+        config: { projectRef: 'test-project', accessToken: 'test-token' },
+        existingRoom: async () => { fixtureTouched = true; throw new Error('Fixture must remain untouched'); }
+      }), /Live prerequisite mismatch/);
+      assert.equal(fixtureTouched, false);
+      const evidence = JSON.parse(fs.readFileSync(path.join(dir, 'assessment-delivery-policy-prerequisite.json'), 'utf8'));
+      assert.equal(evidence.expected_policy, 'in_dialogue_due_event');
+    }
   } finally {
     global.fetch = originalFetch;
     fs.rmSync(dir, { recursive: true, force: true });
