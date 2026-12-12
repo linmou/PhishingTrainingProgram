@@ -44,3 +44,19 @@ Changed experimental factors reflected in the docs: assessment timing and event/
 Step 6.1 verification passed: commit log/diff review, 40 added relative document links and 82 guard/source paths resolved, `git diff --check` clean, and architecture decision-section comparison against HEAD identical. All 14 changed files are Markdown. The execution counts above are historical evidence, not reruns during this documentation update.
 
 Hosted browser acceptance remains pending. The controlled `in-dialogue-assessment.js` workflow currently stops after pass/retry/fail and navigation checks; the planned Slice 6 assertion of a persisted AI follow-up request containing the result-message ID is absent. The delivery workflow exercises follow-up sequencing, and local provider integration tests check result context. Step 6.2 reviews and Step 6.3–6.5 hosted verification/release remain separate acceptance work.
+
+## Release verification (2026-12-12)
+
+Integrated release commit `bdea2080` (PR #147, merge of `dae3637f` and candidate `671b6c94`; tree identical to the staged candidate). SQL `20261212000000_assessment_timing_condition.sql` sha256 `2ef30407c47f783dcc45db10956bb1e4743071c075ed6815b28a8a6ca46240dc`, archived to `supabase/archived_migrations/` after both projects passed.
+
+| | Staging `ciubrzggdqesgvfkpolj` | Production `zgbufaxooqxeabewktzd` |
+|---|---|---|
+| Precheck | 10 touched functions md5-identical to production; full schema fingerprints identical | same |
+| SQL applied | 2026-12-12T06:31Z (Management API, lease held) | 2026-12-12T08:10:41Z |
+| Catalog after | `post_assessment_message_v2` 74a0dd25…, prepare 628d15e2…, new setter; SECURITY DEFINER, `search_path=public, private`, service_role only | identical |
+| Edge `assessment-api` | v93 from `671b6c94` (ezbr c170ea06…) | v31 from `bdea2080` (ezbr 22f1146c…) |
+| Frontend | local candidate against staging | Render deploy `dep-dceg66l9fdbs73f0r5n0` of `bdea2080`, bundle `main.629a51ae.js`; auto-deploy paused before merge and resumed after |
+| Browser | assessment-switch, in-dialogue-assessment, assessment-answer, exit-assessment PASS; assessment-delivery exit 2/4, in_dialogue 1/3 (model/transient failures; baseline frontend passes against the same backend) | assessment-switch, in-dialogue-assessment, assessment-answer, assessment-delivery (exit) PASS; exit-assessment is staging-only by runner design |
+| Cleanup | fixtures restored by each workflow; no cleanup failures | same |
+
+Observations: the lock backfill bumped `updated_at` on the rooms it locked. Production phishing rooms with assessment on went from 20 to 19 between the morning snapshot and release; the migration has no DELETE and does not change that flag. Pre-existing SQL test failures on the untouched baseline (`in_room_assessment_switch`, `transfer_assessment_rpc_behaviour`, `assessment_result_messages`) remain open.
