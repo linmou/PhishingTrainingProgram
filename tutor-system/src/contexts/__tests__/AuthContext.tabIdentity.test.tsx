@@ -304,7 +304,8 @@ describe('assessment-api work in flight when another tab signs out', () => {
     const query: any = {
       select: () => query, eq: () => query,
       maybeSingle: async () => ({ data: checklistRow, error: null }),
-      order: async () => ({ data: [], error: null }),
+      order: () => query,
+      then: (onFulfilled: any, onRejected: any) => Promise.resolve({ data: [], error: null }).then(onFulfilled, onRejected),
     };
     (supabase.from as jest.Mock).mockReturnValue(query);
     const invoke = supabase.functions.invoke as jest.Mock;
