@@ -31,14 +31,10 @@ const interactions: AIInteraction[] = [{
   ] },
 }];
 const history: LearningProgressHistory = {
-  checklists: [{ id: 'checklist', student_id: 'learner', progress_policy_version: 'legacy_v1', items: [
+  checklists: [{ id: 'checklist', student_id: 'learner', progress_policy_version: 'transfer_v1', items: [
     { id: 'item', area_text: 'Knowledge Point 1: Sender', status: 'covered', understanding_level: 'high', last_addressed: at(20) },
     { id: 'unrecorded', area_text: 'Knowledge Point 2: URL', status: 'covered', understanding_level: 'high', last_addressed: null },
   ] }],
-  checklist_updates: [
-    { id: 'manual', checklist_id: 'checklist', item_id: 'item', created_at: at(60), previous_status: 'covered', new_status: 'covered', previous_understanding: 'medium', new_understanding: 'high', updated_by: 'tutor', evidence_id: null, event_id: null },
-    { id: 'update', checklist_id: 'checklist', item_id: 'item', created_at: at(20), previous_status: 'pending', new_status: 'covered', previous_understanding: 'none', new_understanding: 'medium', updated_by: 'ai', evidence_id: 'evidence', event_id: 'event' },
-  ],
   coverage_evidence: [{ id: 'evidence', item_id: 'item', evidence_text: 'fixture evidence', analysis: 'private-classifier-analysis', confidence_score: 0.8, detection_method: 'ai_analysis', message_id: 'student', timestamp: at(20) }],
 };
 function exportFor(role: UserRole = 'tutor', userId = 'owner', practiceType: Room['practice_type'] = 'phishing') {
@@ -99,12 +95,76 @@ it('includes history only for the phishing owner and leaves cyberbullying histor
   expect(renderReport().document.querySelector('#progress-history')).not.toBeNull();
 });
 
+// roomHtmlReport.ts: gate findings compare evidence timestamps against the parent learner message.
+it.each([
+  ['before parent', at(5), 'student', true],
+  ['at parent', at(10), 'student', false],
+  ['during generation', at(20), 'student', false],
+  ['invalid evidence time', 'invalid', 'student', false],
+  ['unknown parent', at(5), 'missing', false],
+  ['non-student parent', at(5), 'teacher', false],
+  ['invalid parent time', at(5), 'student', false],
+])('checks gate evidence with %s timing', (scenario, evidenceAt, parentId, expected) => {
+  const data = exportFor();
+  data.learning_progress_history = { ...history, coverage_evidence: [{ ...history.coverage_evidence[0], timestamp: evidenceAt as string }] };
+  data.ai_interactions = [{ ...interactions[0], parent_message_id: parentId as string,
+    guard_reason: 'CONSOLIDATION GATE: Draft 1 blocked for KP 1' }];
+  if (scenario === 'invalid parent time') data.messages = data.messages.map(message => message.id === 'student' ? { ...message, created_at: 'invalid' } : message);
+  const { document } = renderReport(data);
+  const findings = Array.from(document.querySelectorAll('.find')).map(node => node.textContent);
+  expect(findings.some(text => text?.includes('Gate blocked KP 1 with classifier evidence before the parent learner message'))).toBe(expected);
+});
+
+// roomHtmlReport.ts: each evidence row is an event, with cumulative evidence and separate final snapshots.
+it('renders evidence events, source links and a per-turn evidence grid with final item snapshots', () => {
+  const data = exportFor();
+  data.learning_progress_history = { ...history, coverage_evidence: [
+    { ...history.coverage_evidence[0], id: 'later', timestamp: at(50) },
+    history.coverage_evidence[0],
+  ] };
+  const { document } = renderReport(data);
+  expect(document.querySelector('main')!.textContent).toContain('Progress events come from classifier evidence; status transitions and teacher manual edits are not included in this export');
+  const events = Array.from(document.querySelectorAll<HTMLTableRowElement>('.k-kp'));
+  expect(events.map(row => Number(row.dataset.time))).toEqual([Date.parse(at(20)), Date.parse(at(50))]);
+  expect(events[0].textContent).toContain('fixture evidence');
+  expect(events[0].textContent).toContain('private-classifier-analysis');
+  expect(events[0].textContent).toContain('Confidence: 0.8');
+  const sourceLink = events[0].querySelector<HTMLAnchorElement>('a[data-jump]')!;
+  expect(document.getElementById(sourceLink.dataset.jump!)!.className).toContain('k-student');
+  const rows = document.querySelectorAll('.kp tbody tr');
+  expect(Array.from(rows[0].querySelectorAll('td')).map(cell => cell.textContent)).toEqual(['Evidence recorded', 'Evidence recorded', 'coveredhigh']);
+  expect(rows[0].querySelectorAll('.changed')).toHaveLength(2);
+  expect(Array.from(rows[1].querySelectorAll('td')).map(cell => cell.textContent)).toEqual(['No evidence yet', 'No evidence yet', 'coveredhigh']);
+});
+
+it('marks legacy evidence unread and empty successful history complete', () => {
+  const data = buildRoomExportData({ room, messages, messageFeedbackStats: {}, feedbackSummary: null,
+    aiInteractions: [], userRole: 'tutor', userId: 'owner', learningProgressHistory: {
+      checklists: [{ ...history.checklists[0], progress_policy_version: 'legacy_v1' }], coverage_evidence: [],
+    } });
+  expect(data.learning_progress_history_status).toBe('incomplete');
+  expect(data.unread_checklist_ids).toEqual(['checklist']);
+  expect(renderReport(data).document.querySelector('.kp td')!.textContent).toBe('Evidence not read');
+  expect(buildRoomExportData({ room, messages: [], messageFeedbackStats: {}, feedbackSummary: null,
+    aiInteractions: [], userRole: 'tutor', userId: 'owner', learningProgressHistory: { checklists: [], coverage_evidence: [] },
+  }).learning_progress_history_status).toBe('complete');
+});
+
+it('keeps empty successful evidence complete and labels unknown turn times', () => {
+  const data = buildRoomExportData({ room, messages, messageFeedbackStats: {}, feedbackSummary: null,
+    aiInteractions: [], userRole: 'tutor', userId: 'owner', learningProgressHistory: { ...history, coverage_evidence: [] } });
+  expect(data.learning_progress_history_status).toBe('complete');
+  expect(renderReport(data).document.querySelector('.kp td')!.textContent).toBe('No evidence yet');
+  data.messages = data.messages.map(message => message.user_role === 'student' ? { ...message, created_at: 'invalid' } : message);
+  expect(renderReport(data).document.querySelector('.kp td')!.textContent).toBe('Turn time unknown');
+});
+
 it('executes without errors, sorts each event, filters flagged/type rows, recalculates deltas and jumps to hidden rows', () => {
   const { document, window, errors } = renderReport();
   const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#log tbody tr'));
   const times = rows.map(row => Number(row.dataset.time));
-  expect(times).toEqual([10, 20, 30, 40, 40, 50, 60].map(second => Date.parse(at(second))));
-  expect(rows.map(row => row.dataset.kind)).toEqual(['student', 'kp', 'llm', 'tutor', 'sys', 'student', 'kp']);
+  expect(times).toEqual([10, 20, 30, 40, 40, 50].map(second => Date.parse(at(second))));
+  expect(rows.map(row => row.dataset.kind)).toEqual(['student', 'kp', 'llm', 'tutor', 'sys', 'student']);
   expect(rows.every(row => row.querySelector('details'))).toBe(true);
   const change = (input: HTMLInputElement, checked: boolean) => { input.checked = checked; input.dispatchEvent(new window.Event('change')); };
   change(document.querySelector<HTMLInputElement>('input[value="kp"]')!, false);
@@ -119,18 +179,17 @@ it('executes without errors, sorts each event, filters flagged/type rows, recalc
   expect(rows[2].hidden).toBe(false);
   expect(document.querySelector<HTMLInputElement>('input[value="llm"]')!.checked).toBe(true);
   expect(errors).toEqual([]);
-  console.log('HTML jsdom smoke: 7 chronological events; type + flagged filters; visible-row delta; hidden-row jump; 0 script errors.');
+  console.log('HTML jsdom smoke: 6 chronological events; type + flagged filters; visible-row delta; hidden-row jump; 0 script errors.');
 });
 
-it('uses unknown historical states and tolerates empty data, invalid dates and missing provenance attempts', () => {
+it('tolerates empty data, invalid dates and missing provenance attempts', () => {
   const data = exportFor();
   data.messages = [{ ...data.messages[0], created_at: 'invalid', content: '' }];
   data.ai_interactions = [{ ...interactions[0], generation_provenance: {} }];
   const { document, errors } = renderReport(data);
   expect(errors).toEqual([]);
   expect(document.querySelector('#log tbody tr:last-child')!.getAttribute('data-time')).toBe('');
-  expect(renderReport().document.querySelector('.kp')!.textContent).toContain('unknown');
-  const empty = { ...exportFor(), messages: [], ai_interactions: [], learning_progress_history: { checklists: [], checklist_updates: [], coverage_evidence: [] } };
+  const empty = { ...exportFor(), messages: [], ai_interactions: [], learning_progress_history: { checklists: [], coverage_evidence: [] } };
   const rendered = renderReport(empty);
   expect(rendered.errors).toEqual([]);
   expect(rendered.document.getElementById('visible-count')!.textContent).toBe('0 / 0 events');

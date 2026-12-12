@@ -214,7 +214,7 @@ export interface StudentChecklistProgress {
   needs_attention: boolean;
   last_activity: Date;
 }
-/** Owner-only phishing export: raw historical transitions and their linked evidence. */
+/** Owner-only phishing export: current checklist snapshots and classifier evidence. */
 export interface LearningProgressHistory {
   checklists: Array<{
     id: string;
@@ -228,19 +228,7 @@ export interface LearningProgressHistory {
       last_addressed: string | null;
     }>;
   }>;
-  checklist_updates: Array<{
-    id: string;
-    checklist_id: string;
-    created_at: string;
-    item_id: string;
-    previous_status: string;
-    new_status: string;
-    previous_understanding: string | null;
-    new_understanding: string | null;
-    updated_by: string;
-    evidence_id: string | null;
-    event_id: string | null;
-  }>;
+  /** Globally chronological across active transfer checklists: timestamp, then id. */
   coverage_evidence: Array<{
     id: string;
     item_id: string;

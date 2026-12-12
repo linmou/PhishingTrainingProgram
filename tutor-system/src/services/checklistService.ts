@@ -26,11 +26,12 @@ async function readExportPages<T>(query: {
 }): Promise<T[]> {
   const rows: T[] = [];
   const pageSize = 500;
-  for (let offset = 0; ; offset += pageSize) {
+  for (let offset = 0; ; ) {
     const { data, error } = await query.range(offset, offset + pageSize - 1);
     if (error) throw error;
-    rows.push(...(data || []));
-    if (!data || data.length < pageSize) return rows;
+    if (!data || data.length === 0) return rows;
+    rows.push(...data);
+    offset += data.length;
   }
 }
 
@@ -109,24 +110,26 @@ export class ChecklistService {
     const checklists = await readExportPages(supabase.from('session_checklists')
       .select('id, student_id, progress_policy_version')
       .eq('room_id', roomId).eq('is_active', true).order('id', { ascending: true }));
-    const history: LearningProgressHistory = { checklists: [], checklist_updates: [], coverage_evidence: [] };
+    const history: LearningProgressHistory = { checklists: [], coverage_evidence: [] };
     for (const checklist of checklists) {
       const items = await readExportPages(supabase.from('checklist_items')
         .select('id, area_text, status, understanding_level, last_addressed')
         .eq('checklist_id', checklist.id).order('id', { ascending: true }));
-      const updates = await readExportPages(supabase.from('checklist_updates')
-        .select('id, checklist_id, created_at, item_id, previous_status, new_status, previous_understanding, new_understanding, updated_by, evidence_id, event_id')
-        .eq('checklist_id', checklist.id).order('created_at', { ascending: true }).order('id', { ascending: true }));
       history.checklists.push({ ...checklist, items });
-      history.checklist_updates.push(...updates);
-      // Bound URL size while retaining evidence referenced by every historical update.
-      const evidenceIds = Array.from(new Set(updates.flatMap(row => row.evidence_id ? [row.evidence_id] : [])));
-      for (let offset = 0; offset < evidenceIds.length; offset += 200) {
-        history.coverage_evidence.push(...await readExportPages(supabase.from('coverage_evidence')
-          .select('id, item_id, evidence_text, analysis, confidence_score, detection_method, message_id, timestamp')
-          .in('id', evidenceIds.slice(offset, offset + 200)).order('id', { ascending: true })));
+      // Anon RLS hides evidence. The gateway uses the current application owner identity;
+      // legacy checklists have no supported evidence read and remain explicitly incomplete.
+      if (checklist.progress_policy_version === 'transfer_v1') {
+        const evidence = await transferAssessmentService.readLearningEvidence(roomId, checklist.id);
+        history.coverage_evidence.push(...evidence.map(row => ({
+          id: row.id, item_id: row.item_id, evidence_text: row.evidence_text,
+          analysis: row.analysis, confidence_score: row.confidence_score,
+          detection_method: row.detection_method, message_id: row.message_id ?? null,
+          timestamp: row.timestamp,
+        })));
       }
     }
+    history.coverage_evidence.sort((a, b) =>
+      parseCreatedAtMs(a.timestamp) - parseCreatedAtMs(b.timestamp) || compareStringIds(a.id, b.id));
     return history;
   }
 

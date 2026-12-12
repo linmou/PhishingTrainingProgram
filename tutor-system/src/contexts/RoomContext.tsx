@@ -927,18 +927,18 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
                 : await ChecklistService.getActiveTransferChecklistForRoom(currentRoom.id)
             : undefined;
         
-        if (format === 'json' || format === 'html') {
-            let learningProgressHistory;
-            let learningProgressHistoryError: string | null = null;
-            if (currentRoom.practice_type !== 'cyberbullying' && userRole === 'tutor' && currentRoom.tutor_id === userId) {
-                try {
-                    learningProgressHistory = await ChecklistService.getLearningProgressHistory(currentRoom.id);
-                } catch (error) {
-                    const code = (error as { code?: unknown } | null)?.code;
-                    learningProgressHistoryError = typeof code === 'string' && code ? code : 'HISTORY_READ_FAILED';
-                    console.warn('Could not load learning progress history:', error);
-                }
+        let learningProgressHistory;
+        let learningProgressHistoryError: string | null = null;
+        if (currentRoom.practice_type !== 'cyberbullying' && userRole === 'tutor' && currentRoom.tutor_id === userId) {
+            try {
+                learningProgressHistory = await ChecklistService.getLearningProgressHistory(currentRoom.id);
+            } catch (error) {
+                const code = (error as { code?: unknown } | null)?.code;
+                learningProgressHistoryError = typeof code === 'string' && code ? code : 'HISTORY_READ_FAILED';
+                console.warn('Could not load learning progress history:', error);
             }
+        }
+        if (format === 'json' || format === 'html') {
             // Get feedback summary for the room
             let feedbackSummary = null;
             try {
@@ -975,6 +975,8 @@ export const RoomProvider: React.FC<{ children: React.ReactNode }> = ({ children
             URL.revokeObjectURL(url);
             } else {
             const content = buildRoomTextExport({
+                learningProgressHistory,
+                learningProgressHistoryError,
                 room: currentRoom,
                 messages,
                 messageFeedbackStats,
