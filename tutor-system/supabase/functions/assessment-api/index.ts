@@ -27,10 +27,34 @@ const TRANSFER_ASSESSMENT_SYSTEM_PROMPT = [
   'target_item_id must equal target_item.id in the user input. Use only source_evidence_message_ids listed for that target_item.',
   'Shape: {"reason":"brief rationale","target_item_id":"target UUID","assessment":{"selection_type":"single","stem":"question in a new situation","options":[{"id":"A","text":"choice"},{"id":"B","text":"choice"},{"id":"C","text":"choice"},{"id":"D","text":"choice"}],"correct_option_ids":["A"],"learner_safe_explanation":"brief answer explanation","transfer_basis":{"concept_rule":"rule being transferred","source_context":"situation in learner evidence","changed_context":"different situation tested by the question","source_evidence_message_ids":["known learner message UUID"]}}}.',
   'selection_type is exactly single or multiple. Single has one correct option; multiple has two or three. All four option texts must be distinct and nonempty.',
+  'The stem and learner_safe_explanation must never refer to options by letter or position (for example, "option A" or "the first choice"); refer to the option content instead.',
   'Apply the same concept_rule to a materially different changed_context; the stem must test that new situation, not repeat the source scenario.',
   'Keep the stem to at most two sentences and the full question with choices under 80 words. learner_safe_explanation must be concise, age-appropriate, and safe to disclose after terminal failure.',
   'Do not include rendered_text; the server creates it. Never invent IDs. Return JSON only, without markdown or hidden reasoning.',
 ].join('\n');
+
+// Shuffle validated options without changing which option texts are correct.
+export function shuffleAssessmentOptions(
+  draft: ReturnType<typeof validateAssessmentDraft>,
+  random = Math.random,
+): ReturnType<typeof validateAssessmentDraft> {
+  const assessment = draft.assessment;
+  const optionIds = assessment.options.map(option => option.id);
+  const shuffled = [...assessment.options];
+  for (let i = shuffled.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(random() * (i + 1));
+    [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  }
+  return {
+    ...draft,
+    assessment: {
+      ...assessment,
+      options: shuffled.map((option, index) => ({ ...option, id: optionIds[index] })),
+      correct_option_ids: shuffled.flatMap((option, index) =>
+        assessment.correct_option_ids.includes(option.id) ? [optionIds[index]] : []),
+    },
+  };
+}
 
 
 export interface VerifiedPrincipal {
@@ -519,6 +543,7 @@ async function prepareAssessment(
       if (ordinal === 2) throw new Error('AI_OUTPUT_INVALID');
       continue;
     }
+    candidate = shuffleAssessmentOptions(candidate);
     await recordProviderAttempt(deps, scope, requestId, ordinal, provider, requestPayload,
       payload, finishReason, 'valid', null);
     return { ...scope, item_id: targetItemId, assessment_draft: candidate };
