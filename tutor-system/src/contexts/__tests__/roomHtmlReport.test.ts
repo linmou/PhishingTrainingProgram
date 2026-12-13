@@ -123,7 +123,7 @@ it('renders evidence events, source links and a per-turn evidence grid with fina
     history.coverage_evidence[0],
   ] };
   const { document } = renderReport(data);
-  expect(document.querySelector('main')!.textContent).toContain('Progress events come from evidence records (classifier, tutor or learner, as labelled); status transitions are not included in this export');
+  expect(document.querySelector('main')!.textContent).toContain('Progress events come from evidence records (classifier, tutor or learner, as labelled); status transitions and manual status edits without an evidence record are not included in this export');
   const events = Array.from(document.querySelectorAll<HTMLTableRowElement>('.k-kp'));
   expect(events.map(row => Number(row.dataset.time))).toEqual([Date.parse(at(20)), Date.parse(at(50))]);
   expect(events[0].textContent).toContain('fixture evidence');
