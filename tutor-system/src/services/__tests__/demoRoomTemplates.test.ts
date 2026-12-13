@@ -23,14 +23,15 @@ import { SCENARIO_TEMPLATES, ScenarioTemplate, requireScenarioTemplate } from '.
 import phase0Prompt from '../prompts/phase0AccountSecurityAlertPrompt.json';
 
 describe('demoRoomTemplates', () => {
-  // Covers demoRoomTemplates.ts: verify exact approved input data through generated template payloads.
-  it('materializes the three approved KP v3 inventories in new template configurations and prompts', () => {
+  // Covers demoRoomTemplates.ts: verify exact approved six-scenario KP v3 data through generated template payloads.
+  it('materializes all six approved KP v3 inventories in new template configurations and prompts', () => {
     const inventory = JSON.parse(fs.readFileSync(path.resolve(__dirname,
-      '../../../../evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/kp-v3-2026-12-10.json'), 'utf8'));
+      '../../../../evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/scenarios-6.json'), 'utf8'));
     const seeds = getNormalTeachingTemplateSeeds();
-    for (const scenario of inventory.scenarios.filter((entry: { simulation_name?: string }) => entry.simulation_name)) {
+    for (const scenario of inventory.scenarios) {
       const seed = seeds.find(entry => entry.ai_config_template.scenario === scenario.name)!;
-      const points = scenario.points.map((point: { text: string }) => point.text);
+      expect(seed).toBeDefined();
+      const points: string[] = scenario.kps;
       expect(seed.ai_config_template.prompt_config.detection_areas).toEqual(points);
       expect(seed.ai_config_template.prompt_config.verification_steps).toEqual([]);
       for (const point of points) expect(seed.ai_config_template.system_prompt).toContain(point);

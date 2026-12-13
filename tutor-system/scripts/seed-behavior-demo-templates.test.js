@@ -91,16 +91,19 @@ test('inserts a missing privacy row with its maintained post, dialogue and OP da
   assert.equal(row.op_config_template.custom_op_name, 'Jasmina Weatherly');
 });
 
-// Covers seed-behavior-demo-templates.js: verify approved inventory bytes reach all three inserted row payloads.
+// Covers seed-behavior-demo-templates.js: verify approved KP v3 inventory bytes reach all six inserted row payloads.
 for (const [caseId, scenarioName] of [
+  ['webpage_account_security_alert_classic', 'Account Security Alert'],
+  ['webpage_nintendo_click_deal', 'Nintendo Switch Deal ($19.99)'],
+  ['webpage_itunes_professional_photo', 'iTunes Gift Card Survey ($500)'],
   ['webpage_location_sharing_safety', 'Location Sharing Risks'],
   ['webpage_movie_meetup_social_engineering', 'Movie Meetup Social Engineering'],
-  ['webpage_account_security_alert_classic', 'Account Security Alert']
+  ['webpage_phone_number_phishing_training', 'Contact Information Exposure']
 ]) {
   test(`inserts the approved KP v3 content for ${scenarioName}`, async () => {
     const source = JSON.parse(fs.readFileSync(path.resolve(__dirname,
-      '../../evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/kp-v3-2026-12-10.json'), 'utf8'));
-    const expected = source.scenarios.find(entry => entry.name === scenarioName).points.map(point => point.text);
+      '../../evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/scenarios-6.json'), 'utf8'));
+    const expected = source.scenarios.find(entry => entry.name === scenarioName).kps;
     const result = await runSeeder(null, caseId);
     assert.equal(result.exitCode, 0);
     assert.equal(result.inserts.length, 1);
@@ -111,16 +114,19 @@ for (const [caseId, scenarioName] of [
   });
 }
 
-// Covers the prepared hosted template update: its complete data payload must match the same approved inventory.
-test('prepared template SQL carries exactly the three approved inventories', () => {
-  const sql = fs.readFileSync(path.join(__dirname, 'database/2026-12-11-generous-credit-templates.sql'), 'utf8');
+// Covers the prepared hosted template update: its complete data payload must match the four updated scenarios.
+test('prepared template SQL carries exactly the four updated KP v3 inventories', () => {
+  const sql = fs.readFileSync(path.join(__dirname, 'database/2026-12-12-within-kp-hierarchy-templates.sql'), 'utf8');
   const entries = JSON.parse(sql.split('$catalog$')[1]);
   const source = JSON.parse(fs.readFileSync(path.resolve(__dirname,
-    '../../evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/kp-v3-2026-12-10.json'), 'utf8'));
+    '../../evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/scenarios-6.json'), 'utf8'));
   assert.deepEqual(entries.map(entry => entry.name), [
-    'Location Sharing Safety', 'Movie Meetup Social Engineering', 'Account Security Alert Scam'
+    'Account Security Alert Scam',
+    'Nintendo Switch Deal Scam',
+    'iTunes Gift Card Survey Scam',
+    'Phone Number Phishing Training'
   ]);
   for (const entry of entries) {
-    assert.deepEqual(entry.points, source.scenarios.find(scenario => scenario.name === entry.scenario).points.map(point => point.text));
+    assert.deepEqual(entry.points, source.scenarios.find(scenario => scenario.name === entry.scenario).kps);
   }
 });

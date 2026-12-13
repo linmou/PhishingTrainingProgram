@@ -1,6 +1,6 @@
 # aiService.ts - AI Assistant Functionality
 
-<!-- Intent: explain the supported AI request boundary and its configuration/context contracts. Updated: 2026-12-12. Provenance revision baseline commit: bdea2080. -->
+<!-- Intent: explain the supported AI request boundary and its configuration/context contracts. Updated: 2026-12-12. Within-KP hierarchy v3.4.2 port baseline commit: f8c72fa2. -->
 
 Phishing tutoring now collects the exact provider requests and raw outputs returned by `ai-api` into `generation_provenance`. The attempt sequence spans consolidation-gate redrafts and JSON repairs, retaining errors alongside invalid/truncated output. Reviewed sends and rejected/ignored feedback require this provenance. See [suggestion tracking](ai-suggestion-tracking.md) for the stored shape, failure behavior and local verification record.
 
@@ -21,13 +21,13 @@ Comprehensive AI integration service providing intelligent tutoring suggestions,
 ## Update Metadata
 
 - Updated: 2026-12-12
-- Baseline commit: bdea2080
+- Baseline commit: f8c72fa2
 
-The local candidate uses the owner-approved `aligned-generous-v33` tutor source from the `f-generous` experiment arm. Every contained task needs learner evidence; wording within a task receives generous credit under specification rules 1–5. Tutor requests use temperature0.3, max_tokens600 and enable_thinkingfalse, including the bounded JSON repair attempt. These settings override stored room temperature/token values; `appliedConfig` reports the generation settings. Room role, style and target inventories still configure the generated base prompt. See the [final-generous release record](doc_update_record/documentation_update_record_v2026_12_11_generous_credit_release.md) for artifact hashes and acceptance status.
+The candidate uses the validated `v34-within-kp-hierarchy` (v3.4.2) tutor source from `evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/prompts/v34-within-kp-hierarchy.json`. Within a single knowledge point, learning follows the shallow-to-deep progression `Observation -> Understanding -> Behavior`: deeper evidence entails shallower prerequisites inside that same KP (so tutors do not re-ask already-implied shallow observation questions), while vague verdicts ("looks fake/weird") require substantive domain-grounded reasoning rather than guessing, and upward entailment (`Observation` -> `Understanding`/`Behavior`) remains forbidden. Tutor requests use temperature 0.3, max_tokens 600 and enable_thinking false, including the bounded JSON repair attempt. These settings override stored room temperature/token values; `appliedConfig` reports the generation settings. Room role, style and target inventories still configure the generated base prompt. See the [within-KP hierarchy v3.4.2 release record](doc_update_record/documentation_update_record_v2026_12_12_within_kp_hierarchy_release.md) for artifact hashes and acceptance status.
 
 `OAI_MODEL` is required server configuration for both `ai-api` and `assessment-api`, including message analysis and audit provenance. Set it in each project’s Supabase Edge secrets. No provider model is pinned in source. Frontend npm commands load `OAI_MODEL` from the environment or CRA `.env` files and expose only the model name as `REACT_APP_OAI_MODEL`. Rebuild after changing it; keep its value aligned with the target server. Provider credentials remain server-only. Missing or blank model configuration fails before provider calls; frontend commands also reject missing model configuration.
 
-The learning-progress analyzer imports `learningAnalysisPrompt.ts` directly from `assessment-api`; its source matches the `aligned-generous-v33` bundle. It uses temperature0, max_tokens2400 and enable_thinkingfalse, with three concurrent members and strict quorum. An invalid response gets a format-repair attempt containing `previous_response`; a second `AI_OUTPUT_INVALID` gets one fresh third attempt without that field. The persisted analysis includes `vote_retries`, and provider audits include the member number and retry flag. A failed member still fails the analysis. Assessment-question generation remains a separate call with its existing settings.
+The learning-progress analyzer imports `learningAnalysisPrompt.ts` directly from `assessment-api`; its source matches the `v34-within-kp-hierarchy` (v3.4.2) bundle, applying within-KP shallow-to-deep downward entailment (`Observation -> Understanding -> Behavior`) alongside evidence rules 1–5 and vague-verdict / cross-KP boundaries. It uses temperature 0, max_tokens 2400 and enable_thinking false, with three concurrent members and strict quorum. An invalid response gets a format-repair attempt containing `previous_response`; a second `AI_OUTPUT_INVALID` gets one fresh third attempt without that field. The persisted analysis includes `vote_retries`, and provider audits include the member number and retry flag. A failed member still fails the analysis. Assessment-question generation remains a separate call with its existing settings.
 
 Assessment grading creates deterministic backend result messages. `generateTutorSuggestion` receives the focused learner identity and expected result-message IDs; history assembly includes public questions/options, learner selections and attributed saved results. Trusted readiness recovers pending processing and blocks incomplete authority before the provider call, including after transfer learning is disabled. Common static instructions preserve retry privacy, cancellation handling, backend grading and the human tutor-feedback gate. The private review payload is excluded from the tutor prompt.
 
@@ -365,8 +365,11 @@ are not subject to the catalog's four- or five-target sizes.
 
 Saved global templates must receive the matching knowledge configuration and
 prompt update before newly created hosted rooms inherit these targets. Existing
-rooms retain their authored inventories. Deployment status and verification are
-tracked in the [document-target release record](doc_update_record/documentation_update_record_v2026_11_12_document_learning_targets.md).
+rooms retain their authored inventories. Historical rollout is recorded in the
+[document-target release record](doc_update_record/documentation_update_record_v2026_11_12_document_learning_targets.md);
+current 6-scenario KP v3 and within-KP hierarchy v3.4.2 deployment status and
+verification are tracked in the
+[within-KP hierarchy release record](doc_update_record/documentation_update_record_v2026_12_12_within_kp_hierarchy_release.md).
 
 **Available Scenarios**:
 - **Phishing detection**: Email scam identification

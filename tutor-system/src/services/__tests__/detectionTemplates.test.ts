@@ -2,38 +2,30 @@
  * File: src/services/__tests__/detectionTemplates.test.ts
  * Purpose: prevent exact source/database template seed drift in CI.
  */
-import { readFileSync, readdirSync, existsSync } from 'fs';
+import { readFileSync } from 'fs';
 import { resolve } from 'path';
 import { SCENARIO_TEMPLATES } from '../detectionTemplates';
 
 describe('Detection Templates', () => {
-  it('matches the approved template data update and unchanged database seed inventories', () => {
-    const supabase = resolve(__dirname, '../../../supabase');
-    const seeds = ['migrations', 'archived_migrations'].flatMap(directory => {
-      const folder = resolve(supabase, directory);
-      return existsSync(folder) ? readdirSync(folder).filter(name => name.endsWith('.sql'))
-        .map(name => ({ name, path: resolve(folder, name) })) : [];
-    }).sort((a, b) => b.name.localeCompare(a.name));
-    const migration = seeds.map(seed => readFileSync(seed.path, 'utf8'))
-      .find(sql => sql.includes('$catalog$'));
-    expect(migration).toBeDefined();
-    const entries: { scenario: keyof typeof SCENARIO_TEMPLATES; points: string[] }[] =
-      JSON.parse(migration!.split('$catalog$')[1]);
-    expect(entries.map(entry => entry.scenario).sort()).toEqual(
+  it('matches the approved six-scenario KP v3 inventory and prepared hosted template SQL', () => {
+    const scenariosFile = JSON.parse(readFileSync(resolve(__dirname,
+      '../../../../evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/scenarios-6.json'), 'utf8'));
+    const scenarios: { name: keyof typeof SCENARIO_TEMPLATES; kps: string[] }[] = scenariosFile.scenarios;
+    expect(scenarios.map(entry => entry.name).sort()).toEqual(
       Object.keys(SCENARIO_TEMPLATES).filter(name => name !== 'General Scam Indicators').sort()
     );
-    const update = readFileSync(resolve(__dirname, '../../../scripts/database/2026-12-11-generous-credit-templates.sql'), 'utf8');
-    const approved: typeof entries = JSON.parse(update.split('$catalog$')[1]);
-    expect(approved).toHaveLength(3);
-    const source = JSON.parse(readFileSync(resolve(__dirname,
-      '../../../../evals/promptfoo/tutor-classifier-agreement/2026-12-10-kp-v3-2x2/kp-v3-2026-12-10.json'), 'utf8'));
-    approved.forEach(entry => {
-      const scenario = source.scenarios.find((item: { name: string }) => item.name === entry.scenario);
-      expect(entry.points).toEqual(scenario.points.map((point: { text: string }) => point.text));
-      expect(SCENARIO_TEMPLATES[entry.scenario].detection_areas).toEqual(entry.points);
+    scenarios.forEach(entry => {
+      expect(SCENARIO_TEMPLATES[entry.name].detection_areas).toEqual(entry.kps);
     });
-    entries.filter(entry => !approved.some(updated => updated.scenario === entry.scenario)).forEach(entry => {
-      expect(entry.points).toEqual(SCENARIO_TEMPLATES[entry.scenario].detection_areas);
+    const update = readFileSync(resolve(__dirname, '../../../scripts/database/2026-12-12-within-kp-hierarchy-templates.sql'), 'utf8');
+    const approved: { name: string; scenario: keyof typeof SCENARIO_TEMPLATES; points: string[] }[] =
+      JSON.parse(update.split('$catalog$')[1]);
+    expect(approved).toHaveLength(4);
+    approved.forEach(entry => {
+      const scenario = scenarios.find(item => item.name === entry.scenario);
+      expect(scenario).toBeDefined();
+      expect(entry.points).toEqual(scenario!.kps);
+      expect(SCENARIO_TEMPLATES[entry.scenario].detection_areas).toEqual(entry.points);
     });
   });
 

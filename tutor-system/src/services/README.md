@@ -1,6 +1,6 @@
 # Service configuration
 
-<!-- Intent: locate maintained scenario targets, AI configuration and their verification. Updated: 2026-11-13. Baseline commit: 968331f. -->
+<!-- Intent: locate maintained scenario targets, AI configuration and their verification. Updated: 2026-12-12. Baseline commit: f8c72fa2. -->
 
 The supported tutor/context path is `aiService.ts` → `simplifiedAIContext.ts`,
 with transport through the `ai-api` Edge Function. The application is private;
@@ -13,25 +13,30 @@ Room components use `useChecklist` directly and retain the live
 `RoomFeaturesService.checklist` facade. Components and hooks own their subscriptions
 and cleanup; the service facade does not expose lifecycle or health checks.
 
-`detectionTemplates.ts` defines the complete learning-point text directly from
-`General Learning Goals.docx`, with its source hash, for the six teaching
-scenarios: four points each for home-location
+`detectionTemplates.ts` defines the six teaching scenarios on the KP v3
+(`kp-v3-2026-12-10`) inventory, with cleaned task sets (at most 10 tasks per
+scenario, including 8 tasks for `Account Security Alert` and 9 tasks for
+`Nintendo Switch Deal ($19.99)`): four points each for home-location
 and movie-meetup rooms, five for the others. The generic `General Scam Indicators`
 fallback retains its five points. Cyberbullying uses the document's five shared
 points in document order, with versioned persisted inventories.
 `demoRoomTemplates.ts` packages teaching and demo rooms; `checklistGenerationContext.ts`
 reads saved inventories; `llmExtractionService.ts` extracts the same single-list contract.
 
-See [AI service configuration](../../docs/aiService.md#scenario-templates) for the
-target contract and [release evidence](../../docs/doc_update_record/documentation_update_record_v2026_11_12_document_learning_targets.md)
+See [AI service configuration](../../docs/aiService.md) for the
+target/prompt contract and [release evidence](../../docs/doc_update_record/documentation_update_record_v2026_12_12_within_kp_hierarchy_release.md)
 for verification and deployment status.
 
-`prompts/activeTutorAgentPrompt.ts` supplies full candidate11 with the user-selected
+`prompts/activeTutorAgentPrompt.ts` and `learningAnalysisPrompt.ts` supply the
+validated `v34-within-kp-hierarchy` (v3.4.2) tutor and classifier prompts
+(within-KP shallow-to-deep entailment `Observation -> Understanding -> Behavior`
+and vague-verdict probing), preserving the user-selected
 [temporary fourth-grade audience instruction](../../docs/ai-behaviors/temporary-fourth-grade-prompt.md). Tutor requests use
-temperature0.3, max_tokens600 and thinking disabled. `aiModels.ts` declares
-Qwen3.8 Flash for React and ai-api; assessment-api retains Qwen3.5. See the
-[candidate11 release record](../../docs/doc_update_record/documentation_update_record_v2026_10_15_candidate11_qwen38_conditional_release.md)
-for evaluation limitations and staging/production verification status.
+temperature 0.3, max_tokens 600 and thinking disabled; classifier analysis uses
+temperature 0, max_tokens 2400, thinking disabled, and 3-member strict quorum.
+`OAI_MODEL` is required server configuration in Edge secrets. See the
+[within-KP hierarchy v3.4.2 release record](../../docs/doc_update_record/documentation_update_record_v2026_12_12_within_kp_hierarchy_release.md)
+for evaluation results and staging/production verification status.
 
 `ecologicalTutorCall.ts` appends `NOTICE_THEN_ACTION_POLICY` after the assessment
 policy in ordinary phishing/privacy tutor requests. It is the exact

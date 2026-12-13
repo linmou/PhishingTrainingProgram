@@ -4,8 +4,8 @@ Intent: define specification-derived checks, frozen experiments and comparable a
 
 Plan ID and status: `tutor_behavior_v1`; draft. The canonical check contract was realigned with the specification on 2026-11-15 and is not frozen.
 Prepared: 2026-09-07
-Updated: 2026-11-15. Source baseline: `8cf3259`.
-Behavior specification snapshot: [tutor-behavior-specification.md](tutor-behavior-specification.md), SHA-256 `79d9c8673b7a7dd493e8c571e84ae4b3904a422f7c83f919e721b15bee9fd5dd`; pinned again at freeze.
+Updated: 2026-12-12. Source baseline: `6ca12553` (v1 canonical check contract last realigned 2026-11-15 at `8cf3259`).
+Behavior specification snapshot: [tutor-behavior-specification.md](tutor-behavior-specification.md), SHA-256 `43bb158382eaf359cc46b9e0791c94b7563fef767e6ae93ece8661aa3dd24fde` (2026-11-15 baseline: `79d9c8673b7a7dd493e8c571e84ae4b3904a422f7c83f919e721b15bee9fd5dd`); pinned again at freeze.
 Response contract snapshot: [tutor-response-contract.md](tutor-response-contract.md); pinned at freeze.
 Constitution: human-adopted `phishing_tutor_constitution 1.2`, SHA-256 `a0a8ab349577d81ce3cb98cd50fb4e86834a2bb0c1c262e1406225d29b1be287` (scope widened to learning tracing; no principle, constraint or rule changed; 1.1: `93dd671a4647ac8bb80967fbe610e990bed4a716a3d15452f24099f23b5c2259`; 1.0: `33ddd10ba3d0c949dbe308d67b9320b6be934f8af09ce07129b02a21dee2dec4`). Frozen packages keep their own constitution hashes.
 Shared rules: [evaluation contract](../../../.agents/skills/ai-behavior-design-eval/references/evaluation-contract.md).
@@ -100,6 +100,7 @@ Each increment has its own plan or README, frozen package and report in its dire
 | [contextual completion](../../../evals/promptfoo/scaffolding-diagnostics/2026-11-13-contextual-completion/plan.md) | T02, T02.1, T02.2 contextual completion | Generalize the reported repeated-tutoring case into requirements and cross-scenario checks. |
 | [full response history](../../../evals/promptfoo/scaffolding-diagnostics/2026-11-14-full-response-history/plan.md) | T02.2 progression with structured history | — |
 | [Class A cleanup](../../../evals/promptfoo/scaffolding-diagnostics/2026-11-14-class-a-cleanup/) | T02.1, T02.2, T01.1 under prompt cleanup | Independent refinement audit not recorded. |
+| `within_kp_hierarchy_20261212`, [within-kp-hierarchy](../../../evals/promptfoo/tutor-classifier-agreement/2026-12-12-within-kp-hierarchy/) | TA01–TA02, T02, T02.1, T02.2 (evidence rule 6: within-KP `Observation < Understanding < Behavior` downward entailment + one-way progress alignment) | Owner-requested 2026-12-12 spec → rubric (`v3.4`) → prompt/test → experiment cycle; includes targeted 6-partition classifier cases (26 cases), real-room replays (`58112992`, `92abbdb9`), and 6-scenario closed-loop comparison (120 sessions across 3 phishing + 3 privacy scenarios, v3.4.2). |
 
 A focused increment does not establish full behavior acceptance: broad regression, eligible holdouts and release checks remain outstanding.
 
