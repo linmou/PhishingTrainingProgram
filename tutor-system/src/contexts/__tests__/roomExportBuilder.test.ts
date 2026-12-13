@@ -14,6 +14,10 @@ describe('buildRoomExportData', () => {
     title: 'Nintendo Switch Deal Scam',
     description: 'Test room',
     image_url: null,
+    op_id: null,
+    op_display_name: null,
+    op_avatar_url: null,
+    password: null,
     is_active: true,
     ai_assistant_enabled: true,
     assessment_timing: 'exit',
@@ -57,10 +61,13 @@ describe('buildRoomExportData', () => {
 
   const messageFeedbackStats: Record<string, MessageFeedbackStats> = {
     'msg-2': {
-      likes: 2,
-      dislikes: 0,
-      average_rating: 4.5,
-      total_feedback: 2,
+      message_id: 'msg-2',
+      like_count: 2,
+      dislike_count: 0,
+      overall_average_rating: 4.5,
+      average_like_rating: 4.5,
+      average_dislike_rating: null,
+      total_feedback_count: 2,
       user_feedback: null,
     },
   };
@@ -84,6 +91,11 @@ describe('buildRoomExportData', () => {
         system_prompt: 'Stay focused on scam detection.',
         prompt_config: {
           role: { role: 'high' },
+          communication_style: { teen_slang: 'low', conversational_markers: 'low', uncertainty_expression: 'low' },
+          cognitive_parameters: { concept_density: 'low', perspective_taking: 'low', personal_examples: 'low', consequence_highlighting: 'low' },
+          emotional_parameters: { enthusiasm_level: 'low', validation_frequency: 'low', mistake_normalization: 'low', confidence_building: 'low' },
+          detection_areas: [],
+          verification_steps: [],
         },
         temperature: 0.4,
         max_tokens: 150,
@@ -114,7 +126,7 @@ describe('buildRoomExportData', () => {
     expect(exportData.room.ai_enabled).toBe(true);
     expect(exportData.room.ai_model).toBe('gpt-4o-mini');
     expect(exportData.ai_interactions).toEqual(aiInteractions);
-    expect(exportData.ai_config_history).toBeUndefined();
+    expect(exportData).not.toHaveProperty('ai_config_history');
     expect(exportData.export_metadata.total_ai_interactions).toBe(1);
     expect(exportData.messages).toEqual([
       expect.objectContaining({
@@ -141,9 +153,9 @@ describe('buildRoomExportData', () => {
         ai_config_snapshot: {
           model_name: 'gpt-4o-mini',
           system_prompt: 'Stay focused on scam detection.',
-          prompt_config: {
+          prompt_config: expect.objectContaining({
             role: { role: 'high' },
-          },
+          }),
           temperature: 0.4,
           max_tokens: 150,
           is_active: true,
@@ -167,7 +179,7 @@ describe('buildRoomExportData', () => {
     expect(exportData.room.ai_enabled).toBeUndefined();
     expect(exportData.room.ai_model).toBeUndefined();
     expect(exportData.ai_interactions).toBeUndefined();
-    expect(exportData.ai_config_history).toBeUndefined();
+    expect(exportData).not.toHaveProperty('ai_config_history');
     expect(exportData.export_metadata.total_ai_interactions).toBeUndefined();
     expect(exportData.messages[1]).toEqual(
       expect.objectContaining({
@@ -264,7 +276,7 @@ describe('buildRoomExportData', () => {
     const roomContext = fs.readFileSync(path.resolve(process.cwd(), 'src/contexts/RoomContext.tsx'), 'utf8');
 
     expect(roomContext).toMatch(
-      /const downloadChatHistory[\s\S]*?if \(format === 'json'\)[\s\S]*?\} else \{[\s\S]*?const content = buildRoomTextExport\s*\(\s*\{[\s\S]*?userRole[\s\S]*?userId[\s\S]*?\}\s*\);[\s\S]*?new Blob\s*\(\s*\[content\]/
+      /const downloadChatHistory[\s\S]*?if \(format === 'json' \|\| format === 'html'\)[\s\S]*?\} else \{[\s\S]*?const content = buildRoomTextExport\s*\(\s*\{[\s\S]*?userRole[\s\S]*?userId[\s\S]*?\}\s*\);[\s\S]*?new Blob\s*\(\s*\[content\]/
     );
   });
 });

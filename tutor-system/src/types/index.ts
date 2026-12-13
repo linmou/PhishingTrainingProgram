@@ -302,7 +302,7 @@ export interface RoomContextType {
     aiConfig: AIAssistantConfig | null;
     loadingAI: boolean;
     learningProgressError?: string | null;
-    downloadChatHistory: (format?: 'txt' | 'json') => void;
+    downloadChatHistory: (format?: 'txt' | 'json' | 'html') => void;
     aiSuggestion: string | null;
     aiDecision: TutorActionDecision | null;
     transferDraft: {
@@ -511,6 +511,11 @@ export interface AIInteraction {
 }
 
 export interface ChatExportData {
+    learning_progress_history?: import('./checklist').LearningProgressHistory;
+    learning_progress_history_status?: 'complete' | 'incomplete' | 'unavailable';
+    /** Active checklists without a supported evidence read; present when incomplete. */
+    unread_checklist_ids?: string[];
+    learning_progress_history_error_code?: string;
     generation_provenance_status?: 'complete' | 'unavailable';
     generation_provenance_error_code?: string;
     learning_progress?: import('./checklist').SessionChecklist | null;

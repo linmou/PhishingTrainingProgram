@@ -1,7 +1,7 @@
 # RoomContext.tsx - Real-time Messaging System
 
-<!-- Intent: explain room-message state, restore behavior, and learner assessment presentation. -->
-<!-- Updated: 2026-12-07. Baseline commit: ef1fe1a2 (temporary consolidation auto-cover note). -->
+<!-- Intent: explain room-message state, restore behavior, learner assessment presentation and role-filtered exports. -->
+<!-- Updated: 2026-12-13. Visual HTML export (PR #153), verified head 1e5c2b5b plus label wording in 10f1641b; verification is recorded in doc_update_record/documentation_update_record_v2026_12_12_visual_html_export.md. -->
 
 ## Purpose
 Central orchestration layer for real-time room interactions, messaging, AI integration, and educational progress tracking. Manages the complete room lifecycle and user interactions.
@@ -205,17 +205,23 @@ Assessment candidates stay outside the legacy suggestion mode toggle.
 **Export Formats**:
 - **TXT**: Human-readable format with timestamps
 - **JSON**: Structured room export with metadata, feedback summary, and tutor-only AI interaction data
+- **HTML**: Visual Report, annotated “Best for viewing — opens in any browser”. One offline file with inline CSS/JS/SVG, light/dark system theme, findings, timeline, progress grid, scenario and filterable chronological event log. Filename: `${roomTitle}_visual_report_${date}.html`; MIME: `text/html`.
 
 **Role-based Data**:
 - **Tutors**: JSON export includes merged chat + feedback data, AI suggestion analytics, and per-interaction `ai_config_snapshot` data
 - **Students/Observers**: Export excludes tutor-only AI analytics and config snapshots
+- **Phishing room owner only**: JSON and HTML add evidence-only `learning_progress_history`: `checklists` (id, student_id, progress_policy_version, items with id/text/status/understanding/last-addressed) and `coverage_evidence` (id, item, text, analysis, confidence, method, message and timestamp). Active checklist/item direct reads advance by received row count until an empty page. Evidence comes from `transferAssessmentService.readLearningEvidence` once per active `transfer_v1` checklist, using the current owner application's identity header; merged evidence is globally ordered by `timestamp`, then `id`. The app has no Supabase Auth session (`auth.uid()` is null): anon RLS permits checklist/item reads but silently hides evidence/update rows. The existing gateway authorizes evidence reads; legacy checklists have no supported history read. JSON, TXT and the HTML header expose one `learning_progress_history_status`: `complete` when all active checklist gateway reads succeed (including empty evidence or no active checklists), `incomplete` with sorted `unread_checklist_ids` for unsupported legacy checklists and the available history, or `unavailable` with `learning_progress_history_error_code` and no partial history on any read failure. Failure takes precedence over incomplete coverage. TXT adds the status/details to its brief transcript.
+- Cyberbullying continues using `learning_progress`; it does not fetch or add the new phishing history.
 - Transfer exports include the public question for room participants, but include answer lifecycle and terminal explanation only for the signed-in target learner. Teacher progress remains sourced from the trusted checklist projection.
 
 **Export Design**:
-- JSON export is built through a single export builder so one message shape is used for both feedback and chat data
+- JSON and HTML use `buildRoomExportData`; `roomHtmlReport.ts` renders only that filtered payload. Embedded JSON escapes `<` as `\u003c` and escapes U+2028/U+2029; rendered text is HTML-escaped. Report links target local rows only.
 - Feedback export is no longer a separate download path; feedback summary is part of the room JSON export
 - Realtime feedback insert/update events refresh message feedback stats in memory, so TXT and JSON exports include the latest like/dislike summary without requiring a room reload
 - AI config change history remains in Supabase for audit/debug use, but is no longer included in the normal JSON download
+- The report labels config snapshots at their review timestamp and ratings as aggregates: the existing export has no config-change or individual-rating timestamps. Pre-populated messages are scenario context, not learner turns. Suggestion shown time is estimated as review timestamp minus recorded review duration, or explicitly uses review time when duration is absent.
+- Each evidence row becomes a KP event with text, analysis, confidence and a source-message link where available. Its actor comes from `detection_method`: `ai_analysis` labels classifier evidence, `tutor_manual` labels tutor evidence, `student_self_assessment` labels learner self-assessment, and other methods display their raw value. The report labels: "Progress events come from evidence records (classifier, tutor or learner, as labelled); status transitions and manual status edits without an evidence record are not included in this export". The grid shows cumulative evidence before the next dated learner message (all validly timestamped evidence for the final dated turn), highlights evidence received during that turn, and keeps current final status/understanding in a separate column. Legacy cells say evidence was not read. Invalid timestamps sort after dated records, labelled "Time unavailable" in the event log and learner grid headers; unknown-time evidence is excluded from cumulative cells and time-based findings.
+- Findings use recorded draft actions, repeated reviews, provider attempt errors/counts, and the application's consolidation-gate marker compared with KPs having `ai_analysis` evidence strictly before the parent learner message. A finding reports that evidence basis without claiming historical coverage status. Other detection methods, invalid evidence times, and evidence recorded at the parent timestamp or later during generation do not trigger it; an unknown or invalid parent learner timestamp suppresses it. Full generation request messages and raw outputs are collapsible per attempt.
 
 ### Feedback System (Lines 968-1030)
 **Message-level feedback**:

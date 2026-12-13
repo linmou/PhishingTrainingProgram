@@ -34,7 +34,7 @@ type RoomExportMessage = ChatExportData['messages'][number] & {
   answer_lifecycle?: AnswerLifecycleExport;
 };
 
-type RoomExportData = Omit<ChatExportData, 'messages'> & {
+export type RoomExportData = Omit<ChatExportData, 'messages'> & {
   messages: RoomExportMessage[];
 };
 
@@ -57,6 +57,8 @@ const renderPublicQuestionLines = (message: Message): string[] => {
 };
 
 interface BuildRoomExportDataArgs {
+  learningProgressHistory?: ChatExportData['learning_progress_history'];
+  learningProgressHistoryError?: string | null;
   generationProvenanceError?: string | null;
   room: Room;
   messages: Message[];
@@ -69,7 +71,7 @@ interface BuildRoomExportDataArgs {
   learningProgress?: ChatExportData['learning_progress'];
 }
 
-interface BuildRoomTextExportArgs {
+interface BuildRoomTextExportArgs extends Pick<BuildRoomExportDataArgs, 'learningProgressHistory' | 'learningProgressHistoryError'> {
   generationProvenanceError?: string | null;
   room: Room;
   messages: Message[];
@@ -196,7 +198,25 @@ export const buildTutorInteractionText = (interaction: AIInteraction, index: num
   ].filter(Boolean).join('\n');
 };
 
+// One history status contract for all formats. Failed reads take priority over unsupported policies.
+const historyFields = (
+  history: ChatExportData['learning_progress_history'],
+  error: string | null | undefined,
+): Pick<ChatExportData, 'learning_progress_history' | 'learning_progress_history_status' | 'learning_progress_history_error_code' | 'unread_checklist_ids'> => {
+  if (error) return { learning_progress_history_status: 'unavailable', learning_progress_history_error_code: error };
+  if (!history) return {};
+  const unread = history.checklists.filter(checklist => checklist.progress_policy_version !== 'transfer_v1')
+    .map(checklist => checklist.id).sort();
+  return {
+    learning_progress_history: history,
+    learning_progress_history_status: unread.length ? 'incomplete' : 'complete',
+    ...(unread.length ? { unread_checklist_ids: unread } : {}),
+  };
+};
+
 export const buildRoomTextExport = ({
+  learningProgressHistory,
+  learningProgressHistoryError,
   generationProvenanceError,
   room,
   messages,
@@ -207,6 +227,8 @@ export const buildRoomTextExport = ({
   learningProgress,
 }: BuildRoomTextExportArgs): string => {
   const isTutor = userRole === 'tutor';
+  const history = isTutor && room.tutor_id === userId && room.practice_type !== 'cyberbullying'
+    ? historyFields(learningProgressHistory, learningProgressHistoryError) : {};
   const aiSummary = isTutor && aiInteractions.length > 0 ? [
     '',
     'AI Assistant Summary:',
@@ -238,6 +260,11 @@ export const buildRoomTextExport = ({
   return [
     `Room: ${room.title}`,
     `Created: ${new Date(room.created_at).toISOString()}`,
+    ...(history.learning_progress_history_status ? [
+      `Learning progress history: ${history.learning_progress_history_status}`,
+      ...(history.unread_checklist_ids ? [`Unread checklist IDs: ${history.unread_checklist_ids.join(', ')}`] : []),
+      ...(history.learning_progress_history_error_code ? [`History error code: ${history.learning_progress_history_error_code}`] : []),
+    ] : []),
     ...(isTutor && room.tutor_id === userId ? [generationProvenanceError
       ? `Generation provenance: unavailable (could not be loaded; error code: ${generationProvenanceError}).`
       : 'Generation provenance: complete.'] : []),
@@ -278,6 +305,8 @@ export const buildRoomTextExport = ({
 };
 
 export const buildRoomExportData = ({
+  learningProgressHistory,
+  learningProgressHistoryError,
   generationProvenanceError,
   room,
   messages,
@@ -350,6 +379,9 @@ export const buildRoomExportData = ({
   exportData.room.ai_model = room.ai_assistant_model;
   exportData.ai_interactions = aiInteractions;
   if (room.tutor_id === userId) {
+    if (room.practice_type !== 'cyberbullying' && (learningProgressHistory || learningProgressHistoryError)) {
+      Object.assign(exportData, historyFields(learningProgressHistory, learningProgressHistoryError));
+    }
     exportData.generation_provenance_status = generationProvenanceError ? 'unavailable' : 'complete';
     if (generationProvenanceError) exportData.generation_provenance_error_code = generationProvenanceError;
   }

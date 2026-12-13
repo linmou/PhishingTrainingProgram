@@ -18,7 +18,22 @@ import {
 } from './detectionTemplates';
 import { extractKnowledgePointNumber } from './ecologicalTutorCall';
 import { transferAssessmentService } from './transferAssessmentService';
-import type { LearningTargetInput } from '../types/checklist';
+import type { LearningTargetInput, LearningProgressHistory } from '../types/checklist';
+
+/** Exhaust server-capped reads; never label a truncated or failed history complete. */
+async function readExportPages<T>(query: {
+  range: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>;
+}): Promise<T[]> {
+  const rows: T[] = [];
+  const pageSize = 500;
+  for (let offset = 0; ; ) {
+    const { data, error } = await query.range(offset, offset + pageSize - 1);
+    if (error) throw error;
+    if (!data || data.length === 0) return rows;
+    rows.push(...data);
+    offset += data.length;
+  }
+}
 
 function parseCreatedAtMs(value: unknown): number {
   if (value instanceof Date) {
@@ -89,6 +104,34 @@ function sortDatabaseChecklistItems<T extends { id?: string; area_text?: string;
 }
 
 export class ChecklistService {
+
+  /** Called only for the phishing room owner by the export action. Read-only. */
+  static async getLearningProgressHistory(roomId: string): Promise<LearningProgressHistory> {
+    const checklists = await readExportPages(supabase.from('session_checklists')
+      .select('id, student_id, progress_policy_version')
+      .eq('room_id', roomId).eq('is_active', true).order('id', { ascending: true }));
+    const history: LearningProgressHistory = { checklists: [], coverage_evidence: [] };
+    for (const checklist of checklists) {
+      const items = await readExportPages(supabase.from('checklist_items')
+        .select('id, area_text, status, understanding_level, last_addressed')
+        .eq('checklist_id', checklist.id).order('id', { ascending: true }));
+      history.checklists.push({ ...checklist, items });
+      // Anon RLS hides evidence. The gateway uses the current application owner identity;
+      // legacy checklists have no supported evidence read and remain explicitly incomplete.
+      if (checklist.progress_policy_version === 'transfer_v1') {
+        const evidence = await transferAssessmentService.readLearningEvidence(roomId, checklist.id);
+        history.coverage_evidence.push(...evidence.map(row => ({
+          id: row.id, item_id: row.item_id, evidence_text: row.evidence_text,
+          analysis: row.analysis, confidence_score: row.confidence_score,
+          detection_method: row.detection_method, message_id: row.message_id ?? null,
+          timestamp: row.timestamp,
+        })));
+      }
+    }
+    history.coverage_evidence.sort((a, b) =>
+      parseCreatedAtMs(a.timestamp) - parseCreatedAtMs(b.timestamp) || compareStringIds(a.id, b.id));
+    return history;
+  }
 
   /**
    * Initialize an owner-scoped transfer-policy checklist.

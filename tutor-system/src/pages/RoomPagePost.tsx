@@ -1399,6 +1399,17 @@ const RoomPagePost: React.FC = () => {
                             >
                                 Complete Data (JSON)
                             </button>
+                            <button
+                                className="btn btn-primary"
+                                aria-describedby="visual-report-hint"
+                                onClick={() => {
+                                    downloadChatHistory('html');
+                                    setShowDownloadModal(false);
+                                }}
+                            >
+                                Visual Report (HTML)
+                            </button>
+                            <small id="visual-report-hint">Best for viewing — opens in any browser</small>
                             <button 
                                 className="btn btn-secondary"
                                 onClick={() => setShowDownloadModal(false)}

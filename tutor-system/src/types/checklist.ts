@@ -214,3 +214,29 @@ export interface StudentChecklistProgress {
   needs_attention: boolean;
   last_activity: Date;
 }
+/** Owner-only phishing export: current checklist snapshots and evidence records (classifier, tutor or learner; see detection_method). */
+export interface LearningProgressHistory {
+  checklists: Array<{
+    id: string;
+    student_id: string | null;
+    progress_policy_version: string;
+    items: Array<{
+      id: string;
+      area_text: string;
+      status: string;
+      understanding_level: string | null;
+      last_addressed: string | null;
+    }>;
+  }>;
+  /** Globally chronological across active transfer checklists: timestamp, then id. */
+  coverage_evidence: Array<{
+    id: string;
+    item_id: string;
+    evidence_text: string;
+    analysis: string;
+    confidence_score: number;
+    detection_method: string;
+    message_id: string | null;
+    timestamp: string;
+  }>;
+}
