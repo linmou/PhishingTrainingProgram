@@ -11,7 +11,7 @@ import {
 } from '../../../src/services/ecologicalTutorCall.ts';
 import { validateAssessmentDraft } from '../../../src/services/assessmentValidation.ts';
 import { parseAssessmentAnswer } from '../../../src/services/assessmentAnswerParser.ts';
-import { parseAssessmentEvent } from '../../../src/services/assessmentRendering.ts';
+import { parseAssessmentEvent, renderAssessment } from '../../../src/services/assessmentRendering.ts';
 import { applyLearningEvent, isValidTransferProgress } from '../../../src/services/learningProgressTransitions.ts';
 import type { LearningEventKind, TransferProgress } from '../../../src/services/learningProgressTransitions.ts';
 
@@ -45,11 +45,13 @@ export function shuffleAssessmentOptions(
     const j = Math.floor(random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
+  const options = shuffled.map((option, index) => ({ ...option, id: optionIds[index] }));
   return {
     ...draft,
     assessment: {
       ...assessment,
-      options: shuffled.map((option, index) => ({ ...option, id: optionIds[index] })),
+      options,
+      rendered_text: renderAssessment({ ...assessment, options }),
       correct_option_ids: shuffled.flatMap((option, index) =>
         assessment.correct_option_ids.includes(option.id) ? [optionIds[index]] : []),
     },

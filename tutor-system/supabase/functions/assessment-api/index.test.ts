@@ -3,6 +3,7 @@
 
 import { createAssessmentApiHandler, createDefaultDependencies, shuffleAssessmentOptions, type AssessmentApiDependencies } from './index.ts';
 import { validateAssessmentDraft } from '../../../src/services/assessmentValidation.ts';
+import { renderAssessment } from '../../../src/services/assessmentRendering.ts';
 import { resolveTransferAnswer } from '../../../src/services/transferAssessmentOrchestrator.ts';
 
 function assert(condition: unknown, message = 'assertion failed'): asserts condition {
@@ -585,7 +586,7 @@ function validProviderPayload(): Record<string, unknown> {
   };
 }
 
-// Covers assessment-api/index.ts: shuffle preserves correct texts, draft metadata and input for 1-3 keys.
+// Covers assessment-api/index.ts: shuffle keeps rendering consistent and preserves correct texts, metadata and input for 1-3 keys.
 for (const correctIds of [['A'], ['A', 'C'], ['A', 'B', 'C']]) {
   Deno.test(`option shuffle preserves ${correctIds.length} correct answers and does not mutate the draft`, () => {
     const provider = validProviderPayload() as { choices: Array<{ message: { content: string } }> };
@@ -599,17 +600,19 @@ for (const correctIds of [['A'], ['A', 'C'], ['A', 'B', 'C']]) {
 
     for (const random of [() => 0, () => 0.999999]) {
       const shuffled = shuffleAssessmentOptions(draft, random);
-      const { options, correct_option_ids } = shuffled.assessment;
+      const { options, correct_option_ids, rendered_text } = shuffled.assessment;
       assertEquals(options.map(option => option.id), ['A', 'B', 'C', 'D']);
       assertEquals(options.map(option => option.text).sort(), before.assessment.options.map(option => option.text).sort());
       assertEquals(options.filter(option => correct_option_ids.includes(option.id)).map(option => option.text).sort(), correctTexts);
       assertEquals(correct_option_ids, [...correct_option_ids].sort());
-      assertEquals(shuffled, { ...before, assessment: { ...before.assessment, options, correct_option_ids } });
+      assertEquals(rendered_text, renderAssessment(shuffled.assessment));
+      assertEquals(shuffled, { ...before, assessment: { ...before.assessment, options, correct_option_ids, rendered_text } });
       assertEquals(draft, before);
     }
     const moved = shuffleAssessmentOptions(draft, () => 0);
     assertEquals(moved.assessment.options.map(option => option.text), ['Verify', 'Reply', 'Forward', 'Click']);
     assert(moved.assessment.correct_option_ids.includes('D'));
+    assert(moved.assessment.rendered_text.split('\n').includes('D. Click'));
   });
 }
 
@@ -654,6 +657,8 @@ Deno.test('prepare_turn shuffles the generated draft and preserves the provider 
     assertEquals(draft.assessment.correct_option_ids, ['D']);
     assertEquals(draft.assessment.options.find(option => option.id === 'D')?.text, content.assessment.options[0].text);
     assertEquals(draft.assessment.options.map(option => option.id), ['A', 'B', 'C', 'D']);
+    assertEquals(draft.assessment.rendered_text, renderAssessment(draft.assessment));
+    assert(draft.assessment.rendered_text.split('\n').includes(`D. ${content.assessment.options[0].text}`));
   } finally {
     Math.random = originalRandom;
   }
