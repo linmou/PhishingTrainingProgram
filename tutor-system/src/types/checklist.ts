@@ -214,7 +214,7 @@ export interface StudentChecklistProgress {
   needs_attention: boolean;
   last_activity: Date;
 }
-/** Owner-only phishing export: current checklist snapshots and classifier evidence. */
+/** Owner-only phishing export: current checklist snapshots and evidence records (classifier, tutor or learner; see detection_method). */
 export interface LearningProgressHistory {
   checklists: Array<{
     id: string;

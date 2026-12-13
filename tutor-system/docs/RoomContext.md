@@ -1,7 +1,7 @@
 # RoomContext.tsx - Real-time Messaging System
 
 <!-- Intent: explain room-message state, restore behavior, learner assessment presentation and role-filtered exports. -->
-<!-- Updated: 2026-12-12. Candidate commit: fd3ba5b5 plus local evidence-source attribution and mixed-timestamp fixes; verification is scoped in the visual HTML dated record. -->
+<!-- Updated: 2026-12-13. Visual HTML export (PR #153), verified head 1e5c2b5b plus label wording in 10f1641b; verification is recorded in doc_update_record/documentation_update_record_v2026_12_12_visual_html_export.md. -->
 
 ## Purpose
 Central orchestration layer for real-time room interactions, messaging, AI integration, and educational progress tracking. Manages the complete room lifecycle and user interactions.
