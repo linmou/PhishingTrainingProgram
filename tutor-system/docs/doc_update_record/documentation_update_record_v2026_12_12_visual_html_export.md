@@ -2,9 +2,21 @@
 
 Intent: record the export contract, local verification and data limitations for the visual report.
 
-Updated: 2026-12-13. Baseline: `6ca12553eef29f376f73f95363052641ec386c04`, branch `feat/visual-html-export` (PR #153). Sections below are dated checkpoints; only "Current verification" describes the current head.
+Updated: 2026-12-13. Baseline: `6ca12553eef29f376f73f95363052641ec386c04`, branch `feat/visual-html-export` (PR #153). **Released and production-verified:** merge commit `350a0b55`. Sections below are dated checkpoints.
 
-## Current verification — head `1e5c2b5b` (plus the label-wording change recorded at the end of this section)
+## Production release — 2026-12-13
+
+- **Review gates:** three Codex reviewers (`gpt-6-astra`), audits in the git-ignored `audits/` folder of the PR worktree.
+  - `review`: c1 (self-contained, inert data) and c2 (role filtering) pass.
+  - `rereview`: c3 (history completeness) and c5 (no regression) pass.
+  - `final_gate`: f1 (faithful visualisation) and f3 (wording-only change, CI green) unanimous pass. f2 (docs) was non-blocking; its three items were fixed in `44925d7b`.
+  - `validate_audit_transition.py advance_phase final_gate → production` was accepted.
+- **Integration:** the branch merged `origin/no_sign_up` (`ba69ec22`, PRs #152/#154) with no file overlap. Focused export suites passed on the merged tree (93 passed). CI was green on `c1cc64c8`, and `git diff 350a0b55 c1cc64c8` is empty.
+- **Deploy:** frontend only, no SQL or Edge change. Render auto-deployed `350a0b55`, which went live. The served bundle `main.5c61e397.js` contains "Visual Report (HTML)".
+- **Production smoke:** `tutor-response` on production (local app from `350a0b55`) **passed**. The owner downloaded the visual report, it has no network references, and it opened via `file://` in Chromium showing the reviewed suggestion with no page errors. Fixture cleanup passed, and no `verification-locks` tag remained. Evidence: `tmp/browser_demo_runs/production-template-20261213003933-b1fef2bf` in the PR worktree.
+- **Accepted code-smell notes (advisory):** the history loader reads items and gateway evidence per active checklist (phishing rooms have one learner seat, so in practice one iteration). The `session_checklists` read is bounded by the paging helper, which the detector does not see. The new test files add Testing Library lint findings.
+
+## Verification before merge — head `1e5c2b5b` (plus the label-wording change recorded at the end of this section)
 
 | Check | Result | Evidence |
 | --- | --- | --- |
