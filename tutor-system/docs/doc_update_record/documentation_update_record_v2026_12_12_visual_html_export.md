@@ -2,24 +2,65 @@
 
 Intent: record the export contract, local verification and data limitations for the visual report.
 
-Updated: 2026-12-12. Baseline: `6ca12553eef29f376f73f95363052641ec386c04`, branch `feat/visual-html-export`. Audited candidate: `f5cbb4fb4db6d8bf05d3993c9addecbae7c1b364`. Current verification target: that candidate plus the local evidence-only history changes described below.
+Updated: 2026-12-12. Baseline: `6ca12553eef29f376f73f95363052641ec386c04`, branch `feat/visual-html-export`. Earlier audited candidate: `f5cbb4fb4db6d8bf05d3993c9addecbae7c1b364`. Later exact-head evidence below belongs to `fd3ba5b57db2c1e8b4a4132cff6620047244fa7b`. Current verification target: `fd3ba5b5` plus unstaged source-attribution and mixed-timestamp fixes for rereview findings c4/c6.
+
+## Current c4/c6 fix and verification
+
+The renderer now labels evidence actors from `detection_method`: classifier for `ai_analysis`, tutor for `tutor_manual`, learner self-assessment for `student_self_assessment`, otherwise the escaped raw method. Classifier gate findings require `ai_analysis` evidence. Invalid evidence/message timestamps sort after dated records, with "Time unavailable" log positions and learner grid headers. Unknown-time rows do not affect dated turn boundaries, cumulative evidence or time-based findings. TXT/JSON builder wording required no change.
+
+Five added renderer cases cover mixed source labels, unknown methods, non-classifier finding suppression, and unsorted valid/invalid messages and evidence together (grid boundaries, event order, invalid-time finding exclusion, deltas and timeline). Assertions inspect report structure and deterministic labels. Only the renderer, its test file and the four named documentation files change.
+
+Local re-verification on `fd3ba5b5` plus this fix used mocked Supabase/gateway responses and executable jsdom. Commands ran from `tutor-system/`:
+
+```sh
+rtk proxy env CI=true OAI_MODEL=ci-test-model REACT_APP_SUPABASE_URL=http://127.0.0.1:54321 REACT_APP_SUPABASE_ANON_KEY=ci-placeholder npx react-scripts test --watchAll=false --runInBand src/contexts/__tests__/roomHtmlReport.test.ts src/contexts/__tests__/roomExportBuilder.test.ts src/contexts/__tests__/RoomContext.roleBasedExport.test.tsx src/services/__tests__/checklistService.exportHistory.test.ts
+rtk proxy npx tsc --noEmit
+```
+
+| Check | Current-fix result | Evidence |
+| --- | --- | --- |
+| Four focused suites | Exit 0; 67 passed / 0 failed, 4 suites passed | `tmp/visual-html-c4-c6-focused.log` |
+| TypeScript | Exit 2; 428 repository diagnostics, zero in `roomHtmlReport.ts` or `roomHtmlReport.test.ts` | `tmp/visual-html-c4-c6-tsc.log` |
+| Diff whitespace check | Passed | `git diff --check` |
+
+Verified source SHA-256 values (paths relative to `tutor-system/`):
+
+```text
+b82b06121fdaf0cc55cdbf21551d012e190757007b63fa7e7d3130406f9b89f3  src/contexts/roomHtmlReport.ts
+a665bf19b8c37cf612bb635afb6460c4d608fcff867c49c47543ca7145c1f577  src/contexts/__tests__/roomHtmlReport.test.ts
+```
+
+The later exact-head results in the next section do not verify these unstaged changes.
+
+## Later exact-head evidence — fd3ba5b5
+
+These supplied artifacts were inspected locally for this correction; their commands were not rerun here. They supersede the earlier local-only verification gaps for that exact head, not for the current fix.
+
+| Check | Result for recorded commit | Local evidence |
+| --- | --- | --- |
+| Full idle regression, head `fd3ba5b5` | 1,921 passed / 0 failed; 175 suites passed, 6 skipped; 62 tests skipped | `audits/evidence/reg153_head.log` |
+| Full idle regression, base `6ca12553` | 1,882 passed / 0 failed; 173 suites passed, 6 skipped; 62 tests skipped | `audits/evidence/reg153_base.log` |
+| CI on `fd3ba5b5` | Green: frontend-build, frontend-jest, isolation-harness; Supabase Preview skipped | `audits/evidence/ci_checks_153.txt` |
+| Staging real-browser `tutor-response` on `fd3ba5b5` | Pass, including room cleanup; saved HTML and screenshot | `tmp/browser_demo_runs/staging-template-20261212235040-4492d521`; review copy at `audits/evidence/staging-template-20261212235040-4492d521/report.json` |
+
+The staging fixture has no active checklists or evidence rows. It verifies that recorded browser journey and appearance, not populated-history attribution or mixed timestamps. Production acceptance remains unverified. This correction requires its own verification; the earlier exact-head CI/browser/full-regression passes must not be carried forward as passes for the modified renderer.
 
 ## Changes
 
 - FR-50 and export epic R1 now specify TXT/JSON/HTML and owner-only phishing progress history, with guard tests. `RoomContext.md` describes the shape, failure status, rendering and timestamp semantics.
 - `buildRoomHtmlReport` renders the JSON export object into one offline HTML file. The modal adds Visual Report (HTML) and its viewing annotation. The report includes configuration snapshots, stat tiles, findings/jumps, an SVG timeline, evidence per turn with current final item snapshots, scenario context and a chronological event log with type/flag filters, visible-row deltas, word diffs and raw JSON. Provider attempts expose ordinal/model/error and collapsible full requests/messages/output.
-- Only the phishing room owner fetches active checklists/items directly and classifier evidence through the existing gateway. JSON and HTML use the same payload; TXT reports the same history status and details.
+- Only the phishing room owner fetches active checklists/items directly and evidence records through the existing gateway. JSON and HTML use the same payload; TXT reports the same history status and details.
 
 ## Evidence-only history contract
 
 - Owner-provided production finding: the app has no Supabase Auth session (`auth.uid()` is null). Anon RLS returned active `session_checklists`/`checklist_items`, but returned 0 of 7 `checklist_updates` and 0 of 6 `coverage_evidence` rows. Successful direct reads therefore did not establish an empty history. This finding is supplied evidence, not a live check performed for this revision.
 - The history shape is `{ checklists: [{ id, student_id, progress_policy_version, items }], coverage_evidence }`. Checklist/item paging advances by actual row count until an empty page. For every active `transfer_v1` checklist, `transferAssessmentService.readLearningEvidence(roomId, checklistId)` calls `read_learning_evidence` using the current owner application identity in `x-application-user-id`; the existing gateway delegates authorization to `read_learning_evidence_v1`. Evidence is globally sorted by timestamp, then ID. Legacy checklists retain their item snapshots without an unsupported evidence query.
 - One `learning_progress_history_status` is used in JSON, TXT and the HTML header. `complete` means every active checklist's evidence was read through the gateway, including a successful zero-row result or no active checklists. `incomplete` retains available history and lists sorted `unread_checklist_ids` for non-transfer policies. Any read failure takes precedence: `unavailable` includes `learning_progress_history_error_code` and omits partial history while the rest of the download still succeeds.
-- HTML treats each evidence row as a KP event at its timestamp, displaying evidence text, analysis, confidence and a linked message when present. Its grid records cumulative evidence before the next learner message, highlights new evidence during a turn, and shows final current status/understanding separately. Legacy cells explicitly say evidence was not read. The report label is: "Progress events come from classifier evidence; status transitions and teacher manual edits are not included in this export".
-- Consolidation-gate findings compare blocked KPs with evidence strictly before the parent learner message, without claiming historical coverage status. Evidence at the parent timestamp or during generation does not trigger a finding; missing/invalid/non-student parents suppress it. Estimated suggestion display time remains a display label only.
+- HTML treats each evidence row as a KP event, displaying its detection-method source, evidence text, analysis, confidence and a linked message when present. Its grid records cumulative validly timestamped evidence before the next dated learner message, highlights new evidence during a turn, and shows final current status/understanding separately. Unknown-time records appear after dated records and do not contribute to cumulative cells. Legacy cells explicitly say evidence was not read. The report label is: "Progress events come from evidence records (classifier, tutor or learner, as labelled); status transitions are not included in this export".
+- Consolidation-gate findings compare blocked KPs with `ai_analysis` evidence strictly before the parent learner message, without claiming historical coverage status. Other detection methods, invalid evidence timestamps, evidence at the parent timestamp or during generation do not trigger a finding; missing/invalid/non-student parents suppress it. Estimated suggestion display time remains a display label only.
 - Tests exercise owner identity headers and one gateway call per active transfer checklist, 1,001 paginated items under 100/500-row caps, global evidence chronology and ID ties, legacy snapshots, later-page/gateway failures, malformed responses, download statuses across formats, evidence timeline/grid rendering, gate timing and existing cyberbullying projections.
 
-## Current local verification
+## Earlier local-only verification — f5cbb4fb plus evidence-only changes
 
 Environment: local mocked Supabase/gateway and jsdom, with `CI=true OAI_MODEL=ci-test-model REACT_APP_SUPABASE_URL=http://127.0.0.1:54321 REACT_APP_SUPABASE_ANON_KEY=ci-placeholder`. Commands run from `tutor-system/`.
 
@@ -32,13 +73,13 @@ Environment: local mocked Supabase/gateway and jsdom, with `CI=true OAI_MODEL=ci
 
 Focused command: `npm test -- --watchAll=false --runInBand --runTestsByPath src/services/__tests__/checklistService.exportHistory.test.ts src/contexts/__tests__/RoomContext.roleBasedExport.test.tsx src/contexts/__tests__/roomHtmlReport.test.ts src/contexts/__tests__/roomExportBuilder.test.ts src/contexts/__tests__/roomExportBuilder.transfer.test.ts src/services/__tests__/cyberbullyingProgress.test.ts`.
 
-The download integration runs the real checklist service and transfer gateway facade against mocked responses, asserts the owner actor header, and produces JSON/HTML/TXT for successful evidence, mixed transfer/legacy checklists, and a gateway `FORBIDDEN` error. HTML tests execute the exported controls in jsdom and inspect event times, source links, per-turn evidence cells and final snapshot columns. Real browser visual appearance and deployed behavior are unverified for this revision.
+The download integration ran the real checklist service and transfer gateway facade against mocked responses, asserted the owner actor header, and produced JSON/HTML/TXT for successful evidence, mixed transfer/legacy checklists, and a gateway `FORBIDDEN` error. HTML tests executed the exported controls in jsdom and inspected event times, source links, per-turn evidence cells and final snapshot columns. Real browser visual appearance and deployed behavior had not been verified at this earlier local-only checkpoint; the later exact-head browser evidence is recorded separately above.
 
 Final affected-suite commands used the same environment and test flags above: `--runTestsByPath src/contexts/__tests__/RoomContext.roleBasedExport.test.tsx src/contexts/__tests__/roomHtmlReport.test.ts`, then `--runTestsByPath src/contexts/__tests__/RoomContext.roleBasedExport.test.tsx`. The first rerun passed all 16 HTML tests but failed three newly added cyberbullying TXT assertions: the fixture had no items, so existing TXT behavior correctly omitted the progress section. The test expectation was corrected to preserve that behavior; all 27 role/download tests then passed. This was a test-fixture correction, with no runtime change. Combined latest focused results are 79/79; `test:tasks` adds 55/55, for 134 passing tests.
 
 Files edited in this revision: `src/services/checklistService.ts`, `src/contexts/roomExportBuilder.ts`, `src/contexts/roomHtmlReport.ts`, `src/types/checklist.ts`, `src/types/index.ts`; their three focused test files (`checklistService.exportHistory`, `RoomContext.roleBasedExport`, `roomHtmlReport`); `docs/RoomContext.md`, this record, PRD FR-50 and epic R1. The existing `RoomContext.tsx` owner boundary and error handling were exercised through the integration tests.
 
-Runtime/type SHA-256 values (paths relative to `tutor-system/`):
+Runtime/type SHA-256 values at that earlier checkpoint (paths relative to `tutor-system/`; not hashes of the current c4/c6 fix):
 
 ```text
 3a56fcac34cd038ce8e897d7caacc5b60d865f9c9f1cd1f42058888b656f0a36  src/services/checklistService.ts
@@ -62,7 +103,7 @@ The following results belong to the earlier direct-update/evidence-read implemen
 | Isolated TXT-export BDD rerun (default timeout) | Exit 1; 1 failed, 10 skipped; 5-second timeout | `tmp/visual-html-fixes-txt-bdd-rerun.log` |
 | TXT-export BDD diagnostic with `--testTimeout=30000` | Exit 0; 1 passed, 10 skipped | `tmp/visual-html-fixes-txt-bdd-diagnostic.log` |
 
-Real-browser download/open and visual checks, staging acceptance, production acceptance and hosted PR CI remain pending. No current build result is claimed for these fixes; the build below is earlier evidence. Live permissions, columns, row visibility and compatibility with the deployed backend remain unverified.
+At this superseded checkpoint, real-browser download/open and visual checks, staging acceptance, production acceptance and hosted PR CI were pending. No build result was claimed for that revision; the build below belongs to the earlier candidate. Live permissions, columns, row visibility and compatibility with the deployed backend were unverified at this checkpoint.
 
 The focused run passed the service, renderer, JSON/TXT builder, owner download integration and cyberbullying suites, including all nine newly added cases. Four `RoomPagePost.learnerSeat` tests failed to find the expected Join button. That suite mocks `RoomContext`; its three download-modal tests passed. The isolated rerun (`npm test -- --watchAll=false --runInBand --runTestsByPath src/pages/__tests__/RoomPagePost.learnerSeat.test.tsx`, same environment) also had four Join-button failures. These failed runs are retained as failed evidence; baseline reproduction was not performed.
 
@@ -75,7 +116,7 @@ The full regression also passed the changed service, renderer and owner download
 - `tutor_response_rating_gate.integration.test.tsx`: one reply/feedback timeout (5 seconds).
 - `promptfooSingleEvaluator.test.ts`: one local evaluator port-file timeout.
 
-The broad run is not green; these failures have not been attributed to the baseline by a baseline run. The current TypeScript result likewise reports repository diagnostics, not a clean repository-wide compile.
+That broad run was not green; its failures were not attributed to the baseline by a baseline run at that checkpoint. The TypeScript result at that checkpoint likewise reported repository diagnostics, not a clean repository-wide compile. The later passing idle head/base runs are recorded separately above.
 
 TXT diagnostic command: `npm test -- --watchAll=false --runInBand --runTestsByPath src/__tests__/ai_suggestion_tracking.bdd.test.tsx --testNamePattern='Export tracking data as TXT' --testTimeout=30000` with the same local environment. The same isolated command without `--testTimeout` failed at its default 5-second limit; the 30-second diagnostic passed the existing TXT summary assertions in 5.691 seconds. Its checklist mock omits `getLearningProgressHistory`, so this BDD case exercises the unavailable-history fallback; the owner download integration suite separately covers all three statuses. This does not supersede the failed standard regression or establish baseline attribution. No test source timeout was changed. Final `git diff --check` passed.
 
@@ -132,4 +173,4 @@ The earlier full regression run hit a `promptfooSingleEvaluator` port-file timeo
 
 - Individual rating timestamps and config-change records are absent from the existing export. Ratings are aggregate snapshots; configuration snapshots are labeled at the recorded review time. No extra reads were added for them.
 - Suggestion shown time is estimated from the review timestamp and duration. Missing duration uses labeled review time. Historical progress without a recorded transition is unknown; findings cannot prove semantic agreement between tutor prose and classifier judgments.
-- Verification uses mocked database responses and executable jsdom. Browser screenshots, live table permissions and visual appearance in real browsers remain unverified.
+- Current-fix verification uses mocked database responses and executable jsdom. The saved staging screenshot and real-browser pass apply only to `fd3ba5b5` and its empty-history fixture. Live populated-history behavior, current-fix browser appearance and production acceptance remain unverified.

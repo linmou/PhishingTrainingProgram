@@ -123,7 +123,7 @@ it('renders evidence events, source links and a per-turn evidence grid with fina
     history.coverage_evidence[0],
   ] };
   const { document } = renderReport(data);
-  expect(document.querySelector('main')!.textContent).toContain('Progress events come from classifier evidence; status transitions and teacher manual edits are not included in this export');
+  expect(document.querySelector('main')!.textContent).toContain('Progress events come from evidence records (classifier, tutor or learner, as labelled); status transitions are not included in this export');
   const events = Array.from(document.querySelectorAll<HTMLTableRowElement>('.k-kp'));
   expect(events.map(row => Number(row.dataset.time))).toEqual([Date.parse(at(20)), Date.parse(at(50))]);
   expect(events[0].textContent).toContain('fixture evidence');
@@ -135,6 +135,80 @@ it('renders evidence events, source links and a per-turn evidence grid with fina
   expect(Array.from(rows[0].querySelectorAll('td')).map(cell => cell.textContent)).toEqual(['Evidence recorded', 'Evidence recorded', 'coveredhigh']);
   expect(rows[0].querySelectorAll('.changed')).toHaveLength(2);
   expect(Array.from(rows[1].querySelectorAll('td')).map(cell => cell.textContent)).toEqual(['No evidence yet', 'No evidence yet', 'coveredhigh']);
+});
+
+// roomHtmlReport.ts: preserve gateway source attribution, including methods outside the current type union.
+it('labels mixed evidence methods by source and preserves unknown method text safely', () => {
+  const data = exportFor();
+  const methods = ['ai_analysis', 'tutor_manual', 'student_self_assessment', 'external<review>'];
+  data.learning_progress_history = { ...history, coverage_evidence: methods.map((method, index) => ({
+    ...history.coverage_evidence[0], id: `source-${index}`,
+    detection_method: method as LearningProgressHistory['coverage_evidence'][number]['detection_method'],
+  })) };
+  const { document, errors } = renderReport(data);
+  expect(errors).toEqual([]);
+  expect(Array.from(document.querySelectorAll('.k-kp')).map(row => row.children[3].textContent)).toEqual([
+    'Classifier evidence', 'Tutor evidence', 'Learner self-assessment', 'external<review>',
+  ]);
+  expect(document.querySelector('review')).toBeNull();
+});
+
+// roomHtmlReport.ts: only classifier evidence may support classifier-specific gate findings.
+it.each(['tutor_manual', 'student_self_assessment', 'external_review'])(
+  'does not flag a classifier disagreement from %s evidence', method => {
+    const data = exportFor();
+    data.learning_progress_history = { ...history, coverage_evidence: [{ ...history.coverage_evidence[0],
+      timestamp: at(5), detection_method: method as LearningProgressHistory['coverage_evidence'][number]['detection_method'],
+    }] };
+    data.ai_interactions = [{ ...interactions[0], tutor_action: 'accepted', generation_provenance: undefined,
+      guard_reason: 'CONSOLIDATION GATE: Draft 1 blocked for KP 1' }];
+    const { document, errors } = renderReport(data);
+    expect(errors).toEqual([]);
+    expect(document.querySelectorAll('.find')).toHaveLength(0);
+  },
+);
+
+// roomHtmlReport.ts: invalid timestamps cannot reorder dated turns, extend grid boundaries or imply timed evidence.
+it('orders mixed timestamps consistently and separates unavailable times from cumulative progress and findings', () => {
+  const data = exportFor();
+  const student = data.messages.find(message => message.id === 'student')!;
+  data.messages = [
+    { ...student, id: 'late', created_at: at(30) },
+    { ...student, id: 'unknown', created_at: 'invalid' },
+    student,
+  ];
+  data.learning_progress_history = { ...history, coverage_evidence: [
+    { ...history.coverage_evidence[0], id: 'late-evidence', timestamp: at(35) },
+    { ...history.coverage_evidence[0], id: 'unknown-b', item_id: 'unrecorded', timestamp: 'invalid' },
+    history.coverage_evidence[0],
+    { ...history.coverage_evidence[0], id: 'unknown-a', item_id: 'unrecorded', timestamp: '' },
+  ] };
+  data.ai_interactions = [{ ...interactions[0], tutor_action: 'accepted', generation_provenance: undefined,
+    guard_reason: 'CONSOLIDATION GATE: Draft 1 blocked for KP 2' }];
+  const { document, errors } = renderReport(data);
+  expect(errors).toEqual([]);
+  expect(document.querySelectorAll('.find')).toHaveLength(0);
+  const turnLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.kp thead a'));
+  expect(turnLinks.map(link => link.textContent)).toEqual(['Turn 1', 'Turn 2', 'Time unavailable']);
+  expect(turnLinks.map(link => document.getElementById(link.dataset.jump!)!.dataset.time)).toEqual([
+    String(Date.parse(at(10))), String(Date.parse(at(30))), '',
+  ]);
+  const grid = document.querySelectorAll('.kp tbody tr');
+  expect(Array.from(grid[0].querySelectorAll('td')).map(cell => cell.textContent)).toEqual([
+    'Evidence recorded', 'Evidence recorded', 'Turn time unknown', 'coveredhigh',
+  ]);
+  expect(grid[0].querySelectorAll('.changed')).toHaveLength(2);
+  expect(Array.from(grid[1].querySelectorAll('td')).map(cell => cell.textContent)).toEqual([
+    'No evidence yet', 'No evidence yet', 'Turn time unknown', 'coveredhigh',
+  ]);
+  expect(grid[1].querySelectorAll('.changed')).toHaveLength(0);
+  const rows = Array.from(document.querySelectorAll<HTMLTableRowElement>('#log tbody tr'));
+  expect(rows.map(row => row.dataset.time)).toEqual([10, 20, 30, 30, 35, 40].map(seconds => String(Date.parse(at(seconds)))).concat(['', '', '']));
+  const unavailable = rows.slice(-3);
+  expect(unavailable.map(row => row.children[0].textContent)).toEqual(['Time unavailable', 'Time unavailable', 'Time unavailable']);
+  expect(unavailable.map(row => row.querySelector('.delta')!.textContent)).toEqual(['', '', '']);
+  expect(unavailable.slice(1).map(row => JSON.parse(row.querySelector('details pre')!.textContent!).id)).toEqual(['unknown-a', 'unknown-b']);
+  expect(document.querySelectorAll('svg circle')).toHaveLength(6);
 });
 
 it('marks legacy evidence unread and empty successful history complete', () => {

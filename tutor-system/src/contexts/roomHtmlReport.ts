@@ -12,6 +12,18 @@ const details = (label: string, value: unknown) => `<details><summary>${escapeTe
 const bubble = (value: unknown) => `<div class="bubble">${escapeText(value)}</div>`;
 const tag = (value: unknown) => `<span class="tag">${escapeText(value)}</span>`;
 const timeOf = (value: string) => Date.parse(value);
+const compareTimes = (a: number, b: number) => {
+  const left = Number.isFinite(a) ? a : Infinity, right = Number.isFinite(b) ? b : Infinity;
+  return left === right ? 0 : left < right ? -1 : 1;
+};
+const evidenceActor = (method: string) => {
+  switch (method) {
+    case 'ai_analysis': return 'Classifier evidence';
+    case 'tutor_manual': return 'Tutor evidence';
+    case 'student_self_assessment': return 'Learner self-assessment';
+    default: return method;
+  }
+};
 const clock = (time: number) => Number.isFinite(time) ? new Date(time).toISOString().replace('T', ' ').replace('.000Z', ' UTC') : 'Time unavailable';
 const record = (value: unknown): Record<string, unknown> => value && typeof value === 'object' && !Array.isArray(value) ? value as Record<string, unknown> : {};
 
@@ -77,9 +89,9 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
   const history = data.learning_progress_history;
   const items = history?.checklists.flatMap(checklist => checklist.items) ?? [];
   const evidence = [...(history?.coverage_evidence ?? [])].sort((a, b) =>
-    timeOf(a.timestamp) - timeOf(b.timestamp) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+    compareTimes(timeOf(a.timestamp), timeOf(b.timestamp)) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   const interactions = data.ai_interactions ?? [];
-  const messages = [...data.messages].sort((a, b) => timeOf(a.created_at) - timeOf(b.created_at));
+  const messages = [...data.messages].sort((a, b) => compareTimes(timeOf(a.created_at), timeOf(b.created_at)));
   const scenario = messages.filter(message => message.id.startsWith('prepop-'));
   const conversation = messages.filter(message => !message.id.startsWith('prepop-'));
   const students = conversation.filter(message => message.user_role === 'student');
@@ -128,7 +140,7 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
     for (const number of Array.from(new Set(blocked))) {
       const matches = items.filter(item => item.area_text.match(/Knowledge Point\s+(\d+)/i)?.[1] === number);
       if (Number.isFinite(parentTime) && matches.length === 1 &&
-          itemEvidence.get(matches[0].id)?.some(row => timeOf(row.timestamp) < parentTime)) {
+          itemEvidence.get(matches[0].id)?.some(row => row.detection_method === 'ai_analysis' && timeOf(row.timestamp) < parentTime)) {
         flags.push(`Gate blocked KP ${number} with classifier evidence before the parent learner message; evidence does not establish its status at that time`);
       }
     }
@@ -154,13 +166,13 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
   for (const row of evidence) {
     const item = items.find(value => value.id === row.item_id);
     const source = row.message_id ? messageEvents.get(row.message_id) : undefined;
-    add('kp', timeOf(row.timestamp), 'Classifier evidence',
+    add('kp', timeOf(row.timestamp), evidenceActor(row.detection_method),
       bubble(item?.area_text ?? row.item_id) + bubble(row.evidence_text) +
       `<div class="reason">${escapeText(row.analysis)}</div>` + tag(`Confidence: ${row.confidence_score}`) +
       tag(row.detection_method) + (source ? `<a href="#${source.id}" data-jump="${source.id}">Evidence message</a>`
         : `<p class="muted">${row.message_id ? `Evidence message unavailable: ${escapeText(row.message_id)}` : 'No linked message recorded.'}</p>`), row);
   }
-  events.sort((a, b) => (Number.isFinite(a.time) ? a.time : Infinity) - (Number.isFinite(b.time) ? b.time : Infinity));
+  events.sort((a, b) => compareTimes(a.time, b.time));
   const labels: Record<string, string> = { student: 'Student', llm: 'LLM suggestion', tutor: 'Teacher sent', kp: 'KP evidence', sys: 'Config / guard / system' };
   const kinds = Object.keys(labels).filter(kind => events.some(event => event.kind === kind));
   const findings = events.flatMap(event => event.flags.map(flag => `<div class="find"><span class="alert">●</span> ${escapeText(flag)} · <a href="#${event.id}" data-jump="${event.id}">jump to row</a></div>`));
@@ -177,9 +189,10 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
       validEvents.map(event => `<a href="#${event.id}" data-jump="${event.id}"><circle cx="${x(event.time)}" cy="${kinds.indexOf(event.kind) * 45 + 25}" r="6" fill="var(--${event.kind})" stroke="${event.flags.length ? 'var(--err)' : 'var(--panel)'}"><title>${escapeText(`${clock(event.time)} · ${event.actor}`)}</title></circle></a>`).join('') +
       `<text x="${left}" y="${height - 8}">${escapeText(clock(start))}</text><text x="${width - 10}" y="${height - 8}" text-anchor="end">${escapeText(clock(end))}</text></svg>`;
   }
-  const matrix = items.length ? `<p class="muted">Classifier evidence available by the end of each learner turn (before the next learner message). Outlined cells received evidence during that turn. Final status and understanding are current snapshots.</p><div class="scroll"><table class="kp"><thead><tr><th>Knowledge point</th>${students.map((student, index) => `<th><a href="#${messageEvents.get(student.id)!.id}" data-jump="${messageEvents.get(student.id)!.id}">Turn ${index + 1}</a></th>`).join('')}<th>Current final status / understanding</th></tr></thead><tbody>` +
+  const matrix = items.length ? `<p class="muted">Evidence available by the end of each learner turn (before the next dated learner message). Outlined cells received evidence during that turn. Records with unavailable times appear after dated records and are excluded from time-based findings and cumulative evidence. Final status and understanding are current snapshots.</p><div class="scroll"><table class="kp"><thead><tr><th>Knowledge point</th>${students.map((student, index) => `<th><a href="#${messageEvents.get(student.id)!.id}" data-jump="${messageEvents.get(student.id)!.id}">${Number.isFinite(timeOf(student.created_at)) ? `Turn ${index + 1}` : 'Time unavailable'}</a></th>`).join('')}<th>Current final status / understanding</th></tr></thead><tbody>` +
     items.map(item => `<tr><th>${escapeText(item.area_text)}</th>${students.map((student, index) => {
-      const start = timeOf(student.created_at), end = students[index + 1] ? timeOf(students[index + 1].created_at) : Infinity;
+      const start = timeOf(student.created_at), next = timeOf(students[index + 1]?.created_at ?? '');
+      const end = Number.isFinite(next) ? next : Infinity;
       const checklist = history?.checklists.find(value => value.items.some(value => value.id === item.id));
       const readable = checklist?.progress_policy_version === 'transfer_v1' && !data.unread_checklist_ids?.includes(checklist.id);
       const knownTime = Number.isFinite(start) && (end === Infinity || Number.isFinite(end));
@@ -198,7 +211,7 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
 <h1>${escapeText(title)}</h1><div class="muted">Room ${escapeText(data.room.id)} · Exported ${escapeText(data.export_metadata.exported_at)}</div>
 <div class="kv">${tag(data.room.practice_type ?? 'phishing')}${data.room.guard_mode === undefined ? '' : tag(`Guard snapshot: ${data.room.guard_mode}`)}${data.room.ai_model ? tag(data.room.ai_model) : ''}${config ? tag(`T=${config.temperature} · max tokens=${config.max_tokens}`) : ''}${data.participants?.map(person => tag(`${person.display_name} (${person.role ?? 'participant'})`)).join('') ?? ''}</div>
 ${data.generation_provenance_status ? `<p class="muted">Generation provenance: ${escapeText(data.generation_provenance_status)}${data.generation_provenance_error_code ? ` (${escapeText(data.generation_provenance_error_code)})` : ''}</p>` : ''}
-${data.learning_progress_history_status ? `<p class="muted">Learning progress history: ${escapeText(data.learning_progress_history_status)}${data.unread_checklist_ids ? ` · Unread checklist IDs: ${escapeText(data.unread_checklist_ids.join(', '))}` : ''}${data.learning_progress_history_error_code ? ` (${escapeText(data.learning_progress_history_error_code)})` : ''}</p><p class="muted">Progress events come from classifier evidence; status transitions and teacher manual edits are not included in this export</p>` : ''}
+${data.learning_progress_history_status ? `<p class="muted">Learning progress history: ${escapeText(data.learning_progress_history_status)}${data.unread_checklist_ids ? ` · Unread checklist IDs: ${escapeText(data.unread_checklist_ids.join(', '))}` : ''}${data.learning_progress_history_error_code ? ` (${escapeText(data.learning_progress_history_error_code)})` : ''}</p><p class="muted">Progress events come from evidence records (classifier, tutor or learner, as labelled); status transitions are not included in this export</p>` : ''}
 ${panel('Overview', `<div class="stats">${stat(students.length, 'student turns')}${stat(conversation.filter(message => message.user_role === 'tutor').length, 'teacher messages')}${data.ai_interactions ? stat(interactions.length, 'LLM suggestions') : ''}${history ? stat(`${items.filter(item => item.status === 'covered').length}/${items.length}`, 'KPs currently covered') + stat(evidence.length, 'KP evidence events') : ''}${data.feedback_summary ? stat(data.feedback_summary.average_rating ?? '—', 'average rating') : ''}${stat(findings.length, 'findings')}</div>`)}
 ${panel('Auto-detected findings', findings.join('') || '<p class="muted">No findings in the available data.</p>')}
 ${timeline ? panel('Timeline', `<div class="scroll">${timeline}</div><small>Times are UTC. Suggestion shown times are estimates when review duration is available; flagged marks have a red outline.</small>`) : ''}
