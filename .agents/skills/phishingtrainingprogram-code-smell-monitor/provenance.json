@@ -1,16 +1,16 @@
 {
   "blocks": {
     "analyzers": "38d446548f816735ae2af2d42373cdf227096f8a4cbedf2e79263329f372deb6",
-    "constraints": "817436ec05d28408f5cd8504154d3a1b08968119a70d4e356be86502552c6bcf",
-    "coverage": "756039ee531f38f23d36f9b1dce355eab215536dd6d863812ab81b75ea1cb32a",
-    "data-access": "a6975fdf3a2516fbe0bfe1e6921248a736ba164873611ea5f0bf9e5d4e9e7274",
+    "constraints": "fef4eefbc59826f8f897ca2da7722b4cdf66d631ba928ce667ec6afdeee2e233",
+    "coverage": "24ca12700d96fb1d5685a9ecaee3ea3a93f6e265472ac9436962f47254486fce",
+    "data-access": "b01a2cbcd6df802d177f1bf9c92b22ad19556e487e04f5ff719150eb0691e6ff",
     "detectors": "9e16806230ddb4febb7c334f237beddcc85864c73dd953aac644552c3c4a3af3",
     "packages": "8fd0092985e97e5c9f295af904db195dfa63dc2db8f28cab486afaee55ce7f67",
     "provenance": "5d894d4494a6b88c2f466f7f4a6d4f49bb375e3a326c563fb02769f58747c8dd",
-    "rules": "624b92e8a4704f7cc37cb68019666a9e98f204238401203c18f5c71efb3e2776",
-    "toolchain": "343b278adcb9c82ebab9f23b50d31dd197514a667f07e8512607152c744edc3f",
+    "rules": "a01405e90acc668bda3e10d93ff6579c0e19553f90abe5037fbe577032f0683e",
+    "toolchain": "fea9115820aa4a0c421799232b40b8f9ef60727c10dd603f8e6f31ddf7c50bdc",
     "toolkit": "8217cd023ae1f02aae647632531967faa7c4c7d8e8492a991db4af8cf9f6714c",
-    "workflow": "87a221124ad8f3dffe0504b1a7b54a7b758058619451e94e888cad84e8b2ffe6"
+    "workflow": "355b3328be90e31b573fa759c69c4f6355adea1af93d917b28404921c28e8929"
   },
   "copied": {
     "contract": "1.3.0",
@@ -47,17 +47,17 @@
       "references/tool_matrix.md": "e3a6a51667ca518cca0a14c1d442c857dcb8aa22eb728ca494cb07ea7d57e28d",
       "scripts/architecture_graph.py": "4961fe0d93cfa35ad11c9d5519395fd479eb3209ed9ba4e3c9dbd58eb38e48bc",
       "scripts/behavioral_redundancy.cjs": "5e2340142615cf09ceb2bc4ec6b5e574a92eadafcd4caee5c95b64ea3f164691",
-      "scripts/code_smell_monitor.py": "0d81a09abe9a3bcd16377cf738b83680539d14da083f27922709492ad04c39e2",
+      "scripts/code_smell_monitor.py": "670aba3efd1e63c48595b3206f6767a8bc088448e24e7620d32035b2e540eb12",
       "scripts/compact_redundancy.py": "3dbd8a7d95652199b3d58b8f4add0fb3836072325a9cec5e5dc6cf4ec24b4b4b",
       "scripts/data_access.cjs": "49f4ce5afed30ac4a6d27f52c5bb82cca052cd728d2b671a3437994273cad02b",
       "scripts/focused_redundancy.py": "84c38fc0916a454ad3315796088317b597d11f55c7b376f8708bd24acab6e500",
       "scripts/frameworks.py": "ac752ec4a584975e4a96438d2602e2708feef188694245f12bbcf19421930c5f",
-      "scripts/local_detectors.py": "09aedd7b1afccc5c6b3dda5c644c277fb2401a9f9e05adf9d597ed4fad8c805a",
+      "scripts/local_detectors.py": "cb47a068f08179a6383fe6f60ea84386a785f9ca81ee220d8af419712b2f3986",
       "scripts/monitor_freshness.py": "0211c6c7e7426d22a15ab6a09bcb59073070f0a2321e14d33863063be39ebc8a",
       "scripts/requirement_interpretation.py": "13043341a8334f29fe7b6f37f541bc7fe85136b72e425260a9c8b4df284e4c36",
       "scripts/source_inventory.cjs": "5e2f172cfd8b1bc46323b2d7ba5bc85487fa12c0498098e212522d64c039a852",
       "scripts/sql_complexity.py": "72aa464e40935d0174e30b80970fe1c2b1776d32ab28d5e5e6c3107f9cf589e5",
-      "scripts/toolchain.py": "1eda052bf5dcd0b8a7e52899c67a087060dd4d4ac9406b2f73f9939a4b22893a"
+      "scripts/toolchain.py": "8100e62480e4bd753094bad5bd5fca2d9a8144b38bec05538c5ffa66fe75b612"
     },
     "from": "code-smell-monitor"
   },
@@ -118,9 +118,11 @@
         "tools"
       ],
       "python": [
+        "evals",
         "plan"
       ],
       "typescript": [
+        "evals",
         "tests"
       ]
     }
@@ -146,7 +148,7 @@
         "constraints",
         "rules"
       ],
-      "sha256": "54b8e6b5eac101e6cde0a049dcfd5ad0439cf97f484b0a509e873541e95f67d4"
+      "sha256": "1bb38b26bad6e4919466b0a3a0e8a1db6f106a0476bd0c43716108135a6e9c08"
     },
     "evals/web/package.json": {
       "blocks": [
@@ -171,7 +173,7 @@
         "constraints",
         "rules"
       ],
-      "sha256": "3a8181c094abed50593fa486785ce3e9ca9dbc4a98e55bfc6149c635a16437a3"
+      "sha256": "01eeba32d58e11f2128e852f4d0fdef6ca694c206853770e13ee24ebc87b01e1"
     },
     "tutor-system/docs/message-feedback-loading.md": {
       "blocks": [
@@ -222,7 +224,7 @@
       "blocks": [
         "data-access"
       ],
-      "sha256": "10eb3aa249d08df3f55f48cd30a83a7660d467bcac76fa3db13e0b7f6f2a64a5"
+      "sha256": "498b66d04c61069fc73ae1629b75ab94652fafef28ef0042e9277d81c161d0d9"
     },
     "tutor-system/src/types/assessmentApi.ts": {
       "blocks": [
@@ -265,10 +267,10 @@
           "tutor-system/src/contexts",
           "tutor-system/src/services"
         ],
-        "authority": "Architecture spine, status final, updated 2026-11-02; Consistency Conventions row (untagged)",
+        "authority": "Architecture spine, status final, updated 2026-12-12 (row wording unchanged); Consistency Conventions row (untagged)",
         "id": "bounded-history-reads",
         "sources": [
-          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:127"
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:130"
         ],
         "statement": "Server tables are the source of truth; join and recovery reconcile with bounded history reads ordered by message id, and every path merges by message id."
       },
@@ -279,7 +281,7 @@
         "authority": "Architecture spine, status final; Consistency Conventions row",
         "id": "learning-progress-refresh",
         "sources": [
-          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:128"
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:131"
         ],
         "statement": "Learning-progress refresh scopes reads to the room/learner, coalesces bursts, serializes reads, discards obsolete responses and never retries mutations."
       },
@@ -290,9 +292,32 @@
         "authority": "Component documentation listed in tutor-system/docs/README.md; describes current behavior",
         "id": "message-reconciliation-scan",
         "sources": [
-          "tutor-system/docs/RoomContext.md:71"
+          "tutor-system/docs/RoomContext.md:73"
         ],
         "statement": "roomMessageSync reads at most 100 rows per request with an id keyset and intentionally scans the entire persisted history, because no trusted mutation cursor exists."
+      },
+      {
+        "applies_to": [
+          "tutor-system/src/services/checklistService.ts"
+        ],
+        "authority": "Component documentation listed in tutor-system/docs/README.md; updated 2026-12-13 for the visual HTML export (PR #153); describes current behavior",
+        "conflicts": "The per-item-requests rule treats per-item gateway requests in a loop as a candidate; this one gateway read per active checklist is documented behavior, so report it as excepted by this constraint, not as a violation",
+        "id": "export-progress-history-reads",
+        "sources": [
+          "tutor-system/docs/RoomContext.md:213"
+        ],
+        "statement": "The phishing room owner's export reads active checklists and items with direct pages until an empty page, and reads evidence through the assessment-api gateway once per active transfer_v1 checklist; any read failure makes the history unavailable with no partial rows."
+      },
+      {
+        "applies_to": [
+          "tutor-system/src/contexts/useRoomMembership.ts"
+        ],
+        "authority": "Architecture spine, status final, updated 2026-12-12; AD-12 [TARGET], realized for generation provenance (#148, PR #150)",
+        "id": "private-provenance-owner-read",
+        "sources": [
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:107"
+        ],
+        "statement": "AI generation provenance lives in the private schema; the room owner reads it only through get_room_generation_provenance_v1, never from a public table."
       },
       {
         "applies_to": [
@@ -433,7 +458,7 @@
           ],
           "pagination": "server-owned",
           "sources": [
-            "tutor-system/src/services/transferAssessmentService.ts:319",
+            "tutor-system/src/services/transferAssessmentService.ts:320",
             "tutor-system/src/types/assessmentApi.ts:3"
           ]
         }
@@ -456,15 +481,15 @@
       },
       {
         "area": "javascript outside package roots",
-        "reason": "154 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them."
+        "reason": "250 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them."
       },
       {
         "area": "typescript outside package roots",
-        "reason": "2 files in tests belong to no package manifest."
+        "reason": "3 files in evals and tests belong to no package manifest."
       },
       {
         "area": "python",
-        "reason": "plan/ and tutor-system/src/services/test_aiService.py are outside the selected stacks."
+        "reason": "41 files in evals (promptfoo experiment models and scorers) and plan/, plus tutor-system/src/services/test_aiService.py, are outside the selected stacks."
       },
       {
         "area": "architecture graph",
@@ -472,11 +497,15 @@
       },
       {
         "area": "edge-functions resolution",
-        "reason": "Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs); deno lint and deno check cover these files instead."
+        "reason": "Deno-style imports used by tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs): URL and npm: specifiers, and relative imports with an explicit .ts extension, including those in shared tutor-system/src files the functions import. deno lint and deno check cover these files instead; behavioral redundancy across them stays partial."
       },
       {
         "area": "ai-api invocations",
         "reason": "supabase.functions.invoke('ai-api') calls in aiService.ts are not described as a query API; AI request volume is out of scope."
+      },
+      {
+        "area": "supabase rpc reads",
+        "reason": "supabase.rpc(...) reads, such as get_room_generation_provenance_v1 on room join (tutor-system/src/contexts/useRoomMembership.ts:306), are not described as a query API; the data-access detector does not analyse them, so their bounds rest on the database functions."
       }
     ],
     "local_tools": [],
@@ -598,7 +627,7 @@
       {
         "category": "data_access",
         "evidence": [
-          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:127"
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:130"
         ],
         "id": "unbounded-read",
         "reason": "Recovery and history reads are expected to be bounded; unbounded PostgREST reads on page-load paths are review candidates",
@@ -616,7 +645,7 @@
       {
         "category": "data_access",
         "evidence": [
-          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:128"
+          "_bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:131"
         ],
         "id": "client-side-narrowing",
         "reason": "Reads should be scoped to the room/learner on the server; filters are selection, not authorization",
@@ -625,10 +654,11 @@
       {
         "category": "data_access",
         "evidence": [
-          "tutor-system/docs/RoomContext.md:71"
+          "tutor-system/docs/RoomContext.md:73",
+          "tutor-system/docs/RoomContext.md:213"
         ],
         "id": "loop-read",
-        "reason": "Paged full scans exist by design in reconciliation; each other paging loop needs a stated reason to read every row",
+        "reason": "Paged full scans exist by design in reconciliation and in the owner's learning-progress export; each other paging loop needs a stated reason to read every row",
         "selection": "advisory"
       },
       {

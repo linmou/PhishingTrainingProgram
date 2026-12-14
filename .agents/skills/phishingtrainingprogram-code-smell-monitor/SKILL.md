@@ -15,6 +15,7 @@ Repository-owned monitor generated and refreshed by the upstream `code-smell-mon
 Every review runs this sequence with this skill's own files; it needs no other skill.
 
 1. **Check freshness.** Run the freshness command in *Toolkit*. `fresh` → continue. `stale` → name the affected sections in the report and treat them as provisional; bringing them back in line is a refresh (the `code-smell-monitor` skill's *Refresh* mode), not part of the review. `modified_copies` → report that the copied toolkit was edited locally.
+   Then self-check the tools: `python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/toolchain.py status` (exit 0: every selected tool is installed and verified for its pinned version). Exit 1 → get them installed before any scope command; installing is the `code-smell-monitor` skill's *Install tools* mode, not part of the review. If they cannot be installed, the result is `incomplete` and the report names the missing tools.
 2. **Pick the smallest scope** from *Package roots and commands* that covers the change or question; add paths only when the question needs them.
 3. **Run the scope command** and read its result `status` with *Toolkit → Result rules*. Local detectors run inside the same command.
 4. **Interpret** findings with *Rule selection*, *Architecture and data-access constraints*, *Manual rules* and `.agents/skills/phishingtrainingprogram-code-smell-monitor/references/review-workflow.md`. Findings matching *Justified exceptions* are reported as `excepted`.
@@ -82,8 +83,8 @@ Each package is split into parts: frameworks from the detector catalog, or plain
 | package | part | files | complexity | duplication | dead_code | static_safety | security | dependency_health | coupling | data_access | behavioral_redundancy |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | `tutor-system` | supabase-edge-functions (supabase-js) | 3 | lizard | js-jscpd | deno-lint | deno-check, deno-lint | gitleaks | gap | deno-cycles | data-access-descriptors | js-behavioral-redundancy |
-| `tutor-system` | postgres-sql | 90 | sql-complexity | jscpd | n/a | squawk | gitleaks | n/a | n/a | awaiting decision | n/a |
-| `tutor-system` | react (supabase-js) | 156 | js-eslint | js-jscpd | js-eslint, js-knip | js-eslint, js-tsc | gitleaks | js-depcheck, js-knip | js-madge | data-access-descriptors | js-behavioral-redundancy |
+| `tutor-system` | postgres-sql | 97 | sql-complexity | jscpd | n/a | squawk | gitleaks | n/a | n/a | awaiting decision | n/a |
+| `tutor-system` | react (supabase-js) | 160 | js-eslint | js-jscpd | js-eslint, js-knip | js-eslint, js-tsc | gitleaks | js-depcheck, js-knip | js-madge | data-access-descriptors | js-behavioral-redundancy |
 | `tutor-system/functions` | firebase-functions (firestore) | 2 | js-eslint | js-jscpd | js-eslint, js-knip | js-eslint, js-tsc | gitleaks | js-depcheck, js-knip | js-madge | ast-grep-firestore | js-behavioral-redundancy |
 | `evals/web` | javascript | 3 | js-eslint | js-jscpd | js-eslint | js-eslint | gitleaks | js-depcheck | js-madge | not applicable | js-behavioral-redundancy |
 
@@ -109,10 +110,9 @@ Selected tools:
 | `squawk` | stable | npm `squawk-cli@2.75.0` | static_safety | `tutor-system` | Migration safety (locks, rewrites, unsafe types); does not judge query cost or PL/pgSQL logic. |
 | `ast-grep-firestore` | starter | npm `@ast-grep/cli@0.51.3` | data_access | `tutor-system/functions` | Syntactic match on query-shaped receivers; reads hidden behind helper functions are missed. |
 
-`experimental` and `starter` tools report advisory findings only. Install and verify the managed tools once per checkout (nothing is added to the repository's own dependencies; `.tools/` is ignored by git):
+`experimental` and `starter` tools report advisory findings only. The `code-smell-monitor` skill installs the managed tools once per repository and links this skill's git-ignored `.tools/` to that shared install, so every worktree uses it (nothing is added to the repository's own dependencies). Self-check them with:
 
 ```bash
-python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/toolchain.py install
 python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/toolchain.py status
 ```
 
@@ -149,10 +149,10 @@ These checks need access the agent must not grant itself (a live database, or ed
 | id | category | selection | enforcement | reason | evidence |
 |---|---|---|---|---|---|
 | lint | static_safety | enabled | configured | The CRA ESLint configuration is the repository's declared lint policy | tutor-system/package.json:58-63, tutor-system/AGENTS.md |
-| unbounded-read | data_access | advisory | advisory | Recovery and history reads are expected to be bounded; unbounded PostgREST reads on page-load paths are review candidates | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:127 |
+| unbounded-read | data_access | advisory | advisory | Recovery and history reads are expected to be bounded; unbounded PostgREST reads on page-load paths are review candidates | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:130 |
 | per-item-requests | data_access | advisory | advisory | Feedback reads are batched by contract; per-item PostgREST or gateway requests in collection loops contradict that pattern | tutor-system/docs/message-feedback-loading.md:9 |
-| client-side-narrowing | data_access | advisory | advisory | Reads should be scoped to the room/learner on the server; filters are selection, not authorization | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:128 |
-| loop-read | data_access | advisory | advisory | Paged full scans exist by design in reconciliation; each other paging loop needs a stated reason to read every row | tutor-system/docs/RoomContext.md:71 |
+| client-side-narrowing | data_access | advisory | advisory | Reads should be scoped to the room/learner on the server; filters are selection, not authorization | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:131 |
+| loop-read | data_access | advisory | advisory | Paged full scans exist by design in reconciliation and in the owner's learning-progress export; each other paging loop needs a stated reason to read every row | tutor-system/docs/RoomContext.md:73, tutor-system/docs/RoomContext.md:213 |
 | dead-code | dead_code | advisory | advisory | CRA routing, BDD step definitions and Edge Function entrypoints hide callers from Knip | AGENTS.md |
 | secrets | security | enabled | advisory | A checked-in tutor-system/.env targets production; secret scanning must stay covered | AGENTS.md |
 <!-- csm:end managed=rules -->
@@ -164,9 +164,11 @@ Constraints come from repository sources with the authority recorded here. Infer
 
 | id | statement | sources | authority | enforcement | applies to | conflicts |
 |---|---|---|---|---|---|---|
-| bounded-history-reads | Server tables are the source of truth; join and recovery reconcile with bounded history reads ordered by message id, and every path merges by message id. | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:127 | Architecture spine, status final, updated 2026-11-02; Consistency Conventions row (untagged) | advisory | tutor-system/src/contexts, tutor-system/src/services | — |
-| learning-progress-refresh | Learning-progress refresh scopes reads to the room/learner, coalesces bursts, serializes reads, discards obsolete responses and never retries mutations. | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:128 | Architecture spine, status final; Consistency Conventions row | advisory | tutor-system/src/hooks | — |
-| message-reconciliation-scan | roomMessageSync reads at most 100 rows per request with an id keyset and intentionally scans the entire persisted history, because no trusted mutation cursor exists. | tutor-system/docs/RoomContext.md:71 | Component documentation listed in tutor-system/docs/README.md; describes current behavior | advisory | tutor-system/src/contexts/roomMessageSync.ts | — |
+| bounded-history-reads | Server tables are the source of truth; join and recovery reconcile with bounded history reads ordered by message id, and every path merges by message id. | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:130 | Architecture spine, status final, updated 2026-12-12 (row wording unchanged); Consistency Conventions row (untagged) | advisory | tutor-system/src/contexts, tutor-system/src/services | — |
+| learning-progress-refresh | Learning-progress refresh scopes reads to the room/learner, coalesces bursts, serializes reads, discards obsolete responses and never retries mutations. | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:131 | Architecture spine, status final; Consistency Conventions row | advisory | tutor-system/src/hooks | — |
+| message-reconciliation-scan | roomMessageSync reads at most 100 rows per request with an id keyset and intentionally scans the entire persisted history, because no trusted mutation cursor exists. | tutor-system/docs/RoomContext.md:73 | Component documentation listed in tutor-system/docs/README.md; describes current behavior | advisory | tutor-system/src/contexts/roomMessageSync.ts | — |
+| export-progress-history-reads | The phishing room owner's export reads active checklists and items with direct pages until an empty page, and reads evidence through the assessment-api gateway once per active transfer_v1 checklist; any read failure makes the history unavailable with no partial rows. | tutor-system/docs/RoomContext.md:213 | Component documentation listed in tutor-system/docs/README.md; updated 2026-12-13 for the visual HTML export (PR #153); describes current behavior | advisory | tutor-system/src/services/checklistService.ts | The per-item-requests rule treats per-item gateway requests in a loop as a candidate; this one gateway read per active checklist is documented behavior, so report it as excepted by this constraint, not as a violation |
+| private-provenance-owner-read | AI generation provenance lives in the private schema; the room owner reads it only through get_room_generation_provenance_v1, never from a public table. | _bmad-output/initiative-platform-baseline/architecture-tutor-platform/architecture-tutor-platform.md:107 | Architecture spine, status final, updated 2026-12-12; AD-12 [TARGET], realized for generation provenance (#148, PR #150) | advisory | tutor-system/src/contexts/useRoomMembership.ts | — |
 | feedback-read-contract | Feedback reads filter by room and at most 100 message IDs, run at most three batches concurrently, and page by feedback row id in groups of 1,000. | tutor-system/docs/message-feedback-loading.md:9 | Component documentation, updated 2026-10-24 (source baseline 7762cbb) | advisory | tutor-system/src/services/supabase.ts, tutor-system/src/hooks | — |
 | read-path-scaling | Quantify full-history polling and move to incremental cursor/bootstrap reads with capped page sizes. | tutor-system/docs/scalability-engineering-roadmap.md:3, tutor-system/docs/scalability-engineering-roadmap.md:61 | Proposed roadmap, not implemented (document status line); intent only, never a current violation | advisory | tutor-system/src/contexts, tutor-system/src/services | Current documented behavior (message-reconciliation-scan) still scans full history; the roadmap is the proposed replacement |
 <!-- csm:end managed=constraints -->
@@ -179,7 +181,7 @@ Query APIs:
 | name | call shape | bounds | pagination | data-access detector | sources |
 |---|---|---|---|---|---|
 | supabase | `supabase.from(table).select(...)` | limit, range, single, maybeSingle | range(offset, offset+N-1) loops and an id keyset in roomMessageSync | scripts/data_access.cjs (tutor-system) | tutor-system/src/services/supabase.ts:13 |
-| assessment-api | `this.request(operation, payload) → functions.invoke('assessment-api')` | server read contract | server-owned | scripts/data_access.cjs (tutor-system) | tutor-system/src/services/transferAssessmentService.ts:319, tutor-system/src/types/assessmentApi.ts:3 |
+| assessment-api | `this.request(operation, payload) → functions.invoke('assessment-api')` | server read contract | server-owned | scripts/data_access.cjs (tutor-system) | tutor-system/src/services/transferAssessmentService.ts:320, tutor-system/src/types/assessmentApi.ts:3 |
 
 Entrypoints whose load paths matter for over-fetching, client-side pagination, N+1 and repeated reads:
 
@@ -209,12 +211,13 @@ Carry every entry touching the reviewed scope into the report.
 | area | reason |
 |---|---|
 | dependency_health (tutor-system / supabase-edge-functions) | Edge Functions import pinned esm.sh URLs; no catalog tool audits them. |
-| javascript outside package roots | 154 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them. |
-| typescript outside package roots | 2 files in tests belong to no package manifest. |
-| python | plan/ and tutor-system/src/services/test_aiService.py are outside the selected stacks. |
+| javascript outside package roots | 250 files in evals, scripts, tests and tools belong to no package manifest; the scope commands do not cover them. |
+| typescript outside package roots | 3 files in evals and tests belong to no package manifest. |
+| python | 41 files in evals (promptfoo experiment models and scorers) and plan/, plus tutor-system/src/services/test_aiService.py, are outside the selected stacks. |
 | architecture graph | dependency-cruiser is not a project dependency; architecture is off. Enable it only where the tool is installed. |
-| edge-functions resolution | Deno URL/npm: imports in tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs); deno lint and deno check cover these files instead. |
+| edge-functions resolution | Deno-style imports used by tutor-system/supabase/functions do not resolve under Node tooling (ESLint, madge, behavioral_redundancy.cjs): URL and npm: specifiers, and relative imports with an explicit .ts extension, including those in shared tutor-system/src files the functions import. deno lint and deno check cover these files instead; behavioral redundancy across them stays partial. |
 | ai-api invocations | supabase.functions.invoke('ai-api') calls in aiService.ts are not described as a query API; AI request volume is out of scope. |
+| supabase rpc reads | supabase.rpc(...) reads, such as get_room_generation_provenance_v1 on room join (tutor-system/src/contexts/useRoomMembership.ts:306), are not described as a query API; the data-access detector does not analyse them, so their bounds rest on the database functions. |
 
 Unknowns:
 
