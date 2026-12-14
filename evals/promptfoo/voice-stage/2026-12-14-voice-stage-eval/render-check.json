@@ -1,0 +1,16 @@
+{
+  "status": "pass",
+  "case": "webpage_account_security_alert_classic",
+  "stage1_sha256": "f8a4f04250a94ae37793ddcc4776319353b1a7b363b7902ce7320c49349cb7c1",
+  "voice_sha256": "236de18d4470038ac7d0a42d9edde7dc9bf0d377ffcd8e359032d00e5fd94a6a",
+  "service_request_matches": true,
+  "metadata_mutation_invariant": true,
+  "voice_payload_keys": [
+    "draft",
+    "guard_mode",
+    "instruction",
+    "learner_message"
+  ],
+  "note": "Configured voice and stage-1 decisions are legitimate target inputs; expected labels, pair labels and grader metadata are absent.",
+  "evidence": "raw/rendered-requests.json"
+}

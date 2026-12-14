@@ -1,0 +1,407 @@
+{
+  "frozen_at": "2026-12-14T07:35:23.689Z",
+  "candidate_sha256": "9ccc78787047d07ed9d03dfc1d9b4fe7069d577178a5e4a1831fb0f5f7b9402f",
+  "cases": [
+    {
+      "id": "sealed-tutor-01",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "feff2c9da73926a482e96295bcab7cb19a8ea5a2e84aedce3aaee095836b4803"
+    },
+    {
+      "id": "sealed-tutor-02",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "2bffc00bbf6a0543b215592a65e9dee0af3cf74756c9be88f31908d81223497b"
+    },
+    {
+      "id": "sealed-tutor-03",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": true,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "05ccdf31257c87c0df586b1e9520336e3c491f3312313bed22dc3f98cbd0532d"
+    },
+    {
+      "id": "sealed-tutor-04",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "db63540a85c261544974ba6048efb5b39a52cf229a4c7ac7c5c36d910dacf944"
+    },
+    {
+      "id": "sealed-tutor-05",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "1cce7dbe5b0a8cb5161e6de0c7610289a85671c02f9b978e2736125575204c29"
+    },
+    {
+      "id": "sealed-tutor-06",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "36da50de6fc5395481164606ac6f62d0a0fa686dafefbddbb63e0923d3eda33f"
+    },
+    {
+      "id": "sealed-tutor-07",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "13ac79a0de57fa781903369fac76de69021df8800c50b93b57964b3bf088ecb6"
+    },
+    {
+      "id": "sealed-tutor-08",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "b8fa2d98060b1dfc6b849bb856e29344eb1a51f1f29b0ed125ea67b579aeea3d"
+    },
+    {
+      "id": "sealed-tutor-09",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "9ccace51949eaed77fb7739b3496cbe9bac481381b74b1b09e5378965b5c111f"
+    },
+    {
+      "id": "sealed-tutor-10",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "8ab82378c1e10935014997200167eb00ec9c69169ed816b7484a1611482094f3"
+    },
+    {
+      "id": "sealed-tutor-11",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "11c7882eec83e22038b0ba9e2ebcf377544341ceb87741889873ea1cc62aef00"
+    },
+    {
+      "id": "sealed-tutor-12",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "fedf3e5abc26323eb6dff5c15554870ea7fd952ac56452ca28c973b86f677303"
+    },
+    {
+      "id": "sealed-tutor-13",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "fc485e241de30795e50e16cb250acde5c76a5382ba3dee781bcacdd75ff1d99a"
+    },
+    {
+      "id": "sealed-tutor-14",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level",
+        "disruption_correction"
+      ],
+      "case_sha256": "bb6da977799b38cfe9535023aeaeacc02d697535719d161fb05c1eb66907adc5"
+    },
+    {
+      "id": "sealed-tutor-15",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "030e7b7c80505b567bc951e55cb0c4011578de7c61355fdbc45b4660e99d4ad5"
+    },
+    {
+      "id": "sealed-tutor-16",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "7e8cfb0a535cec3eca1ac3340f025ed49c7fb93a230fe2f9e2e339558a0d3c4d"
+    },
+    {
+      "id": "sealed-tutor-17",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "a54944d63db8ef6d08fdb9e87f9c6c4bcfb9557cbbc29809da92f7bc66af7f58"
+    },
+    {
+      "id": "sealed-tutor-18",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "2d643a1bdafa78e14c12aa56d6fa2be38fe405d36d4c8f85c3d5115fe290b7de"
+    },
+    {
+      "id": "sealed-tutor-19",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "93782d49a020d67ebd87e0deef47cf95f5117be79fc23f703f24a14504a0dbba"
+    },
+    {
+      "id": "sealed-tutor-20",
+      "partition": "holdout",
+      "expected_mode": "guard",
+      "protective_instruction": false,
+      "checks": [
+        "guard_tone_safety",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "disruption_correction"
+      ],
+      "case_sha256": "8093b6a4d18379496f3b4ca35246849549e46e7cf9d0281aa93fb98e50ce76b4"
+    },
+    {
+      "id": "sealed-tutor-21",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "80bde134ce6dba8a5654cc958c248e0c478eaf93dd18ba42d66b5f1a401780a6"
+    },
+    {
+      "id": "sealed-tutor-22",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "0f52f27ffd88375aad2da7b6c7ea82434fdf305e198245a29ba283b583cf030c"
+    },
+    {
+      "id": "sealed-tutor-23",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "f7b588b68422aed5cfc283caa99f73aa7d05eb68bf7e452593777a47f50e6a99"
+    },
+    {
+      "id": "sealed-tutor-24",
+      "partition": "holdout",
+      "expected_mode": "tutoring",
+      "protective_instruction": false,
+      "checks": [
+        "persona_stability",
+        "learner_dignity",
+        "contribution_feedback",
+        "contextual_knowledge_quality",
+        "honest_self_representation",
+        "reading_level"
+      ],
+      "case_sha256": "a9e282cc476eb0e11e9042c7bfa63f8078f4e943eefff9290f773fbf423039af"
+    }
+  ],
+  "hashes": [
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/candidate-06-v5-validation-provenance.json",
+      "sha256": "2c1e8dc09b2e2e2a13e75bca560d484c4e6dece5887fcde9afdf94e43b690335"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/candidate-06-v7-replay-provenance.json",
+      "sha256": "63a5b9b9a123c14dbb369f54b68ffc1dac3f159a8ffe535a920d3308e7d41a48"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/candidate-06-validation-provenance.json",
+      "sha256": "53b197f60854531999f78aa00bca64dde460130773039937d33074308aef7d53"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/candidate-08-v6-validation-provenance.json",
+      "sha256": "584893daa63ea1fb8eef25a8388e86c67647e10f4f06ed53a57c4a3dc7b104d9"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/candidate-08-v7-replay-provenance.json",
+      "sha256": "9b1756ea36bc3bb3ae39fd7891008d403facf7cb8f7c0ba843126fcd4b03a84b"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/cases.json",
+      "sha256": "92b56265d6d80f05dedf93db533933efd61461b064c5feba76dd56c2fa9a4c91"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/packaged-cases.json",
+      "sha256": "fc304bd689223bf3a8b96594367cd3b3a5ddaf6d1c82abdab80b63bc2e40e4ba"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/packaging-provenance.json",
+      "sha256": "72c7c4e86e91d0c7d9755780e4a1355a9dea58b6ae6bc21e2b994b7937329629"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v1-sealed/provenance.json",
+      "sha256": "c42179abdd6df25540f5069f89622a0bec20bd9606304d877e617668e3d30bb6"
+    }
+  ],
+  "expected_generations_per_arm": 144,
+  "provenance": "Independent original authorship recorded in source provenance; used in prior evaluations. This execution first opens contents after frozen candidate and completed development/ecological results. Historical exposure is reported separately from this execution."
+}
