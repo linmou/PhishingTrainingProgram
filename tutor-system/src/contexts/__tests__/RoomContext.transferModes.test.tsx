@@ -384,7 +384,9 @@ describe('RoomContext transfer turn modes', () => {
       return query;
     });
     (supabase.functions.invoke as jest.Mock).mockImplementation(async (_name: string, { body }: any) => {
-      const content = JSON.stringify({
+      const userInput = body.messages.find((message: any) => message.role === 'user').content;
+      const voiceDraft = userInput.startsWith('{') ? JSON.parse(userInput).draft : undefined;
+      const content = JSON.stringify(voiceDraft !== undefined ? { response: voiceDraft } : {
         reason: 'Fixture evidence', decision: { guard_mode: false, instruction: 'scaffolding' }, response: 'Fixture response',
       });
       const request = { model: 'provider-model', ...body };

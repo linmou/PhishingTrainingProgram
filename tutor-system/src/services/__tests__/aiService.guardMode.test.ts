@@ -67,7 +67,9 @@ describe('Guard Mode AI decision contract', () => {
             decision: { guard_mode: true, instruction: null },
             response: 'Stop repeating that behavior and make a relevant attempt.'
         };
-        const invokeMock = jest.fn().mockImplementation(async (_name, { body }) => completion(body, JSON.stringify(providerDecision)));
+        const invokeMock = jest.fn()
+            .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(providerDecision)))
+            .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify({ response: providerDecision.response })));
 
         const { supabase } = await import('../supabase');
         (supabase.functions.invoke as jest.Mock).mockImplementation(invokeMock);
@@ -243,7 +245,8 @@ describe('Guard Mode AI decision contract', () => {
         const invokeMock = jest
             .fn()
             .mockImplementationOnce(async (_name, { body }) => completion(body, '{"guard_mode":true'))
-            .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(validDecision)));
+            .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(validDecision)))
+            .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify({ response: validDecision.response })));
         const { supabase } = await import('../supabase');
         (supabase.functions.invoke as jest.Mock).mockImplementation(invokeMock);
 
@@ -274,8 +277,8 @@ describe('Guard Mode AI decision contract', () => {
                 suggested_response: validDecision.response
             }
         });
-        expect(invokeMock).toHaveBeenCalledTimes(2);
-        expect(result.generation_provenance.attempts).toHaveLength(2);
+        expect(invokeMock).toHaveBeenCalledTimes(3);
+        expect(result.generation_provenance.attempts).toHaveLength(3);
         expect(result.generation_provenance.attempts[0]).toMatchObject({ ordinal: 1, error: expect.any(String) });
         expect(result.generation_provenance.attempts[1]).not.toHaveProperty('error');
         invokeMock.mock.calls.forEach((call) => {
@@ -304,6 +307,8 @@ describe('final generous tutor wrap-up gate', () => {
         const invoke = supabase.functions.invoke as jest.Mock;
         invoke.mockReset();
         responses.forEach(response => invoke.mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(response))));
+        invoke.mockImplementationOnce(async (_name, { body }) => completion(body,
+            JSON.stringify({ response: JSON.parse(body.messages[1].content).draft })));
         const { TutorSuggestionService } = await import('../aiService');
         const result = await TutorSuggestionService.generateSuggestion(
             [{ role: 'user', content: 'Learner turn', timestamp: 1 }], config,
@@ -314,11 +319,13 @@ describe('final generous tutor wrap-up gate', () => {
 
     it('returns consolidation unchanged when all KPs are covered', async () => {
         const { result, requests } = await run([draft('consolidation')], [{ ...item, status: 'covered' }]);
-        expect(requests).toHaveLength(1);
+        expect(requests).toHaveLength(2);
         expect(result.decision?.instruction).toBe('consolidation');
         expect(result.gate).toMatchObject({ gate_events: [], gate_continuation: false });
         expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: [{
-            ordinal: 1, ...completion(requests[0], JSON.stringify(draft('consolidation'))).data.provenance_attempt,
+            ordinal: 1, stage: 'decision', ...completion(requests[0], JSON.stringify(draft('consolidation'))).data.provenance_attempt,
+        }, {
+            ordinal: 2, stage: 'voice', ...completion(requests[1], JSON.stringify({ response: 'Fixture response' })).data.provenance_attempt,
         }] });
     });
 
@@ -326,7 +333,7 @@ describe('final generous tutor wrap-up gate', () => {
         const { result, requests } = await run([draft('consolidation'), draft('scaffolding')], [{ ...item, status }]);
         const { TUTOR_WRAPUP_GATE } = await import('../ecologicalTutorCall');
         const note = TUTOR_WRAPUP_GATE.regeneration_instruction.replace('{open_kps}', 'KP1 (Point one)');
-        expect(requests).toHaveLength(2);
+        expect(requests).toHaveLength(3);
         expect(requests[1].messages).toEqual([...requests[0].messages, { role: 'system', content: note }]);
         expect(result.gate).toMatchObject({ gate_events: [{ type: 'gate_blocked', candidate: 0, open_kps: [1], disposition: 'regenerate' }], gate_continuation: false });
         expect(result.decision?.guard_reason.length).toBeGreaterThan(draft('scaffolding').reason.length);
@@ -335,14 +342,15 @@ describe('final generous tutor wrap-up gate', () => {
 
     it('returns the final draft marked as continuation after exactly two regenerations', async () => {
         const { result, requests } = await run([draft('consolidation'), draft('consolidation'), draft('consolidation')]);
-        expect(requests).toHaveLength(3);
+        expect(requests).toHaveLength(4);
         expect(result.success).toBe(true);
         expect(result.decision?.instruction).toBe('consolidation');
         expect(result.gate?.gate_continuation).toBe(true);
         expect(result.gate?.gate_events.map(event => event.type === 'gate_blocked' && event.disposition)).toEqual(['regenerate', 'regenerate', 'continuation']);
         expect(requests[2].messages).toEqual(requests[1].messages);
         expect(result.generation_provenance.attempts).toEqual(requests.map((request, index) => ({
-            ordinal: index + 1, ...completion(request, JSON.stringify(draft('consolidation'))).data.provenance_attempt,
+            ordinal: index + 1, stage: index === 3 ? 'voice' : 'decision',
+            ...completion(request, JSON.stringify(index === 3 ? { response: 'Fixture response' } : draft('consolidation'))).data.provenance_attempt,
         })));
     });
 
@@ -350,7 +358,7 @@ describe('final generous tutor wrap-up gate', () => {
         const { result, requests } = await run([draft('consolidation'), draft(instruction), draft(instruction)], [item], {
             'kp-1': { note: 'Observation: expressed; Behavior: missing safe action' }
         });
-        expect(requests).toHaveLength(3);
+        expect(requests).toHaveLength(4);
         expect(result).toMatchObject({ success: true, decision: { guard_mode: false, instruction: 'scaffolding' }, gate: { gate_continuation: true } });
         expect(requests[2].messages[2]).toEqual(requests[1].messages[2]);
         expect(requests[2].messages[1].role).toBe('user');
@@ -370,7 +378,7 @@ describe('final generous tutor wrap-up gate', () => {
 
     it('preserves Guard after a blocked consolidation', async () => {
         const { result, requests } = await run([draft('consolidation'), draft(null, true)]);
-        expect(requests).toHaveLength(2);
+        expect(requests).toHaveLength(3);
         expect(result.decision).toMatchObject({ guard_mode: true, instruction: null });
         expect(result.gate?.gate_events).toHaveLength(1);
         expect(result.gate?.gate_continuation).toBe(false);

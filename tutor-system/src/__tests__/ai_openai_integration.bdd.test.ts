@@ -86,13 +86,14 @@ describe('Qwen API integration through Supabase', () => {
     const invoke = supabase.functions.invoke as jest.Mock;
     invoke.mockImplementation(async (_name: string, { body }: { body: Record<string, unknown> }) => {
       const request = { model: 'qwen3.5-flash', ...body };
-      const output = { choices: [{ message: { content: DECISION }, finish_reason: 'stop' }] };
-      return { data: { content: DECISION, model: 'qwen3.5-flash', finish_reason: 'stop', provenance_attempt: { request, output } }, error: null };
+      const content = invoke.mock.calls.length === 1 ? DECISION : JSON.stringify({ response: RESPONSE });
+      const output = { choices: [{ message: { content }, finish_reason: 'stop' }] };
+      return { data: { content, model: 'qwen3.5-flash', finish_reason: 'stop', provenance_attempt: { request, output } }, error: null };
     });
 
     const { TutorSuggestionService } = await import('../services/aiService');
     const result = await TutorSuggestionService.generateSuggestion([
-      { role: 'user', content: 'Student: Is this message safe?' },
+      { role: 'user', content: 'Student: Is this message safe?', timestamp: 1 },
     ], CONFIG, { assessmentTiming: 'exit' });
 
     expect(result).toMatchObject({ success: true, suggestion: RESPONSE });

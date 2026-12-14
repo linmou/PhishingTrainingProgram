@@ -89,16 +89,20 @@ describe('AI Service provider failure behavior', () => {
     });
 
     it('accepts a successful structured Qwen decision', async () => {
-        const content = JSON.stringify({
+        const decisionContent = JSON.stringify({
             reason: 'The student is examining the sender address.',
             decision: { guard_mode: false, instruction: 'scaffolding' },
             response: 'What makes the sender address look suspicious to you?'
         });
-        mockSupabaseInvoke.mockImplementation(async (_name, { body }) => ({
+        mockSupabaseInvoke.mockImplementation(async (_name, { body }) => {
+            const content = mockSupabaseInvoke.mock.calls.length === 1 ? decisionContent
+                : JSON.stringify({ response: JSON.parse(body.messages[1].content).draft });
+            return {
             data: { content, provenance_attempt: {
                 request: { ...body, model: OAI_MODEL }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
             } }, error: null
-        }));
+            };
+        });
 
         const result = await generateTutorSuggestion('room-123', 'tutor-123');
         expect(result.success).toBe(true);

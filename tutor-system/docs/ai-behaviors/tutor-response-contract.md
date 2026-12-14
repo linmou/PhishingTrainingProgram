@@ -2,7 +2,7 @@
 
 Intent: define the structured decisions, their shared supervisor-facing rationale, learner-facing response, and consumer/validation boundary.
 
-Updated: 2026-12-13. Source baseline: `aaf8f2b6` (generated option shuffle).
+Updated: 2026-12-14. Voice stage added (branch `feat/tutor-voice-stage` from `2fdc7363`). Earlier: 2026-12-13, source baseline `aaf8f2b6` (generated option shuffle).
 Implementation commit ID: `898d685` (integrated components 101-103)
 Status: candidate 11's legacy v2 prompt contract remains implemented. Multi-agent generation is deprecated: production requests normalize stored settings to `single_agent`, and the dedicated Test Rooms template is hidden. The legacy decision grammar and stored-message decoder remain for historical rows. Transfer assessment v3 has persisted server-authoritative attempts, role-safe projections, and an integrated room UI; hosted authorization, live evaluation, and browser acceptance remain pending.
 Behavior specification: [canonical working specification](tutor-behavior-specification.md), SHA-256 `79d9c8673b7a7dd493e8c571e84ae4b3904a422f7c83f919e721b15bee9fd5dd`. The instructional-action categories below were realigned with T01.1, T02.1 and T02.2 on 2026-11-15; field names, enums and serialization are unchanged. The candidate 11 run used specification `06f928db…` and keeps its original contract snapshot.
@@ -68,6 +68,20 @@ Except for `multiagent`, label the first substantive instructional move: correct
 Retry invalid output by default. Reject malformed objects, missing/blank/non-string reason or response, missing required decisions, invalid enums, null instruction in tutoring, and duplicate top-level decision/rationale fields. Permit one format-repair retry (two attempts total), then return `success: false`, an empty suggestion, and the error to the requesting consumer; never infer missing fields from response wording. Retain invalid attempts and retry outcomes in run evidence.
 
 This limit and failure destination reuse [the production retry and error path](../../src/services/aiService.ts). HTTP/network failures do not consume a format-repair retry. The production parser validates the v2 fields and serialized first key before adapting the decision to the existing reviewed-response workflow.
+
+## Voice stage
+
+Owner decision 2026-12-14 ([T05](tutor-behavior-specification.md#t05-role-and-voice-consistency), [T05.1](tutor-behavior-specification.md#t051-voice-rewrite-preserves-meaning), [G03](tutor-behavior-specification.md#g03-serious-and-firm-guard-tone)). After the decision above is final, including the wrap-up gate, a second model call rewrites only the voice of `response`. It always runs.
+
+| Item | Contract |
+| --- | --- |
+| Input | The draft `response`, `decision.guard_mode`, `decision.instruction`, the configured voice (`peer` or `adult`, from `prompt_config.role.role`), and the latest learner message for context. |
+| Voice selection | `guard_mode: true` → the G03 Guard voice; Peer/Adult and other style settings are ignored. Otherwise `prompt_config.role.role === 'low'` selects Peer; every other value, including missing configuration, selects Adult. |
+| Output | One JSON object `{"response": "..."}` with exactly that key and a non-empty string. It may equal the draft. |
+| Invalid output | The same retry policy and failure path as the decision call above. No deterministic comparison runs between draft and voiced response. |
+| Consumers | The voiced text replaces `suggested_response`. `reason` and `decision` are unchanged. Generation provenance keeps both the decision-call and voice-call attempts with `stage: 'decision'` or `stage: 'voice'` and continuous ordinals, so the draft and the voiced response stay inspectable. The HTML report displays each stage. |
+
+Local implementation and deterministic verification: [2026-12-14 voice-stage record](../doc_update_record/documentation_update_record_v2026_12_14_tutor_voice_stage.md). Real-model voice quality remains unverified.
 
 ## Evaluation
 

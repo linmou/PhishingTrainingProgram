@@ -129,7 +129,7 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
     const flags: string[] = [];
     if (entry.tutor_action === 'modified' || entry.tutor_action === 'rejected') flags.push(`Teacher ${entry.tutor_action} a draft`);
     if (attempts.some(attempt => attempt.error)) flags.push('Provider attempt recorded an error');
-    if (attempts.length > 1) flags.push(`${attempts.length} provider attempts (retry or redraft)`);
+    if (attempts.length > 1) flags.push(`${attempts.length} provider attempts`);
     if ((draftCounts.get(entry.parent_message_id) ?? 0) > 1) flags.push('Multiple reviewed drafts for the same learner message');
     const reason = entry.guard_reason ?? '';
     const gateIndex = reason.indexOf('CONSOLIDATION GATE:');
@@ -146,7 +146,7 @@ export function buildRoomHtmlReport(data: RoomExportData, meta: { title?: string
     }
     const attemptHtml = entry.generation_provenance ? `<div class="provenance"><h3>Generation attempts</h3>${attempts.map((attempt, index) => {
       const request = record(attempt.request);
-      return `<div class="attempt">${tag(`Attempt ${attempt.ordinal ?? index + 1}`)}${tag(request.model ?? provenance.model ?? 'Model unavailable')}
+      return `<div class="attempt">${tag(`Attempt ${attempt.ordinal ?? index + 1}`)}${attempt.stage ? tag(attempt.stage) : ''}${tag(request.model ?? provenance.model ?? 'Model unavailable')}
         ${attempt.error ? `<div class="alert">${escapeText(attempt.error)}</div>` : ''}
         ${details('Full request messages', request.messages ?? [])}${details('Full request', attempt.request)}${details('Raw output', attempt.output ?? null)}</div>`;
     }).join('') || '<p class="muted">No attempts recorded.</p>'}</div>` : '';

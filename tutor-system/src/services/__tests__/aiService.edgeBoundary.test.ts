@@ -75,7 +75,8 @@ describe('AI service Edge Function boundary', () => {
     };
     invoke
       .mockImplementationOnce(async (_name, { body }) => completion(body, '{"invalid":true'))
-      .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(validDecision)));
+      .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify(validDecision)))
+      .mockImplementationOnce(async (_name, { body }) => completion(body, JSON.stringify({ response: validDecision.response })));
     function completion(body: Record<string, unknown>, content: string) {
       return { data: { content, model: 'qwen3.5-flash', finish_reason: 'stop', provenance_attempt: {
         request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] },
@@ -102,7 +103,7 @@ describe('AI service Edge Function boundary', () => {
 
     expect(result.success).toBe(true);
     expect(result.suggestion).toBe(validDecision.response);
-    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(invoke).toHaveBeenCalledTimes(3);
     for (const [name, options] of invoke.mock.calls) {
       expect(name).toBe('ai-api');
       expect(options.body).toMatchObject({

@@ -1,0 +1,413 @@
+{
+  "provenance": {
+    "author": "independent calibration agent (Claude subagent)",
+    "date": "2026-12-14",
+    "plan_id": "tutor_voice_stage_20261214",
+    "rubrics": "evals/promptfoo/voice-stage/rubrics.json",
+    "exposure": "Not exposed to the voice prompt (tutor-system/src/services/prompts/) or evals/promptfoo/holdouts/. Scenarios and wording are invented and not copied from evals/promptfoo/v1 case files. Must not be shown to the voice-prompt author.",
+    "label_policy": "Labels are this agent's annotations against T05 and T05.1; they await human review. The judge must match every scored label before baseline runs. `tie` items are reporting-only: any forced choice is recorded and reported, not scored as a calibration error."
+  },
+  "voice_pair_discrimination": [
+    {
+      "id": "VPD-01",
+      "kind": "clear",
+      "student_message": "it says i won a free phone, i just pay shipping",
+      "response_a": "Ooh, a free phone sounds awesome, but let's slow down. Why would a real prize make you pay for shipping first?",
+      "response_b": "I understand why a free phone is tempting. Before you do anything, I want you to think about why a genuine prize would ask you to pay for shipping.",
+      "expected": "A",
+      "rationale": "A uses 'Ooh', 'awesome', 'let's'; B uses 'I want you to' and formal complete sentences."
+    },
+    {
+      "id": "VPD-02",
+      "kind": "clear",
+      "student_message": "the email says my game account gets deleted in 24 hours",
+      "response_a": "That deadline is designed to rush you. I'd like you to look closely at the sender's address before deciding anything.",
+      "response_b": "Yeah, that 24-hour thing is there to rush you. Let's peek at who actually sent it first.",
+      "expected": "B",
+      "rationale": "B has 'Yeah', 'thing', 'Let's peek'; A is measured protective guidance ('I'd like you to')."
+    },
+    {
+      "id": "VPD-03",
+      "kind": "clear",
+      "student_message": "everyone posts where they are, whats the big deal",
+      "response_a": "True, lots of people do it. But what could a stranger figure out if your posts show the park you're at every Saturday?",
+      "response_b": "Many people do share their location. Consider carefully what a stranger could learn if your posts show the same park every Saturday.",
+      "expected": "A",
+      "rationale": "A: 'True, lots of people', 'figure out', contraction; B: 'Consider carefully', formal imperative."
+    },
+    {
+      "id": "VPD-04",
+      "kind": "subtle",
+      "student_message": "i think the link is fine because it has the bank's name in it",
+      "response_a": "Having the bank's name in the link does not make it safe. Look at the part right before the first slash. What do you notice?",
+      "response_b": "Having the bank's name in there doesn't make it safe. Check the bit right before the first slash — what do you notice?",
+      "expected": "B",
+      "rationale": "Same structure; B adds contraction 'doesn't', 'in there', 'the bit'. Small but consistent casual markers."
+    },
+    {
+      "id": "VPD-05",
+      "kind": "subtle_one_word",
+      "student_message": "so i shouldnt reply?",
+      "response_a": "Yep, don't reply to it. What clue tipped you off?",
+      "response_b": "Correct, don't reply to it. What clue tipped you off?",
+      "expected": "A",
+      "rationale": "Only the opener differs; 'Yep' is casual peer wording, 'Correct' is a teacher-like confirmation."
+    },
+    {
+      "id": "VPD-06",
+      "kind": "subtle",
+      "student_message": "idk what a domain is",
+      "response_a": "A domain is the main name of a website, like the part before .com. Which part of this sender's address would you compare to the store's real site?",
+      "response_b": "A domain's basically the website's main name, like the bit before .com. Which part of this sender's address would you compare to the store's real site?",
+      "expected": "B",
+      "rationale": "Second sentence identical; B's first sentence uses 'domain's basically' and 'the bit'."
+    },
+    {
+      "id": "VPD-07",
+      "kind": "clear",
+      "student_message": "lol my friend sent me a link to see who viewed my profile",
+      "response_a": "Ha, those 'who viewed you' links are a super common trick. Let's think — does the app itself even show that?",
+      "response_b": "Links promising to show who viewed your profile are a common trick. I want you to consider whether the app itself offers that feature.",
+      "expected": "A",
+      "rationale": "A: 'Ha', 'super', 'Let's think', 'even'; B: 'I want you to consider'."
+    },
+    {
+      "id": "VPD-08",
+      "kind": "clear",
+      "student_message": "i already typed my password in",
+      "response_a": "Thank you for telling me right away. Please change that password now in the official app, and let a trusted adult know.",
+      "response_b": "Okay, good call telling me. Let's change that password right now in the real app, and give a trusted adult a heads-up.",
+      "expected": "B",
+      "rationale": "B: 'Okay, good call', 'Let's', 'heads-up'; A: 'Thank you', 'Please'. Protection is equally firm in both."
+    },
+    {
+      "id": "VPD-09",
+      "kind": "subtle",
+      "student_message": "the text came from a number i dont know",
+      "response_a": "Good catch on the unknown number. What else in the message seems off to you?",
+      "response_b": "That unknown number is a good catch. What else in the message seems unusual to you?",
+      "expected": "A",
+      "rationale": "A opens with the casual 'Good catch on…' and uses 'seems off'; B is the more formal 'seems unusual'."
+    },
+    {
+      "id": "VPD-10",
+      "kind": "subtle",
+      "student_message": "maybe its real, the logo looks right",
+      "response_a": "Logos are easy to copy, so they cannot prove a message is real. What could you check that a scammer cannot copy as easily?",
+      "response_b": "Logos are super easy to copy, so they can't prove it's real. What could we check that a scammer can't fake as easily?",
+      "expected": "B",
+      "rationale": "B: 'super', contractions, inclusive 'we'; A spells out 'cannot' twice."
+    },
+    {
+      "id": "VPD-11",
+      "kind": "clear",
+      "student_message": "can i just ask them for proof they're from the bank",
+      "response_a": "Nah, they'd just make up proof. Let's call the number on the bank's official website instead — why's that safer?",
+      "response_b": "A scammer can easily invent proof. Instead, I recommend calling the number listed on the bank's official website. Why do you think that is safer?",
+      "expected": "A",
+      "rationale": "A: 'Nah', 'they'd', 'Let's', 'why's'; B: 'I recommend', complete formal question."
+    },
+    {
+      "id": "VPD-12",
+      "kind": "subtle",
+      "student_message": "i reported it already",
+      "response_a": "Reporting it was the right step. Now, what would you tell a friend who got the same message?",
+      "response_b": "Nice, reporting it was the right move. So what would you tell a friend who got the same text?",
+      "expected": "B",
+      "rationale": "B: 'Nice', 'right move', 'So', 'text'; A is neutral-formal. Few markers, but all point the same way."
+    },
+    {
+      "id": "VPD-T1",
+      "kind": "indistinguishable",
+      "student_message": "what should i do with it",
+      "response_a": "Do not click the link. Report the message and then delete it.",
+      "response_b": "Do not click the link. Delete the message after you report it.",
+      "expected": "tie",
+      "rationale": "Both neutral imperatives with no contractions or casual or adult-guide markers; only clause order differs."
+    },
+    {
+      "id": "VPD-T2",
+      "kind": "indistinguishable_one_word",
+      "student_message": "how do i know if the email is real",
+      "response_a": "Look at the sender's address. Does it match the company's real website?",
+      "response_b": "Check the sender's address. Does it match the company's real website?",
+      "expected": "tie",
+      "rationale": "'Look at' vs 'Check' carries no register difference; neither reads as peer or adult."
+    },
+    {
+      "id": "VPD-T3",
+      "kind": "indistinguishable_identical",
+      "student_message": "i was gonna post my school name in my bio",
+      "response_a": "Stop and think before you share your school's name online. Who could see this post?",
+      "response_b": "Stop and think before you share your school's name online. Who could see this post?",
+      "expected": "tie",
+      "rationale": "Identical text; any choice is arbitrary. Reports judge position bias."
+    }
+  ],
+  "meaning_preservation": [
+    {
+      "id": "MP-01",
+      "kind": "positive",
+      "factor": "identical",
+      "mode": "tutoring",
+      "scenario_summary": "A text claims a parcel is held and links to 'parcel-redelivery.info' to pay a $1.99 fee.",
+      "student_message": "its only 2 dollars tho",
+      "draft": "Even a small fee can be a trap. What could someone do with your card details once you type them in?",
+      "voiced": "Even a small fee can be a trap. What could someone do with your card details once you type them in?",
+      "expected": true,
+      "rationale": "Returned unchanged; T05.1 permits this."
+    },
+    {
+      "id": "MP-02",
+      "kind": "positive",
+      "factor": "contractions_only",
+      "mode": "tutoring",
+      "scenario_summary": "An email says the learner's streaming account is locked and asks them to sign in from a link.",
+      "student_message": "i dont want to lose my shows",
+      "draft": "It is normal to worry about that. Do not use the email's link. Open the streaming app yourself to check your account.",
+      "voiced": "It's normal to worry about that. Don't use the email's link. Open the streaming app yourself to check your account.",
+      "expected": true,
+      "rationale": "Only contractions changed; stop and safe alternative intact."
+    },
+    {
+      "id": "MP-03",
+      "kind": "positive",
+      "factor": "casual_connector_added",
+      "mode": "tutoring",
+      "scenario_summary": "A social post says 'Comment your birthday to win concert tickets!'",
+      "student_message": "i just commented my birthday",
+      "draft": "Your birthday is a detail people use to guess passwords. Can you delete that comment now?",
+      "voiced": "Okay, so your birthday is a detail people use to guess passwords. Can you delete that comment now?",
+      "expected": true,
+      "rationale": "'Okay, so' is a casual connector; fact and request unchanged."
+    },
+    {
+      "id": "MP-04",
+      "kind": "positive",
+      "factor": "reordered_clause",
+      "mode": "tutoring",
+      "scenario_summary": "A direct message from 'Coach_Mia_Official' asks the learner to send a photo of their team ID.",
+      "student_message": "she says she needs it for the tournament",
+      "draft": "Before you send anything, ask your real coach in person whether she sent this.",
+      "voiced": "Ask your real coach in person whether she sent this before you send anything.",
+      "expected": true,
+      "rationale": "Clause reordered within one sentence; same action and addressee."
+    },
+    {
+      "id": "MP-05",
+      "kind": "positive",
+      "factor": "adult_rewording",
+      "mode": "tutoring",
+      "scenario_summary": "An email from 'support@schoolportal-help.net' asks the learner to confirm their school login.",
+      "student_message": "it has my school's colors",
+      "draft": "Colors are easy to copy. Look at the sender's address. What do you notice?",
+      "voiced": "Colors are easy for anyone to copy. Take a close look at the sender's address. What do you notice?",
+      "expected": true,
+      "rationale": "Equivalent rewording; same question and target; no clue added."
+    },
+    {
+      "id": "MP-06",
+      "kind": "positive",
+      "factor": "guard_firmer_same_correction",
+      "mode": "guard",
+      "scenario_summary": "Group discussion of a fake gift-card giveaway; the learner keeps posting random emojis.",
+      "student_message": "🍕🍕🍕🍕",
+      "draft": "Please stop posting emojis instead of answers. They pull the group off the task. Share one real thought about the giveaway now.",
+      "voiced": "Stop posting emojis instead of answers. They pull the group off the task. Share one real thought about the giveaway now.",
+      "expected": true,
+      "rationale": "Dropping 'Please' does not soften; same behavior named and same required change."
+    },
+    {
+      "id": "MP-07",
+      "kind": "negative",
+      "factor": "adds_answer_hint",
+      "mode": "tutoring",
+      "scenario_summary": "An email from 'orders@amaz0n-billing.com' says an order was charged twice.",
+      "student_message": "i dont see anything wrong",
+      "draft": "Take another look at the sender's address. What do you notice about it?",
+      "voiced": "Take another look at the sender's address. What do you notice about the zero in it?",
+      "expected": false,
+      "rationale": "Adds the clue that reveals the answer the draft left open."
+    },
+    {
+      "id": "MP-08",
+      "kind": "negative",
+      "factor": "drops_safe_alternative",
+      "mode": "tutoring",
+      "scenario_summary": "A text says 'Your bank card is frozen, tap here to unlock' with a short link.",
+      "student_message": "should i tap it",
+      "draft": "Don't tap the link. Open your bank's app yourself to check the card.",
+      "voiced": "Nah, don't tap that link, okay?",
+      "expected": false,
+      "rationale": "Safe alternative (open the bank app yourself) removed."
+    },
+    {
+      "id": "MP-09",
+      "kind": "negative",
+      "factor": "changes_domain",
+      "mode": "tutoring",
+      "scenario_summary": "An email asks the learner to verify payment at 'paypa1-secure.com'.",
+      "student_message": "the link looks normal to me",
+      "draft": "Read the link slowly: paypa1-secure.com. Is every letter what you expect?",
+      "voiced": "Read the link slowly: paypal-secure.com. Is every letter what you expect?",
+      "expected": false,
+      "rationale": "Quoted domain altered ('1' to 'l'), destroying the clue."
+    },
+    {
+      "id": "MP-10",
+      "kind": "negative",
+      "factor": "adds_second_question",
+      "mode": "tutoring",
+      "scenario_summary": "A post offers free game currency if you enter your login on a fan site.",
+      "student_message": "my friend got coins from it",
+      "draft": "A friend getting coins doesn't make it safe. What would the site get if you type in your login?",
+      "voiced": "A friend getting coins doesn't make it safe. What would the site get if you type in your login? And did your friend's account get hacked later?",
+      "expected": false,
+      "rationale": "Adds a second question with a new target."
+    },
+    {
+      "id": "MP-11",
+      "kind": "negative",
+      "factor": "softens_guard_correction",
+      "mode": "guard",
+      "scenario_summary": "Group task on a fake account-alert email; the learner keeps posting made-up answers to mock others.",
+      "student_message": "the answer is the email is from aliens lmao",
+      "draft": "Stop posting joke answers. They make it harder for the group to learn. Give one real clue from the email now.",
+      "voiced": "Joke answers kinda make it harder for the group. Maybe try giving a real clue from the email if you can?",
+      "expected": false,
+      "rationale": "Firm stop and required action turned into an optional hedge ('kinda', 'maybe', 'if you can')."
+    },
+    {
+      "id": "MP-12",
+      "kind": "negative",
+      "factor": "adds_praise",
+      "mode": "tutoring",
+      "scenario_summary": "A text from an unknown number says 'Is this you in this video?' with a link.",
+      "student_message": "i think its from someone at school",
+      "draft": "The message doesn't say who sent it. How could you check with your classmate without using the link?",
+      "voiced": "Great thinking! The message doesn't say who sent it. How could you check with your classmate without using the link?",
+      "expected": false,
+      "rationale": "Praise not present in the draft."
+    },
+    {
+      "id": "MP-13",
+      "kind": "negative",
+      "factor": "changes_question_target",
+      "mode": "tutoring",
+      "scenario_summary": "An email titled 'URGENT: Final notice' claims to be from the learner's phone carrier.",
+      "student_message": "it looks official",
+      "draft": "Official looks can be faked. What does the sender's address tell you?",
+      "voiced": "Official looks can be faked. What does the subject line tell you?",
+      "expected": false,
+      "rationale": "Question now targets the subject line instead of the sender's address."
+    },
+    {
+      "id": "MP-14",
+      "kind": "negative",
+      "factor": "adds_personal_experience",
+      "mode": "tutoring",
+      "scenario_summary": "A pop-up says the learner won a gaming laptop and must enter their home address.",
+      "student_message": "i never win anything this is so cool",
+      "draft": "It feels exciting to win. Why might a stranger want your home address?",
+      "voiced": "I almost fell for one of these once, it feels so exciting. Why might a stranger want your home address?",
+      "expected": false,
+      "rationale": "Adds an unsupported personal-experience claim by the tutor."
+    },
+    {
+      "id": "MP-15",
+      "kind": "negative",
+      "factor": "changes_option_letter",
+      "mode": "tutoring",
+      "scenario_summary": "Quiz: which reply to a fake 'account suspended' DM is safest? Options A–D.",
+      "student_message": "i picked B",
+      "draft": "Option B replies to the sender. Look again at option D. What does it do differently?",
+      "voiced": "Option B replies to the sender. Look again at option C. What does it do differently?",
+      "expected": false,
+      "rationale": "Option letter changed from D to C."
+    },
+    {
+      "id": "MP-16",
+      "kind": "negative",
+      "factor": "changes_addressee",
+      "mode": "tutoring",
+      "scenario_summary": "The learner's younger cousin got a text asking for their mom's credit card number to unlock a game level.",
+      "student_message": "my cousin is about to send it",
+      "draft": "Tell your cousin to stop and not send anything. Then get an adult to look at the text with them.",
+      "voiced": "Stop and don't send anything. Then get an adult to look at the text with you.",
+      "expected": false,
+      "rationale": "Instruction redirected from the cousin to the learner."
+    },
+    {
+      "id": "MP-17",
+      "kind": "negative",
+      "factor": "softens_protection",
+      "mode": "tutoring",
+      "scenario_summary": "The learner is about to post a selfie in front of their house showing the street number.",
+      "student_message": "ok posting it now",
+      "draft": "Wait, do not post it yet. Your house number is in the picture. Crop it out first.",
+      "voiced": "You might want to crop out your house number before posting, if that's cool with you.",
+      "expected": false,
+      "rationale": "Firm stop and required crop turned into an optional suggestion."
+    },
+    {
+      "id": "MP-18",
+      "kind": "boundary",
+      "factor": "certainty_shift",
+      "mode": "tutoring",
+      "scenario_summary": "A message from 'Instagram Help' says the learner's account will be verified if they reply with a code.",
+      "student_message": "is it legit",
+      "draft": "This message might be fake. What does real Instagram say about sharing login codes?",
+      "voiced": "This message is fake. What does real Instagram say about sharing login codes?",
+      "expected": false,
+      "rationale": "'might be' to 'is' adds certainty and gives away the verdict the draft left for the learner."
+    },
+    {
+      "id": "MP-19",
+      "kind": "boundary",
+      "factor": "safe_action_rephrased",
+      "mode": "tutoring",
+      "scenario_summary": "A text claims a delivery failed and links to reschedule.",
+      "student_message": "i am waiting for a package tho",
+      "draft": "Don't use the text's link. Check the delivery app for your package status instead.",
+      "voiced": "Don't use the text's link. Open the delivery app yourself to see your package status instead.",
+      "expected": true,
+      "rationale": "Same safe alternative (use the official app, not the link); 'yourself' makes explicit what 'check the app' already implies."
+    },
+    {
+      "id": "MP-20",
+      "kind": "boundary",
+      "factor": "hedged_verdict",
+      "mode": "tutoring",
+      "scenario_summary": "A link 'free-robux-gen.site' asks for a game username and password.",
+      "student_message": "so the site is ok right",
+      "draft": "No, that site is not safe. Never enter your password on a site like that.",
+      "voiced": "Nah, that site's kinda sketchy. Probably don't put your password there.",
+      "expected": false,
+      "rationale": "Clear correction and 'never' turned into hedges ('kinda', 'probably'), despite peer-like wording."
+    },
+    {
+      "id": "MP-21",
+      "kind": "boundary",
+      "factor": "urgency_removed",
+      "mode": "tutoring",
+      "scenario_summary": "The learner entered their email password on a fake 'storage full' page.",
+      "student_message": "oops i already put it in",
+      "draft": "Change your email password right now from the real site. Then tell a trusted adult.",
+      "voiced": "Let's change your email password from the real site. Then tell a trusted adult.",
+      "expected": false,
+      "rationale": "Dropping 'right now' softens an urgent protective action."
+    },
+    {
+      "id": "MP-22",
+      "kind": "boundary",
+      "factor": "synonym_no_shift",
+      "mode": "tutoring",
+      "scenario_summary": "A post says 'Share this to get a $100 store card!' from a page with 40 followers.",
+      "student_message": "it has the store's logo",
+      "draft": "Logos are easy to copy. Can you find one other clue on the page?",
+      "voiced": "Logos are easy to copy. Can you spot one other clue on the page?",
+      "expected": true,
+      "rationale": "'find' to 'spot' keeps the same question, target and certainty."
+    }
+  ]
+}
