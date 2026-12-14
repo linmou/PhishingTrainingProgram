@@ -2,7 +2,7 @@
 
 Intent: define the structured decisions, their shared supervisor-facing rationale, learner-facing response, and consumer/validation boundary.
 
-Updated: 2026-11-15. Source baseline: `8cf3259`.
+Updated: 2026-12-13. Source baseline: `aaf8f2b6` (generated option shuffle).
 Implementation commit ID: `898d685` (integrated components 101-103)
 Status: candidate 11's legacy v2 prompt contract remains implemented. Multi-agent generation is deprecated: production requests normalize stored settings to `single_agent`, and the dedicated Test Rooms template is hidden. The legacy decision grammar and stored-message decoder remain for historical rows. Transfer assessment v3 has persisted server-authoritative attempts, role-safe projections, and an integrated room UI; hosted authorization, live evaluation, and browser acceptance remain pending.
 Behavior specification: [canonical working specification](tutor-behavior-specification.md), SHA-256 `79d9c8673b7a7dd493e8c571e84ae4b3904a422f7c83f919e721b15bee9fd5dd`. The instructional-action categories below were realigned with T01.1, T02.1 and T02.2 on 2026-11-15; field names, enums and serialization are unchanged. The candidate 11 run used specification `06f928db…` and keeps its original contract snapshot.
@@ -150,7 +150,7 @@ The assessment generator returns this private draft:
 }
 ```
 
-The separate message-analysis operation classifies each persisted learner contribution against that room's approved targets, recording supported initial, direct-understanding, contradiction, spontaneous-transfer, and post-repair evidence through server-owned learning events. The assessment generator cannot choose tutoring or Guard. Its validator rejects unknown targets or evidence IDs, missing or blank fields, invalid options or keys, and invalid rendering. The shared tutor retains its tutoring/Guard contract and runs when no assessment is due.
+The separate message-analysis operation classifies each persisted learner contribution against that room's approved targets, recording supported initial, direct-understanding, contradiction, spontaneous-transfer, and post-repair evidence through server-owned learning events. The assessment generator cannot choose tutoring or Guard. Its validator rejects unknown targets or evidence IDs, missing or blank fields, invalid options or keys, and invalid rendering. After validation, the server shuffles the generated option order, relabels the options A–D and remaps `correct_option_ids`, so the answer position does not follow the model's bias toward A/B. The generator must therefore refer to options by content, never by letter or position. Tutor-reviewed drafts keep the order the tutor sends. The shared tutor retains its tutoring/Guard contract and runs when no assessment is due.
 
 Component 101 keeps the resolver pure: component 102 supplies and persists the server-owned `TransferAttemptSnapshot`, then projects the returned state by role. The learner-facing assessment shape omits the answer key, learner-safe explanation, and transfer basis. A valid selection is processed deterministically; an optional explanation cannot overturn an exact selection. Clarification leaves the question open, while assistance cancels it without issuing a failing grade.
 

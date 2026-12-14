@@ -1,7 +1,9 @@
 #!/usr/bin/env -S deno test --allow-env --allow-net
 // Test responsibility: verify the trusted handler's authorization, projection, provider, and CAS boundaries.
 
-import { createAssessmentApiHandler, createDefaultDependencies, type AssessmentApiDependencies } from './index.ts';
+import { createAssessmentApiHandler, createDefaultDependencies, shuffleAssessmentOptions, type AssessmentApiDependencies } from './index.ts';
+import { validateAssessmentDraft } from '../../../src/services/assessmentValidation.ts';
+import { renderAssessment } from '../../../src/services/assessmentRendering.ts';
 import { resolveTransferAnswer } from '../../../src/services/transferAssessmentOrchestrator.ts';
 
 function assert(condition: unknown, message = 'assertion failed'): asserts condition {
@@ -583,6 +585,84 @@ function validProviderPayload(): Record<string, unknown> {
     }) } }],
   };
 }
+
+// Covers assessment-api/index.ts: shuffle keeps rendering consistent and preserves correct texts, metadata and input for 1-3 keys.
+for (const correctIds of [['A'], ['A', 'C'], ['A', 'B', 'C']]) {
+  Deno.test(`option shuffle preserves ${correctIds.length} correct answers and does not mutate the draft`, () => {
+    const provider = validProviderPayload() as { choices: Array<{ message: { content: string } }> };
+    const content = JSON.parse(provider.choices[0].message.content);
+    content.assessment.selection_type = correctIds.length === 1 ? 'single' : 'multiple';
+    content.assessment.correct_option_ids = correctIds;
+    const draft = validateAssessmentDraft(content, { knownItemIds: ['item-1'], knownMessageIds: ['focus-1'] });
+    const before = structuredClone(draft);
+    const correctTexts = draft.assessment.options.filter(option =>
+      correctIds.includes(option.id)).map(option => option.text).sort();
+
+    for (const random of [() => 0, () => 0.999999]) {
+      const shuffled = shuffleAssessmentOptions(draft, random);
+      const { options, correct_option_ids, rendered_text } = shuffled.assessment;
+      assertEquals(options.map(option => option.id), ['A', 'B', 'C', 'D']);
+      assertEquals(options.map(option => option.text).sort(), before.assessment.options.map(option => option.text).sort());
+      assertEquals(options.filter(option => correct_option_ids.includes(option.id)).map(option => option.text).sort(), correctTexts);
+      assertEquals(correct_option_ids, [...correct_option_ids].sort());
+      assertEquals(rendered_text, renderAssessment(shuffled.assessment));
+      assertEquals(shuffled, { ...before, assessment: { ...before.assessment, options, correct_option_ids, rendered_text } });
+      assertEquals(draft, before);
+    }
+    const moved = shuffleAssessmentOptions(draft, () => 0);
+    assertEquals(moved.assessment.options.map(option => option.text), ['Verify', 'Reply', 'Forward', 'Click']);
+    assert(moved.assessment.correct_option_ids.includes('D'));
+    assert(moved.assessment.rendered_text.split('\n').includes('D. Click'));
+  });
+}
+
+// Covers assessment-api/index.ts: seeded shuffles can place the original correct answer at every position.
+Deno.test('option shuffle reaches all four correct-answer positions', () => {
+  const provider = validProviderPayload() as { choices: Array<{ message: { content: string } }> };
+  const draft = validateAssessmentDraft(JSON.parse(provider.choices[0].message.content), {
+    knownItemIds: ['item-1'], knownMessageIds: ['focus-1'],
+  });
+  let seed = 42;
+  const random = () => {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    return seed / 0x100000000;
+  };
+  const positions = new Set<string>();
+  for (let i = 0; i < 128; i += 1) {
+    const { options, correct_option_ids } = shuffleAssessmentOptions(draft, random).assessment;
+    assertEquals(options.find(option => option.id === correct_option_ids[0])?.text, 'Verify');
+    positions.add(correct_option_ids[0]);
+  }
+  assertEquals([...positions].sort(), ['A', 'B', 'C', 'D']);
+});
+
+// Covers assessment-api/index.ts prepareAssessment: provider A remains correct after server relabeling.
+Deno.test('prepare_turn shuffles the generated draft and preserves the provider correct option text', async () => {
+  const provider = validProviderPayload() as { choices: Array<{ message: { content: string } }> };
+  const content = JSON.parse(provider.choices[0].message.content);
+  content.assessment.correct_option_ids = ['A'];
+  provider.choices[0].message.content = JSON.stringify(content);
+  const handler = createAssessmentApiHandler(dependencies({
+    env: name => ({ OAI_API_KEY: 'test', OAI_BASE_URL: 'https://provider.invalid/v1', OAI_MODEL: 'test-model' } as Record<string, string>)[name],
+    fetch: async () => new Response(JSON.stringify(provider), { status: 200 }),
+  }));
+  const originalRandom = Math.random;
+  Math.random = () => 0;
+  try {
+    const response = await handler(request('prepare_turn', {
+      room_id: 'room-1', checklist_id: 'checklist-1', focus_student_message_id: 'focus-1',
+    }));
+    assertEquals(response.status, 200);
+    const draft: ReturnType<typeof validateAssessmentDraft> = (await response.json()).data.assessment_draft;
+    assertEquals(draft.assessment.correct_option_ids, ['D']);
+    assertEquals(draft.assessment.options.find(option => option.id === 'D')?.text, content.assessment.options[0].text);
+    assertEquals(draft.assessment.options.map(option => option.id), ['A', 'B', 'C', 'D']);
+    assertEquals(draft.assessment.rendered_text, renderAssessment(draft.assessment));
+    assert(draft.assessment.rendered_text.split('\n').includes(`D. ${content.assessment.options[0].text}`));
+  } finally {
+    Math.random = originalRandom;
+  }
+});
 
 Deno.test('room entry grants the first student the learner seat and returns observer access afterward', async () => {
   const calls: Array<{ name: string; args: Record<string, unknown> }> = [];
