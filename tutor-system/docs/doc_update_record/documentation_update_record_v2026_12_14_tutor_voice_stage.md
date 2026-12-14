@@ -2,13 +2,13 @@
 
 Intent: record the local implementation, exact validation scope, and remaining verification limits for the compulsory tutor voice call.
 
-Updated: 2026-12-14. Branch: `feat/tutor-voice-stage`. Source baseline: `2fdc73633422119fd5112f073b61f3b98fe2f9ad`; implementation is the working-tree diff.
+Updated: 2026-12-14. Branch: `feat/tutor-voice-stage`. Owner-decision revision baseline: `c3cca52e8f9fc71bc63646b994ad0475cb55eb86`; revision is the working-tree diff. Original implementation baseline: `2fdc73633422119fd5112f073b61f3b98fe2f9ad`.
 
 ## Result
 
-`TutorSuggestionService.generateSuggestion` voices the final decision after the wrap-up gate, including its scripted and exhausted-regeneration continuations. The pure message builder selects Guard first, then Peer for role `low`, otherwise Adult. It sends the draft, mode, instruction and latest learner message; only `suggested_response` changes in the decision object.
+`TutorSuggestionService.generateSuggestion` voices the final decision after the wrap-up gate, including its scripted and exhausted-regeneration continuations. The pure message builder selects Guard first, then Peer for role `low`, otherwise Adult. It sends `{ draft, guard_mode, instruction, recent_tutor_replies }`; only `suggested_response` changes in the decision object. Recent replies come from the same `AIContextMessage[]` used by the decision call: filter `role === 'assistant'` with non-whitespace content, take the last two in conversation order (oldest first), and preserve each content string exactly. Empty history or no qualifying replies produces `[]`. `simplifiedAIContext.ts` maps persisted tutor messages to assistant messages; their existing prefixes and formatting are preserved.
 
-The voice call uses the existing `ai-api` provider route, generation settings and JSON response mode. Its parser accepts exactly one non-empty `response` string. Format failures get the existing two-attempt limit with an appended voice-format repair instruction. Provider/network failures use the existing unsuccessful suggestion result. Provenance preserves exact provider request/output/error records with continuous ordinals and decision/voice stage labels. The HTML report exposes these labels.
+The voice call uses the existing `ai-api` provider route and JSON response mode, with temperature 0.8. Decision calls use temperature 0.3; both use `max_tokens: 600` and `enable_thinking: false`. Its parser accepts exactly one non-empty `response` string. Format failures get the existing two-attempt limit with an appended voice-format repair instruction. Provider/network failures use the existing unsuccessful suggestion result. Provenance preserves exact provider request/output/error records with continuous ordinals and decision/voice stage labels. The HTML report exposes these labels.
 
 The full prompt is maintained in [tutorVoicePrompt.ts](../../src/services/prompts/tutorVoicePrompt.ts). Behavior requirements are T05, T05.1, G03, T07 and T08; the [response contract](../ai-behaviors/tutor-response-contract.md#voice-stage) records the runtime mapping and serialization.
 
@@ -23,7 +23,29 @@ The full prompt is maintained in [tutorVoicePrompt.ts](../../src/services/prompt
 - Existing workflow suites: `src/__tests__/ai_assistant.bdd.test.tsx`, `src/__tests__/ai_openai_integration.bdd.test.ts`, `src/__tests__/ai_suggestion_tracking.bdd.test.tsx`, `src/contexts/__tests__/RoomContext.transferModes.test.tsx`, `src/contexts/__tests__/roomHtmlReport.test.ts`.
 - `docs/ai-behaviors/tutor-response-contract.md` and this record.
 
-## Validation
+## Owner-decision revision: 2026-12-14 decisions 6–9
+
+Changed factors: the voice payload uses two recent tutor replies as its dialogue context; voice temperature is 0.8; the system prompt combines the common policy, the owner's verbatim VARIATION text, and exactly one Guard/Peer/Adult paragraph. Peer and Adult use the owner's verbatim replacement text. The common policy's content-handling sentence now refers to the draft and recent replies. VARIATION permits shortening or merging acknowledgment while retaining what the draft credits (T05.1).
+
+Revision files: `src/services/prompts/tutorVoicePrompt.ts`, `src/services/aiService.ts`, `src/services/__tests__/tutorVoicePrompt.test.ts`, `src/services/__tests__/aiService.voiceStage.test.ts`, `src/services/__tests__/aiService.edgeBoundary.test.ts`, and this record. The response contract's existing Input and Consumers rows match the implementation.
+
+Commands ran from `tutor-system/`:
+
+```sh
+rtk proxy npx tsc --noEmit -p .
+rtk proxy node /private/tmp/tutor-voice-revision-typecheck.cjs
+rtk proxy env OAI_MODEL=qwen3.8-flash CI=true npm test -- --watchAll=false src/services src/__tests__ src/contexts --silent
+```
+
+TypeScript exits 2: **427 diagnostics, compared with 427 at HEAD; zero added diagnostics**. The comparison compiler host overlays the five changed TypeScript files with their HEAD contents in memory, using the same installed dependencies and tsconfig. Logs: `/private/tmp/tutor-voice-revision-tsc-final.log`, `/private/tmp/tutor-voice-revision-typecheck-final.json`; comparison script: `/private/tmp/tutor-voice-revision-typecheck.cjs`.
+
+Final Jest result: **128 suites passed, 1 failed, 4 skipped; 1,463 tests passed, 1 failed, 28 skipped; 1 snapshot passed** (1,492 tests total). All three changed test suites pass. The separate environment failure is `promptfooSingleEvaluator.test.ts`, which times out awaiting its child HTTP server's port file. A direct listener probe with `server.listen(0, '127.0.0.1')` reports `EPERM: listen EPERM: operation not permitted 127.0.0.1`. Logs: `/private/tmp/tutor-voice-revision-jest-final.log`, `/private/tmp/tutor-voice-revision-loopback.log`. That test remains unverified in an environment allowing local ports.
+
+The first revision run passed 127 suites and 1,462 tests, with two failures: the same port restriction and an old boundary assertion expecting temperature 0.3 for every call. The latter now checks decision/repair/voice temperatures `[0.3, 0.3, 0.8]`; final verification above passes it. First-run log: `/private/tmp/tutor-voice-revision-jest.log`.
+
+Deterministic integration verifies exact payload keys; empty conversation, absent assistant replies, blank-only replies, one reply, and interleaved roles with more than two replies; whitespace filtering while retaining selected strings exactly; voice temperature 0.8 on initial and repaired calls; decision temperature 0.3 on initial and repaired calls; Guard precedence; and existing parser, retry, failure and provenance paths. Provider responses are mocked; real-model voice quality and meaning preservation remain unverified.
+
+## Original implementation validation (before decisions 6–9 revision)
 
 All commands below ran from `tutor-system/`. Provider responses are mocked. Node version: `v25.9.0`. RTK wraps commands as required by workspace instructions. `OAI_MODEL=qwen3.8-flash` comes from `.env.example` and supplies the repository test wrapper's required model setting.
 
@@ -61,12 +83,12 @@ Coverage includes: single successful voice call; Peer/Adult and absent-role rout
 
 Real-model voice contrast, meaning preservation and production behavior are unverified. This record establishes local deterministic integration only.
 
-## Artifact fingerprints
+## Revised artifact fingerprints
 
 SHA-256 of the tested runtime files:
 
 | File | SHA-256 |
 | --- | --- |
-| `src/services/prompts/tutorVoicePrompt.ts` | `9ccc78787047d07ed9d03dfc1d9b4fe7069d577178a5e4a1831fb0f5f7b9402f` |
-| `src/services/aiService.ts` | `188e5e2f20d0b4346b52daea0984dadeececc55a58d92a5e2e9164bd864eec36` |
+| `src/services/prompts/tutorVoicePrompt.ts` | `a1c4c630d8a6e9b0d5e47b93b6f256f04b767096c4558648e6424aabf753883b` |
+| `src/services/aiService.ts` | `dc48b484e0964c568a8df4dbeb862fc69eaf1e06d44a8fec750dd888ac03f12b` |
 | `src/contexts/roomHtmlReport.ts` | `1fafe4a4ea723e0bbe17b5285bdcffb4e3fefac6035e7c2d9120b3337d372380` |

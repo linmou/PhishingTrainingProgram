@@ -75,6 +75,7 @@ const TUTOR_GENERATION_SETTINGS = {
     max_tokens: 600,
     enable_thinking: false
 } as const;
+const TUTOR_VOICE_SETTINGS = { ...TUTOR_GENERATION_SETTINGS, temperature: 0.8 } as const;
 const TUTOR_DECISION_RESPONSE_FORMAT = { type: 'json_object' } as const;
 /** Appended to the last user turn when the model returns an unparsable tutor decision. */
 export const TUTOR_DECISION_REPAIR_INSTRUCTION =
@@ -817,7 +818,10 @@ export class TutorSuggestionService {
                     guardMode: decision.guard_mode,
                     instruction: decision.instruction,
                     voice: config.prompt_config?.role?.role === 'low' ? 'peer' : 'adult',
-                    learnerMessage: studentMessage
+                    recentTutorReplies: conversationHistory
+                        .filter(message => message.role === 'assistant' && message.content.trim())
+                        .slice(-2)
+                        .map(message => message.content)
                 });
                 let voicedResponse: string | undefined;
                 for (let attempt = 0; attempt < MAX_TUTOR_DECISION_ATTEMPTS; attempt += 1) {
@@ -825,7 +829,7 @@ export class TutorSuggestionService {
                     try {
                         const data = await invokeAiApi({
                             messages: voiceMessages,
-                            ...TUTOR_GENERATION_SETTINGS,
+                            ...TUTOR_VOICE_SETTINGS,
                             response_format: TUTOR_DECISION_RESPONSE_FORMAT
                         }, attempts, 'voice');
                         if (data.finish_reason === 'length') {

@@ -75,7 +75,9 @@ Owner decision 2026-12-14 ([T05](tutor-behavior-specification.md#t05-role-and-vo
 
 | Item | Contract |
 | --- | --- |
-| Input | The draft `response`, `decision.guard_mode`, `decision.instruction`, the configured voice (`peer` or `adult`, from `prompt_config.role.role`), and the latest learner message for context. |
+| Input | The draft `response`, `decision.guard_mode`, `decision.instruction`, the configured voice (`peer` or `adult`, from `prompt_config.role.role`), and `recent_tutor_replies`: the last two tutor replies in the conversation, used only to avoid repeating their openers, sentence pattern and casual words. No learner message or other dialogue context is supplied, so the call cannot answer the learner anew (owner decision 2026-12-14). |
+| Voices | Peer follows the cyberbullying `same_age_peer` character: a same-age classmate texting, casual and short, with rotating casual phrases only in reactions and connectors, never describing a fact, risk or verdict; at most one emoji, never in a correction or safety stop. Adult is a calm supportive teacher with no slang or texting style. Both vary structure across turns. |
+| Settings | The decision call's model, `max_tokens`, thinking setting and JSON format, with temperature 0.8 for diversity (owner decision 2026-12-14). |
 | Voice selection | `guard_mode: true` → the G03 Guard voice; Peer/Adult and other style settings are ignored. Otherwise `prompt_config.role.role === 'low'` selects Peer; every other value, including missing configuration, selects Adult. |
 | Output | One JSON object `{"response": "..."}` with exactly that key and a non-empty string. It may equal the draft. |
 | Invalid output | The same retry policy and failure path as the decision call above. No deterministic comparison runs between draft and voiced response. |

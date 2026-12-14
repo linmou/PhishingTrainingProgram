@@ -1,4 +1,4 @@
-// Covers aiService.ts: compulsory voice calls, role routing, retries, failures and staged provenance.
+// Covers aiService.ts: voice history, settings, role routing, retries, failures and staged provenance.
 import { TutorSuggestionService } from '../aiService';
 import { buildTutorVoiceMessages, TUTOR_VOICE_REPAIR_INSTRUCTION } from '../prompts/tutorVoicePrompt';
 import { supabase } from '../supabase';
@@ -36,14 +36,52 @@ test('voices the successful decision once, preserves other fields and records bo
   expect(invoke).toHaveBeenCalledTimes(2);
   const bodies = invoke.mock.calls.map(call => call[1].body);
   expect(bodies[1].messages).toEqual(buildTutorVoiceMessages({ draft: draft.response, guardMode: false,
-    instruction: 'scaffolding', voice: 'adult', learnerMessage }));
-  bodies.forEach(body => expect(body).toMatchObject({ temperature: 0.3, max_tokens: 600,
+    instruction: 'scaffolding', voice: 'adult', recentTutorReplies: [] }));
+  expect(bodies.map(body => body.temperature)).toEqual([0.3, 0.8]);
+  bodies.forEach(body => expect(body).toMatchObject({ max_tokens: 600,
     enable_thinking: false, response_format: { type: 'json_object' } }));
   expect(invoke.mock.calls.map(call => call[0])).toEqual(['ai-api', 'ai-api']);
   expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: bodies.map((body, index) => ({
     ordinal: index + 1, stage: index === 0 ? 'decision' : 'voice', request: { ...body, model: 'provider-model' },
     output: { choices: [{ message: { content: index === 0 ? JSON.stringify(draft) : '{"response":"Voiced response."}' }, finish_reason: 'stop' }] },
   })) });
+});
+
+test.each([
+  { name: 'empty conversation', history: [], expected: [] },
+  { name: 'no assistant replies', history: [
+    { role: 'system', content: 'Scenario context.', timestamp: 1 },
+    { role: 'user', content: learnerMessage, timestamp: 2 },
+  ], expected: [] },
+  { name: 'only blank assistant replies', history: [
+    { role: 'assistant', content: '', timestamp: 1 },
+    { role: 'assistant', content: ' \n\t ', timestamp: 2 },
+  ], expected: [] },
+  { name: 'one assistant reply', history: [
+    { role: 'assistant', content: '  One reply.\n', timestamp: 1 },
+    { role: 'user', content: learnerMessage, timestamp: 2 },
+  ], expected: ['  One reply.\n'] },
+  { name: 'last two non-empty assistant replies in conversation order', history: [
+    { role: 'assistant', content: 'Oldest reply.', timestamp: 1 },
+    { role: 'user', content: 'Earlier learner message.', timestamp: 2 },
+    { role: 'assistant', content: '  Earlier retained reply.\n', timestamp: 3 },
+    { role: 'assistant', content: '', timestamp: 4 },
+    { role: 'system', content: 'Scenario context.', timestamp: 5 },
+    { role: 'assistant', content: 'Latest retained reply.', timestamp: 6 },
+    { role: 'assistant', content: ' \n\t ', timestamp: 7 },
+    { role: 'user', content: learnerMessage, timestamp: 8 },
+  ], expected: ['  Earlier retained reply.\n', 'Latest retained reply.'] },
+] satisfies Array<{ name: string; history: Parameters<typeof TutorSuggestionService.generateSuggestion>[0]; expected: string[] }>)('passes only recent tutor replies for $name', async ({ history, expected }) => {
+  queue(JSON.stringify(draft));
+  queue('{"response":"Voiced response."}');
+  const result = await TutorSuggestionService.generateSuggestion(history, config, {
+    assessmentTiming: 'exit', focusStudentMessage: 'Explicit learner focus.', scenarioContext: 'Explicit scenario.',
+  });
+  expect(result.success).toBe(true);
+  expect(invoke).toHaveBeenCalledTimes(2);
+  expect(JSON.parse(invoke.mock.calls[1][1].body.messages[1].content)).toEqual({
+    draft: draft.response, guard_mode: false, instruction: 'scaffolding', recent_tutor_replies: expected,
+  });
 });
 
 test.each([
@@ -58,7 +96,7 @@ test.each([
   const result = await run(selectedConfig);
   expect(result).toMatchObject({ success: true, suggestion: draft.response });
   expect(invoke.mock.calls[1][1].body.messages).toEqual(buildTutorVoiceMessages({ draft: draft.response,
-    guardMode: false, instruction: 'scaffolding', voice, learnerMessage }));
+    guardMode: false, instruction: 'scaffolding', voice, recentTutorReplies: [] }));
 });
 
 test.each(['low', 'high'] as const)('Guard overrides role %s', async role => {
@@ -67,7 +105,7 @@ test.each(['low', 'high'] as const)('Guard overrides role %s', async role => {
   const result = await run({ ...config, prompt_config: { ...PRESET_CONFIGS.supportive_adult, detection_areas: [], verification_steps: [], role: { role } } });
   expect(result.success).toBe(true);
   expect(invoke.mock.calls[1][1].body.messages).toEqual(buildTutorVoiceMessages({ draft: draft.response,
-    guardMode: true, instruction: null, voice: 'adult', learnerMessage }));
+    guardMode: true, instruction: null, voice: 'adult', recentTutorReplies: [] }));
 });
 
 test.each(['not JSON', '{"response":"ok","extra":true}', 'truncated', 'AI_OUTPUT_INVALID'])('repairs voice format failure %s once', async failure => {
@@ -83,6 +121,7 @@ test.each(['not JSON', '{"response":"ok","extra":true}', 'truncated', 'AI_OUTPUT
   const result = await run();
   expect(result).toMatchObject({ success: true, suggestion: 'Repaired response.' });
   expect(invoke).toHaveBeenCalledTimes(3);
+  expect(invoke.mock.calls.map(call => call[1].body.temperature)).toEqual([0.3, 0.8, 0.8]);
   const first = invoke.mock.calls[1][1].body.messages;
   const repaired = invoke.mock.calls[2][1].body.messages;
   expect(repaired).toEqual([first[0], { ...first[1], content: first[1].content + '\n\n' + TUTOR_VOICE_REPAIR_INSTRUCTION }]);

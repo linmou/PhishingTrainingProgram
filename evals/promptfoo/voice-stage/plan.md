@@ -22,6 +22,8 @@ Production evidence (2026-10-24 to 2026-12-13, read-only query on `zgbufaxooqxea
 | Voice call | None; `suggested_response` is the draft | Voice prompt on the draft; output replaces `suggested_response` | Same model and provider as the decision call |
 | Configured voice | Each case run as `peer` and as `adult` | Same | Inventory, scenario, history, prior mode |
 
+**Revision 2 (2026-12-14, after run `2026-12-14-voice-stage-eval` rejected candidate 1):** candidate 2 changes only the voice call: Peer follows `same_age_peer`, a variation paragraph, temperature 0.8, `recent_tutor_replies` (last two tutor replies from the case history) as input, and no learner message. The decision call and baseline drafts are unchanged. Per the spec change to T05.1, `meaning_preservation` is versioned so that a shortened or merged acknowledgment passes when what it credits is kept; it is recalibrated before scoring. The `tutor-v1-sealed` holdouts were exposed to the prompt author while choosing review examples; they move to the regression partition, and the independently authored `evals/promptfoo/holdouts/tutor-v2-voice-sealed` set becomes the eligible holdout partition, run for both baseline and candidate.
+
 The candidate reuses the baseline's drafts, so draft-to-voiced comparisons are paired on the same generation. Target model: `qwen3.8-flash` (74 of 78 production rooms created in the last 45 days). Judge: `deepseek-v4.1-flash`, temperature 0, thinking off, as in the 2026-12-12 increment.
 
 ## Cases and partitions

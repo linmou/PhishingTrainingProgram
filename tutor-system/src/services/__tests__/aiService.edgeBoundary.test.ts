@@ -104,10 +104,10 @@ describe('AI service Edge Function boundary', () => {
     expect(result.success).toBe(true);
     expect(result.suggestion).toBe(validDecision.response);
     expect(invoke).toHaveBeenCalledTimes(3);
+    expect(invoke.mock.calls.map(([, options]) => options.body.temperature)).toEqual([0.3, 0.3, 0.8]);
     for (const [name, options] of invoke.mock.calls) {
       expect(name).toBe('ai-api');
       expect(options.body).toMatchObject({
-        temperature: 0.3,
         max_tokens: 600,
         enable_thinking: false,
         response_format: { type: 'json_object' },
