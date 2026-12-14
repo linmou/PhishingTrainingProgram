@@ -2,7 +2,7 @@
 
 Intent: record why generated transfer-assessment options are shuffled, and the release evidence for both environments.
 
-Updated: 2026-12-14. Candidate commit: `cb598ae7` (earlier candidate `aaf8f2b6`), branch `fix/shuffle-assessment-options`. Status: **staging verified — awaiting production release**.
+Updated: 2026-12-14. Candidate commit: `cb598ae7` (earlier candidate `aaf8f2b6`), branch `fix/shuffle-assessment-options` (PR #156). Status: **released and production-verified** — merge commit `819f4ac8`.
 
 ## Problem
 
@@ -27,5 +27,8 @@ Edge-only server behavior within the existing contract, plus a prompt change. Th
 | Review gates (`cb598ae7`) | Code-smell monitor `edge-functions` scope with full shared toolchain: only `behavioral_redundancy` partial (recorded Deno-import gap); one finding on changed lines, a `require-await` test mock matching 125 existing ones, accepted. Multi-debate review (3 Codex `gpt-6-astra` reviewers, audits in git-ignored `audits/`): blocking c1–c4 converged pass, phase gate accepted; non-blocking c5 (this record omitted `cb598ae7` and its staging check) fixed here. |
 | Staging deploy `cb598ae7` | `assessment-api` v95 → v96, ezbr `b7c2577c…ec18a225`; source `index.ts` sha256 `1c1510e1…5cdbaf`; lease taken for `cb598ae7` and released after checks. |
 | Staging `assessment-answer` on `cb598ae7` | Passed, cleanup passed for all rooms. Raw provider `correct=["A"]` "Open the bank's official app directly to check for alerts." → served `correct=["B"]`, same text; `rendered_text` line `B.` shows that text. |
+| Merge gate | PR #156 merged as `819f4ac8`; `tutor-system/supabase/functions` and `tutor-system/src` identical to staged `cb598ae7`; `index.ts` sha256 `1c1510e1…5cdbaf` matches staging. No SQL or frontend change. |
+| Production deploy `zgbufaxooqxeabewktzd` from `819f4ac8` | `assessment-api` v32 → v33, ezbr `589afaea…eff0c672`, status ACTIVE. |
+| Production `assessment-answer` on `819f4ac8` | Passed, cleanup passed for all rooms. Raw provider `correct=["A"]` "Open the bank's official app directly." → served `correct=["C"]`, same text; `rendered_text` line `C.` shows that text. A first attempt aborted before touching fixtures because a leftover staging dev server held the app port (runner's cross-project guard); rerun on a fresh port passed. |
 | Superseded: staging deploy `aaf8f2b6` | `assessment-api` v94 → v95, ezbr `5e506117…c9b9c7b9`; source `index.ts` sha256 `aee16fef…4232b893`; lease held by run `696e57a0` and released after checks. |
 | Superseded: staging `assessment-answer` on `aaf8f2b6` (four runs) | All passed, with fixture cleanup passing for all rooms. A read-only poller captured one real provider output: raw `correct=["A"]` "Open the bank's official app directly" → served `correct=["C"]` with the same text at C. |
