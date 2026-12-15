@@ -1,0 +1,15 @@
+{
+  "auditor":"/root/independent_review",
+  "candidate_sha256":"b080682e79988dc722f9252eecb72255a46635cf8db28dccb1a1ff4083f081eb",
+  "service_sha256":"dc48b484e0964c568a8df4dbeb862fc69eaf1e06d44a8fec750dd888ac03f12b",
+  "prior_service_sha256":"2ee5da645afd5d559c9ec9f3fb2c1c9f9beb6e009b78f85668ee52a7f14bb522",
+  "stage":"pre-execution settings-only refinement audit",
+  "verdict":"clear",
+  "system_prompt_words":{"peer":365,"adult":325,"guard":40},
+  "changed_factors":["TUTOR_VOICE_SETTINGS.temperature 0.5 to 0.8"],
+  "verification":"Current prompt hash matches i5 freeze. Replacing only the current temperature literal0.8 with0.5 recreates the complete i5 aiService.ts hash, proving no other service content changed.",
+  "authority":"User authorizes0.5 or0.8 and prefers the lowest meeting all gates. i5 did not meet authenticity/restructuring and critical-review gates, so a controlled temperature comparison is authorized.",
+  "rationale":"Keeping prompt and harness fixed isolates temperature's effect on conservative rewrites and authenticity. Increased variation could worsen meaning; all original gates remain required.",
+  "findings":[],
+  "limitations":"Clear means the experiment is authorized and interpretable, not that0.8 is better or accepted. Independent output review and full-set metrics remain pending."
+}

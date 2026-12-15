@@ -1,0 +1,26 @@
+{
+  "auditor": "/root/independent_review",
+  "candidate_sha256": "6d8f290606d22d69eee4b0ae355efe1152205e2f02f63a13b8a5c9848a06894e",
+  "verdict": "incomplete",
+  "output_records_checked": 720,
+  "successful_outputs": 0,
+  "error_outputs": 720,
+  "nonempty_voiced_outputs": 0,
+  "manual_review_count": 0,
+  "reason": "Every candidate generation failed with HTTP 400 before emitting voiced content. Random edited-output sampling, meaning review and Guard identity review are not executable. This is a provider request error, not 720 observed semantic failures.",
+  "provider_error": "'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.",
+  "evidence": [
+    "raw/i1/raw/executions/development-ecological-candidate-1797310322382.json",
+    "raw/i1/raw/calls/development--clarification_seeking--adult--r1-candidate-1.json",
+    "raw/i1/raw/outputs/"
+  ],
+  "critical_failure_categories": {
+    "certainty_claim_change": "unmeasured",
+    "question_instruction_act_change": "unmeasured",
+    "actor_change": "unmeasured",
+    "honesty_break": "unmeasured",
+    "dropped_safety_stop": "unmeasured",
+    "guard_change": "unmeasured"
+  },
+  "resolution": "Candidate i2 adds JSON to the output instruction; its new hash and independent prompt audit are recorded in i2-prompt-audit.json."
+}

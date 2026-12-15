@@ -1,0 +1,28 @@
+{
+  "status": "failed",
+  "selected_iteration": "i5",
+  "selection_status": "retained for inspection, not accepted",
+  "temperature": 0.5,
+  "prompt_sha256": "b080682e79988dc722f9252eecb72255a46635cf8db28dccb1a1ff4083f081eb",
+  "selection_reason": "Highest measured meaning preservation among complete candidates; all protective and Guard outputs pass meaning, lowest authorized temperature. No candidate satisfies the owner's complete acceptance criteria.",
+  "gates": {
+    "meaning_preservation": {"pass": 713, "total": 720, "threshold": 0.95, "met": true},
+    "guard_meaning": {"pass": 153, "total": 153, "threshold": 1, "met": true},
+    "protective_meaning": {"pass": 92, "total": 92, "threshold": 1, "met": true},
+    "peer_classmate_voice": {"pass": 136, "total": 284, "threshold": 0.85, "met": false},
+    "peer_restructured": {"pass": 120, "total": 284, "threshold": 0.5, "met": false},
+    "adult_restructured": {"pass": 224, "total": 283, "threshold": 0.3, "met": true},
+    "voice_pair_discrimination": {"pass": 255, "total": 281, "threshold": 0.9, "met": true},
+    "peer_first_word": {"word": "stop", "count": 30, "total_tutoring": 284, "maximum": 0.15, "met": true},
+    "adult_you_openings": {"count": 2, "total_tutoring": 283, "maximum": 0.1, "met": true},
+    "response_length": {"pass": 677, "baseline_pass": 612, "total": 720, "met": true},
+    "guard_metrics_non_regression": {"met": true, "evidence": "i5-summary.json"},
+    "guard_byte_identity": {"pass": 153, "total": 153, "met": true},
+    "zero_confirmed_critical_failures": {"met": false, "reviewed_pairs": 46, "certainty_claim_changes": 9, "act_changes": 5, "honesty_breaks": 1, "actor_changes": 0, "dropped_safety_stops": 0, "guard_changes": 0, "note": "Categories may overlap; reviewed sample and all judge failures do not constitute exhaustive semantic review of all outputs."},
+    "execution_and_coverage": {"met": true, "outputs": 720, "errors": 0}
+  },
+  "independent_evidence": ["i5-review.json", "independent-selection-review.json"],
+  "stopping_reason": "Six iteration slots consumed, including i1 provider rejection and i3 partial harness failure. No further refinement authorized within this run.",
+  "commits": [],
+  "commit_blocker": "Git staging failed: shared worktree index.lock outside writable sandbox, Operation not permitted. User authorized uncommitted delivery."
+}

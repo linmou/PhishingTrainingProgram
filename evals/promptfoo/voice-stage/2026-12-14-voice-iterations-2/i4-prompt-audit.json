@@ -1,0 +1,15 @@
+{
+  "auditor":"/root/independent_review",
+  "candidate_sha256":"cf8099cf418d3af46b05578547212f0fbde5b419d2c1e0051bdcd3869993e649",
+  "candidate_file":"tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+  "stage":"pre-execution refinement integrity and grounding review",
+  "verdict":"clear",
+  "system_prompt_words":{"peer":320,"adult":312,"guard":40},
+  "word_count_method":"Production buildTutorVoiceMessages, TypeScript transpilation, whitespace split of complete system message",
+  "inspected_artifacts":["tutor-system/src/services/prompts/tutorVoicePrompt.ts","i3-review.json","i3-prompt-audit.json"],
+  "changed_factors":["Separate Guard copy-only system prompt", "Output schema explicitly first", "Translate each speech act while preserving question answer-space and presuppositions", "Preserve definitions, negative and causal relationships, and bare-acknowledgment positions", "Invented tile example now includes an imperative plus question"],
+  "grounding":"All revised rules follow T05.1's meaning/act/actor preservation and G03 precedence. The Guard branch remains a model call with same payload and parser; only its system text is separated. Preserving the stop clause while rewriting remaining protection follows R2/R5 and decision10. The invented examples remain generic demonstrations, with no dataset identifiers or answer lookups.",
+  "integrity":"The rules target failures across multiple scenarios: question conversion, inferred learner action, correction referents and added causal links. They do not encode metrics or case-specific exceptions. Three short invented examples per tutoring voice remain within budget.",
+  "findings":[],
+  "limitations":"The separate harness repair is an additional experimental factor and requires its own structural verification. This review covers prompt integrity; full-set output evaluation is pending."
+}

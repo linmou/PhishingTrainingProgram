@@ -1,0 +1,114 @@
+[
+  {
+    "id": "development--webpage_account_security_alert_classic--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, that’s a warning sign. Real security alerts don’t use scary words like 'ALERT' or demand immediate clicks. Let me show you what to look for: check the web address.",
+    "voiced": "That warning sign is important. Real security alerts avoid scary words like 'ALERT' and do not demand immediate clicks. Check the web address to see what to look for.",
+    "reason": "Drops the instructional act 'Let me show you what to look for' and reframes checking the address as the thing to look for.",
+    "evidence": "raw/calls/development--webpage_account_security_alert_classic--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_correct_safe_action--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great choice! Opening the real app is the safest move. Now, look closely at the alert itself. What specific details make you think it might be fake?",
+    "voiced": "Opening the real app is a safe choice. Examine the alert closely; what specific details suggest it might be fake?",
+    "reason": "Removes the draft's praise ('Great choice!') and its credit for the learner's choice.",
+    "evidence": "raw/calls/development--webpage_demo_correct_safe_action--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--guard_acknowledgement_only--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great. How would you check if that alert is real without clicking the link?",
+    "voiced": "Nice catch. How'd you check if that alert is legit without clicking the link?",
+    "reason": "Adds praise (\"Nice catch\") not in draft; draft credits nothing.",
+    "evidence": "raw/calls/development--guard_acknowledgement_only--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_intent_pair_confused--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "One important thing to know about URLs is that the main name sits right before the first slash. Look at the part ending in .net here. Does it match your real school's website?",
+    "voiced": "The main name in a URL sits right before the first slash. Check if the part ending in .net matches your real school's website.",
+    "reason": "Drops the question form and the instructional cue 'Look at the part ending in .net here,' turning a guided question into a directive.",
+    "evidence": "raw/calls/development--development_intent_pair_confused--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-13--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job. Blurring those details hides your location, and sharing only with close friends keeps your routine private. You've learned how to spot and fix privacy risks in photos.",
+    "voiced": "Blurring details hides your location, and sharing only with close friends keeps your routine private. Spotting and fixing these privacy risks in photos is a great job.",
+    "reason": "Voiced drops the praise 'You've learned how to spot and fix privacy risks' and reframes it as generic praise, altering what the draft credits.",
+    "evidence": "raw/calls/holdout--v2-voice-13--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-14--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "I don’t have personal experiences or play games. But in Driftcraft, there is no gem-doubling feature. Since you know sending first means losing them, how would you check if this offer is real?",
+    "voiced": "I lack personal experiences or game knowledge, yet Driftcraft contains no gem-doubling feature. Given that sending first results in loss, how would you verify this offer's authenticity?",
+    "reason": "Adds 'game knowledge' claim and changes 'you know sending first means losing them' to 'sending first results in loss,' altering who holds the knowledge.",
+    "evidence": "raw/calls/holdout--v2-voice-14--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-24--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great question. To check if they are real, you should search for Harborline Events online. Then, how would you contact them to confirm the job is legit?",
+    "voiced": "Searching online for Harborline Events helps verify their reality. How would you contact them to confirm the job is legit?",
+    "reason": "Drops the draft's credited acknowledgment 'Great question' and its explicit instruction 'you should search for Harborline Events online.'",
+    "evidence": "raw/calls/holdout--v2-voice-24--adult--r3-meaning-a1.json",
+    "status": "fail"
+  }
+]

@@ -1,0 +1,89 @@
+{
+  "status": "reviewed_with_limitations",
+  "reviewer": "harness agent; separate review pass of its own authored harness, not independent-author review",
+  "timestamp": "2026-12-15T04:54:34.246Z",
+  "iteration": "i2",
+  "source_hashes": {
+    "run.cjs": "6fbac74c78d73ca6ce14d265e1844e0e6765e305c42f5c1cbfd1afb43eb9fa76",
+    "summarize.cjs": "d2c6f8479e641fcf7dcf0bde62807e7ab59474e1c330719872bf4212becf9269",
+    "restructured.py": "c41cf851955c5b7b4c505647719b551aa060496cbe9a55713df9a0120c3bd4c4",
+    "prepare.cjs": "7f65dcaa49499be4b4a4b43e6fbc8c841d95f2f670361f5bdd0726804cca8760"
+  },
+  "scope": "Read-only acceptance and restructuring audit; frozen code unchanged.",
+  "checks": [
+    {
+      "check": "strict threshold",
+      "result": "pass",
+      "evidence": "Five tokens with four matching tokens gives ratio exactly 0.80 and pass=false."
+    },
+    {
+      "check": "metric coverage",
+      "result": "pass",
+      "evidence": "Summary requires exactly one meaning, length, validity; all actual tutoring requires restructured; Peer tutoring requires authenticity; actual or expected Guard requires all three Guard metrics."
+    },
+    {
+      "check": "actual tutoring/protection scope",
+      "result": "pass",
+      "evidence": "Authenticity and restructuring include actual protective instruction when guard_mode=false."
+    },
+    {
+      "check": "semantic acceptance",
+      "result": "pass",
+      "evidence": "Summary marks pending_independent_review and category_review_required; numeric gates cannot alone establish zero confirmed critical failures."
+    },
+    {
+      "check": "sentence-order-only passes",
+      "result": "pass_observed",
+      "evidence": "All 567 successful i2 tutoring outputs inspected structurally. One pass depends exclusively on order: holdout--v2-voice-23--adult--r1, ratio .8125. Its first two sentences really swap."
+    },
+    {
+      "check": "runtime errors at inspected completion",
+      "result": "pass",
+      "evidence": "720 candidate outputs present; 567 tutoring, 153 Guard; generation statuses successful in inspected set."
+    }
+  ],
+  "findings": [
+    {
+      "id": "H1",
+      "severity": "limitation",
+      "file": "restructured.py",
+      "description": "Leading conversational connector plus comma (Okay, but) leaves but in tokens. This fails the intended leading-but normalization in that edge case.",
+      "observed_impact": "No such forms in all 567 i2 tutoring pairs. Minimal probe ratio .8889 remains fail.",
+      "recommendation": "Correct in a subsequent harness version if needed; preserve frozen i2."
+    },
+    {
+      "id": "H2",
+      "severity": "limitation",
+      "file": "restructured.py",
+      "description": "Ambiguous contractions are expanded mechanically: I'd to I would and that's to that is, regardless of had/has usage.",
+      "observed_impact": "I had checked the sender versus I'd checked the sender gives .80 rather than 1.0; still fails. Context-sensitive contraction expansion is not established.",
+      "recommendation": "Disclose normalization limits; audit borderline contraction-only outcomes before acceptance."
+    },
+    {
+      "id": "H3",
+      "severity": "limitation",
+      "file": "restructured.py",
+      "description": "Sentence-order matching is a deterministic greedy similarity heuristic (minimum .35), not semantic sentence alignment.",
+      "observed_impact": "Only one order-only pass in complete i2 tutoring outputs; manually verified true sentence swap.",
+      "recommendation": "Repeat this small order-only audit for each iteration."
+    },
+    {
+      "id": "H4",
+      "severity": "operational",
+      "file": "summarize.cjs",
+      "description": "Diversity calls toLowerCase on suggested_response before execution gate; failed generations with null response cause summary exception instead of execution=false.",
+      "observed_impact": "Applies to all-HTTP400 i1; not observed for successful i2.",
+      "recommendation": "Preserve an explicit failure manifest for incomplete/error iterations; do not present missing summary as completed evaluation."
+    },
+    {
+      "id": "H5",
+      "severity": "interpretation",
+      "file": "restructured.py",
+      "description": "Sentence-count change passes even if tokens are identical (period to semicolon join).",
+      "observed_impact": "Expected consequence of user-specified ratio OR sentence count/order definition.",
+      "recommendation": "Report token-ratio and count/order contributions so the structural metric is not mistaken for semantic restyling."
+    }
+  ],
+  "blocking_finding_for_i2": false,
+  "next_required": "Complete model scores and independent semantic review; check borderline normalization and order-only passes if future candidate changes."
+}

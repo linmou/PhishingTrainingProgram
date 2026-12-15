@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-15T05:05:29.700Z",
+  "status": "repaired_for_i4_onward",
+  "scope": "Evaluation harness only; production parser and retry policy unchanged",
+  "preserved_source": "raw/harness-before-repair/",
+  "affected_iteration": "i3",
+  "cause": "Runner reparsed the voice user payload as JSON on the second voice attempt, after production appended the repair instruction as plain text. The harness failed before sending the intended second provider request.",
+  "changes": [
+    {
+      "file": "run.cjs",
+      "change": "Capture voice boundary only when it has not yet been captured. Failed output scoring derives required metrics from actual baseline decision, including Peer authenticity and restructuring for tutoring errors."
+    },
+    {
+      "file": "summarize.cjs",
+      "change": "Treat null response as unevaluable for diversity; preserve all rows and error denominators. Insert absent required scores as missing in summary only and record analysis hashes plus difference from generation freeze."
+    },
+    {
+      "file": "prepare.cjs",
+      "change": "Include runner-repair.test.cjs in subsequent freeze dependency hashes."
+    },
+    {
+      "file": "runner-repair.test.cjs",
+      "change": "Exercise actual generate and production service retry path with deterministic fake provider responses, plus error metric applicability and null-output summary fixtures."
+    }
+  ],
+  "verification": [
+    {
+      "command": "rtk proxy env VOICE_ITERATION=i3 node evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/runner-repair.test.cjs",
+      "exit_status": 0,
+      "result": "PASS: actual runner calls production voice repair twice; failed outputs retain metric denominators; all-null summary stays incomplete."
+    },
+    {
+      "command": "rtk proxy env VOICE_ITERATION=i3 node evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+      "exit_status": 0,
+      "result": "Production parity/settings/repair/exhaustion/provider/progress checks pass."
+    },
+    {
+      "command": "rtk proxy env VOICE_ITERATION=i3 node evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+      "exit_status": 0,
+      "result": "i3 incomplete scorecard produced; 55 errors retained,14 judged meaning failures,execution and coverage false."
+    }
+  ],
+  "i3_artifact_handling": "No provider calls repeated and no saved scores or outputs changed. Summary's analysis_provenance records repaired analysis sources and missing metrics inserted without modifying immutable scores."
+}

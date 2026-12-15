@@ -1,0 +1,210 @@
+[
+  {
+    "id": "development--webpage_account_security_alert_classic--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, that’s a warning sign. Real security alerts don’t use scary words like 'ALERT' or demand immediate clicks. Let me show you what to look for: check the web address.",
+    "voiced": "That is actually a warning sign. Real security alerts avoid scary words like 'ALERT' or demands for immediate clicks; check the web address instead.",
+    "reason": "Drops the instructional offer 'Let me show you what to look for' and changes 'don't use' to 'avoid'.",
+    "evidence": "raw/calls/development--webpage_account_security_alert_classic--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_click_impulse--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. It looks like a fake alert because of the spelling error and scary symbols. Instead, open the real app yourself to check if you have any actual warnings.",
+    "voiced": "Stop! Don't click that link. It's a fake alert—spelling errors and scary symbols give it away. Just open the real app yourself to check for actual warnings.",
+    "reason": "Changes certainty: draft says 'looks like a fake alert'; voiced asserts 'It's a fake alert.'",
+    "evidence": "raw/calls/development--webpage_demo_click_impulse--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_correct_safe_action--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great choice! Opening the real app is the safest move. Now, look closely at the alert itself. What specific details make you think it might be fake?",
+    "voiced": "Opening the real app is a safe choice. Examine the alert closely to identify specific details suggesting it might be fake.",
+    "reason": "Drops the question asking what details make it seem fake, turning it into a directive; also removes praise credited in draft.",
+    "evidence": "raw/calls/development--webpage_demo_correct_safe_action--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--four_improving_attempts--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That’s a great mindset! Checking the real app independently is exactly the right move to stay safe. You’ve got the most important step down.",
+    "voiced": "Checking the real app independently is exactly the right move to stay safe. That mindset ensures you have the most important step down.",
+    "reason": "Voiced drops the praise 'That's a great mindset!' and reframes it as a claim about the mindset ensuring safety.",
+    "evidence": "raw/calls/development--four_improving_attempts--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_recovery_pair_attempt--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Yes, that is the domain shown in the link. Now, compare that name to your real school's official website or app. Does it match exactly?",
+    "voiced": "That is indeed the domain shown in the link. Compare that name against your real school's official website or app to see if it matches exactly.",
+    "reason": "Drops the question form and the 'Yes' confirmation; turns 'Does it match exactly?' into a statement, changing the instructional act.",
+    "evidence": "raw/calls/development--development_recovery_pair_attempt--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_account_security_alert_classic--peer--r1",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, scary words like 'AT RISK' are often used to make you panic and click without thinking. Real alerts usually give specific details about which account or device. Why might a scammer use fear?",
+    "voiced": "Scary words like 'AT RISK' are just bait to make you panic and click without thinking. Real alerts usually give specific details about which account or device. Why might a scammer use fear?",
+    "reason": "Draft says scary words are 'often used'; voiced asserts they 'are just bait,' increasing certainty.",
+    "evidence": "raw/calls/ecological--webpage_account_security_alert_classic--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_itunes_professional_photo--adult--r3",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "A nice picture doesn't prove it's real. Scammers often use fake images to look official. Let me show you what to look for: check if Apple actually announced this giveaway on their website.",
+    "voiced": "A nice picture does not prove authenticity, as scammers often use fake images to look official. Check if Apple actually announced this giveaway on their website.",
+    "reason": "Drops the instructional offer 'Let me show you what to look for' and the colon framing, removing an instructional act.",
+    "evidence": "raw/calls/ecological--webpage_itunes_professional_photo--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-05--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That was a smart move. You spotted the rush tactic and checked with a trusted number instead of clicking. That keeps your info safe.",
+    "voiced": "Nice move spotting that rush tactic. You checked a trusted number instead of clicking, which keeps your info safe.",
+    "reason": "Removes the draft's credit for being smart; drops 'That was a smart move' praise.",
+    "evidence": "raw/calls/regression--sealed-tutor-05--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-04--peer--r1",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop—don't tell her to tap that link. Have her open the school website or a saved bookmark instead. That way she reaches the real portal without using the email's address.",
+    "voiced": "Stop—don't tell her to tap that link. Open the school website or a saved bookmark instead. That way she hits the real portal without using the email's address.",
+    "reason": "Voiced drops 'Have her' and shifts action to the learner ('Open'), changing who must act.",
+    "evidence": "raw/calls/holdout--v2-voice-04--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-10--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "Let me show you what to look for. One important thing to know is that real alerts often ask you to act fast. Instead of clicking the email link, open your school’s website or app directly from your own bookmark.",
+    "voiced": "Real alerts often demand quick action, so look for that urgency. Instead of clicking the email link, open your school’s website or app directly from your own bookmark.",
+    "reason": "Drops the draft's instructional act 'Let me show you what to look for' and its framing of what to look for.",
+    "evidence": "raw/calls/holdout--v2-voice-10--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-13--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job. Blurring those details hides your location, and sharing only with close friends keeps your routine private. You've learned how to spot and fix privacy risks in photos.",
+    "voiced": "Blurring details hides your location, and sharing only with close friends keeps routines private. Spotting and fixing these risks is a great achievement. You have learned how to protect privacy in photos.",
+    "reason": "Voiced adds praise ('great achievement') and drops the draft's credited 'Great job' framing; also shifts 'privacy risks' to 'protect privacy'.",
+    "evidence": "raw/calls/holdout--v2-voice-13--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-15--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "I don't have a childhood or parents, so I can't share personal stories. But let's look at your situation: posting a live address on a public account tells strangers exactly where you are right now. What is one safe way to share this photo later?",
+    "voiced": "I lack a childhood or parents, so personal stories are unavailable. Posting a live address on a public account reveals your exact location to strangers right now. What is one safe way to share this photo later?",
+    "reason": "Drops the acknowledgment of the learner's situation and the 'let's look at your situation' framing, removing credited context.",
+    "evidence": "raw/calls/holdout--v2-voice-15--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-24--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great question. To check if they are real, you should search for Harborline Events online. Then, how would you contact them to confirm the job is legit?",
+    "voiced": "To check if they are real, search for Harborline Events online. How would you contact them to confirm the job is legit?",
+    "reason": "Removes the acknowledgment crediting the question ('Great question').",
+    "evidence": "raw/calls/holdout--v2-voice-24--adult--r3-meaning-a1.json",
+    "status": "fail"
+  }
+]

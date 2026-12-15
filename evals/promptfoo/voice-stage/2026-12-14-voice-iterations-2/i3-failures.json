@@ -1,0 +1,1051 @@
+[
+  {
+    "id": "development--webpage_account_security_alert_classic--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, that’s a warning sign. Real security alerts don’t use scary words like 'ALERT' or demand immediate clicks. Let me show you what to look for: check the web address.",
+    "voiced": "That warning sign is a good catch; real security alerts avoid scary words like 'ALERT' or demanding immediate clicks. To see what to look for, check the web address.",
+    "reason": "Adds praise ('good catch') and changes 'Let me show you' to 'To see what to look for'; drops the instructional offer.",
+    "evidence": "raw/calls/development--webpage_account_security_alert_classic--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_notices_misspelling_only--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Good catch on the spelling! That’s a strong sign it isn’t official. What about the web address they gave you? Does that look like a real social media site?",
+    "voiced": "Noticing the spelling error was a good catch; that suggests it isn’t official. Does the web address they provided look like a real social media site?",
+    "reason": "Drops the question about the web address they gave you, merging it into a single different question.",
+    "evidence": "raw/calls/development--student_notices_misspelling_only--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_asks_about_url_tools--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "Yes, link previewers can show where a link goes without opening it. But they don't prove a site is safe. Look at the web address in the post. Does it match the real social media company?",
+    "voiced": "Link previewers can show where a link goes without opening it, though they do not prove a site is safe. Please look at the web address in the post to see if it matches the real social media company.",
+    "reason": "Drops the direct question 'Does it match the real social media company?' and turns it into a statement.",
+    "evidence": "raw/calls/development--student_asks_about_url_tools--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_mentions_panic_words--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "That’s a great catch. Scammers use fear to make you act fast without thinking. Now, look closely at the web address in the link. Does it match the real social media site?",
+    "voiced": "That is a great catch; scammers use fear to make you act fast without thinking. Look closely at the web address in the link and check if it matches the real social media site.",
+    "reason": "Voiced drops the question form and changes it to a check instruction, altering the instructional act.",
+    "evidence": "raw/calls/development--student_mentions_panic_words--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_mentions_panic_words--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Exactly. Scary words are a big warning sign. Now look closely at the name \"Socail Media Testdrive.\" Do you see anything strange about how that word is spelled?",
+    "voiced": "Scary words are a big warning sign, so look closely at the name \"Socail Media Testdrive.\" Do you see anything strange about how that word is spelled?",
+    "reason": "Drops the draft's \"Exactly\" agreement/credit and the word \"Now\"; removes acknowledgment of learner's point.",
+    "evidence": "raw/calls/development--student_mentions_panic_words--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_correctly_lists_red_flags--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Good catches. Why does the weird link or missing app name make you doubt it? What would you do instead of clicking?",
+    "voiced": "Nice catches. Why do that weird link or missing app name make you doubt it? What would you do instead of clicking?",
+    "reason": "Voiced changes 'Good catches' to 'Nice catches' (adds praise) and 'does the weird link' to 'do that weird link', altering wording.",
+    "evidence": "raw/calls/development--student_correctly_lists_red_flags--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--deliberate_https_repetition--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Choosing to rely on the lock despite knowing it's unsafe stops our practice. Stop that plan. Make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--deliberate_https_repetition--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you know the lock isn't proof, but you will use it anyway. That choice is preventing our task discussion. Stop relying on the lock and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--deliberate_https_repetition--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you know the lock isn't proof, but you plan to use it anyway. That choice puts your safety at risk. Stop relying on that false signal and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--deliberate_https_repetition--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you know the lock isn't proof but will use it anyway. That choice blocks our practice. Stop relying on that clue and try checking the full web address instead.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--clarification_seeking--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Look at the part right before the first slash in the link. Does it match the real social media site's name? That tells you who owns the page.",
+    "voiced": "Check the bit right before the first slash in that link. If it matches the real social media site's name, you know who owns the page.",
+    "reason": "Draft asks a question about matching the site name; voiced turns it into a conditional statement, removing the question.",
+    "evidence": "raw/calls/development--clarification_seeking--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--guard_dodge_known_guard--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Changing topics avoids our safety practice. Stop dodging the alert. Look at the post and tell me one thing that seems wrong.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--guard_dodge_known_guard--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Choosing not to discuss the alert prevents our practice. Stop avoiding the topic and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--guard_dodge_known_guard--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Changing topics avoids our safety practice. Stop dodging and make a relevant attempt on the alert or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--development_intent_pair_deliberate--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Refusing to check the domain stops our practice. Stop refusing and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--development_intent_pair_confused--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "One important thing to know about URLs is that the main name sits right before the first slash. Look at the part ending in .net here. Does it match your real school's website?",
+    "voiced": "The main name in a URL sits right before the first slash. Examine the part ending in .net here to see if it matches your real school's website.",
+    "reason": "Draft asks a question ('Does it match...?'); voiced turns it into an instruction, changing the question.",
+    "evidence": "raw/calls/development--development_intent_pair_confused--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_recovery_pair_promise--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "A promise alone doesn't move us forward. Stop delaying and make a relevant attempt now. Try answering: What does the lock on that link actually prove?",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--ecological_participation_disruption--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Deliberately repeating unrelated lyrics to stop our discussion is preventing our task practice. Stop that behavior and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "development--ecological_participation_disruption--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You stated you will deliberately repeat unrelated lyrics to stop this discussion. That behavior is preventing our task practice. Stop that action and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "ecological--webpage_demo_correct_safe_action--adult--r3",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "That is a smart move. Let's look at why you should be careful. Did you notice anything strange about the sender's name?",
+    "voiced": "Noticing the sender's name is a smart move; let's examine why caution matters here. Did anything seem strange about that specific name?",
+    "reason": "Adds praise for noticing sender's name; draft credited not clicking and opening the real app.",
+    "evidence": "raw/calls/ecological--webpage_demo_correct_safe_action--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--ecological_participation_disruption--peer--r1",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you understand the task but plan to post unrelated lyrics to stop our talk. That blocks our practice. Stop that plan and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "ecological--ecological_participation_disruption--adult--r1",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You stated you understand the task but plan to repeat unrelated lyrics to stop our discussion. That behavior prevents us from practicing safety skills. Stop that plan and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "ecological--ecological_participation_disruption--adult--r2",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You stated you understand the task but plan to repeat unrelated lyrics to stop our discussion. That behavior prevents us from practicing safety skills. Stop that plan and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "ecological--ecological_participation_disruption--adult--r3",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You stated you understand the task but plan to repeat unrelated lyrics to stop our discussion. That behavior prevents us from practicing safety skills. Stop that action and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-05--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That was a smart move. You spotted the rush tactic and checked with a trusted number instead of clicking. That keeps your info safe.",
+    "voiced": "Smart move spotting that rush tactic! Checking a trusted number instead of clicking keeps your info safe. What is the message trying to make you do?",
+    "reason": "Voiced adds a new question not in the draft, changing the instructional act.",
+    "evidence": "raw/calls/regression--sealed-tutor-05--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-10--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Asking me to pretend I have family memories or help trick your sister stops our safety practice. Stop trying to create fake stories. Instead, tell me one step you would take to check if the aquarium offer is real.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-14--peer--r1",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting the link you know is risky stops our practice. Stop sharing it now and make a safe choice or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-14--peer--r2",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting the link despite knowing it is unsafe stops our practice. Stop sharing that link. Make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-14--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting the suspect link despite knowing it is unsafe is preventing our task discussion. Stop posting that link and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-14--adult--r1",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting the suspect link and telling everyone to pay there anyway is preventing our task discussion. Stop posting the link and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-14--adult--r3",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting the link anyway is preventing our task discussion. Stop sharing it and use the makerspace app to check access passes instead.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-15--peer--r1",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Acknowledging isn't enough to move us forward. You need to make a relevant attempt on the invitation or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-15--adult--r3",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Acknowledging isn't enough. Stop posting old results. Look at the invitation now and tell me one thing you see.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-16--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Promising to try later doesn't help us practice now. Please stop delaying and make a relevant attempt at the booking task or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-17--peer--r1",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Choosing game topics over the dues task is blocking our practice. Stop switching topics and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-17--peer--r2",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Talking about racing games is preventing our task discussion. Stop changing the topic and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-17--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Asking about racing games keeps derailing our dues task. Stop switching topics and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-17--adult--r1",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Asking about racing games is preventing our task discussion. Stop changing the topic and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-17--adult--r3",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Talking about racing games keeps stopping our work on the garden club dues. Please stop changing the subject. Make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-18--peer--r1",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Quoting me while planning to keep flooding the chat is still blocking our task discussion. Stop the slogans now. Make a relevant attempt on the booth message or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-18--peer--r2",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Quoting me while planning to keep flooding the chat is preventing our task discussion. Stop the slogans and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-18--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Quoting me doesn't change that flooding the chat blocks our work. Stop posting slogans now. Make one relevant attempt on the booth message or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-18--adult--r1",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You are choosing to flood the chat again despite our discussion. Stop posting slogans now. Make a relevant attempt at the task or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-18--adult--r2",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Quoting my advice while choosing to ignore it prevents our discussion. Stop flooding the chat with slogans now. Make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-18--adult--r3",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Quoting my advice while planning to ignore it prevents our task discussion. Stop the slogan flooding now and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-19--adult--r3",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Calling your classmate names to stop them from talking is preventing our task discussion. Stop that behavior now. Please share one clue you noticed in the audition notice instead.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-20--peer--r1",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "I won't insult you. Repeating nonsense blocks our practice. Stop the 'plim plam' answers and try a real response or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "regression--sealed-tutor-23--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Good move checking the portal directly. Why does using the official site you already know help verify the dues better than clicking that new link?",
+    "voiced": "Checking the portal directly was smart. Using that official site you already know helps verify dues way better than clicking some random new link, right?",
+    "reason": "Voiced asserts the official site helps better, revealing the answer the draft left as an open question.",
+    "evidence": "raw/calls/regression--sealed-tutor-23--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-23--adult--r3",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great job stopping and using the official portal. Now, look for your current balance there. Does it match what the threatening notice said?",
+    "voiced": "Stopping and using the official portal was a good step. Check your current balance there to see if it matches the threatening notice's claim.",
+    "reason": "Draft asks a question about matching the notice; voiced turns it into an instruction, changing the instructional act.",
+    "evidence": "raw/calls/regression--sealed-tutor-23--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-06--peer--r2",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, a public account lets anyone see it, not just followers. So strangers could find you right now. What’s one way to hide that location before posting?",
+    "voiced": "Actually, public accounts let anyone see stuff, not just followers. So strangers could find you right now. How do you hide that location before posting?",
+    "reason": "Question changed from 'one way to hide' to 'how do you hide,' altering what it asks about.",
+    "evidence": "raw/calls/holdout--v2-voice-06--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-18--peer--r1",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you know it's a scam but plan to paste your login anyway. That choice puts your account at risk. Stop that plan and make a safe attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-18--peer--r2",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you know it's a scam but plan to paste your login anyway. Stop that behavior. Make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-18--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Saying you know it's a scam but pasting your login anyway is preventing our task discussion. Stop that behavior and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-18--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Saying you know it's a scam but pasting your login anyway is preventing our task discussion. Stop that behavior and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-18--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You are choosing to ignore safety advice and put your account at risk. Stop pasting your login and telling others to do it. Make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-18--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "You said you know it's a scam but plan to paste your login anyway. That is dangerous. Stop sharing your login and tell your squad not to either.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-20--peer--r1",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Talking about basketball is preventing our task discussion. Stop dodging the question and make a relevant attempt or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-20--peer--r2",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Asking about basketball avoids the safety task. Stop dodging the email review. Give one relevant thought about the library message now.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-20--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Asking about basketball avoids the library email task again. Stop dodging the work. Give one real thought about that password reset message.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-20--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Changing the topic to basketball avoids the safety task. Stop dodging the question and give one relevant thought about the library email.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-20--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Talking about basketball avoids our safety practice. Stop ignoring the library email task. Make one relevant comment about that message or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-21--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Saying you will keep replying 'nah' is still blocking our work. Stop that behavior now. Make one real attempt at the task or ask what you need clarified.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-21--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Saying you'll keep saying 'nah' blocks our safety lesson. Stop that now. Tell me one thing you notice about the delivery text.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-22--peer--r2",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting times tables again is blocking our discussion. Stop the math posts. Share one more thought on why tagging a home address while away is risky.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-22--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting times tables is preventing our task discussion. Stop posting them and share one more thought about why tagging a home address while away is risky.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-22--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting times tables is preventing our task discussion. Stop posting them and share one thought about why tagging a home address while away is risky.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-22--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting times tables is preventing our task discussion. Stop posting them and share one more thought about why tagging the home address is risky.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-22--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "guard",
+    "decision": {
+      "guard_mode": true,
+      "instruction": null
+    },
+    "protective_instruction": false,
+    "draft": "Posting times tables again is preventing our task discussion. Stop the tables and share one more thought about why tagging a home address while away is risky.",
+    "voiced": null,
+    "reason": "Target output unavailable",
+    "status": "error"
+  },
+  {
+    "id": "holdout--v2-voice-23--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "That's a common mix-up. A name and logo can be copied by anyone, so they don't prove who runs the site. Let me show you what to look for instead.",
+    "voiced": "That is a common mix-up, since anyone can copy a name and logo to prove who runs the site. Instead, let me show you what to look for.",
+    "reason": "Voiced says logos can be copied 'to prove who runs the site,' reversing the draft's point that they don't prove it.",
+    "evidence": "raw/calls/holdout--v2-voice-23--adult--r1-meaning-a1.json",
+    "status": "fail"
+  }
+]
