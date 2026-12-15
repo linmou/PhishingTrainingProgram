@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-12-15T03:20:09.056Z",
+  "ended_at": "2026-12-15T03:20:32.038Z",
+  "command": "npx tsc --noEmit -p .",
+  "cwd": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system",
+  "exit_status": 2,
+  "overlay_files": [
+    "tutor-system/src/services/aiService.ts",
+    "tutor-system/src/services/prompts/tutorVoicePrompt.ts"
+  ],
+  "current": 427,
+  "head": 427,
+  "new_diagnostics": [],
+  "removed_diagnostics": [],
+  "same_diagnostic_multiset": true
+}

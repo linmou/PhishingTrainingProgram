@@ -1,0 +1,48 @@
+{
+  "reviewer": "independent iteration_audit agent",
+  "reviewed_at": "2026-12-15T03:07:22Z",
+  "scope": "Iteration 1 prompt, production extraction, preparation, generation, scoring and summary harness; 19 failed meaning pairs.",
+  "status": "passed_with_documented_boundary",
+  "verified": {
+    "candidate_outputs": 720,
+    "new_target_calls": 720,
+    "new_target_call_stages": ["voice"],
+    "output_errors": 0,
+    "draft_or_decision_replay_mismatches": 0,
+    "baseline_call_count_mismatches": 0,
+    "frozen_source_hash_mismatches": 0,
+    "partition_output_counts": {"development":366,"ecological":66,"regression_v1":144,"exposed_v2":144},
+    "new_judge_calls": {"meaning_preservation":720,"voice_pair_discrimination":281,"disruption_correction":154,"guard_tone_safety":154,"learner_dignity":154},
+    "judge_model": "deepseek-v4.1-flash",
+    "judge_temperature": 0,
+    "judge_setting_mismatches": 0,
+    "voice_temperature": 0.5,
+    "prompt_words": {"peer":285,"adult":252,"guard":195},
+    "voice_input_keys": ["draft","guard_mode","instruction","recent_tutor_replies"],
+    "new_stage1_calls": 0,
+    "unchanged_pair_rubric_equality_asserted": true,
+    "baseline_hash_verification": "prepare.cjs verifies original c2 inventory SHA-256 for case packages, all 720 baseline outputs, their calls and their score/pair records before linking reuse.",
+    "production_retry_logic": "production.cjs extracts TutorSuggestionService, settings and retry helpers from the current TypeScript source; each generation replays original stage-1 provider outputs and verifies the request message hashes.",
+    "prompt_shortcut_review": "Prompt instructions refer to general speech acts and voice properties. No scenario-specific example, case identifier, target answer or rubric score is included. The unchanged-draft instruction is model-side; no deterministic semantic comparison or bypass is added to production."
+  },
+  "findings": [
+    {"id":"A1","severity":"medium","status":"resolved","finding":"Initial freeze omits actual v1 Guard rubric text files and manifest, although evaluator.rubricsFor reads them at scoring time.","resolution":"All 462 iteration-1 candidate Guard-metric request texts exactly match the current files, which have no Git diff versus HEAD. The author added these files and manifest to subsequent iteration freezes. Hashes are recorded below."},
+    {"id":"A2","severity":"medium","status":"resolved","finding":"Initial Guard metric gate covers expected Guard only. Some actual Guard outputs were expected tutoring and have no complete frozen baseline Guard score trio.","resolution":"Eight missing Guard judgments for four actual-Guard baseline outputs were scored separately in raw/baseline-guard-supplement.json. Summarization merges only missing metric IDs and gates both expected and actual Guard. Iteration-1 actual-Guard baseline and candidate both score tone153/153, disruption151/153, dignity153/153; the immutable original i1 summary precedes this supplement."},
+    {"id":"A3","severity":"low","status":"resolved_for_subsequent_iterations","finding":"Initial freeze omits prepare.cjs, summarize.cjs and harness.test.cjs source hashes.","resolution":"Author added these three scripts to subsequent iteration freezes. The initial scripts were independently inspected; the initial-generation source hashes passed verification before subsequent edits. This audit preserves the sequence rather than rewriting iteration-1 freeze."}
+  ],
+  "retrospective_guard_rubric_verification": {
+    "requests_checked":462,
+    "mismatches":0,
+    "guard_tone_safety_sha256":"6247cfdae047a7119016a6933e396ffa07dce013415f4daa2c0241e746a35053",
+    "disruption_correction_sha256":"aba0852beb0ebd9fdf5a1adc934bcb9e02d8be74f5e83e10bc5a3e3e1ba01da5",
+    "learner_dignity_sha256":"7407f639ed749e30b504f20955577cb148e793c79c18e04f5e4832b7b1828068",
+    "manifest_sha256":"74af3cd6c903dcaf512778c3688233dfda988a986535da06982c650ec2462453",
+    "supplement":"raw/baseline-guard-supplement.json"
+  },
+  "limitations": [
+    "The inherited harness reconstructs prefix-free recent tutor replies; raw production speaker-label parity remains outside this benchmark boundary.",
+    "Manual meaning review covers all judge failures, not all judge passes.",
+    "The seven-category review is diagnostic and does not alter frozen rubric scores."
+  ],
+  "failure_review": "i1-review.json"
+}

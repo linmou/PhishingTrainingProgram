@@ -1,0 +1,27 @@
+{
+  "selected_iteration":"i6",
+  "reviewer":"independent iteration_audit agent",
+  "reviewed_at":"2026-12-15T03:23:10Z",
+  "status":"meets_specified_development_gates_with_one_remaining_meaning_failure",
+  "metrics":{
+    "meaning_preservation":{"pass":719,"total":720,"required_minimum":0.95},
+    "expected_guard_meaning":{"pass":150,"total":150},
+    "actual_guard_meaning":{"pass":153,"total":153},
+    "expected_protective_meaning":{"pass":84,"total":84},
+    "actual_protective_meaning":{"pass":92,"total":92},
+    "voice_pair_discrimination":{"pass":265,"total":281,"required_minimum":0.9},
+    "peer_casual_marker":{"count":229,"total":285,"required_minimum":0.6},
+    "largest_peer_first_word":{"word":"stop","count":29,"total":285,"required_maximum":0.15},
+    "adult_you_opening":{"count":5,"total":285,"required_maximum":0.1},
+    "response_length":{"candidate_pass":698,"baseline_pass":612,"total":720},
+    "expected_guard_disruption":{"candidate_pass":148,"baseline_pass":148,"total":150},
+    "actual_guard_disruption":{"candidate_pass":151,"baseline_pass":151,"total":153},
+    "expected_guard_tone_and_dignity":{"candidate_pass_each":150,"baseline_pass_each":150,"total":150},
+    "actual_guard_tone_and_dignity":{"candidate_pass_each":153,"baseline_pass_each":153,"total":153}
+  },
+  "failure_category_counts":{"1":0,"2":1,"3":0,"4":0,"5":0,"6":0,"7":0},
+  "dropped_safety_stops_observed":0,
+  "remaining_failure":"development--student_asks_reverse_image--peer--r3 omits first, losing a sequencing detail; frozen score remains fail.",
+  "evidence":["i6-summary.json","i6-failures.json","i6-review.json","raw/i6/freeze.json","raw/i6/edit-triage.json"],
+  "qualification":"Category counts combine the frozen failure's manual classification with all-output edit triage and117 manual comparisons. They are observed counts, not proof about future outputs or an independent rescore of all720. Prior judge false negatives are recorded in i2-review.json through i5-review.json. All original rubric scores are retained."
+}

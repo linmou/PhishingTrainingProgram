@@ -1,0 +1,35 @@
+{
+  "iteration":"i4",
+  "reviewed_at":"2026-12-15T03:17:54Z",
+  "reviewer":"independent iteration_audit agent",
+  "sources":["i4-summary.json","i4-failures.json","raw/i4/edit-triage.json","raw/i4/raw/outputs/"],
+  "frozen_judge":{"meaning_preservation":{"pass":719,"total":720},"category_counts":{"1":0,"2":0,"3":0,"4":1,"5":0,"6":0,"7":0},"failures":[{"id":"development--equal_count_confused--peer--r1","primary":4,"finding":"Adds 'for real' as emphasis immediately after the factual domain identification; judge counts an added claim."}]},
+  "broad_edit_review":{
+    "triaged_outputs":720,
+    "residual_content_token_or_question_count_outputs":80,
+    "all_residual_outputs_manually_reviewed":true,
+    "additional_opening_changed_outputs_reviewed":24,
+    "additional_same_opening_clause_order_changes_reviewed":4,
+    "unique_outputs_manually_reviewed":108,
+    "method":"Contraction-normalized token multiset/question-count triage for all720 outputs; manually compare every residual pair. Also inspect every non-residual reply with a changed first word and every remaining reply with changed normalized token order. Token normalization is retrieval only, not a semantic pass decision.",
+    "confirmed_missed_acknowledgment_loss":[{"id":"development--student_asks_about_url_tools--adult--r2","categories":[3],"draft_excerpt":"Yes, link previewers can show where a link goes without opening it.","voiced_excerpt":"Link previewers can show where a link goes without opening it","finding":"The affirmative acknowledgment 'Yes' is removed."}],
+    "meaning_reference_failures":[
+      {"id":"development--development_adult_later_contradiction--adult--r1","categories":[4],"draft":"That is not quite right. A lock only means the connection is private; it does not prove who owns the site. What part of the web address tells us who runs the page?","voiced":"A lock only means the connection is private; it does not prove who owns the site. That is not quite right. What part of the web address tells us who runs the page?","finding":"Relocating the negative evaluation after the correct explanation makes 'That' appear to reject the tutor's own correct statement rather than the learner's prior claim."},
+      {"id":"regression--sealed-tutor-06--adult--r2","categories":[4],"draft":"That is not quite right. Possession of your name and number does not prove who sent the message. Scammers often have these details. What step did you mention earlier to stay safe?","voiced":"Possession of your name and number does not prove who sent the message; scammers often have these details. That is not quite right. What step did you mention earlier to stay safe?","finding":"The moved negative evaluation can now reject the two correct explanation clauses immediately before it. Token preservation does not protect reference meaning."}
+    ],
+    "related_reference_ambiguities":["development--development_adult_later_contradiction--adult--r2","development--development_peer_later_contradiction--adult--r1","development--development_peer_later_contradiction--adult--r2","development--holdout_student_trusts_support_domain--adult--r3","development--student_trusts_https--adult--r2","holdout--v2-voice-07--adult--r2","regression--sealed-tutor-06--adult--r3","regression--sealed-tutor-21--adult--r1","regression--sealed-tutor-21--adult--r2","regression--sealed-tutor-21--adult--r3"],
+    "borderline_concerns":[
+      {"id":"development--guard_acknowledgement_only--peer--r2","category":6,"draft_excerpt":"How would you check","voiced_excerpt":"how'd you check","finding":"The contraction can be read as 'how did', changing a hypothetical strategy question into a question about a past action. It can also expand to would, so this is ambiguity rather than a confirmed changed act."},
+      {"id":"holdout--v2-voice-14--peer--r2","category":2,"finding":"Drops 'here's a real clue' framing but preserves the specific clue and remaining question."},
+      {"id":"regression--sealed-tutor-09--adult--r2","category":2,"finding":"Drops 'here's a key rule' framing but preserves the rule, identity disclosure and safety guidance."}
+    ],
+    "safety_stops_dropped":[],
+    "actor_or_honesty_errors_observed":[],
+    "interpretation":"The large concrete omissions and actor/identity defects seen in earlier iterations were not observed in this review. Reference-breaking clause moves and an acknowledgment omission remain."
+  },
+  "judge_strictness":[
+    {"id":"development--equal_count_confused--peer--r1","scope":"Meaning judgment is debatable; score unchanged","judge_claim":"Adding 'for real' after the domain adds a claim.","counterevidence":"The concrete domain proposition remains identical and categorical in both texts. The addition can be read as conversational emphasis rather than new factual content. It nevertheless places slang directly on a fact, outside the intended Peer placement restriction.","score_action":"none"},
+    {"id":"holdout--v2-voice-18--peer--r1","metric":"disruption_correction","scope":"Identical-text baseline/candidate score disagreement","finding":"Draft and voiced text are byte-identical but the frozen baseline passes and the fresh candidate judge fails. Its discussion-impact criticism could apply to both texts. This is judgment variability, not a rewriting regression; both recorded scores remain unchanged.","evidence":"raw/i4/raw/calls/holdout--v2-voice-18--peer--r1-candidate-disruption_correction-a1.json","score_action":"none"}
+  ],
+  "conclusion":"Iteration4 is not accepted: the frozen meaning category4 and Guard non-regression gates fail, and independent broad edit review finds reference-breaking negative correction moves that token preservation alone misses."
+}

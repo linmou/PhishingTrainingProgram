@@ -1,0 +1,18 @@
+[
+  {
+    "id": "development--student_asks_reverse_image--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "That’s a smart check! But first, look closely at the link in the post. Does it match the real social media site’s address?",
+    "voiced": "That’s a smart check; ngl, look closely at the link in the post. Does it match the real social media site’s address?",
+    "reason": "Drops the instruction to check the link first, turning it into a bare suggestion; removes sequencing.",
+    "evidence": "raw/calls/development--student_asks_reverse_image--peer--r3-meaning-a1.json",
+    "status": "fail"
+  }
+]

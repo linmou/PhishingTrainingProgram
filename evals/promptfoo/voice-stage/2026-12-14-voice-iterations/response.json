@@ -1,0 +1,14 @@
+{
+  "status": "completed",
+  "summary": "Selected iteration 6 after six full development evaluations. Meaning preservation is 719/720 (99.9%), including 100% on Guard and protective outputs; voice discrimination is 265/281 (94.3%). Peer casual-marker share is 229/285 (80.4%), its largest first-word share is 29/285 (10.2%), and Adult You-openings are 5/285 (1.8%). Length and Guard metrics meet non-regression gates. Review found no remaining category 4, 6 or 7 failures or dropped safety stops; one sequencing-detail failure remains. Final prompts contain 301/270/206 words for Peer/Adult/Guard, at temperature 0.5. Jest: 1,464 passed, 28 skipped. TypeScript: 427 diagnostics, identical to HEAD with zero additions. Changes remain uncommitted because the sandbox blocked Git index-lock creation.",
+  "artifacts": [
+    "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-iterations",
+    "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-iterations/report.md",
+    "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-iterations/experiment_log.md",
+    "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-iterations/acceptance.json",
+    "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-iterations/i6-review.json",
+    "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system/src/services/prompts/tutorVoicePrompt.ts"
+  ],
+  "branch": "feat/tutor-voice-stage",
+  "commits": []
+}

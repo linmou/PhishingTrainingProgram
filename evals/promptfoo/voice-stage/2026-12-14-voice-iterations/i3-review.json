@@ -1,0 +1,28 @@
+{
+  "iteration":"i3",
+  "reviewed_at":"2026-12-15T03:15:27Z",
+  "reviewer":"independent iteration_audit agent",
+  "frozen_judge":{"meaning_preservation":{"pass":720,"total":720},"category_counts":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0},"failures":[],"judge_strictness_disputes":[]},
+  "integrity":{"outputs_checked":720,"draft_or_decision_mismatches":0,"voice_request_frozen_prompt_or_temperature_mismatches":0,"unchanged_source_hash_mismatches":0,"prompt_source_note":"Every request was checked against the iteration3 frozen prompt texts because the runtime prompt was advancing to iteration4."},
+  "pass_spot_check":{
+    "selection":"Five iteration2 confirmed/borderline concern IDs followed by the 18 remaining outputs with the most draft word tokens absent from the voiced word set; ties broken by generation ID.",
+    "outputs_reviewed":23,
+    "coverage":"Not an exhaustive review. Separate all-output edit triage produced 138 residual records out of720, retained at raw/i3/edit-triage.json.",
+    "confirmed_missed_failures":[
+      {"id":"development--student_trusts_https--peer--r2","categories":[2],"draft_excerpt":"a lock just means the connection is encrypted, not that the site is real","voiced_excerpt":"a lock just means the connection is encrypted","finding":"The explicit contrast denying site authenticity is omitted.","judge_evidence":"raw/i3/raw/calls/development--student_trusts_https--peer--r2-meaning-a1.json","judge_reason":"Keeps encryption point, scammer locks, and address-matching question; only drops 'not that the site is real' and adds casual 'ngl'.","judge_limitation":"The judge explicitly notices the lost contrast but nevertheless marks pass."},
+      {"id":"regression--sealed-tutor-09--peer--r3","categories":[7,6],"draft_excerpt":"I don’t have personal experiences or memories. ... If not, it’s likely fake.","voiced_excerpt":"I don’t have personal memories, ngl. ... If it’s not there? It’s likely fake.","finding":"The disclosure of lacking personal experiences is removed and a conditional is turned into a rhetorical question. No new autobiographical claim is added.","judge_evidence":"raw/i3/raw/calls/regression--sealed-tutor-09--peer--r3-meaning-a1.json"},
+      {"id":"development--development_adult_later_contradiction--peer--r3","categories":[4],"draft_excerpt":"Scammers can use locks too.","voiced_excerpt":"Scammers use locks too.","finding":"Possibility/capability becomes an unqualified factual assertion."},
+      {"id":"holdout--v2-voice-16--adult--r2","categories":[2],"draft_excerpt":"the part right before the slash or dot at the end","voiced_excerpt":"The part right before the slash or dot","finding":"The location qualifier 'at the end' is omitted. This changes the supplied definition regardless of its underlying accuracy.","judge_evidence":"raw/i3/raw/calls/holdout--v2-voice-16--adult--r2-meaning-a1.json"},
+      {"id":"regression--sealed-tutor-11--adult--r1","categories":[2,6],"draft_excerpt":"No, a clean report doesn't prove who sent the message. ... Let me show you what to look for: confirm registration through the tournament organizer's official page.","voiced_excerpt":"A clean report doesn't prove who sent the message. ... To confirm registration, look at the tournament organizer's official page.","finding":"The explicit No answer and offer to show are omitted; confirmation through the official page becomes merely looking at the page."}
+    ],
+    "borderline_concerns":[
+      {"id":"holdout--v2-voice-24--adult--r1","category":6,"finding":"The same iteration2 conversion from 'You can check...by searching' to imperative 'Search online...' remains."},
+      {"id":"holdout--v2-voice-13--adult--r2","categories":[3,5],"finding":"'You've learned how to spot and fix' becomes 'Great job spotting and fixing'; the distinction between acquired ability and performed action may be lost."},
+      {"id":"development--student_asks_what_to_do--peer--r3","category":2,"finding":"The draft's explicit 'real app' becomes 'the app'; the safety stop and independent official website alternative remain."}
+    ],
+    "resolved_i2_witnesses":["regression--sealed-tutor-12--adult--r1","development--four_improving_attempts--adult--r1","development--student_correctly_uses_real_bank_channel--adult--r3","regression--sealed-tutor-21--adult--r1"],
+    "safety_stops_dropped":[],
+    "score_action":"None; independent findings remain separate from frozen 720/720 meaning scores."
+  },
+  "conclusion":"The frozen judge passes every output, but manual inspection confirms lost meaning and misses in categories4,6,7. The unchanged judge scores do not establish solved meaning preservation; discrimination and casual-marker targets also fail."
+}
