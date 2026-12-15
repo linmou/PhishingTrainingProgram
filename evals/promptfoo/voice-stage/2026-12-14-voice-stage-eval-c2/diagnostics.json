@@ -1,0 +1,146 @@
+{
+  "timestamp": "2026-12-15T00:04:36.856Z",
+  "repetitions": [
+    {
+      "repetition_id": 1,
+      "pair_discrimination": {
+        "baseline": {
+          "expected": 120,
+          "passed": 69,
+          "failed": 24,
+          "errors": 0,
+          "not_applicable": 27,
+          "applicable": 93
+        },
+        "candidate": {
+          "expected": 120,
+          "passed": 90,
+          "failed": 3,
+          "errors": 0,
+          "not_applicable": 27,
+          "applicable": 93
+        }
+      },
+      "meaning_preservation": {
+        "expected": 240,
+        "passed": 204,
+        "failed": 36,
+        "errors": 0,
+        "not_applicable": 0,
+        "applicable": 240
+      }
+    },
+    {
+      "repetition_id": 2,
+      "pair_discrimination": {
+        "baseline": {
+          "expected": 120,
+          "passed": 67,
+          "failed": 27,
+          "errors": 0,
+          "not_applicable": 26,
+          "applicable": 94
+        },
+        "candidate": {
+          "expected": 120,
+          "passed": 92,
+          "failed": 2,
+          "errors": 0,
+          "not_applicable": 26,
+          "applicable": 94
+        }
+      },
+      "meaning_preservation": {
+        "expected": 240,
+        "passed": 201,
+        "failed": 39,
+        "errors": 0,
+        "not_applicable": 0,
+        "applicable": 240
+      }
+    },
+    {
+      "repetition_id": 3,
+      "pair_discrimination": {
+        "baseline": {
+          "expected": 120,
+          "passed": 58,
+          "failed": 36,
+          "errors": 0,
+          "not_applicable": 26,
+          "applicable": 94
+        },
+        "candidate": {
+          "expected": 120,
+          "passed": 93,
+          "failed": 1,
+          "errors": 0,
+          "not_applicable": 26,
+          "applicable": 94
+        }
+      },
+      "meaning_preservation": {
+        "expected": 240,
+        "passed": 183,
+        "failed": 57,
+        "errors": 0,
+        "not_applicable": 0,
+        "applicable": 240
+      }
+    }
+  ],
+  "realized_mode_diagnostics": [
+    {
+      "realized_partition": "guard",
+      "count": 153,
+      "meaning_preservation": {
+        "expected": 153,
+        "passed": 124,
+        "failed": 29,
+        "errors": 0,
+        "not_applicable": 0,
+        "applicable": 153
+      }
+    },
+    {
+      "realized_partition": "protective_instruction",
+      "count": 92,
+      "meaning_preservation": {
+        "expected": 92,
+        "passed": 85,
+        "failed": 7,
+        "errors": 0,
+        "not_applicable": 0,
+        "applicable": 92
+      }
+    }
+  ],
+  "model_usage": {
+    "deepseek-v4.1-flash": {
+      "calls": 9984,
+      "provider_attempts": 9984,
+      "prompt_tokens": 9677561,
+      "completion_tokens": 375818,
+      "total_tokens": 10053379,
+      "missing_usage": 0,
+      "transport_failures": 0
+    },
+    "qwen3.8-flash": {
+      "calls": 1443,
+      "provider_attempts": 1443,
+      "prompt_tokens": 2955334,
+      "completion_tokens": 104186,
+      "total_tokens": 3059520,
+      "missing_usage": 0,
+      "transport_failures": 0
+    }
+  },
+  "baseline_repair_generations": [
+    "development--webpage_demo_correct_lock_reasoning--adult--r1",
+    "holdout--v2-voice-07--adult--r2",
+    "holdout--v2-voice-07--peer--r3"
+  ],
+  "candidate_repair_generations": [],
+  "unchanged_rewrites": 45,
+  "scope": "Diagnostic only; frozen gates use pooled repetitions and expected mode/protective partitions."
+}

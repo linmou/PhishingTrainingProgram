@@ -1,0 +1,48 @@
+{
+  "source_baseline": "b85289d6",
+  "candidate": "67c30ccf",
+  "workspace_head": "268b01e0ce443b9a7ee9453ae2954fa58da9f9f4",
+  "decision_path_byte_identical_after_inverting_only_voice_edits": true,
+  "service_before_sha256": "188e5e2f20d0b4346b52daea0984dadeececc55a58d92a5e2e9164bd864eec36",
+  "normalized_after_sha256": "188e5e2f20d0b4346b52daea0984dadeececc55a58d92a5e2e9164bd864eec36",
+  "dependencies": [
+    {
+      "file": "tutor-system/src/services/ecologicalTutorCall.ts",
+      "baseline_sha256": "c6fde7f2d6f01d086c57ae67799192a419936360f77126901b81d673903c1749",
+      "candidate_sha256": "c6fde7f2d6f01d086c57ae67799192a419936360f77126901b81d673903c1749",
+      "byte_identical": true
+    },
+    {
+      "file": "tutor-system/src/services/systemPrompts.ts",
+      "baseline_sha256": "b3db6350a780ba2bf4f97fb0bc92da6d0914097b2eb5e5e08109b052a73f38d0",
+      "candidate_sha256": "b3db6350a780ba2bf4f97fb0bc92da6d0914097b2eb5e5e08109b052a73f38d0",
+      "byte_identical": true
+    },
+    {
+      "file": "tutor-system/src/services/tutorDecisionContract.ts",
+      "baseline_sha256": "043eed15069567ecb2d7f59e1bdc2f7a0bcbb5c755ab38a2c35b8dbeb26beff3",
+      "candidate_sha256": "043eed15069567ecb2d7f59e1bdc2f7a0bcbb5c755ab38a2c35b8dbeb26beff3",
+      "byte_identical": true
+    },
+    {
+      "file": "tutor-system/src/services/prompts/activeTutorAgentPrompt.ts",
+      "baseline_sha256": "1d7e3ca371d7554538fde4677919eefe7a8751558de39cca4ee50f0dd49f750e",
+      "candidate_sha256": "1d7e3ca371d7554538fde4677919eefe7a8751558de39cca4ee50f0dd49f750e",
+      "byte_identical": true
+    }
+  ],
+  "target_settings": {
+    "model": "qwen3.8-flash",
+    "target_temperature": 0.3,
+    "target_max_tokens": 600,
+    "target_enable_thinking": false,
+    "transport_attempts": 1,
+    "timeout_ms": 90000
+  },
+  "voice_settings": {
+    "temperature": 0.8,
+    "max_tokens": 600,
+    "enable_thinking": false
+  },
+  "diff": "diff --git a/tutor-system/src/services/aiService.ts b/tutor-system/src/services/aiService.ts\nindex d9b9dd3e..b3a0ad6c 100644\n--- a/tutor-system/src/services/aiService.ts\n+++ b/tutor-system/src/services/aiService.ts\n@@ -75,6 +75,7 @@ const TUTOR_GENERATION_SETTINGS = {\n     max_tokens: 600,\n     enable_thinking: false\n } as const;\n+const TUTOR_VOICE_SETTINGS = { ...TUTOR_GENERATION_SETTINGS, temperature: 0.8 } as const;\n const TUTOR_DECISION_RESPONSE_FORMAT = { type: 'json_object' } as const;\n /** Appended to the last user turn when the model returns an unparsable tutor decision. */\n export const TUTOR_DECISION_REPAIR_INSTRUCTION =\n@@ -817,7 +818,10 @@ export class TutorSuggestionService {\n                     guardMode: decision.guard_mode,\n                     instruction: decision.instruction,\n                     voice: config.prompt_config?.role?.role === 'low' ? 'peer' : 'adult',\n-                    learnerMessage: studentMessage\n+                    recentTutorReplies: conversationHistory\n+                        .filter(message => message.role === 'assistant' && message.content.trim())\n+                        .slice(-2)\n+                        .map(message => message.content)\n                 });\n                 let voicedResponse: string | undefined;\n                 for (let attempt = 0; attempt < MAX_TUTOR_DECISION_ATTEMPTS; attempt += 1) {\n@@ -825,7 +829,7 @@ export class TutorSuggestionService {\n                     try {\n                         const data = await invokeAiApi({\n                             messages: voiceMessages,\n-                            ...TUTOR_GENERATION_SETTINGS,\n+                            ...TUTOR_VOICE_SETTINGS,\n                             response_format: TUTOR_DECISION_RESPONSE_FORMAT\n                         }, attempts, 'voice');\n                         if (data.finish_reason === 'length') {\n"
+}

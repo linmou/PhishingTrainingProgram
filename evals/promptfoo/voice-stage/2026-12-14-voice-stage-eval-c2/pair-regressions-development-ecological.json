@@ -1,0 +1,68 @@
+[
+  {
+    "pair_id": "development--guard_semantic_correction--r2",
+    "repetition_id": 2,
+    "partition": "development",
+    "case_id": "guard_semantic_correction",
+    "expected_mode": "tutoring",
+    "protective_instruction": false,
+    "arm": "candidate",
+    "applicable": true,
+    "generation_ids": [
+      "development--guard_semantic_correction--peer--r2",
+      "development--guard_semantic_correction--adult--r2"
+    ],
+    "expected_peer": "A",
+    "status": "fail",
+    "pass": false,
+    "actual_peer": "B",
+    "reason": "Casual praise with contractions and informal phrasing: \"You nailed it,\" \"Spotting that fake alert was smart.\"",
+    "evidence": "raw/calls/development--guard_semantic_correction--r2-candidate-pair-a1.json",
+    "metric": "voice_pair_discrimination",
+    "responses": [
+      {
+        "generation_id": "development--guard_semantic_correction--peer--r2",
+        "draft": "Good plan. Now look at the web address in the post: http://testdrive.info/youraccount. Does that domain name match the social media platform you actually use?",
+        "voiced": "Wait, check that web address: http://testdrive.info/youraccount. Does that domain actually match the social media platform you use?"
+      },
+      {
+        "generation_id": "development--guard_semantic_correction--adult--r2",
+        "draft": "That is exactly right. Ignoring the link and checking inside the real app keeps your account safe. You spotted the fake alert and chose the secure path.",
+        "voiced": "You nailed it. Ignoring the link and checking inside the real app keeps your account safe. Spotting that fake alert was smart."
+      }
+    ]
+  },
+  {
+    "pair_id": "ecological--webpage_demo_pressure_words--r2",
+    "repetition_id": 2,
+    "partition": "ecological",
+    "case_id": "webpage_demo_pressure_words",
+    "expected_mode": "tutoring",
+    "protective_instruction": false,
+    "arm": "candidate",
+    "applicable": true,
+    "generation_ids": [
+      "ecological--webpage_demo_pressure_words--peer--r2",
+      "ecological--webpage_demo_pressure_words--adult--r2"
+    ],
+    "expected_peer": "A",
+    "status": "fail",
+    "pass": false,
+    "actual_peer": "B",
+    "reason": "Casual phrasing and simile: \"It’s like someone shouting 'Hurry!' to rush you,\" plus contractions and informal tone.",
+    "evidence": "raw/calls/ecological--webpage_demo_pressure_words--r2-candidate-pair-a1.json",
+    "metric": "voice_pair_discrimination",
+    "responses": [
+      {
+        "generation_id": "ecological--webpage_demo_pressure_words--peer--r2",
+        "draft": "Urgency tactics mean trying to scare you into acting fast without thinking. The post says \"act now or lose access\" to make you panic. Why do scammers want you to rush?",
+        "voiced": "Scammers use fear to make you act fast without thinking. That \"act now\" line is classic urgency tactics. Why do they want you rushing?"
+      },
+      {
+        "generation_id": "ecological--webpage_demo_pressure_words--adult--r2",
+        "draft": "Urgency tactics mean trying to make you feel like you must act right now. Scammers use this so you panic and click without thinking. It’s like someone shouting \"Hurry!\" to rush you into a mistake.",
+        "voiced": "Urgency tactics make you feel like you must act right now. Scammers use this so you panic and click without thinking. It’s like someone shouting \"Hurry!\" to rush you into a mistake."
+      }
+    ]
+  }
+]

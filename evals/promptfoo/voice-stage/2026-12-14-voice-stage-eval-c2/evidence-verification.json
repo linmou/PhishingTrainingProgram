@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "timestamp": "2026-12-15T00:04:49.280Z",
+  "verified_case_count": 120,
+  "verified_generation_pairs": 720,
+  "verified_model_calls": 11427,
+  "model_calls": {
+    "deepseek-v4.1-flash": 9984,
+    "qwen3.8-flash": 1443
+  },
+  "frozen_source_hashes_verified": 28,
+  "production_request_parity": "all 720 baseline and candidate initial requests",
+  "original_rubric_calibration": "32/32",
+  "errors": 0,
+  "limits": "Structural evidence verification does not override semantic rubric judgments or establish product deployment.",
+  "holdout_sequence_verified": true,
+  "baseline_reuse_manifest": "baseline-reuse.json",
+  "candidate_meaning_rubric": "meaning_preservation.v2",
+  "input_boundary": "Exact production builder/settings for requested prefix-free reconstructed reply content; raw product context adapters retain nested speaker labels. See input-boundary.json."
+}

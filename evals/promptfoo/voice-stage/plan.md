@@ -4,6 +4,7 @@ Intent: measure whether a separate voice call makes the learner's Peer/Adult cho
 
 Plan ID and status: `tutor_voice_stage_20261214`; draft, not frozen.
 Prepared: 2026-12-14. Source baseline: `2fdc7363` (`origin/no_sign_up`), branch `feat/tutor-voice-stage`.
+Evaluation record updated: 2026-12-14. Evaluated candidate: `67c30ccf`; results link added after frozen-source verification.
 Requirements: [T05, T05.1, G03](../../../tutor-system/docs/ai-behaviors/tutor-behavior-specification.md) and the [voice stage contract](../../../tutor-system/docs/ai-behaviors/tutor-response-contract.md#voice-stage). Constitution `phishing_tutor_constitution 1.2`, unchanged. Hashes are pinned at freeze.
 Parent plan: [tutor behavior evaluation plan](../../../tutor-system/docs/ai-behaviors/tutor-behavior-evaluation-plan.md); shared rules: [evaluation contract](../../../.agents/skills/ai-behavior-design-eval/references/evaluation-contract.md).
 Experiment root: `evals/promptfoo/voice-stage/` (repository-relative, chosen by the caller for this increment; each run is a fresh dated child).
@@ -76,3 +77,7 @@ T01 and G01 are decision fields that the voice call does not touch; they are cop
 
 - The user requested the evaluation on 2026-12-14. Model/API use is limited to the flash models above (about 1,200 target calls and their judge calls per full pass); no GPU work.
 - The voice-prompt author must not read `evals/promptfoo/holdouts/` or the calibration sets.
+
+## Executed candidate 2
+
+[Candidate-2 report](2026-12-14-voice-stage-eval-c2/report.md): 120 cases, 720 paired generations; voice discrimination 275/281, meaning preservation 588/720. Candidate rejected under the frozen gates. Eligible v2 holdout: 53/54 discrimination and 115/144 preservation. The report retains contested v2 praise judgments and the explicit prefix-free history boundary; current production context adapters can retain speaker labels. The frozen plan used for the run is the version at `67c30ccf`, before this results-only link was added.

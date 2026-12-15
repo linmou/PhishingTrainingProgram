@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-14T23:50:37.243Z",
+  "generations": 576,
+  "baseline_scores_reused": true,
+  "reason": "Unchanged drafts, rubric files, judge settings and allowed-input packaging; original judge calls retained. V1 pair seed keeps legacy holdout label.",
+  "source_manifest_sha256": "ad7c68c6050391b118aa2ec4bdb55bf5a81e2cacf52bdfc9de7b70da2b45cc97",
+  "verified_file_count": 5708,
+  "local_manifest": "baseline-reuse.json",
+  "local_manifest_sha256": "2d5c9688cbe9504b2ecb33b6c1b1cff4e0bff907e0d0ec845113690f04fe38bf",
+  "local_manifest_size_bytes": 1631832
+}

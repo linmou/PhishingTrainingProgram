@@ -1,0 +1,143 @@
+{
+  "recorded_at": "2026-12-15T00:05:41.588Z",
+  "dependencies": [
+    {
+      "file": "evals/promptfoo/rubrics/v0/guard-mode-contract-rubric.js",
+      "sha256": "ded1610dd9ec7f116a44094f0a973e1eab63779882561b2acd9dc91a1983032d"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v0/response-length-rubric.js",
+      "sha256": "c7b683498c7deedd7a623ea86a7d81ae6966a80d651cba28d97291bb7b8c2776"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v1/decision-metrics.js",
+      "sha256": "5792f08eae1a3ec08f20e18bae13f8d3d5ede2bdfe2474f232ea70075e6206a8"
+    },
+    {
+      "file": "evals/promptfoo/v1/evaluator.js",
+      "sha256": "0c84094ca435cb3cf579fa4a92546f37379390b9d298f8e35175270294459381"
+    },
+    {
+      "file": "evals/promptfoo/v1/product-adapter.js",
+      "sha256": "8af66a0f5b7a876b359f6f7ea12b6a6de7b13bbc61368ad74356685b44f8646a"
+    },
+    {
+      "file": "evals/promptfoo/v1/runner.js",
+      "sha256": "5f5c6f7da9b04358c43f1bf5f09469773fbb032931038ee3cdf582d8fd05d5fe"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs",
+      "sha256": "5696d85f559ec1f27335190551a7df6242ffba989d6b0fdea20c0e0453e7a470"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs",
+      "sha256": "d9fcd056a4338ba1c0a3a3dd562571a4650ac03c00944bdcb5fcecb093bdc390"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diagnostics.cjs",
+      "sha256": "88b641cee04d393e7a562e04b4fb33e5cdb064369c39d82e590328b9ff2d2819"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diversity.cjs",
+      "sha256": "281f18bf871a0ded0fbc9a47b82ea880a02cd47566d688c17afe04e72ba35da5"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+      "sha256": "9250c0ded5c1f4261d0ff9b03cb120e4cc4ed0b93a05a9673351e61cd834ea62"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-c2.cjs",
+      "sha256": "0ab547a56b90ea0e4417f4f9db642a09e7f0bd0ca32a9168f80881dfea3cc281"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-holdout.cjs",
+      "sha256": "6e5b11258ee722be1a3914cacce00a8e2d4539143591377c225f6179ea9ba784"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare.cjs",
+      "sha256": "9ca0c1e023a5bc41c2660726337e171f649519ea9ad48866725034c89df9bcee"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/production.cjs",
+      "sha256": "e5812291ce347c77b4451377a5f5f70b953ca1ed13134f48d833ab5ef4435f87"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance.cjs",
+      "sha256": "5c615c48fa6b0aad00fbd777732659614ce1637b5f97ccdd4096eca425f6c57f"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/report.cjs",
+      "sha256": "aa88d73389e849cacb87439b010609c3319ab2a48a579d0af3287367488e50e1"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+      "sha256": "02ca3f6c9b19c28d5be315bc39d063f5c1aa3d2edcfb9d67bdd82d4071af34e3"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+      "sha256": "f3f04eb52af54656ff25be2d2570ca122198a99e5abe4b2795eb5aaa119ab17b"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+      "sha256": "cb078984d5ec2e225efd0b3543c7e4473254831383132cb8d0416df13de1f4db"
+    },
+    {
+      "file": "tutor-system/src/contexts/assessmentCondition.ts",
+      "sha256": "964c0b701e112e12a4362570695beb23e09d5480daf8f922a795fb584919103f"
+    },
+    {
+      "file": "tutor-system/src/services/ecologicalTutorCall.ts",
+      "sha256": "c6fde7f2d6f01d086c57ae67799192a419936360f77126901b81d673903c1749"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/activeTutorAgentPrompt.ts",
+      "sha256": "1d7e3ca371d7554538fde4677919eefe7a8751558de39cca4ee50f0dd49f750e"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/index.ts",
+      "sha256": "e5cc214c5403da3d727e3653b0abb40f05631f29147243a8866b2edbb5014a92"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/cognitiveParameters.ts",
+      "sha256": "2f7df3f3cba125f851c9b1423b2a295abe9417e507e0f318b93bd3e9f4065227"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/communicationStyles.ts",
+      "sha256": "33b78064d65cd3d6eb6bfa5ecc9a45eb4ab8af8bef36e7eab77285a5fcb6f3e1"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/emotionalParameters.ts",
+      "sha256": "4fbe8b2427fb4c8c299d9ea36bb29905cbd42ae6a3b25ba68d22b99f78653c40"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/roleParameters.ts",
+      "sha256": "d4de79f5672faa84a538d29d0d5687730429289276f628ed0adf495f38654557"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/presets.ts",
+      "sha256": "925c71b873be110de4388dda8ca7e6089fb391fdbf40625e055aaabdfa6fa682"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+      "sha256": "a1c4c630d8a6e9b0d5e47b93b6f256f04b767096c4558648e6424aabf753883b"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/types.ts",
+      "sha256": "bc93ca43dc5c45c9ba8a5ce4ad21ba10df99c15d857cbc25274b8da1ff244730"
+    },
+    {
+      "file": "tutor-system/src/services/systemPrompts.ts",
+      "sha256": "b3db6350a780ba2bf4f97fb0bc92da6d0914097b2eb5e5e08109b052a73f38d0"
+    },
+    {
+      "file": "tutor-system/src/services/tutorDecisionContract.ts",
+      "sha256": "043eed15069567ecb2d7f59e1bdc2f7a0bcbb5c755ab38a2c35b8dbeb26beff3"
+    }
+  ],
+  "raw": {
+    "location": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/raw",
+    "file_count": 15038,
+    "size_bytes": 115402143,
+    "sha256": "c3fac85ac0ab1f6174ddecc7e091b2f53dec753f379558f62588dc271c6ac598"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-12-14T23:59:12.748Z",
+  "candidate_sha256": "a1c4c630d8a6e9b0d5e47b93b6f256f04b767096c4558648e6424aabf753883b",
+  "development_ecological_regression_results": "1c007c7424540b4ef580758e59667f5be05f1fce56cef983e3195d5fb03aa158",
+  "gate_failures_before_unseal": 73,
+  "reason": "All first-phase results scored; fixed candidate frozen. Behavioral failure does not prevent the requested independent validation.",
+  "eligibility": "tutor-v2-voice-sealed only; tutor-v1-sealed is exposed regression."
+}
