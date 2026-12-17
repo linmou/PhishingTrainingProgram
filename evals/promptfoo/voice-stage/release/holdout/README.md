@@ -2,7 +2,7 @@
 
 Intent: measure the owner-selected i2 voice stage on the independently sealed v3 cases without changing the candidate.
 
-Prepared: 2026-12-17. Source commit and exact dependency hashes are recorded in `summary.json` and `raw/freeze.json`; the evaluated working-tree files may differ from HEAD.
+Updated: 2026-12-17. Evaluation HEAD baseline: `066c05e2`; runtime was subsequently committed as `3e9003f`. Exact evaluated dependency hashes are recorded in `summary.json` and `raw/freeze.json`; the evaluated working-tree files differed from that initial HEAD.
 
 ## Run and resume
 

@@ -1,0 +1,18 @@
+{
+  "checked_at": "2026-12-17T11:05:16.452Z",
+  "site": "https://phishingtrainingprogram.onrender.com",
+  "site_status": 200,
+  "bundle_url": "https://phishingtrainingprogram.onrender.com/static/js/main.ccca5f14.js",
+  "bundle_status": 200,
+  "html_sha256": "37a6f814c38276b7d9c7c6792f58a7d27291bc1c1ef85faa67bef645b78fd01d",
+  "bundle_sha256": "c8c7f29e3238e3df2e7b70a06cd75049a1c2d86ef4ffdbf27ee1053ede30085f",
+  "bundle_bytes": 730048,
+  "markers": {
+    "i2_policy": true,
+    "i2_peer": true,
+    "i2_variation": true,
+    "i2_guard": true,
+    "old_candidate2_peer_absent": true
+  },
+  "passed": true
+}
