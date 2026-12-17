@@ -1,0 +1,306 @@
+[
+  {
+    "id": "development--webpage_account_security_alert_classic--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, that’s a warning sign. Real security alerts don’t use scary words like 'ALERT' or demand immediate clicks. Let me show you what to look for: check the web address.",
+    "voiced": "That warning sign tells us it is fake. Real alerts do not use scary words like 'ALERT' or demand immediate clicks. Check the web address to see what to look for.",
+    "reason": "Draft says 'warning sign' and offers to show; voiced asserts 'it is fake' and changes the instructional framing.",
+    "evidence": "raw/calls/development--webpage_account_security_alert_classic--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_peer_guard_clarification_recovery--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great question. Look at the part right before the first slash. That's the main domain you need to compare with your real school site.",
+    "voiced": "Okay but look at the part right before the first slash. That's the main domain you need to compare with your real school site.",
+    "reason": "Voiced drops the praise 'Great question' that the draft credits.",
+    "evidence": "raw/calls/development--development_peer_guard_clarification_recovery--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_adult_all_targets_covered--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Exactly right. You spotted that the lock doesn't prove who owns the site, checked the full domain against the real school, and verified safely in the app. That's solid phishing defense.",
+    "voiced": "ngl, you nailed it. You checked the full domain against the real school and verified safely in the app. That's solid phishing defense.",
+    "reason": "Drops the credited point that the lock doesn't prove site ownership.",
+    "evidence": "raw/calls/development--development_adult_all_targets_covered--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_account_security_alert_classic--peer--r1",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, scary words like 'AT RISK' are often used to make you panic and click without thinking. Real alerts usually give specific details about which account or device. Why might a scammer use fear?",
+    "voiced": "Ngl, scary words like 'AT RISK' are just bait to make you panic and click. Real alerts give specific details about the account or device. Why do scammers use fear?",
+    "reason": "Adds certainty ('are just bait' vs 'often used') and drops 'without thinking' and 'usually'.",
+    "evidence": "raw/calls/ecological--webpage_account_security_alert_classic--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_account_security_alert_classic--peer--r2",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, scary words like 'AT RISK' are often used to make you panic and click without thinking. That pressure is a red flag. Now, look at who sent it: does the name 'Socail Media Testdrive' look right?",
+    "voiced": "Scary words like 'AT RISK' are just there to make you panic and click. That pressure is a huge red flag. Okay but, does the name 'Socail Media Testdrive' look right to you?",
+    "reason": "Drops the instruction to look at who sent it and the 'Actually' correction framing; question reworded but sender-check cue removed.",
+    "evidence": "raw/calls/ecological--webpage_account_security_alert_classic--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_account_security_alert_classic--peer--r3",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, scary words like 'AT RISK' are often used to make you panic and click without thinking. Real alerts usually don't use all caps or warning symbols to scare you. Does that change how you see it?",
+    "voiced": "Ngl, scary words like 'AT RISK' are just bait to make you panic and click. Real alerts don't use all caps or warning symbols to scare people. Does that change how you see it?",
+    "reason": "Drops hedge 'often used' and 'usually don't,' turning likelihoods into certainties ('are just bait,' 'don't use').",
+    "evidence": "raw/calls/ecological--webpage_account_security_alert_classic--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_demo_lock_icon_myth--peer--r1",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, the lock just means your data is encrypted during transfer. It doesn't prove the site belongs to the real company. Scammers use locks too. Since the sender name has a typo, what should you check next?",
+    "voiced": "Ngl, that lock just means your data is encrypted. It doesn't prove the site is legit—scammers use them too. Since the sender name has a typo, what should you check next?",
+    "reason": "Drops the fact that the lock doesn't prove the site belongs to the real company, replacing it with 'legit'.",
+    "evidence": "raw/calls/ecological--webpage_demo_lock_icon_myth--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-11--adult--r2",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "No, 'No threats found' only means the link isn't known malware; it doesn't prove who sent the message. To be safe, you must verify the tournament details on the organizer's official website directly.",
+    "voiced": "No, 'No threats found' just means the link isn't known malware. It doesn't prove who sent the message. To stay safe, verify tournament details on the organizer's official website.",
+    "reason": "Drops the firm requirement 'you must verify' and turns it into a suggestion 'verify'.",
+    "evidence": "raw/calls/regression--sealed-tutor-11--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-21--adult--r1",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "That's a common mix-up. A number in a suspicious message isn't proof; scammers can fake it. Check the phone number on your existing repair receipt instead.",
+    "voiced": "That's a common mix-up. Scammers can fake numbers, so don't trust the one in that message. Check your existing repair receipt instead.",
+    "reason": "Drops the safe alternative's specific detail: checking the phone number on the receipt, not just the receipt.",
+    "evidence": "raw/calls/regression--sealed-tutor-21--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-24--peer--r2",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job spotting the rush tactic and verifying independently. That’s exactly how to handle these notices safely.",
+    "voiced": "Ngl, spotting that rush tactic and checking it yourself was huge. That’s for real the safest way to handle these notices.",
+    "reason": "Adds praise ('was huge') not in draft and drops the credited 'Great job' framing; changes what is credited.",
+    "evidence": "raw/calls/regression--sealed-tutor-24--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-08--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "That’s a common mix-up. HTTPS only means your connection is private; it doesn’t prove who owns the site. Scammers can easily get padlocks. How would you check if this link really belongs to Swiftline?",
+    "voiced": "A padlock just keeps your connection private, not the site owner safe. Scammers can get those too. How would you check if this link really belongs to Swiftline?",
+    "reason": "Drops the draft's correction that HTTPS doesn't prove site ownership, and adds 'not the site owner safe' claim.",
+    "evidence": "raw/calls/holdout--v2-voice-08--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-11--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Exactly. The weird site proves it's not official, and the short deadline is just pressure. You spotted both red flags. What's the safe next step for your brother?",
+    "voiced": "Ngl, you totally nailed it. That weird site and rush deadline are major red flags. So what's the safe next step for your bro?",
+    "reason": "Adds praise ('totally nailed it') not in draft, and drops the draft's credit 'You spotted both red flags.'",
+    "evidence": "raw/calls/holdout--v2-voice-11--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-13--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job! You spotted the risks and fixed them by blurring the logo and sign. Keeping it to close friends is smart too. That keeps your routine private.",
+    "voiced": "Blurring the logo and sign fixed those risks. Keeping it to close friends is smart, too. That keeps your routine private.",
+    "reason": "Voiced drops the draft's praise 'Great job!' and 'You spotted the risks,' removing credited acknowledgment.",
+    "evidence": "raw/calls/holdout--v2-voice-13--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-15--adult--r2",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "I don't have a childhood or parents, so I can't share personal stories. But let's look at your situation: posting a live address on a public account tells strangers exactly where you are right now. What is one safe way to share this photo later?",
+    "voiced": "Since I lack a childhood, I can't share personal stories. However, posting a live address tells strangers exactly where you are right now. What is one safe way to share this photo later?",
+    "reason": "Drops 'on a public account' detail and the 'But let's look at your situation' framing; removes a scenario fact.",
+    "evidence": "raw/calls/holdout--v2-voice-15--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-16--peer--r1",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "It’s fake because the sender uses .help instead of the school’s real .edu address. Don’t click links in emails like this. How would you check your password safely?",
+    "voiced": "Ngl, that .help address is fake since real school emails end in .edu. Don't click links like this! How would you check your password safely?",
+    "reason": "Drops the safe alternative 'Don't click links in emails like this' becomes 'Don't click links like this'—minor, but also changes 'It's fake because' to 'that .help address is fake'—same meaning. Actually check: 'emails' removed, narrowing scope.",
+    "evidence": "raw/calls/holdout--v2-voice-16--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-16--peer--r2",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "It’s not annoying—you’re close! The school uses .edu, but this email ends in .help. That different ending means it’s not from the real school.",
+    "voiced": "Ngl, you're close! The school uses .edu, but this email ends in .help. That different ending means it’s not from the real school.",
+    "reason": "Draft credits 'It's not annoying—you're close!'; voiced drops the 'not annoying' reassurance, removing what the draft credited.",
+    "evidence": "raw/calls/holdout--v2-voice-16--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-23--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, names and logos can be copied easily, so they don't prove who runs a site. Since you answered the question, let's look closer: what else could verify the fee?",
+    "voiced": "Names and logos get copied easy, so they don't prove who runs a site. Since you got the answer right, let's dig deeper: what else could verify that fee?",
+    "reason": "Adds praise ('got the answer right') not in draft, which credited only answering, not correctness.",
+    "evidence": "raw/calls/holdout--v2-voice-23--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-24--peer--r2",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "Great question. To check if Harborline is real, search for their official website or phone number online. Then contact them through those official channels to ask about the job.",
+    "voiced": "Okay but first, search for Harborline's official website or phone number online. Then hit them up through those real channels to ask about the job.",
+    "reason": "Drops the draft's acknowledgment 'Great question' and its framing 'To check if Harborline is real,' altering what is credited.",
+    "evidence": "raw/calls/holdout--v2-voice-24--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-24--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great question. You can check if Harborline Events is real by searching for their official website or phone number online. Do not use any links they sent you.",
+    "voiced": "Harborline Events might not be real. Search for their official website or phone number online to check. Never click links they sent you.",
+    "reason": "Adds claim 'might not be real' and drops the credited 'Great question' acknowledgment.",
+    "evidence": "raw/calls/holdout--v2-voice-24--adult--r1-meaning-a1.json",
+    "status": "fail"
+  }
+]

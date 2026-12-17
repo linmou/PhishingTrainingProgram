@@ -1,0 +1,456 @@
+{
+  "security": {
+    "command": "rtk proxy gitleaks stdin --no-banner --redact=100 --log-level error",
+    "scope": "Each complete code file separately via stdin; diagnostic text discarded",
+    "results": [
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/package-review.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/prepare.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/report-data.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/restructured.py",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/runner-repair.test.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/test_restructured.py",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-i2.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-types.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/common.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/harness.test.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prepare.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/production.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prompt-diff.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/review-edits.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/supplement.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/verify-types.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diagnostics.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diversity.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-c2.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-holdout.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/production.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/report.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibrate.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/common.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/diagnostics.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare-holdout.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/provenance.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/calibrate-peer-authenticity.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/release/holdout/run.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/release/holdout/verify.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "evals/promptfoo/voice-stage/release/verify-types.cjs",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/__tests__/ai_openai_integration.bdd.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/contexts/roomHtmlReport.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.edgeBoundary.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.provenance.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/promptComparisonRooms.integration.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/__tests__/tutorVoicePrompt.test.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/aiService.ts",
+        "exit_code": 0,
+        "status": "clean"
+      },
+      {
+        "file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+        "exit_code": 0,
+        "status": "clean"
+      }
+    ]
+  },
+  "clones": {
+    "command": [
+      "rtk",
+      "proxy",
+      "/Users/admin/.npm/_npx/652ead47bf63fe99/node_modules/jscpd-darwin-arm64/bin/jscpd",
+      "--min-lines",
+      "5",
+      "--min-tokens",
+      "50",
+      "--reporters",
+      "json",
+      "--absolute",
+      "--workers",
+      "4",
+      "--output",
+      "evals/promptfoo/voice-stage/release/code-smell/clones-final",
+      "--silent",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/package-review.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/prepare.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/report-data.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/restructured.py",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/runner-repair.test.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/test_restructured.py",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-i2.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-types.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/common.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/harness.test.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prepare.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/production.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prompt-diff.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/review-edits.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/supplement.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/verify-types.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diagnostics.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diversity.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-c2.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-holdout.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/production.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/report.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibrate.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/common.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/diagnostics.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare-holdout.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/provenance.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs",
+      "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+      "evals/promptfoo/voice-stage/calibrate-peer-authenticity.cjs",
+      "evals/promptfoo/voice-stage/release/holdout/run.cjs",
+      "evals/promptfoo/voice-stage/release/holdout/verify.cjs",
+      "evals/promptfoo/voice-stage/release/verify-types.cjs",
+      "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "tutor-system/src/__tests__/ai_openai_integration.bdd.test.ts",
+      "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+      "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+      "tutor-system/src/contexts/roomHtmlReport.ts",
+      "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "tutor-system/src/services/__tests__/aiService.edgeBoundary.test.ts",
+      "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+      "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+      "tutor-system/src/services/__tests__/aiService.provenance.test.ts",
+      "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+      "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+      "tutor-system/src/services/__tests__/promptComparisonRooms.integration.test.ts",
+      "tutor-system/src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+      "tutor-system/src/services/__tests__/tutorVoicePrompt.test.ts",
+      "tutor-system/src/services/aiService.ts",
+      "tutor-system/src/services/prompts/tutorVoicePrompt.ts"
+    ],
+    "exit_code": 0,
+    "stdout": "\u001b[1mDuplications detection: Found 90 exact clones with 1779(18.69%) duplicated lines in 71 (4 formats) files.\u001b[22m\n\u001b[32mJSON report saved to evals/promptfoo/voice-stage/release/code-smell/clones-final/jscpd-report.json\u001b[39m\n",
+    "stderr": ""
+  }
+}

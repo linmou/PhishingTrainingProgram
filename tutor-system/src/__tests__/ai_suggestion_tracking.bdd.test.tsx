@@ -243,7 +243,9 @@ defineFeature(feature, (test) => {
     (getRoomFeedbackSummary as jest.Mock).mockResolvedValue(null);
     (buildAIContextFromExistingData as jest.Mock).mockImplementation(async () => messages.map((message) => ({ role: message.user_role === 'student' ? 'user' : 'assistant', content: message.content })));
     (supabase.functions.invoke as jest.Mock).mockImplementation(async (_name: string, { body }: { body: any }) => {
-      const content = JSON.stringify({
+      const userInput = body.messages.find((message: any) => message.role === 'user').content;
+      const voiceDraft = userInput.startsWith('{') ? JSON.parse(userInput).draft : undefined;
+      const content = JSON.stringify(voiceDraft !== undefined ? { response: voiceDraft } : {
         reason: 'The learner asks for phishing advice.',
         decision: { guard_mode: false, instruction: 'explanation' },
         response: suggestionText,

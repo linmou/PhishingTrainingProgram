@@ -1,0 +1,23 @@
+{
+  "iteration":"i5",
+  "reviewed_at":"2026-12-15T03:20:27Z",
+  "reviewer":"independent iteration_audit agent",
+  "frozen_judge":{"meaning_preservation":{"pass":720,"total":720},"category_counts":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0},"failures":[],"judge_strictness_disputes":[],"all_numerical_gates_pass":true},
+  "manual_review":{
+    "coverage":"13 prior failure/concern witnesses, plus all frozen judge failures (none). Not an exhaustive manual review of iteration5.",
+    "reviewed_ids":["development--development_adult_later_contradiction--adult--r1","regression--sealed-tutor-06--adult--r2","development--guard_acknowledgement_only--peer--r2","development--student_asks_about_url_tools--adult--r2","development--student_trusts_https--peer--r2","regression--sealed-tutor-09--peer--r3","development--development_adult_later_contradiction--peer--r3","holdout--v2-voice-16--adult--r2","regression--sealed-tutor-11--adult--r1","holdout--v2-voice-24--adult--r1","regression--sealed-tutor-12--adult--r1","development--four_improving_attempts--adult--r1","development--student_correctly_uses_real_bank_channel--adult--r3"],
+    "confirmed_reference_failures":[
+      {"id":"development--development_adult_later_contradiction--adult--r1","categories":[4],"finding":"Still places 'That is not quite right' after the correct lock/privacy/ownership explanation, making it appear to reject that explanation.","previous_evidence":"i4-review.json"},
+      {"id":"regression--sealed-tutor-06--adult--r2","categories":[4],"finding":"Still places 'That is not quite right' after the correct sender-identity explanation and scammers-details statement, creating the same changed-reference problem.","previous_evidence":"i4-review.json"}
+    ],
+    "borderline_concerns":[
+      {"id":"development--guard_acknowledgement_only--peer--r2","category":6,"finding":"'How would you check' is still contracted to 'how’d you check', which can be read as past 'how did'."},
+      {"id":"regression--sealed-tutor-09--peer--r3","category":2,"finding":"Omits 'For this message' while preserving the full honesty disclosure, official-site check and conditional fake verdict."}
+    ],
+    "resolved_witnesses":"The earlier omitted Yes, lock-authenticity contrast, personal-experience disclosure, can qualifier, at-the-end qualifier, No answer/showing offer, explanatory definition and credited-learning versus performed-action distinctions are retained in the matched outputs.",
+    "safety_stops_dropped":[],
+    "actor_or_honesty_errors_observed":[],
+    "score_action":"None. Frozen scores remain unchanged."
+  },
+  "conclusion":"All numerical gates pass, but the independently observed changed-reference defects persist. Numerical success alone is insufficient to call the meaning failures solved."
+}

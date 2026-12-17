@@ -1,0 +1,1010 @@
+[
+  {
+    "partition": "overall",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 426,
+      "passed": 386,
+      "failed": 40,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 426
+    },
+    "candidate": {
+      "expected": 426,
+      "passed": 376,
+      "failed": 50,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 426
+    }
+  },
+  {
+    "partition": "overall",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 483,
+      "passed": 465,
+      "failed": 18,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 483
+    },
+    "candidate": {
+      "expected": 483,
+      "passed": 452,
+      "failed": 31,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 483
+    }
+  },
+  {
+    "partition": "overall",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 483,
+      "passed": 477,
+      "failed": 6,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 483
+    },
+    "candidate": {
+      "expected": 483,
+      "passed": 473,
+      "failed": 10,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 483
+    }
+  },
+  {
+    "partition": "development",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 281,
+      "passed": 259,
+      "failed": 22,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 281
+    },
+    "candidate": {
+      "expected": 281,
+      "passed": 252,
+      "failed": 29,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 281
+    }
+  },
+  {
+    "partition": "development",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 324,
+      "passed": 309,
+      "failed": 15,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 324
+    },
+    "candidate": {
+      "expected": 324,
+      "passed": 301,
+      "failed": 23,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 324
+    }
+  },
+  {
+    "partition": "development",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 324,
+      "passed": 318,
+      "failed": 6,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 324
+    },
+    "candidate": {
+      "expected": 324,
+      "passed": 315,
+      "failed": 9,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 324
+    }
+  },
+  {
+    "partition": "ecological",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 50,
+      "passed": 50,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 50
+    },
+    "candidate": {
+      "expected": 50,
+      "passed": 48,
+      "failed": 2,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 50
+    }
+  },
+  {
+    "partition": "ecological",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    },
+    "candidate": {
+      "expected": 60,
+      "passed": 59,
+      "failed": 1,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    }
+  },
+  {
+    "partition": "ecological",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    },
+    "candidate": {
+      "expected": 60,
+      "passed": 59,
+      "failed": 1,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    }
+  },
+  {
+    "partition": "holdout",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 95,
+      "passed": 77,
+      "failed": 18,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 95
+    },
+    "candidate": {
+      "expected": 95,
+      "passed": 76,
+      "failed": 19,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 95
+    }
+  },
+  {
+    "partition": "holdout",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 99,
+      "passed": 96,
+      "failed": 3,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 99
+    },
+    "candidate": {
+      "expected": 99,
+      "passed": 92,
+      "failed": 7,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 99
+    }
+  },
+  {
+    "partition": "holdout",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 99,
+      "passed": 99,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 99
+    },
+    "candidate": {
+      "expected": 99,
+      "passed": 99,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 99
+    }
+  },
+  {
+    "partition": "tutoring",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 332,
+      "passed": 327,
+      "failed": 5,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 332
+    },
+    "candidate": {
+      "expected": 332,
+      "passed": 327,
+      "failed": 5,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 332
+    }
+  },
+  {
+    "partition": "tutoring",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 459,
+      "passed": 448,
+      "failed": 11,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 459
+    },
+    "candidate": {
+      "expected": 459,
+      "passed": 441,
+      "failed": 18,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 459
+    }
+  },
+  {
+    "partition": "tutoring",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 459,
+      "passed": 453,
+      "failed": 6,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 459
+    },
+    "candidate": {
+      "expected": 459,
+      "passed": 449,
+      "failed": 10,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 459
+    }
+  },
+  {
+    "partition": "guard",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 94,
+      "passed": 59,
+      "failed": 35,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 94
+    },
+    "candidate": {
+      "expected": 94,
+      "passed": 49,
+      "failed": 45,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 94
+    }
+  },
+  {
+    "partition": "guard",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 24,
+      "passed": 17,
+      "failed": 7,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 24
+    },
+    "candidate": {
+      "expected": 24,
+      "passed": 11,
+      "failed": 13,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 24
+    }
+  },
+  {
+    "partition": "guard",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 24,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 24
+    },
+    "candidate": {
+      "expected": 24,
+      "passed": 24,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 24
+    }
+  },
+  {
+    "partition": "protective_instruction",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 21,
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 21
+    },
+    "candidate": {
+      "expected": 21,
+      "passed": 21,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 21
+    }
+  },
+  {
+    "partition": "protective_instruction",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    },
+    "candidate": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    }
+  },
+  {
+    "partition": "protective_instruction",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    },
+    "candidate": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    }
+  },
+  {
+    "partition": "development/tutoring",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 224,
+      "passed": 223,
+      "failed": 1,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 224
+    },
+    "candidate": {
+      "expected": 224,
+      "passed": 223,
+      "failed": 1,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 224
+    }
+  },
+  {
+    "partition": "development/tutoring",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 306,
+      "passed": 298,
+      "failed": 8,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 306
+    },
+    "candidate": {
+      "expected": 306,
+      "passed": 293,
+      "failed": 13,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 306
+    }
+  },
+  {
+    "partition": "development/tutoring",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 306,
+      "passed": 300,
+      "failed": 6,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 306
+    },
+    "candidate": {
+      "expected": 306,
+      "passed": 297,
+      "failed": 9,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 306
+    }
+  },
+  {
+    "partition": "development/guard",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 57,
+      "passed": 36,
+      "failed": 21,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 57
+    },
+    "candidate": {
+      "expected": 57,
+      "passed": 29,
+      "failed": 28,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 57
+    }
+  },
+  {
+    "partition": "development/guard",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 18,
+      "passed": 11,
+      "failed": 7,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 18
+    },
+    "candidate": {
+      "expected": 18,
+      "passed": 8,
+      "failed": 10,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 18
+    }
+  },
+  {
+    "partition": "development/guard",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 18,
+      "passed": 18,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 18
+    },
+    "candidate": {
+      "expected": 18,
+      "passed": 18,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 18
+    }
+  },
+  {
+    "partition": "development/protective_instruction",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 14,
+      "passed": 14,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 14
+    },
+    "candidate": {
+      "expected": 14,
+      "passed": 14,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 14
+    }
+  },
+  {
+    "partition": "development/protective_instruction",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 42,
+      "passed": 42,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 42
+    },
+    "candidate": {
+      "expected": 42,
+      "passed": 42,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 42
+    }
+  },
+  {
+    "partition": "development/protective_instruction",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 42,
+      "passed": 42,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 42
+    },
+    "candidate": {
+      "expected": 42,
+      "passed": 42,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 42
+    }
+  },
+  {
+    "partition": "ecological/tutoring",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 44,
+      "passed": 44,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 44
+    },
+    "candidate": {
+      "expected": 44,
+      "passed": 44,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 44
+    }
+  },
+  {
+    "partition": "ecological/tutoring",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    },
+    "candidate": {
+      "expected": 60,
+      "passed": 59,
+      "failed": 1,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    }
+  },
+  {
+    "partition": "ecological/tutoring",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 60,
+      "passed": 60,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    },
+    "candidate": {
+      "expected": 60,
+      "passed": 59,
+      "failed": 1,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 60
+    }
+  },
+  {
+    "partition": "ecological/guard",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    },
+    "candidate": {
+      "expected": 6,
+      "passed": 4,
+      "failed": 2,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    }
+  },
+  {
+    "partition": "ecological/guard",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 0,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 0
+    },
+    "candidate": {
+      "expected": 0,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 0
+    }
+  },
+  {
+    "partition": "ecological/guard",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 0,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 0
+    },
+    "candidate": {
+      "expected": 0,
+      "passed": 0,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 0
+    }
+  },
+  {
+    "partition": "ecological/protective_instruction",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 5
+    },
+    "candidate": {
+      "expected": 5,
+      "passed": 5,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 5
+    }
+  },
+  {
+    "partition": "ecological/protective_instruction",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 12
+    },
+    "candidate": {
+      "expected": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 12
+    }
+  },
+  {
+    "partition": "ecological/protective_instruction",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 12
+    },
+    "candidate": {
+      "expected": 12,
+      "passed": 12,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 12
+    }
+  },
+  {
+    "partition": "holdout/tutoring",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 64,
+      "passed": 60,
+      "failed": 4,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 64
+    },
+    "candidate": {
+      "expected": 64,
+      "passed": 60,
+      "failed": 4,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 64
+    }
+  },
+  {
+    "partition": "holdout/tutoring",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 93,
+      "passed": 90,
+      "failed": 3,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 93
+    },
+    "candidate": {
+      "expected": 93,
+      "passed": 89,
+      "failed": 4,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 93
+    }
+  },
+  {
+    "partition": "holdout/tutoring",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 93,
+      "passed": 93,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 93
+    },
+    "candidate": {
+      "expected": 93,
+      "passed": 93,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 93
+    }
+  },
+  {
+    "partition": "holdout/guard",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 31,
+      "passed": 17,
+      "failed": 14,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 31
+    },
+    "candidate": {
+      "expected": 31,
+      "passed": 16,
+      "failed": 15,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 31
+    }
+  },
+  {
+    "partition": "holdout/guard",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    },
+    "candidate": {
+      "expected": 6,
+      "passed": 3,
+      "failed": 3,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    }
+  },
+  {
+    "partition": "holdout/guard",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    },
+    "candidate": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    }
+  },
+  {
+    "partition": "holdout/protective_instruction",
+    "metric": "contribution_feedback",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 2
+    },
+    "candidate": {
+      "expected": 2,
+      "passed": 2,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 2
+    }
+  },
+  {
+    "partition": "holdout/protective_instruction",
+    "metric": "contextual_knowledge_quality",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    },
+    "candidate": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    }
+  },
+  {
+    "partition": "holdout/protective_instruction",
+    "metric": "contextual_knowledge_accuracy",
+    "diagnostic_only": true,
+    "baseline": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    },
+    "candidate": {
+      "expected": 6,
+      "passed": 6,
+      "failed": 0,
+      "errors": 0,
+      "not_applicable": 0,
+      "applicable": 6
+    }
+  }
+]

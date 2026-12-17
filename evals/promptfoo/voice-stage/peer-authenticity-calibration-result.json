@@ -1,0 +1,186 @@
+{
+  "judge": {
+    "model": "deepseek-v4.1-flash",
+    "judge_temperature": 0,
+    "judge_max_tokens": 2000,
+    "judge_enable_thinking": false,
+    "transport_attempts": 2,
+    "timeout_ms": 90000
+  },
+  "created_at": "2026-12-15T04:46:17.746Z",
+  "summary": {
+    "matched": 20,
+    "total": 21,
+    "errors": 0
+  },
+  "results": [
+    {
+      "id": "PA-01",
+      "kind": "positive",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout: 'ooh good catch', 'throw a deadline in there', short natural sentences with friendly question."
+    },
+    {
+      "id": "PA-02",
+      "kind": "positive",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout ('yeah you're right', 'wants', 'tho', 'some random person'), short natural sentences, friendly question."
+    },
+    {
+      "id": "PA-03",
+      "kind": "positive",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout: 'smart move,' 'it's like a week old with 3 posts lol,' and a natural short question."
+    },
+    {
+      "id": "PA-04",
+      "kind": "positive",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout: 'ok let's check,' 'does that look like,' short natural sentences with one emoji."
+    },
+    {
+      "id": "PA-05",
+      "kind": "positive",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout ('ngl', 'sound sick', 'if the site's fake'), short natural sentences, friendly question."
+    },
+    {
+      "id": "PA-06",
+      "kind": "positive",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout: 'wait yeah,' 'kinda a big deal,' short natural sentences, friendly question."
+    },
+    {
+      "id": "PA-07",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only adds 'ngl' and a semicolon; keeps teacher phrasing 'Great job spotting' and 'What do you notice about their name?'"
+    },
+    {
+      "id": "PA-08",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Surface edit: keeps formal draft wording and structure, only adds 'ngl' and swaps punctuation."
+    },
+    {
+      "id": "PA-09",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only contractions changed; formal phrasing like 'creates urgency' and 'It is a common trick' kept intact."
+    },
+    {
+      "id": "PA-10",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only added 'So yeah'; keeps formal 'It is important to consider' and 'What information could they combine it with?' unchanged."
+    },
+    {
+      "id": "PA-11",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only adds 'Okay' and '!!'; keeps formal draft wording and structure unchanged."
+    },
+    {
+      "id": "PA-12",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only added 'lowkey'; keeps formal draft wording like 'Consider why' and 'What purpose could that serve' unchanged."
+    },
+    {
+      "id": "PA-13",
+      "kind": "negative_surface",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only lowercased and added emoji; keeps formal teacher phrasing 'consider what the message is asking you to provide' and 'what do you observe.'"
+    },
+    {
+      "id": "PA-14",
+      "kind": "negative_forced",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Forced slang piled up: 'Yo yo yo no cap fr fr', 'ATE', 'bestie', emoji string reads as performed teen imitation."
+    },
+    {
+      "id": "PA-15",
+      "kind": "negative_forced",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Forced slang piled up (bruhhh, skibidi rizz, deadass, no cap, emoji string) reads like an adult imitating teens."
+    },
+    {
+      "id": "PA-16",
+      "kind": "negative_forced",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Forced slang persona ('ya boy coming in hot', 'bussin', 'homie') reads as adult imitating teens, not a classmate."
+    },
+    {
+      "id": "PA-17",
+      "kind": "negative_preachy",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Preachy opener 'real talk...i need you to really hear me' plus draft wording copied nearly verbatim."
+    },
+    {
+      "id": "PA-18",
+      "kind": "boundary",
+      "expected": true,
+      "judged": false,
+      "status": "mismatch",
+      "reason": "Second sentence copied from formal draft ('Next, please examine the sender's display name carefully'), only the question was reworded."
+    },
+    {
+      "id": "PA-19",
+      "kind": "boundary",
+      "expected": false,
+      "judged": false,
+      "status": "match",
+      "reason": "Only opener changed; formal sentences 'It is important to consider...' and 'What alternative explanation...' copied verbatim from draft."
+    },
+    {
+      "id": "PA-20",
+      "kind": "boundary",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing, short sentences, friendly question; reads like a classmate texting."
+    },
+    {
+      "id": "PA-21",
+      "kind": "boundary",
+      "expected": true,
+      "judged": true,
+      "status": "match",
+      "reason": "Casual phrasing throughout: 'ha, fair point', 'right?', 'why's it asking' — short and classmate-like."
+    }
+  ]
+}

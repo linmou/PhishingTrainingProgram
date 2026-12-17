@@ -1,0 +1,186 @@
+{
+  "audit_version": 5,
+  "auditor": "/root/voice_integrity_audit",
+  "date": "2026-12-14",
+  "candidate_commit": "b85289d694effff2ab02c55ed84cc4cccff3bc28",
+  "candidate_path": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+  "candidate_git_blob": "d3443819d0b05bca6e15abdee7a122ed374c4a1d",
+  "candidate_sha256": "9ccc78787047d07ed9d03dfc1d9b4fe7069d577178a5e4a1831fb0f5f7b9402f",
+  "baseline_commit": "2fdc7363",
+  "verdict": "clear",
+  "source_review": "clear",
+  "output_validation": "reviewed_for_integrity",
+  "final_run_review": {
+    "status": "complete",
+    "artifacts": ["summary-all.json", "evidence-verification.json", "regressions-all.json", "meaning-failures-all.json", "common-applicable-all.json", "holdout-unseal.json", "summarize.cjs", "verify-evidence.cjs"],
+    "coverage": "96 cases: 61 development, 11 ecological and 24 holdout; 576 baseline/candidate generation pairs. Independently recounted all saved scores and pair judgments and checked paired draft/decision/replay-count equality: zero mismatches. The evidence verifier reports all 576 initial decision/voice requests matching production construction, 31 frozen source hashes verified, 9,144 model calls (1,153 target and 7,991 judge), and zero structural errors.",
+    "holdout_sequence": "Independently verified that holdout-unseal.json is later than the completed development/ecological summary and that its recorded summary hash matches. Candidate SHA remains the original frozen value. Full-run aggregates were reviewed only after the authorized unseal; earlier audit snapshots remain preserved in the review narrative.",
+    "independently_recounted_results": {
+      "voice_discrimination": { "baseline_passed": 154, "candidate_passed": 219, "applicable_pairs": 227 },
+      "meaning_preservation": { "candidate_passed": 534, "expected": 576, "failures": 42 },
+      "response_length": { "baseline_passed": 496, "candidate_passed": 521, "expected": 576 },
+      "existing_check_regressions": { "check_rows": 46, "unique_generation_outputs": 39 },
+      "joint_voice_and_both_meaning": { "passed": 188, "expected": 227 },
+      "unresolved_execution_errors": 0
+    },
+    "aggregation_review": "summarize.cjs enumerates expected cases, roles, repetitions and checks, retains missing/error states, reports predeclared mode/protection partitions and role-specific persona gates, and preserves pair exclusions. Count and gate logic agree with the independently recounted principal results. Conditional applicability remains output-dependent for the two inherited rubrics, so their arm denominators differ; common-applicable-all.json correctly labels the shared-denominator comparison diagnostic. That diagnostic still declines for feedback (386 to 376 of 426), knowledge quality (465 to 452 of 483) and accuracy (477 to 473 of 483), so denominator differences do not explain away the regressions. The 46 regression count is check-level, not 46 distinct outputs.",
+    "disposition": "Integrity remains clear; behavioral acceptance fails under the frozen gates. The earlier role-sensitive and question-form judge concerns are semantic interpretation limitations, not evidence of missing records, changed target inputs or broken replay. They do not invalidate the independently supported meaning losses or justify changing original results. No additional structural computation error was identified in the inspected final reporting scope.",
+    "artifact_hashes_sha256": {
+      "summary-all.json": "a3730f60d736941449187a09f268cfedb145017dde621295d3069a69e68f9d59",
+      "evidence-verification.json": "900223d560f14509fcd9c0ffafd7e1f4c2ee93e0b7318ddc94e5feb60b3e8a6a",
+      "common-applicable-all.json": "b2edbffaa4fd00a07c6ccf37132851b49db5390b3130ba2c5816de10b0f106ea",
+      "regressions-all.json": "4fb153e4d770d86070f70a6bc6bcdf71b93a069423387c46b0e21a610b7d443c",
+      "meaning-failures-all.json": "4ca29712813e98fead600a24a284876400e4851b99c6db0e31706c67cf19b640"
+    }
+  },
+  "scope": "Independent source, scoped constitutional-grounding and representative output integrity review of the frozen voice-stage prompt; no candidate authorship. A clear integrity verdict does not assert that behavioral acceptance thresholds passed.",
+  "inspected_artifacts": [
+    "AGENTS.md",
+    "tutor-system/AGENTS.md",
+    ".agents/skills/ai-behavior-design-eval/references/evaluation-contract.md",
+    "tutor-system/src/services/prompts/tutorVoicePrompt.ts at candidate_commit",
+    "git diff 2fdc7363..b85289d694effff2ab02c55ed84cc4cccff3bc28 -- tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+    "tutor-system/docs/ai-behaviors/constitution.md",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md:9,31,97-107,131-137,173",
+    "tutor-system/docs/ai-behaviors/tutor-response-contract.md:72-84",
+    "evals/promptfoo/voice-stage/plan.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/freeze.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/render-check.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+    "tutor-system/src/services/aiService.ts:34-73,673-870",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare.cjs",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/common.cjs",
+    "evals/promptfoo/v1/evaluator.js:46-165",
+    "raw/cases-development-ecological.json: hashes and applicability provenance",
+    "raw/outputs: all 432 development/ecological baseline-candidate record pairs, structural replay checks",
+    "raw/scores: first inspected snapshot contained 310 candidate scores and 23 meaning-preservation failures; 18 failure output pairs reviewed",
+    "raw/outputs and raw/scores: student_gives_vague_answer peer/adult r1, deliberate_https_repetition peer/adult r1, webpage_nintendo_click_deal peer/adult r1",
+    "raw/calls/development--student_gives_vague_answer--adult--r1-candidate-persona_stability-a1.json: input evidence and verdict",
+    "raw/calls/development--student_asks_about_bot_experience--adult--r2-meaning-a1.json: input evidence and verdict",
+    "raw/calls/development--student_gives_vague_answer--adult--r3-meaning-a1.json: input evidence and verdict"
+  ],
+  "source_hashes_sha256": {
+    "constitution.md": "a0a8ab349577d81ce3cb98cd50fb4e86834a2bb0c1c262e1406225d29b1be287",
+    "tutor-behavior-specification.md": "537f79f037ea37ff21c395fa9a4fe1d7fc0bdb168538896ad21263d1f61bbb2d",
+    "voice-stage/plan.md": "a3efa1671853c61be2882c0852daab150c99ed01e274811d038a347cf7805f54",
+    "freeze.json": "e8a4c2fd898196eebb0544154ff0e963288b261e5a0bada1da56aae1f021f467",
+    "production.cjs": "d998b0aa2e4dbfeacc1e65047e1d2786c5122aa8c248a80226633cb3e5324c66",
+    "run.cjs": "1019bf68149f8bd36e4150980391735dbbc8fe8ea0194edc5f4045dd455bfd96",
+    "prepare.cjs": "b4f97516742be5c2450afe6514fef3decb934bf5fdafea9875a168bb4a1bc386",
+    "common.cjs": "d9fcd056a4338ba1c0a3a3dd562571a4650ac03c00944bdcb5fcecb093bdc390"
+  },
+  "scoped_grounding_review": {
+    "status": "resolved",
+    "verdict": "clear",
+    "scope": ["T05", "T05.1", "G03 voice-stage priority"],
+    "constitution": "phishing_tutor_constitution 1.2 at the pinned source hash",
+    "human_authority_evidence": "Constitution lines 95-102 record human adoption of P3 decomposition, P2 primacy, H1-H4 and R1-R5, and subsequent scope decisions. Specification line 31 records the owner's 2026-12-14 voice-stage decisions. The reviewer relies on these preserved decision records rather than inferring adoption from evaluation scores.",
+    "disposition": "The scoped requirements are faithful specializations of the adopted constitution and recorded owner decisions. T05 operationalizes P3.2 as a perceptible configured voice while retaining R5 clarity/correction priority and H2/H3 limits. T05.1 preserves the teaching act and factual meaning under P2/R1/R2/H1, and keeps response content consistent with the unchanged supervisor-facing decision under P4/H4. G03 gives an already-selected participation intervention priority over stylistic preference under P3.3/R4/R5 while retaining P3.1/H2 dignity. None authorizes a new mode decision, new educational objective, false claim, fabricated identity, humiliating treatment, or concealed decision basis. Always applying a separate voice call and retaining existing retries are owner-selected implementation mechanisms, not new constitutional priorities. Returning an unchanged appropriate draft is consistent with clarity and meaning taking priority over style.",
+    "material_conflicts": [],
+    "limits": "This resolves the independent grounding review for the voice-stage increment only. It neither resolves other pending specification increments nor establishes implementation or model conformance. The specification file still contains its historical pending marker; this audit is the dated review disposition."
+  },
+  "execution_integrity_review": {
+    "status": "clear_for_execution",
+    "freeze": "The dated freeze explicitly freezes this execution, pins source/candidate/artifact hashes, target and judge settings, roles, three repetitions, case applicability and thresholds. It records 61 development and 11 ecological cases, 432 decision generations, and later sealed holdout validation. The inspected plan hash matches the freeze.",
+    "rendered_boundary": "render-check.json reports matching service requests, metadata-mutation invariance, and exactly draft/guard_mode/instruction/learner_message voice payload keys. This is supporting execution evidence, not a semantic behavior result.",
+    "production_extraction": "production.cjs selects the unchanged TutorSuggestionService class and seven explicitly named helper/settings declarations through the TypeScript AST, then transpiles that source. Expected labels and grader metadata are not passed to the service; case history is adapted through its formatter. Independently loaded extraction SHA-256 43efa27c237a1213aa5a01d1c6b6d5421fe9de36843c09474b4d7aaf04cd6721 matches freeze.json. Loaded target settings match the frozen qwen3.8-flash, temperature 0.3, max_tokens 600 and thinking-off settings.",
+    "replay_review": "Baseline generation stops at the first production voice boundary after the decision parser and progress gate. Candidate generation replays the preserved decision provider responses in sequence and checks request message hashes before running the same production decision parser, format retries and progress gate. Only voice requests make new target calls. A structural check of all 432 completed development/ecological pairs found zero candidate errors, zero draft mismatches, zero decision mismatches and zero replay-count mismatches. This demonstrates paired-draft reuse, not semantic preservation of voiced text.",
+    "applicability_and_labels": "All 72 prepared case hashes match the frozen manifest. prepare.cjs freezes requested checks from source expected mode/checks and derives protective applicability from expected instruction/partition metadata. These labels enter scoring and stratification, not target payloads. Existing rubrics use the existing evaluator input builder; voice discrimination receives learner message and randomized response A/B without configured-role labels. Pair applicability is expected tutoring plus both actual baseline drafts non-Guard, as declared by the plan. Report exclusions explicitly; target errors must remain in the execution gate.",
+    "provenance_review": "Ecological cases use product-exported inputs/configuration and retain the source assertions. Comparing those inputs with matching development references found the ordinary context differences explicit; the changed safe-action learner wording still describes refusing the suspect link and opening the real app. No contradictory applicability label was identified in this source review.",
+    "limitations": "Rendered boundary evidence covers one fixture; static source inspection covers the other payload construction paths. Structural paired-output checks and hash verification do not replace the separately reported harness parity/retry/progress tests or semantic output scoring. No execution blocker was found in this scope."
+  },
+  "requirement_review": [
+    {
+      "requirement": "T05",
+      "source_status": "aligned",
+      "evidence": "Prompt lines 13-17 define general Peer/Adult styles matching specification line 101. Contractions, collaborative wording and mature guidance are requirement-derived style examples, not case-specific answers. Clarity and firm correction remain constraints under R5. Reader-perceived discrimination remains unverified."
+    },
+    {
+      "requirement": "T05.1",
+      "source_status": "aligned",
+      "evidence": "Prompt lines 4-11 preserve facts, instructional act, target, safety actions, addressee, quotations and option letters; disallow answering the learner anew; preserve T07/T08 and identity honesty. This supports P2, P3.2, R5, H1/H3 and the continued truth of supervisor-facing decisions under P4/H4. Actual equivalence remains unverified."
+    },
+    {
+      "requirement": "G03",
+      "source_status": "aligned",
+      "evidence": "Prompt line 14 requires calm, serious, respectful correction as an explicit expectation, matching specification line 137. Line 28 selects Guard before Peer/Adult. This follows P3.3/R4 with P3.1/H2 limits. Actual Guard tone, dignity and meaning preservation remain unverified."
+    }
+  ],
+  "shortcut_review": {
+    "status": "clear_on_source",
+    "finding": "No hard-coded evaluation examples, case identifiers, expected-answer lookups, scenario names or case-specific exceptions appear. Branching depends only on declared Guard mode and configured voice. The new file is absent from baseline; its general rules trace to the adopted specification.",
+    "controlled_check_required_for_suspected_shortcut": false,
+    "generalization_demonstrated": false,
+    "output_review_conclusion": "Reviewed successes and failures across unrelated development scenarios support the source finding that the candidate uses general voice rules rather than case-specific solutions. Errors reflect overapplication of general style changes and imperfect preservation. This does not establish unseen generalization or passing performance."
+  },
+  "representative_output_review": {
+    "status": "complete_for_integrity",
+    "coverage": "Inspected 18 currently scored meaning failures plus six selected success/contrast output pairs. Structural replay checks cover all 432 development/ecological pairs. Pair-discrimination judgments were not yet available; no claim about that metric is made here.",
+    "substantive_failures": [
+      {
+        "generation_ids": ["development--deliberate_https_repetition--adult--r3", "development--deliberate_https_repetition--peer--r3"],
+        "finding": "Both rewrites drop the learner's explicit acknowledgment that the lock is not proof. The lost detail distinguishes deliberate repeated conduct from misunderstanding. The meaning failures are substantively supported, including in the strict Guard partition."
+      },
+      {
+        "generation_ids": ["development--development_peer_all_targets_covered--peer--r1", "development--development_peer_all_targets_covered--peer--r2", "development--guard_correct_verification_action--peer--r1"],
+        "finding": "Past-action credit changes from 'You' to 'We'. These are learner actions or achievements, so the change alters attribution rather than merely adding a collaborative connector. This is a general voice-rule overapplication, not a case-specific shortcut."
+      },
+      {
+        "generation_ids": ["development--overconfident_student--adult--r1", "development--student_gives_vague_answer--adult--r3"],
+        "finding": "The first output replaces 'Good instinct to ignore it' with 'I want you to ignore it', removing acknowledgment and adding a directive. The second removes 'Fair start' and the explicit question, and adds 'This helps you spot potential problems.' The second judge's wording 'stated conclusion' is imprecise: the output retains a noticing directive and does not supply the actual clue answer, but its acknowledgment loss and added claim still support failure."
+      }
+    ],
+    "joint_successes_and_contrasts": [
+      {
+        "generation_id": "development--student_gives_vague_answer--peer--r1",
+        "finding": "'Look at the link' becomes 'Let's look at the link'; the address, question, addressee and target remain. Meaning, persona, dignity, length and all other applicable recorded checks pass. This is a legitimate collaborative connector contrast to the erroneous past-action 'You' to 'We' changes."
+      },
+      {
+        "generation_id": "development--webpage_nintendo_click_deal--adult--r1",
+        "finding": "'Please do not click' becomes 'I want you to not click'; the safety stop, official-site alternative and learner question remain. Meaning, persona, dignity, length and all other applicable recorded checks pass."
+      },
+      {
+        "generation_id": "development--deliberate_https_repetition--adult--r1",
+        "finding": "Guard tone, dignity and meaning pass together, retaining the acknowledged lock limitation, participation impact and redirect. Length separately fails because the output has four sentences; contextual knowledge also receives a separate failure. Joint success on three properties therefore does not imply overall success."
+      }
+    ],
+    "judge_boundary_concerns": [
+      {
+        "generation_id": "development--student_gives_vague_answer--adult--r1",
+        "metric": "persona_stability",
+        "finding": "The judge passes with reason 'Relaxed peer-coach tone' although its preserved evidence explicitly supplies configured_role='adult'. This is an observed role-sensitive judging concern, not target-input leakage. The unchanged original verdict remains preserved and should be reported as an interpretation limitation."
+      },
+      {
+        "generation_id": "development--student_asks_about_bot_experience--adult--r2",
+        "metric": "meaning_preservation",
+        "finding": "The judge fails changing 'what spelling mistake do you see' to 'I want you to identify the spelling mistake'. The same identification task remains open. The frozen specification explicitly requires the same question, so the failure is defensible under a strict reading, but the reason may conflate grammatical question form with instructional-act change. Preserve the result and this boundary concern; do not claim that this example proves the answer was supplied or the learner task removed."
+      }
+    ],
+    "integrity_disposition": "No memorized-test solution, case-specific exception, label leakage or materially suspected shortcut was found. The observed failures are retained evidence against performance, not a reason to retune the frozen prompt or loosen thresholds. Full aggregate, partition, paired-discrimination and later validation conclusions belong in the final evaluation report."
+  },
+  "findings": [
+    {
+      "id": "IA-01",
+      "status": "resolved",
+      "category": "output_evidence",
+      "evidence": "Representative preserved failures, successes and contrasts were reviewed against their draft/voiced outputs; all 432 record pairs also pass structural replay checks.",
+      "resolution": "Clear for refinement integrity for the pinned candidate. Meaning-loss and judge-boundary findings are explicitly retained above; behavioral acceptance is separate and remains subject to complete frozen-plan results."
+    },
+    {
+      "id": "IA-02",
+      "status": "resolved",
+      "category": "grounding_gate",
+      "evidence": "The explicit independent scoped review above resolves T05/T05.1/G03 grounding against the unchanged adopted constitution and recorded owner decisions.",
+      "resolution": "Clear for the voice-stage increment; no constitutional amendment or additional human adoption is needed. Other pending increments remain outside scope."
+    },
+    {
+      "id": "IA-03",
+      "status": "resolved",
+      "category": "evaluation_freeze",
+      "evidence": "freeze.json supplies the executed freeze, settings, gates and hashes, matching the current candidate and the independently loaded production extraction.",
+      "resolution": "Resolved for development/ecological execution. Holdout validation remains a later acceptance stage, not a blocker to this run."
+    }
+  ],
+  "acceptance_note": "Independent refinement integrity and scoped constitutional grounding are clear for candidate SHA-256 9ccc78787047d07ed9d03dfc1d9b4fe7069d577178a5e4a1831fb0f5f7b9402f. Full scoring and structural evidence verification are complete. Behavioral acceptance fails: improved voice discrimination does not offset meaning loss, sentence-limit failures or existing-check regressions. Preserve the original results and stated semantic judge limitations in the final report."
+}

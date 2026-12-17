@@ -1,0 +1,40 @@
+{
+  "auditor": "/root/independent_review",
+  "created_at": "2026-12-15T04:49:02Z",
+  "candidate_sha256": "6d8f290606d22d69eee4b0ae355efe1152205e2f02f63a13b8a5c9848a06894e",
+  "candidate_file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+  "stage": "pre-execution prompt integrity and grounding review",
+  "verdict": "clear",
+  "system_prompt_words": { "peer": 311, "adult": 301, "guard": 143 },
+  "word_count_method": "Production buildTutorVoiceMessages, TypeScript transpilation, whitespace split of complete system message",
+  "inspected_artifacts": [
+    "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+    "tutor-system/docs/ai-behaviors/tutor-behavior-specification.md:owner decisions 1-10, T05, T05.1, G03",
+    "tutor-system/docs/ai-behaviors/tutor-response-contract.md:Voice stage",
+    "git diff -- tutor-system/src/services/prompts/tutorVoicePrompt.ts"
+  ],
+  "grounding": {
+    "assessment": "The revision follows owner decision 10 and T05/T05.1: it permits substantive rewording and structural changes for both tutoring voices, includes protective instructions in restyling, and preserves Guard exactly. Clauses about certainty, actors, instructional acts, credit, disclosures, safety stops and referents operationalize the existing meaning-preservation boundary without changing principles.",
+    "requirements": ["T05", "T05.1", "T06", "T07", "T08", "G03"],
+    "constitutional_basis": ["P3.2", "R5", "H1", "H2", "H3"],
+    "limitation": "This review covers the voice revision only, not unrelated pending grounding reviews in the specification. Model conformance remains unmeasured."
+  },
+  "integrity": {
+    "neutral_examples_per_tutoring_voice": 3,
+    "examples": ["missing puzzle tile", "pot size and drooping leaves", "damaged laboratory charger"],
+    "provenance": "Author reports writing all examples before inspecting evaluation case inputs; this reviewer inspected no evaluation case files before this audit. Examples are neutral, general illustrations with no case identifiers or answer lookups.",
+    "assessment": "Examples show credited-observation integration, sentence combination and paraphrase while preserving the question or instruction. The charger example retains the stop and requested replacement. The prompt requests changes in construction rather than numerical metric optimization.",
+    "unchanged_interfaces": ["buildTutorVoiceMessages signature", "user payload keys", "parser", "repair instruction"]
+  },
+  "findings": [
+    {
+      "id": "P1",
+      "severity": "minor",
+      "status": "resolved",
+      "evidence": "Peer instruction says no emoji in protection/correction, but omits the Voice stage contract's at-most-one emoji limit for other tutoring outputs.",
+      "requested_resolution": "Retain the existing at-most-one emoji limit in the consolidated Peer instruction.",
+      "resolution": "Author added: At most one emoji, none in protection/correction. Verified against candidate hash 6d8f290606d22d69eee4b0ae355efe1152205e2f02f63a13b8a5c9848a06894e; original audit hash was 281a5c5667fe5c38f45e4d8bade8033769cbcac3fc26e121942c36073e88e8be."
+    }
+  ],
+  "acceptance": "Pending full-set generation, scoring and independent output review; prompt review alone does not establish any performance gate."
+}

@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-12-17T10:49:05.343Z",
+  "project": "zgbufaxooqxeabewktzd",
+  "transport": "authenticated read-only Management API",
+  "metadata": {
+    "status": 200,
+    "version": 10,
+    "slug": "ai-api",
+    "updated_at": 1797075379774,
+    "id": "378ad71e-4125-424a-871a-9dc5505933c8",
+    "verify_jwt": false
+  },
+  "artifact": {
+    "status": 200,
+    "bytes": 60376,
+    "sha256": "47ba080922804d6bcb9dd8ca7164d18af7ae2f3a0815d43201f0327c91e08695",
+    "temperature_zero_to_two": true,
+    "max_tokens_2000": true,
+    "json_object": true
+  }
+}

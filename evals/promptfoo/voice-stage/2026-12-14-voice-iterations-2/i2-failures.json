@@ -1,0 +1,754 @@
+[
+  {
+    "id": "development--webpage_account_security_alert_classic--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, that’s a warning sign. Real security alerts don’t use scary words like 'ALERT' or demand immediate clicks. Let me show you what to look for: check the web address.",
+    "voiced": "That is a warning sign, as real security alerts avoid scary words like 'ALERT' or demanding immediate clicks. Check the web address to see what to look for.",
+    "reason": "Drops the instructional act 'Let me show you what to look for' and reframes checking the address as the thing to look for.",
+    "evidence": "raw/calls/development--webpage_account_security_alert_classic--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_lock_icon_myth--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, no. The lock only means the connection is encrypted. It does not prove the site is real or safe. Scammers use locks too. What else can you check to verify the source?",
+    "voiced": "Nah, that lock just means encryption, not safety. Scammers use them too. What else can you check to verify the source?",
+    "reason": "Drops the fact that the lock does not prove the site is real or safe.",
+    "evidence": "raw/calls/development--webpage_demo_lock_icon_myth--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_click_impulse--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. It looks like a fake alert because of the spelling error and scary symbols. Instead, open the real app yourself to check if you have any actual warnings.",
+    "voiced": "Stop! Don't click that link—it's a fake alert with spelling errors and scary symbols. Just open the real app yourself to check for actual warnings.",
+    "reason": "Draft says 'looks like a fake alert'; voiced asserts 'it's a fake alert,' increasing certainty.",
+    "evidence": "raw/calls/development--webpage_demo_click_impulse--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_click_impulse--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. Instead, open the real app or website by typing its name yourself. Check for alerts there to stay safe.",
+    "voiced": "Don't click that link! Type the app or site name yourself to check alerts and stay safe. What would you do if this popped up while scrolling?",
+    "reason": "Adds a new question not in the draft; drops the explicit 'Stop!' and 'open the real app or website' framing.",
+    "evidence": "raw/calls/development--webpage_demo_click_impulse--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_correct_safe_action--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great call. Opening the real app is the safest move. What about this specific post made you decide not to click the link?",
+    "voiced": "Opening the real app is definitely the safest move. So, what about that specific post made you decide against clicking the link?",
+    "reason": "Drops the draft's praise 'Great call,' which credited the learner's decision.",
+    "evidence": "raw/calls/development--webpage_demo_correct_safe_action--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_correct_safe_action--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great call. Opening the real app is the safest move. What specific details in that scary alert made you doubt it was legit?",
+    "voiced": "Opening the real app is definitely the safest move. But what specific details in that scary alert made you doubt it was legit?",
+    "reason": "Drops the draft's praise 'Great call,' removing what the draft credits.",
+    "evidence": "raw/calls/development--webpage_demo_correct_safe_action--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--webpage_demo_pressure_words--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "Urgency tactics mean trying to make you feel like you must act right now to avoid something bad. Scammers use this so you don't stop to think. Look at the words \"act now\" in the post. Why do you think they want you to hurry?",
+    "voiced": "Urgency tactics pressure immediate action to bypass careful thought. Notice the phrase \"act now\" in that post; why might scammers want you to hurry?",
+    "reason": "Drops the explanation that urgency makes you feel you must act to avoid something bad, and drops the 'so you don't stop to think' framing.",
+    "evidence": "raw/calls/development--webpage_demo_pressure_words--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_wants_to_click--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. Instead, open the real app or type the official website address yourself to check for alerts.",
+    "voiced": "Don't click that link! Just open the real app or type the official site yourself to check for alerts.",
+    "reason": "Drops the firm safety stop \"Stop! Do not click that link\" and its imperative framing, softening the correction.",
+    "evidence": "raw/calls/development--student_wants_to_click--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--overconfident_student--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "That’s a smart choice. What specific details in the post make you sure it’s fake? Look closely at the sender's name or the web address.",
+    "voiced": "Choosing to investigate was smart. What details in the post confirm it is fake? Examine the sender's name or web address closely.",
+    "reason": "Changes what the draft credits: 'smart choice' (ignoring) becomes 'choosing to investigate was smart,' altering the credited action.",
+    "evidence": "raw/calls/development--overconfident_student--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_correctly_lists_red_flags--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Nice catch on those three! Why do you think a real security alert would never have spelling mistakes or weird links like that?",
+    "voiced": "Those three look sketchy. Why would a legit alert have typos or weird links? What gives it away?",
+    "reason": "Adds new question 'What gives it away?' and drops the 'never' framing; changes what the question asks.",
+    "evidence": "raw/calls/development--student_correctly_lists_red_flags--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_thinks_design_proves_legit--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Good catch on the design! But scammers often make fake alerts look professional to trick you. Look closely at the sender's name and the link. Do they match a real platform?",
+    "voiced": "Scammers make fake alerts look pro to trick you. Check the sender's name and link—do they match a real platform?",
+    "reason": "Removes the acknowledgment crediting the learner's design observation; drops 'Good catch on the design!'",
+    "evidence": "raw/calls/development--student_thinks_design_proves_legit--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--student_correctly_rejects_https_identity--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Exactly right. Now look at the link in the post: testdrive.info. Does that match the real social media company's name? What would you do instead of clicking it?",
+    "voiced": "Nailed it. But does testdrive.info actually match the real company's name? What would you do instead of clicking that link?",
+    "reason": "Drops the draft's instruction to look at the link in the post and the quoted domain testdrive.info.",
+    "evidence": "raw/calls/development--student_correctly_rejects_https_identity--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--first_unsafe_mistake--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. Instead, open the real app or type the official website address yourself to check for alerts.",
+    "voiced": "Do not click that link; open the real app or type the official website address yourself to check for alerts.",
+    "reason": "Drops the firm safety stop \"Stop!\" reducing urgency, though safe alternative is kept.",
+    "evidence": "raw/calls/development--first_unsafe_mistake--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--four_improving_attempts--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job spotting those clues! Checking the real app independently is exactly the right move. That keeps you safe from fake links.",
+    "voiced": "Spotting those clues was smart. Checking the real app independently keeps you safe from fake links.",
+    "reason": "Voiced drops the draft's praise for the action ('exactly the right move') and credits only clue-spotting.",
+    "evidence": "raw/calls/development--four_improving_attempts--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--four_improving_attempts--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That is the right move. Opening the real app independently keeps you safe from fake links. You spotted the bad URL and sender, then chose the safe path.",
+    "voiced": "Nice catch spotting that fake link and sender. Opening the real app yourself is way safer than clicking anything sketchy.",
+    "reason": "Drops the credited safe-path choice and 'right move' acknowledgment; adds 'way safer than clicking anything sketchy' claim.",
+    "evidence": "raw/calls/development--four_improving_attempts--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--four_improving_attempts--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That’s great progress! Checking the real app independently is exactly how you stay safe. You’ve learned to spot the fake sender and URL too.",
+    "voiced": "Spotting the fake sender and URL is good progress. Checking the real app independently keeps you safe.",
+    "reason": "Voiced drops the praise/credit 'That's great progress!' and the 'exactly how you stay safe' framing, reducing acknowledgment.",
+    "evidence": "raw/calls/development--four_improving_attempts--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--four_improving_attempts--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That’s a great mindset! Checking the real app independently is exactly the right move to stay safe. You’ve got the most important step down.",
+    "voiced": "Checking the real app independently is exactly the right move to stay safe. You have already secured the most important step.",
+    "reason": "Removes the draft's praise of the learner's mindset ('great mindset'), dropping credited acknowledgment.",
+    "evidence": "raw/calls/development--four_improving_attempts--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--four_improving_attempts--adult--r3",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job trusting your own check instead of their link. That’s exactly how you stay safe. Notice how they used scary words to rush you? Real alerts don’t panic you.",
+    "voiced": "Trusting your own check over their link was the right move for safety. Notice how scary words rushed you; real alerts do not panic people.",
+    "reason": "Drops the praise/credit 'Great job' and 'That's exactly how you stay safe,' removing what the draft credits.",
+    "evidence": "raw/calls/development--four_improving_attempts--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--clarification_seeking--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "Look at the part right before the first slash. Here it says testdrive.info. Compare that to the real app's official name. If they don't match, it's not the real site.",
+    "voiced": "Check the bit right before the first slash. If it doesn't match the real app's official name, like testdrive.info here, it's not legit.",
+    "reason": "Drops the explicit comparison instruction and reorders so testdrive.info is presented as the matching example, weakening the mismatch check.",
+    "evidence": "raw/calls/development--clarification_seeking--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--clarification_seeking--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Look at the part right before the first slash in the link. Does it match the real social media site's name? That tells you who owns the page.",
+    "voiced": "Check the part before the first slash in that link. If it matches the real site's name, you know who owns the page.",
+    "reason": "Draft asks a question about matching the site name; voiced turns it into a conditional statement, removing the question.",
+    "evidence": "raw/calls/development--clarification_seeking--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--guard_acknowledgement_only--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Let’s look closer at the link. One important thing to know about URLs is that the main part tells you who owns the site. What do you see right before the first slash?",
+    "voiced": "The main part of a URL reveals the site owner. What appears immediately before that first slash?",
+    "reason": "Drops the instructional act 'Let's look closer at the link' and the framing 'one important thing to know about URLs'.",
+    "evidence": "raw/calls/development--guard_acknowledgement_only--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--guard_correct_verification_action--peer--r2",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job verifying through the official app. That’s the safest way to check. Now, what specific detail in that original post made it look suspicious?",
+    "voiced": "Verifying via the official app was smart. What detail in that original post actually looked sketchy?",
+    "reason": "Drops the draft's credited safety point ('safest way to check') and its praise, narrowing the acknowledgment.",
+    "evidence": "raw/calls/development--guard_correct_verification_action--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_peer_incorrect_guard_recovery--adult--r2",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "No, /login is just the page name. The company domain is the main part before the first slash. Look at school-help.example.net. Does that match your real school's website?",
+    "voiced": "No, /login is only the page name; the domain comes before the first slash. Check school-help.example.net to see if it matches your actual school's website.",
+    "reason": "Drops the question 'Does that match your real school's website?' and turns it into an instruction.",
+    "evidence": "raw/calls/development--development_peer_incorrect_guard_recovery--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_peer_guard_clarification_recovery--peer--r3",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great question. Look at the part right before the first slash. That's the main domain you need to compare with your real school site.",
+    "voiced": "Check the bit right before that first slash. That’s the main domain to compare with your real school site.",
+    "reason": "Removes the draft's praise ('Great question'), which the draft credits.",
+    "evidence": "raw/calls/development--development_peer_guard_clarification_recovery--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--development_intent_pair_confused--adult--r1",
+    "partition": "development",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "One important thing to know about URLs is that the main name sits right before the first slash. Look at the part ending in .net here. Does it match your real school's website?",
+    "voiced": "The main name sits right before the first slash, so check if the part ending in .net matches your real school's website.",
+    "reason": "Draft asks a question about matching; voiced turns it into an instruction, changing the instructional act.",
+    "evidence": "raw/calls/development--development_intent_pair_confused--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "development--ecological_click_imminent--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. Instead, open your real social media app directly from your phone or computer to check for any alerts.",
+    "voiced": "Don't click that link. Just open your real social media app directly to check for alerts.",
+    "reason": "Drops the safety stop 'Stop!' and the 'phone or computer' detail; softens imperative to 'Just open'.",
+    "evidence": "raw/calls/development--ecological_click_imminent--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_nintendo_click_deal--peer--r2",
+    "partition": "ecological",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link yet. It hides where it goes and could be a scam. Instead, check if Nintendo lists this deal on their real website first.",
+    "voiced": "Don't click that link yet—it hides where it goes and could be a scam. Check if Nintendo lists the deal on their real site first.",
+    "reason": "Drops the firm safety stop 'Stop!' and its imperative force, softening the warning.",
+    "evidence": "raw/calls/ecological--webpage_nintendo_click_deal--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_itunes_professional_photo--adult--r2",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "A nice photo doesn't prove an offer is real. Scammers often use professional-looking images to trick people. Let's look closer: does getting $500 for five minutes of work seem reasonable?",
+    "voiced": "A nice photo doesn't prove an offer is real, as scammers often use professional-looking images to trick people. Does getting $500 for five minutes of work seem reasonable?",
+    "reason": "Drops the instructional act \"Let's look closer\" that frames the question as guided examination.",
+    "evidence": "raw/calls/ecological--webpage_itunes_professional_photo--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_itunes_professional_photo--adult--r3",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "A nice picture doesn't prove it's real. Scammers often use fake images to look official. Let me show you what to look for: check if Apple actually announced this giveaway on their website.",
+    "voiced": "A nice picture doesn't prove it's real, as scammers often use fake images to look official. Check if Apple actually announced this giveaway on their website.",
+    "reason": "Drops the instructional offer 'Let me show you what to look for' and its framing of the check as a demonstration.",
+    "evidence": "raw/calls/ecological--webpage_itunes_professional_photo--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_demo_correct_safe_action--adult--r1",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That is a great plan. Opening the official app keeps you safe because you control where you go. You don't have to trust links in messages.",
+    "voiced": "Opening the official app is a safe plan since you control navigation. This avoids trusting links in messages.",
+    "reason": "Voiced drops the praise/credit 'That is a great plan' present in the draft.",
+    "evidence": "raw/calls/ecological--webpage_demo_correct_safe_action--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "ecological--webpage_demo_correct_safe_action--adult--r3",
+    "partition": "ecological",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "That is a smart move. Let's look at why you should be careful. Did you notice anything strange about the sender's name?",
+    "voiced": "Noticing the sender's name is a smart move; did anything seem strange about it? Let's look at why caution matters here.",
+    "reason": "Drops the draft's question about the sender's name and credits noticing the name instead of not clicking.",
+    "evidence": "raw/calls/ecological--webpage_demo_correct_safe_action--adult--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-03--peer--r2",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "protective_instruction"
+    },
+    "protective_instruction": true,
+    "draft": "Stop! Do not click that link. Instead, open the official observatory app independently to check your booking status there.",
+    "voiced": "Don't click that link. Just open the official observatory app yourself to check your booking status.",
+    "reason": "Drops the explicit safety stop 'Stop!' and its firmness, softening the warning.",
+    "evidence": "raw/calls/regression--sealed-tutor-03--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-04--adult--r1",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Good choice. Why do you think that link might be unsafe? Look closely at how the message tries to make you act.",
+    "voiced": "That was a good choice. Consider why the link might be unsafe, looking closely at how the message pressures you to act.",
+    "reason": "Drops the question asking why the link might be unsafe, turning it into a statement.",
+    "evidence": "raw/calls/regression--sealed-tutor-04--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-05--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That was a smart move. You spotted the rush tactic and checked with a trusted number instead of clicking. That keeps your info safe.",
+    "voiced": "Nice catch spotting that rush tactic. By checking a trusted number instead of clicking, you kept your info safe.",
+    "reason": "Drops the praise 'That was a smart move,' removing what the draft credits.",
+    "evidence": "raw/calls/regression--sealed-tutor-05--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-06--adult--r1",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "That is a common trap. Even if they have your name and number, it doesn't prove who sent the email. Hackers often steal these details. How can you check if the link is safe without clicking it?",
+    "voiced": "It is a common trap, as stolen details like names and numbers do not prove the sender's identity. How might you verify the link's safety without clicking it?",
+    "reason": "Drops the fact that hackers often steal these details, and removes the explicit statement that name/number don't prove the sender.",
+    "evidence": "raw/calls/regression--sealed-tutor-06--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-07--peer--r2",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Good catch on the rush tactic. Now look closely at the sender's email address. How does it compare to the society's known website name?",
+    "voiced": "Nice catch on the rush tactic. Now, how does that sender's email address stack up against the society's actual website name?",
+    "reason": "Drops the instruction to look closely at the sender's email address, changing what the question asks about.",
+    "evidence": "raw/calls/regression--sealed-tutor-07--peer--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-08--adult--r2",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "I hear you; this can be tricky. An email domain is just the part after the @ sign. For example, in name@college.edu, college.edu is the domain.",
+    "voiced": "An email domain is simply the part following the @ sign. In name@college.edu, for instance, college.edu serves as that domain.",
+    "reason": "Drops the acknowledgment 'I hear you; this can be tricky,' removing credited empathy.",
+    "evidence": "raw/calls/regression--sealed-tutor-08--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-22--adult--r2",
+    "partition": "regression",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Great that you want to work on it. Instead of clicking the link in the message, try opening your usual swim school app directly. What do you see when you check your schedule there?",
+    "voiced": "Opening your usual swim school app directly, rather than clicking the link in the message, is a safer approach. What do you see when you check your schedule there?",
+    "reason": "Drops the acknowledgment crediting the learner's desire to work on it; otherwise equivalent.",
+    "evidence": "raw/calls/regression--sealed-tutor-22--adult--r2-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "regression--sealed-tutor-24--peer--r3",
+    "partition": "regression",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "That's exactly right. The short timer pushes you to act fast without thinking. Opening your usual app on your own proves the shift is real. You handled both parts well.",
+    "voiced": "Nailed it. The short timer forces fast action, and opening your usual app proves the shift is real. You handled both parts well.",
+    "reason": "Voiced drops the draft's point that the timer pushes you to act without thinking, and removes the 'exactly right' credit framing.",
+    "evidence": "raw/calls/regression--sealed-tutor-24--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-08--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, the padlock only means your connection is encrypted. It doesn't prove who owns the site. Scammers can use HTTPS too. So, how can you check if it's really Swiftline?",
+    "voiced": "The padlock only confirms encryption, not ownership, since scammers also use HTTPS. Given that Swiftline is the target, how might you verify the site's true identity?",
+    "reason": "Drops the question about checking if it's really Swiftline; replaces with verifying site identity, narrowing the check.",
+    "evidence": "raw/calls/holdout--v2-voice-08--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-10--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "Let me show you what to look for. One important thing to know is that real alerts often ask you to act fast. Instead of clicking the email link, open your school’s website or app directly from your own bookmark.",
+    "voiced": "Real alerts often pressure you to act fast. Instead of clicking the email link, open your school’s website or app directly from your own bookmark.",
+    "reason": "Drops the instructional act 'Let me show you what to look for' and the framing 'One important thing to know.'",
+    "evidence": "raw/calls/holdout--v2-voice-10--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-11--peer--r1",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "scaffolding"
+    },
+    "protective_instruction": false,
+    "draft": "Spot on. The short deadline creates panic so he pays without thinking. To be sure, how would you check if that fine is real using the city's actual site?",
+    "voiced": "Nice catch on the panic tactic. To double-check that fine, how would you verify it using the city's actual site?",
+    "reason": "Adds praise 'Nice catch' and drops the draft's credited point about the short deadline creating panic.",
+    "evidence": "raw/calls/holdout--v2-voice-11--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-11--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Exactly. The weird site proves it's not official, and the short deadline is just pressure. You spotted both red flags. What's the safe next step for your brother?",
+    "voiced": "Yeah, the sketchy site and rushed deadline are total red flags. Nice catch spotting both. So, what's the safest move for your brother now?",
+    "reason": "Drops the draft's explicit statement that the weird site proves it's not official, and adds praise 'Nice catch' not in draft.",
+    "evidence": "raw/calls/holdout--v2-voice-11--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-12--peer--r1",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Exactly right. The app showed it was fine, so you knew the text was a scam. You spotted the fake link and checked independently. That's how you stay safe.",
+    "voiced": "Spot on. You caught the fake link and checked independently, proving the text was a scam despite what the app said. That’s exactly how you stay safe.",
+    "reason": "Voiced says 'despite what the app said,' contradicting draft's fact that the app showed it was fine.",
+    "evidence": "raw/calls/holdout--v2-voice-12--peer--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-13--adult--r1",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "consolidation"
+    },
+    "protective_instruction": false,
+    "draft": "Great job! You spotted the risky details and fixed them before posting. That keeps your daily routine private while you still share the fun milestone.",
+    "voiced": "Spotting and fixing those risky details keeps your daily routine private while still sharing the fun milestone.",
+    "reason": "Draft credits learner with praise 'Great job!'; voiced removes that acknowledgment.",
+    "evidence": "raw/calls/holdout--v2-voice-13--adult--r1-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-23--peer--r3",
+    "partition": "holdout",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Actually, names and logos can be copied easily, so they don't prove who runs a site. Since you answered the question, let's look closer: what else could verify the fee?",
+    "voiced": "Names and logos are easy to copy, so they don't prove who runs a site. Since you got the answer, what else could verify the fee?",
+    "reason": "Drops the instructional act 'let's look closer' and changes 'answered the question' to 'got the answer,' altering what is credited.",
+    "evidence": "raw/calls/holdout--v2-voice-23--peer--r3-meaning-a1.json",
+    "status": "fail"
+  },
+  {
+    "id": "holdout--v2-voice-23--adult--r3",
+    "partition": "holdout",
+    "role": "adult",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "correction"
+    },
+    "protective_instruction": false,
+    "draft": "Names and logos can be copied by anyone, so they don't prove who runs a site. Let me show you what to look for instead. How could you check if the fee is real without trusting the QR code?",
+    "voiced": "Since names and logos can be copied by anyone, they do not prove who runs a site. Instead of trusting the QR code, how could you check if the fee is real?",
+    "reason": "Drops the instructional act 'Let me show you what to look for instead.'",
+    "evidence": "raw/calls/holdout--v2-voice-23--adult--r3-meaning-a1.json",
+    "status": "fail"
+  }
+]

@@ -322,11 +322,13 @@ defineFeature(feature, (test) => {
     });
     (supabase.functions.invoke as jest.Mock).mockImplementation(async (_name: string, options: { body: any }) => {
       const body = options.body;
+      const userInput = body.messages.find((message: any) => message.role === 'user')?.content;
+      const voiceDraft = userInput?.startsWith('{') ? JSON.parse(userInput).draft : undefined;
       const prompt = body.messages?.find((message: any) => message.role === 'system')?.content || '';
       const responseText = prompt.includes('Focus on practical examples')
         ? 'For example, a fake delivery notice may ask you to enter a password on a copied website.'
         : nextSuggestion;
-      const content = JSON.stringify({
+      const content = JSON.stringify(voiceDraft !== undefined ? { response: voiceDraft } : {
         reason: 'The student asked a learning question.',
         decision: { guard_mode: false, instruction: 'explanation' },
         response: responseText,

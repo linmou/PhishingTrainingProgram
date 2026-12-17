@@ -1,0 +1,287 @@
+{
+  "coverage": {
+    "complete": false,
+    "categories": {
+      "complexity": "covered",
+      "dead_code": "partial",
+      "static_safety": "partial",
+      "duplication": "covered",
+      "production_reachability": "unavailable",
+      "coupling": "unavailable",
+      "behavioral_redundancy": "partial",
+      "dependency_health": "partial",
+      "security": "failed",
+      "data_access": "covered"
+    }
+  },
+  "results": [
+    {
+      "name": "eslint",
+      "status": "findings",
+      "cmd": [
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system/node_modules/.bin/eslint",
+        "--format",
+        "json",
+        "src/__tests__/ai_assistant.bdd.test.tsx",
+        "src/__tests__/ai_openai_integration.bdd.test.ts",
+        "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "src/contexts/__tests__/roomHtmlReport.test.ts",
+        "src/contexts/roomHtmlReport.ts",
+        "src/services/__tests__/aiService.authFallback.test.ts",
+        "src/services/__tests__/aiService.edgeBoundary.test.ts",
+        "src/services/__tests__/aiService.guardMode.test.ts",
+        "src/services/__tests__/aiService.multiAgentRequired.test.ts",
+        "src/services/__tests__/aiService.provenance.test.ts",
+        "src/services/__tests__/aiService.requestOwnership.test.ts",
+        "src/services/__tests__/aiService.voiceStage.test.ts",
+        "src/services/__tests__/checklistOrdering.regression.test.ts",
+        "src/services/__tests__/promptComparisonRooms.integration.test.ts",
+        "src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+        "src/services/__tests__/tutorVoicePrompt.test.ts",
+        "src/services/aiService.ts",
+        "src/services/prompts/tutorVoicePrompt.ts"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 4.477,
+      "timed_out": false
+    },
+    {
+      "name": "jscpd",
+      "status": "findings",
+      "cmd": [
+        "jscpd",
+        "--reporters",
+        "json",
+        "--output",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped/raw/jscpd_report",
+        "--ignore",
+        "**/.git/**,**/node_modules/**,**/.code-smell-monitor/**,**/coverage/**,**/dist/**,**/build/**",
+        "src/__tests__/ai_assistant.bdd.test.tsx",
+        "src/__tests__/ai_openai_integration.bdd.test.ts",
+        "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "src/contexts/__tests__/roomHtmlReport.test.ts",
+        "src/contexts/roomHtmlReport.ts",
+        "src/services/__tests__/aiService.authFallback.test.ts",
+        "src/services/__tests__/aiService.edgeBoundary.test.ts",
+        "src/services/__tests__/aiService.guardMode.test.ts",
+        "src/services/__tests__/aiService.multiAgentRequired.test.ts",
+        "src/services/__tests__/aiService.provenance.test.ts",
+        "src/services/__tests__/aiService.requestOwnership.test.ts",
+        "src/services/__tests__/aiService.voiceStage.test.ts",
+        "src/services/__tests__/checklistOrdering.regression.test.ts",
+        "src/services/__tests__/promptComparisonRooms.integration.test.ts",
+        "src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+        "src/services/__tests__/tutorVoicePrompt.test.ts",
+        "src/services/aiService.ts",
+        "src/services/prompts/tutorVoicePrompt.ts"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.302,
+      "timed_out": false
+    },
+    {
+      "name": "knip_dead_code",
+      "status": "unavailable",
+      "cmd": [
+        "knip_dead_code"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false
+    },
+    {
+      "name": "knip_production",
+      "status": "unavailable",
+      "cmd": [
+        "knip_production"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false
+    },
+    {
+      "name": "madge_circular",
+      "status": "unavailable",
+      "cmd": [
+        "madge_circular"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false
+    },
+    {
+      "name": "behavioral_redundancy",
+      "status": "partial",
+      "cmd": [
+        "node",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/.agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/behavioral_redundancy.cjs",
+        "--repo",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 11.368,
+      "timed_out": false
+    },
+    {
+      "name": "depcheck",
+      "status": "unavailable",
+      "cmd": [
+        "depcheck"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false
+    },
+    {
+      "name": "package_audit",
+      "status": "findings",
+      "cmd": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 93.159,
+      "timed_out": false
+    },
+    {
+      "name": "tsc_no_emit",
+      "status": "failed",
+      "cmd": [
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system/node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "exit_code": 2,
+      "duration_seconds": 29.32,
+      "timed_out": false
+    },
+    {
+      "name": "gitleaks",
+      "status": "failed",
+      "cmd": [
+        "gitleaks",
+        "detect",
+        "--no-banner",
+        "--redact",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped/raw/gitleaks.json"
+      ],
+      "exit_code": -15,
+      "duration_seconds": 155.88,
+      "timed_out": false
+    },
+    {
+      "name": "local:data-access",
+      "status": "findings",
+      "cmd": [
+        "node",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/.agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/data_access.cjs",
+        "--repo",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system",
+        "--scope-file",
+        "/var/folders/l2/1wqq76v13t776y0_974q5skw0000gp/T/tmplgfw0moy.txt",
+        "--out",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped/raw/local_data-access.json",
+        "--query-apis",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/.agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system.query-apis.json"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 77.647,
+      "timed_out": false
+    },
+    {
+      "name": "local:deno-check",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    },
+    {
+      "name": "local:deno-lint",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    },
+    {
+      "name": "local:jscpd",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    },
+    {
+      "name": "local:lizard",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    },
+    {
+      "name": "local:squawk",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    },
+    {
+      "name": "local:deno-cycles",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    },
+    {
+      "name": "local:sql-complexity",
+      "status": "not_applicable",
+      "cmd": [],
+      "exit_code": 0,
+      "duration_seconds": 0.0,
+      "timed_out": false
+    }
+  ],
+  "data_access": {
+    "status": "covered",
+    "detector": "data-access",
+    "apis": [
+      "supabase",
+      "assessment-api"
+    ],
+    "scanned_files": 374,
+    "findings": [
+      {
+        "type": "unbounded_read",
+        "classification": "candidate",
+        "evidence_label": "static_risk",
+        "file": "src/services/aiService.ts",
+        "line": 1444,
+        "column": 35,
+        "api": "supabase",
+        "resource": "supabase:ai_assistant_config_logs",
+        "expression": "(supabaseasany).from('ai_assistant_config_logs').select('*').eq('room_id',roomId).order('changed_at',{ascending:true})",
+        "message": "supabase:ai_assistant_config_logs read has no bound (limit/range/single or a bound argument)"
+      }
+    ],
+    "omissions": {
+      "file_limit": 0,
+      "parse_errors": [],
+      "unmatched_apis": [],
+      "unanalyzed_languages": {}
+    },
+    "limitations": [
+      "Static call chains only; dynamic dispatch, wrappers outside the descriptors and unresolved imports hide reads.",
+      "static_risk findings do not establish executed queries, row counts or scans; cite a trace, query log or plan for observed cost.",
+      "Branch exclusivity is checked for if/else, conditional expressions and switch cases only."
+    ]
+  }
+}

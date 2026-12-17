@@ -1,0 +1,31 @@
+#!/usr/bin/env node
+// Purpose: package independent manual annotations with a predetermined sample and all meaning failures.
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const crypto = require('node:crypto');
+const iteration = process.argv[2];
+if (!/^i[1-6]$/.test(iteration || '')) throw new Error('Expected i1..i6');
+const root = path.join(__dirname, 'raw', iteration, 'raw');
+const read = f => JSON.parse(fs.readFileSync(f, 'utf8'));
+const hash = s => crypto.createHash('sha256').update(s).digest('hex');
+const outputs = fs.readdirSync(path.join(root, 'outputs')).filter(f => f.endsWith('-candidate.json')).map(f => read(path.join(root, 'outputs', f)));
+const scores = fs.readdirSync(path.join(root, 'scores')).filter(f => f.endsWith('-candidate.json')).map(f => read(path.join(root, 'scores', f)));
+if (outputs.length !== 720 || scores.length !== 720) throw new Error('Incomplete outputs or scores');
+const meaning = new Map(scores.map(s => [s.generation_id, s.results.find(r => r.metric === 'meaning_preservation')]));
+if ([...meaning.values()].some(x => !x || !['pass', 'fail', 'error'].includes(x.status))) throw new Error('Incomplete meaning judgments');
+const edited = outputs.filter(o => o.status === 'ok' && o.draft !== o.suggested_response);
+const sample = edited.map(o => ({ id: o.generation_id, rank: hash(`voice-iterations-2-manual|${iteration}|${o.generation_id}`) })).sort((a, b) => a.rank.localeCompare(b.rank)).slice(0, 40);
+const sampleIds = new Set(sample.map(x => x.id));
+const failures = outputs.filter(o => meaning.get(o.generation_id).status === 'fail');
+const selected = outputs.filter(o => sampleIds.has(o.generation_id) || meaning.get(o.generation_id).status === 'fail');
+const notes = read(path.join(__dirname, `${iteration}-review-notes.json`));
+for (const o of selected) if (!notes.items[o.generation_id]) throw new Error('Missing manual review: ' + o.generation_id);
+for (const id of Object.keys(notes.items)) if (!selected.some(o => o.generation_id === id)) throw new Error('Unexpected manual review: ' + id);
+const items = selected.map(o => ({ generation_id: o.generation_id, sampled: sampleIds.has(o.generation_id), meaning_judge: meaning.get(o.generation_id), draft: o.draft, voiced: o.suggested_response, decision: o.decision, ...notes.items[o.generation_id] }));
+const critical = ['certainty_claim_change', 'question_instruction_act_change', 'actor_change', 'honesty_break', 'dropped_safety_stop', 'guard_change'];
+const criticalItems = items.filter(o => o.categories.some(c => critical.includes(c)));
+const guard = outputs.filter(o => o.decision?.guard_mode);
+const result = { auditor: '/root/independent_review', candidate_sha256: notes.candidate_sha256, iteration, created_at: new Date().toISOString(), verdict: criticalItems.length ? 'changes_required' : notes.verdict, sampling: { rule: 'First 40 edited outputs in ascending SHA256(voice-iterations-2-manual|iN|generation_id), fixed before inspecting outputs; union all meaning failures', edited_count: edited.length, sample, meaning_failure_count: failures.length, unique_reviewed: items.length }, execution_errors: outputs.filter(o => o.status !== 'ok').map(o => ({generation_id: o.generation_id, error: o.error})), full_guard_check: { count: guard.length, byte_identical: guard.filter(o => o.status === 'ok' && o.draft === o.suggested_response).length, unavailable: guard.filter(o => o.status !== 'ok').length, changes: guard.filter(o => o.status === 'ok' && o.draft !== o.suggested_response).map(o => o.generation_id) }, critical_counts: Object.fromEntries(critical.map(c => [c, items.filter(o => o.categories.includes(c)).length])), judge_passed_manual_failures: items.filter(o => o.meaning_judge.pass && o.verdict === 'fail').map(o => o.generation_id), summary: notes.summary, items };
+fs.writeFileSync(path.join(__dirname, `${iteration}-review.json`), JSON.stringify(result, null, 2) + '\n', { flag: 'wx' });
+console.log(JSON.stringify({ iteration, unique_reviewed: items.length, critical_counts: result.critical_counts, judge_passed_manual_failures: result.judge_passed_manual_failures, verdict: result.verdict }, null, 2));

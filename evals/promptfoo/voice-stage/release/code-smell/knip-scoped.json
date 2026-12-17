@@ -1,0 +1,306 @@
+{
+  "normal": {
+    "exit_code": 1,
+    "issues": [
+      {
+        "file": "src/__tests__/ai_assistant.bdd.test.tsx",
+        "binaries": [],
+        "catalog": [],
+        "catalogReferences": [],
+        "dependencies": [],
+        "devDependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [
+          {
+            "name": "src/__tests__/ai_assistant.bdd.test.tsx"
+          }
+        ],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "subpaths": [],
+        "types": [],
+        "unlisted": [],
+        "unresolved": []
+      },
+      {
+        "file": "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "binaries": [],
+        "catalog": [],
+        "catalogReferences": [],
+        "dependencies": [],
+        "devDependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [
+          {
+            "name": "src/__tests__/ai_suggestion_tracking.bdd.test.tsx"
+          }
+        ],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "subpaths": [],
+        "types": [],
+        "unlisted": [],
+        "unresolved": []
+      },
+      {
+        "file": "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "binaries": [],
+        "catalog": [],
+        "catalogReferences": [],
+        "dependencies": [],
+        "devDependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [
+          {
+            "name": "src/contexts/__tests__/RoomContext.transferModes.test.tsx"
+          }
+        ],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "subpaths": [],
+        "types": [],
+        "unlisted": [],
+        "unresolved": []
+      },
+      {
+        "file": "src/contexts/__tests__/roomHtmlReport.test.ts",
+        "binaries": [],
+        "catalog": [],
+        "catalogReferences": [],
+        "dependencies": [],
+        "devDependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "subpaths": [],
+        "types": [],
+        "unlisted": [
+          {
+            "name": "jsdom",
+            "line": 7,
+            "col": 9,
+            "pos": 409
+          }
+        ],
+        "unresolved": []
+      },
+      {
+        "file": "src/services/aiService.ts",
+        "binaries": [],
+        "catalog": [],
+        "catalogReferences": [],
+        "dependencies": [],
+        "devDependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [
+          {
+            "namespace": "aiService",
+            "name": "normalizeAIModel",
+            "line": 198,
+            "col": 14,
+            "pos": 8393
+          },
+          {
+            "namespace": "aiService",
+            "name": "DummyAIService",
+            "line": 902,
+            "col": 14,
+            "pos": 40125
+          },
+          {
+            "namespace": "aiService",
+            "name": "getAIConfigChangeHistory",
+            "line": 1443,
+            "col": 14,
+            "pos": 61049
+          },
+          {
+            "namespace": "aiService",
+            "name": "addToConversationContext",
+            "line": 1468,
+            "col": 14,
+            "pos": 61844
+          }
+        ],
+        "files": [],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "subpaths": [],
+        "types": [
+          {
+            "namespace": "aiService",
+            "name": "ExtendedAIConfig",
+            "line": 1564,
+            "col": 18,
+            "pos": 65418
+          }
+        ],
+        "unlisted": [],
+        "unresolved": []
+      }
+    ]
+  },
+  "production": {
+    "exit_code": 1,
+    "issues": [
+      {
+        "file": "src/__tests__/ai_assistant.bdd.test.tsx",
+        "binaries": [],
+        "dependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [
+          {
+            "name": "src/__tests__/ai_assistant.bdd.test.tsx"
+          }
+        ],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "types": [],
+        "unlisted": [],
+        "unresolved": []
+      },
+      {
+        "file": "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "binaries": [],
+        "dependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [
+          {
+            "name": "src/__tests__/ai_suggestion_tracking.bdd.test.tsx"
+          }
+        ],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "types": [],
+        "unlisted": [],
+        "unresolved": []
+      },
+      {
+        "file": "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "binaries": [],
+        "dependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [],
+        "files": [
+          {
+            "name": "src/contexts/__tests__/RoomContext.transferModes.test.tsx"
+          }
+        ],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "types": [],
+        "unlisted": [],
+        "unresolved": []
+      },
+      {
+        "file": "src/services/aiService.ts",
+        "binaries": [],
+        "dependencies": [],
+        "duplicates": [],
+        "enumMembers": [],
+        "exports": [
+          {
+            "namespace": "aiService",
+            "name": "parseTutorActionDecision",
+            "line": 34,
+            "col": 14,
+            "pos": 1805
+          },
+          {
+            "namespace": "aiService",
+            "name": "TUTOR_DECISION_REPAIR_INSTRUCTION",
+            "line": 81,
+            "col": 14,
+            "pos": 3534
+          },
+          {
+            "namespace": "aiService",
+            "name": "normalizeAIModel",
+            "line": 198,
+            "col": 14,
+            "pos": 8393
+          },
+          {
+            "namespace": "aiService",
+            "name": "resolveTutorPriorMode",
+            "line": 200,
+            "col": 14,
+            "pos": 8475
+          },
+          {
+            "namespace": "aiService",
+            "name": "TutorSuggestionService",
+            "line": 674,
+            "col": 14,
+            "pos": 26111
+          },
+          {
+            "namespace": "aiService",
+            "name": "DummyAIService",
+            "line": 902,
+            "col": 14,
+            "pos": 40125
+          },
+          {
+            "namespace": "aiService",
+            "name": "getAIConfigChangeHistory",
+            "line": 1443,
+            "col": 14,
+            "pos": 61049
+          },
+          {
+            "namespace": "aiService",
+            "name": "getConversationContext",
+            "line": 1460,
+            "col": 14,
+            "pos": 61533
+          },
+          {
+            "namespace": "aiService",
+            "name": "addToConversationContext",
+            "line": 1468,
+            "col": 14,
+            "pos": 61844
+          },
+          {
+            "namespace": "aiService",
+            "name": "applyPresetConfiguration",
+            "line": 1542,
+            "col": 14,
+            "pos": 64678
+          }
+        ],
+        "files": [],
+        "namespaceMembers": [],
+        "optionalPeerDependencies": [],
+        "types": [
+          {
+            "namespace": "aiService",
+            "name": "ExtendedAIConfig",
+            "line": 1564,
+            "col": 18,
+            "pos": 65418
+          }
+        ],
+        "unlisted": [],
+        "unresolved": []
+      }
+    ]
+  },
+  "interpretation": "Advisory candidates; test entrypoint and production-mode inference are not deletion proofs."
+}

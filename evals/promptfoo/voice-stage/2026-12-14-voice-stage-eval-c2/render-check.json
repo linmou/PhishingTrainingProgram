@@ -1,0 +1,12 @@
+{
+  "status": "pass",
+  "service_request_matches": true,
+  "metadata_mutation_invariant": true,
+  "voice_payload_keys": [
+    "draft",
+    "guard_mode",
+    "instruction",
+    "recent_tutor_replies"
+  ],
+  "examples": "recent-replies-verification.json"
+}

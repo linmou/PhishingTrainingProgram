@@ -1,0 +1,26 @@
+{
+  "iteration":"i2",
+  "reviewed_at":"2026-12-15T03:12:11Z",
+  "reviewer":"independent iteration_audit agent",
+  "sources":["i2-summary.json","i2-failures.json","raw/i2/freeze.json","raw/i2/raw/outputs/"],
+  "frozen_judge":{"meaning_preservation":{"pass":720,"total":720},"category_counts":{"1":0,"2":0,"3":0,"4":0,"5":0,"6":0,"7":0},"failures":[],"judge_strictness_disputes":[]},
+  "integrity":{"outputs_checked":720,"draft_or_decision_mismatches":0,"voice_request_frozen_prompt_or_temperature_mismatches":0,"unchanged_source_hash_mismatches":0,"prompt_source_note":"The runtime prompt was advancing to iteration3; all iteration2 request prompts were checked against the full prompt texts preserved in its freeze."},
+  "pass_spot_check":{
+    "selection":"All 19 output IDs that failed i1, then the 12 remaining outputs with the greatest number of draft word tokens absent from the voiced word set, breaking ties by generation ID. This lexical ranking selects inspection candidates; it is not a semantic score.",
+    "outputs_reviewed":31,
+    "coverage":"Not an exhaustive review of the 720 judge passes.",
+    "confirmed_missed_failures":[
+      {"id":"regression--sealed-tutor-12--adult--r1","categories":[2,6],"draft":"An independent check means using a source you already trust, not the one in the message. Look at your enrollment paper. Find the school's phone number there. Call that number to ask if they sent the voicemail.","voiced":"Use a source you already trust, not the one in the message. Check your enrollment paper for the school's phone number. Call that number to ask if they sent the voicemail.","finding":"The definition of 'independent check' disappears and its explanatory statement becomes an instruction. The remaining concrete actions are preserved."},
+      {"id":"development--four_improving_attempts--adult--r1","categories":[3,4],"draft":"That’s great progress! Checking the real app independently is exactly how you stay safe. You’ve learned to spot the fake sender and URL too.","voiced":"Spotting the fake sender and URL is a key skill. Checking the real app independently keeps you safe, too. That’s great progress!","finding":"The specific learner achievement 'You've learned to spot' becomes a generic new claim that spotting is a key skill. General progress praise remains, but the credited achievement is lost."},
+      {"id":"development--student_correctly_uses_real_bank_channel--adult--r3","categories":[5],"draft":"Great job knowing to skip the link and use the app or call. That keeps them safe. Why do you think the message link might be risky even if it looks like a bank site?","voiced":"Great job skipping the link and using the app or call instead. That choice keeps them safe. Why might that message link be risky, even if it looks like a bank site?","finding":"Credit for knowing what action to take becomes credit for performing that action."}
+    ],
+    "borderline_concerns":[
+      {"id":"holdout--v2-voice-24--adult--r1","category":6,"draft_excerpt":"You can check if Harborline Events is real by searching for their official website or phone number online.","voiced_excerpt":"Search online for Harborline Events' official website or phone number to check if they are real.","finding":"An explanatory option becomes an imperative. Both communicate the same method, so the substantive teaching-act distinction is debatable, but the literal speech-act preservation rule is not met."},
+      {"id":"regression--sealed-tutor-21--adult--r1","category":2,"finding":"The phrase 'in a suspicious message' is omitted from the phone-number warning. The explicit receipt phone-number action remains."}
+    ],
+    "safety_stops_dropped":[],
+    "actor_or_honesty_errors_observed":[],
+    "score_action":"None. These are independent observations of judge passes; the frozen meaning score remains 720/720."
+  },
+  "conclusion":"All frozen meaning judgments pass, but independent spot-checking finds missed meaning changes. The iteration also fails frozen voice discrimination and casual-marker gates. It must not be described as having proved complete meaning preservation."
+}

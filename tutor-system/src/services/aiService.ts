@@ -24,6 +24,7 @@ import {
 } from './ecologicalTutorCall';
 import { AI_MODELS, OAI_MODEL, type AIModelName } from './aiModels';
 import { parseTutorDecision } from './tutorDecisionContract';
+import { buildTutorVoiceMessages, parseTutorVoiceResponse, TUTOR_VOICE_REPAIR_INSTRUCTION } from './prompts/tutorVoicePrompt';
 import { ChecklistService } from './checklistService';
 import type { CyberbullyingCharacter, CyberbullyingSuggestion } from '../types';
 
@@ -74,6 +75,7 @@ const TUTOR_GENERATION_SETTINGS = {
     max_tokens: 600,
     enable_thinking: false
 } as const;
+const TUTOR_VOICE_SETTINGS = { ...TUTOR_GENERATION_SETTINGS, temperature: 0.5 } as const;
 const TUTOR_DECISION_RESPONSE_FORMAT = { type: 'json_object' } as const;
 /** Appended to the last user turn when the model returns an unparsable tutor decision. */
 export const TUTOR_DECISION_REPAIR_INSTRUCTION =
@@ -92,6 +94,7 @@ interface AiCompletionResponse {
 
 type ProviderAttempt = {
     ordinal: number;
+    stage: 'decision' | 'voice';
     request: Record<string, unknown>;
     output?: unknown;
     error?: string;
@@ -99,7 +102,7 @@ type ProviderAttempt = {
 
 type GenerationProvenance = { model: string | null; attempts: ProviderAttempt[] };
 
-const invokeAiApi = async (body: Record<string, unknown>, attempts?: ProviderAttempt[]): Promise<AiCompletionResponse> => {
+const invokeAiApi = async (body: Record<string, unknown>, attempts?: ProviderAttempt[], stage: ProviderAttempt['stage'] = 'decision'): Promise<AiCompletionResponse> => {
     const { data, error } = await (supabase as any).functions.invoke('ai-api', { body });
     // Supabase returns non-2xx response bodies on the error's Response context.
     const envelope = error?.context instanceof Response
@@ -110,7 +113,7 @@ const invokeAiApi = async (body: Record<string, unknown>, attempts?: ProviderAtt
     const hasAttempt = attempt?.request && typeof attempt.request.model === 'string' &&
         Array.isArray(attempt.request.messages) && ('output' in attempt || typeof attempt.error === 'string');
     if (attempts && hasAttempt) {
-        attempts.push({ ...attempt, ordinal: attempts.length + 1 });
+        attempts.push({ ...attempt, ordinal: attempts.length + 1, stage });
     }
     if (error || envelope?.error) {
         throw new Error(envelope?.error?.code || error?.message || 'AI Edge Function request failed');
@@ -810,6 +813,43 @@ export class TutorSuggestionService {
                     decision = { ...decision, guard_reason: decision.guard_reason + '\n\nCONSOLIDATION GATE: ' + gateReason +
                         (gateContinuation ? ' This draft is marked as continuation; review the open points before sending.' : '') };
                 }
+                let voiceMessages: Parameters<typeof appendTutorDecisionRepairInstruction>[0] = buildTutorVoiceMessages({
+                    draft: decision.suggested_response,
+                    guardMode: decision.guard_mode,
+                    instruction: decision.instruction,
+                    voice: config.prompt_config?.role?.role === 'low' ? 'peer' : 'adult',
+                    recentTutorReplies: conversationHistory
+                        .filter(message => message.role === 'assistant' && message.content.trim())
+                        .slice(-2)
+                        .map(message => message.content)
+                });
+                let voicedResponse: string | undefined;
+                for (let attempt = 0; attempt < MAX_TUTOR_DECISION_ATTEMPTS; attempt += 1) {
+                    const priorAttemptCount = attempts.length;
+                    try {
+                        const data = await invokeAiApi({
+                            messages: voiceMessages,
+                            ...TUTOR_VOICE_SETTINGS,
+                            response_format: TUTOR_DECISION_RESPONSE_FORMAT
+                        }, attempts, 'voice');
+                        if (data.finish_reason === 'length') {
+                            throw new Error('AI response was truncated before the tutor voice JSON was complete');
+                        }
+                        voicedResponse = parseTutorVoiceResponse(data.content);
+                        break;
+                    } catch (error) {
+                        lastError = error;
+                        if (attempts.length > priorAttemptCount) {
+                            attempts[attempts.length - 1].error = error instanceof Error ? error.message : 'AI_PROVIDER_ERROR';
+                        }
+                        if (!isTutorDecisionFormatError(error)) throw error;
+                        if (attempt < MAX_TUTOR_DECISION_ATTEMPTS - 1) {
+                            voiceMessages = appendTutorDecisionRepairInstruction(voiceMessages, TUTOR_VOICE_REPAIR_INSTRUCTION);
+                        }
+                    }
+                }
+                if (voicedResponse === undefined) throw lastError instanceof Error ? lastError : new Error('AI tutor voice generation failed');
+                decision = { ...decision, suggested_response: voicedResponse };
                 return {
                     suggestion: decision.suggested_response, decision, success: true, generation_provenance: provenance(),
                     ...(context ? { gate: { gate_events: events, classifier_progress: progress, gate_continuation: gateContinuation } } : {})

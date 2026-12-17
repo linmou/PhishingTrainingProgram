@@ -1,0 +1,16 @@
+{
+  "results": [
+    {
+      "file": "evals/promptfoo/voice-stage/release/verify-types.cjs",
+      "sha256": "71f917659300acbb1b51b005eb648c13ac60dc10053dbd99390235ef9ed1da04",
+      "syntax_exit": 0,
+      "gitleaks_exit": 0
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/release/verify-deployment.cjs",
+      "sha256": "1027eb798fe2af0dce9ade1c94bce7b8a228e5271dca7d107ba06809cbd280d0",
+      "syntax_exit": 0,
+      "gitleaks_exit": 0
+    }
+  ]
+}

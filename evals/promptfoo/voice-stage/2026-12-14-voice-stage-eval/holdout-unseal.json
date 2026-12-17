@@ -1,0 +1,10 @@
+{
+  "timestamp": "2026-12-14T07:34:52.166Z",
+  "development_ecological_results": "61d4732eb5a467568d3a053d1a384c3f97aa3ab89cc8f0e991b47e3fe0bdfd15",
+  "candidate_sha256": "9ccc78787047d07ed9d03dfc1d9b4fe7069d577178a5e4a1831fb0f5f7b9402f",
+  "actual_candidate_sha256": "9ccc78787047d07ed9d03dfc1d9b4fe7069d577178a5e4a1831fb0f5f7b9402f",
+  "unresolved_errors": 0,
+  "behavioral_gates_pass": false,
+  "reason": "Development/ecological comparison is complete; candidate and rubrics remain frozen. Proceed with user-specified independent holdout comparison without refinement.",
+  "candidate_frozen": true
+}

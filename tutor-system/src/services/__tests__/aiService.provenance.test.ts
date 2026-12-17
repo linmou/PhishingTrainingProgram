@@ -18,6 +18,9 @@ const request = {
 const output = { choices: [{ finish_reason: 'stop', message: { content } }] };
 const success = { data: { ok: true, data: { content, model: 'provider-model', finish_reason: 'stop',
   provenance_attempt: { request, output } } }, error: null };
+const voiceContent = '{"response":"Check the sender."}';
+const voiceOutput = { choices: [{ finish_reason: 'stop', message: { content: voiceContent } }] };
+const voiceSuccess = { data: { content: voiceContent, provenance_attempt: { request, output: voiceOutput } }, error: null };
 const run = () => TutorSuggestionService.generateSuggestion(
   [{ role: 'user', content: 'Check this link.', timestamp: 1 }], config, { assessmentTiming: 'exit' },
 );
@@ -25,10 +28,12 @@ const run = () => TutorSuggestionService.generateSuggestion(
 beforeEach(() => jest.resetAllMocks());
 
 test('single draft uses the exact Edge request and raw output, not client configuration', async () => {
-  (supabase.functions.invoke as jest.Mock).mockResolvedValue(success);
+  (supabase.functions.invoke as jest.Mock).mockResolvedValueOnce(success).mockResolvedValueOnce(voiceSuccess);
   const result = await run();
   expect(result.success).toBe(true);
-  expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: [{ ordinal: 1, request, output }] });
+  expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: [
+    { ordinal: 1, stage: 'decision', request, output }, { ordinal: 2, stage: 'voice', request, output: voiceOutput },
+  ] });
   expect(result.generation_provenance.attempts[0].request).toBe(request);
   expect(result.generation_provenance.attempts[0].output).toBe(output);
 });
@@ -39,7 +44,7 @@ test('provider failure retains its exact request from the non-2xx Edge response'
     error: { message: 'Edge returned non-2xx', context: new Response(JSON.stringify(envelope), { status: 502 }) } });
   const result = await run();
   expect(result).toMatchObject({ success: false, suggestion: '', error: 'AI_PROVIDER_ERROR' });
-  expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: [{ ordinal: 1, request, error: 'AI_PROVIDER_ERROR' }] });
+  expect(result.generation_provenance).toEqual({ model: 'provider-model', attempts: [{ ordinal: 1, stage: 'decision', request, error: 'AI_PROVIDER_ERROR' }] });
   expect(supabase.functions.invoke).toHaveBeenCalledTimes(1);
 });
 
@@ -48,12 +53,13 @@ test.each(['AI_OUTPUT_INVALID', 'length'])('retains %s output and its error befo
   const failed = failure === 'length'
     ? { data: { content: '{', finish_reason: 'length', provenance_attempt: { request, output: failedOutput } }, error: null }
     : { data: { error: { code: failure }, data: { provenance_attempt: { request, output: failedOutput, error: failure } } }, error: null };
-  (supabase.functions.invoke as jest.Mock).mockResolvedValueOnce(failed).mockResolvedValueOnce(success);
+  (supabase.functions.invoke as jest.Mock).mockResolvedValueOnce(failed).mockResolvedValueOnce(success).mockResolvedValueOnce(voiceSuccess);
   const result = await run();
   expect(result.success).toBe(true);
   expect(result.generation_provenance.attempts).toEqual([
-    { ordinal: 1, request, output: failedOutput, error: expect.any(String) },
-    { ordinal: 2, request, output },
+    { ordinal: 1, stage: 'decision', request, output: failedOutput, error: expect.any(String) },
+    { ordinal: 2, stage: 'decision', request, output },
+    { ordinal: 3, stage: 'voice', request, output: voiceOutput },
   ]);
 });
 
@@ -65,8 +71,8 @@ test('a failed later redraft retains earlier attempts', async () => {
   const result = await run();
   expect(result.success).toBe(false);
   expect(result.generation_provenance.attempts).toEqual([
-    { ordinal: 1, request, output: invalidContent, error: expect.any(String) },
-    { ordinal: 2, request, error: 'AI_PROVIDER_ERROR' },
+    { ordinal: 1, stage: 'decision', request, output: invalidContent, error: expect.any(String) },
+    { ordinal: 2, stage: 'decision', request, error: 'AI_PROVIDER_ERROR' },
   ]);
 });
 

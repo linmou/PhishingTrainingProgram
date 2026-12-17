@@ -1,0 +1,15 @@
+{
+  "auditor": "/root/independent_review",
+  "candidate_sha256": "013d6ac31cc6a70a6d884a03166184059554056fc7ba38ec6cfc0719822526f9",
+  "candidate_file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+  "stage": "pre-execution refinement integrity and grounding review",
+  "verdict": "clear",
+  "system_prompt_words": { "peer": 333, "adult": 317, "guard": 174 },
+  "word_count_method": "Production buildTutorVoiceMessages, TypeScript transpilation, whitespace split of complete system message",
+  "inspected_artifacts": ["tutor-system/src/services/prompts/tutorVoicePrompt.ts", "i2-review.json", "i2-prompt-audit.json"],
+  "changed_factors": ["Explicit retention of clauses, speech acts, tense, causal links, certainty words and small details", "Preserve acknowledgment referents and distinguish knowledge/planning from completed action", "Keep complete safety-stop wording first while voicing the rest of protection", "Emphasize everyday Peer wording throughout"],
+  "grounding": "The tightened preservation rules address distinct T05.1 failures observed across development, ecological and exposed prior-holdout scenarios. They concern grammatical acts, claims and credited evidence rather than case-specific vocabulary. Keeping the safety-stop clause while rewriting the remaining protective response is consistent with R2/R5 and the owner's instruction to voice protective replies. Guard remains exact; only whole Guard replies are excluded from restyling.",
+  "integrity": "No case identifiers, case answers or evaluator-specific similarity thresholds appear in the prompt. The same three neutral invented examples remain. All examples preserve questions as questions and imperatives as imperatives. The policy remains below the budget and permits substantive restyling.",
+  "findings": [],
+  "limitations": "The stronger policy may trade off naturalness against preservation. Full-set scores and independent output review must determine this; prompt audit does not establish acceptance."
+}

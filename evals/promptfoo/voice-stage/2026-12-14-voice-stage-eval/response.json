@@ -1,0 +1,17 @@
+{
+  "status": "error",
+  "summary": "Evaluation completed; candidate rejected. Across development, ecological and holdout partitions, voice discrimination improved from 154/227 (67.8%) to 219/227 (96.5%), but meaning preservation was 534/576 (92.7%; required 95%), Guard preservation 105/114 and protective-instruction preservation 59/60 (both required 100%). Length passed 521/576; existing quality metrics regressed. Calibration passed 32/32 scored items. All 576 paired generations and 9,144 calls were verified, with zero API/schema/missing-result errors. Iteration commits could not be created because Git could not write the shared worktree index.lock (Operation not permitted). The accidentally created empty root file 2026-placeholder awaits deletion permission.",
+  "artifacts": [
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/report.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/metric-table.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/experiment_log.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summary-all.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibration-rubrics.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/integrity-audit.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/evidence-verification.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/provenance-final.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/raw/"
+  ],
+  "branch": "feat/tutor-voice-stage",
+  "commits": []
+}

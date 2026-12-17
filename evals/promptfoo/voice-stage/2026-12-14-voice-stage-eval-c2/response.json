@@ -1,0 +1,18 @@
+{
+  "status": "error",
+  "summary": "Fixed-candidate evaluation completed; candidate 2 rejected. Across 120 cases and 720 paired generations, voice discrimination was 275/281 and meaning preservation 588/720; eligible v2 holdout results were 53/54 and 115/144. All outputs were reconciled with zero execution/parsing errors. V2 calibration matched 32/32 scored items; MP-19/MP-21 remain pending, and independent review flagged praise-rule judge inconsistencies. Results follow the requested prefix-free recent replies, which differ from raw labeled production context. All 720 generation pairs were structurally verified and independently audited. Git staging failed with index.lock Operation not permitted; artifacts remain uncommitted.",
+  "artifacts": [
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/experiment_log.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/report.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/metric-table.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/failure-review.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/pair-regression-review.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/integrity-audit.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diversity.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance-final.json",
+    "evals/promptfoo/voice-stage/rubrics.v2.json"
+  ],
+  "branch": "feat/tutor-voice-stage",
+  "commits": []
+}

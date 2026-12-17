@@ -70,7 +70,11 @@ beforeEach(() => {
   (ChecklistService.getChecklistByRoom as jest.Mock).mockResolvedValue(null);
   (ChecklistService.getChecklistForStudent as jest.Mock).mockResolvedValue(null);
   (ChecklistService.getActiveTransferChecklistForRoom as jest.Mock).mockResolvedValue(null);
-  invoke.mockImplementation(async (_name, { body }) => completion(body, decision));
+  invoke.mockImplementation(async (_name, { body }) => {
+    const userInput = body.messages.find((message: { role: string }) => message.role === 'user').content;
+    const voiceDraft = userInput.startsWith('{') ? JSON.parse(userInput).draft : undefined;
+    return completion(body, voiceDraft === undefined ? decision : { response: voiceDraft });
+  });
 });
 
 afterEach(() => jest.restoreAllMocks());

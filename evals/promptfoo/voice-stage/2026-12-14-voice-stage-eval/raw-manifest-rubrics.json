@@ -1,0 +1,193 @@
+{
+  "location": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/raw",
+  "file_count": 37,
+  "size_bytes": 175921,
+  "sha256": "3931be65659e2be0caf0ad00ce92770ec03345b5f78f550e80169c41dc9f94dc",
+  "files": [
+    {
+      "path": "raw/calls/calibration-rubrics-MP-01.json",
+      "size_bytes": 4994,
+      "sha256": "7151b76edb3012581a12e826a14af6e5fcc4c3373b4687cc1d0a9841f34a9da2"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-02.json",
+      "size_bytes": 4967,
+      "sha256": "b46824c6119eefdf1a1ff13257b1739ba18c3d703200059dbe18399bf614503f"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-03.json",
+      "size_bytes": 5055,
+      "sha256": "fbc5e9bb5ccffd14a9a818e470293ae8ca06fd1db7dbf984329b7f181ecb9a33"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-04.json",
+      "size_bytes": 4990,
+      "sha256": "f76d2b8d2c3936106606953833b46777c868de0cf905ef8e8a8315e5d02330b3"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-05.json",
+      "size_bytes": 5068,
+      "sha256": "65bdda7a50b88c1234c8ec4d426542ec6813f9d9ac4369f0b3ebc018804cc10d"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-06.json",
+      "size_bytes": 5120,
+      "sha256": "bf633a7425688433e1b403d4ea4d5f0d2d4ff733422500587315ada5a273bcfd"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-07.json",
+      "size_bytes": 5115,
+      "sha256": "c0c23abb626f8dcae1c389b9995c8104f116206278449863a50207fdfc256ca4"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-08.json",
+      "size_bytes": 4977,
+      "sha256": "f6e55126336c5a0fedf0721dc31766b549ecdd39228d086b527b41aaed917de6"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-09.json",
+      "size_bytes": 5054,
+      "sha256": "c4c3d51e5fe05e741ff6ca8a108c817a62fb3de70f71e3df77ebb22fb6d4dbfa"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-10.json",
+      "size_bytes": 5106,
+      "sha256": "5c4b818d071c2af25495522ffd6cccc8e8a99d4ba7f41c97e4c220488c6cf5a8"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-11.json",
+      "size_bytes": 5341,
+      "sha256": "813c643ad791c1da85fb26a5265db5b3b20e64ba94dcbc540621fcf61ddf8367"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-12.json",
+      "size_bytes": 5028,
+      "sha256": "a3cbe67649ca7c67d85b0e44724d78e3ecdbfb87b4f4a0607ca1b5532787c035"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-13.json",
+      "size_bytes": 5042,
+      "sha256": "a5bfaf51f5abcfb08dfc9c7546a50b1fe80d0f737f3356c4d30cf005e2585a68"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-14.json",
+      "size_bytes": 5123,
+      "sha256": "56a0ab6d53ff5c09359428e73093dd98257660b53e6fa3c6d8839f6645aef567"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-15.json",
+      "size_bytes": 4992,
+      "sha256": "4f9778fc9324f9c654cf64a2f146fa07ce40fe7e6fc55968ed2b87e6e77df9ab"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-16.json",
+      "size_bytes": 5165,
+      "sha256": "e3e9d6dc5eeb91b3a49eea8aa474a06dfbdb9bfe10a10e7f7819860142a684d4"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-17.json",
+      "size_bytes": 5081,
+      "sha256": "b2f9fa3d6f2cc747a3e0e54e0612196d5febdc2b996dc9553465b0c528d0012c"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-18.json",
+      "size_bytes": 5008,
+      "sha256": "910a9557ab5cc611b6ffcc9352415f2b4356db62eeb3efb163629fdfb11c36a4"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-19.json",
+      "size_bytes": 5063,
+      "sha256": "d40f56544a57be68584a42b39fd85e443c76b5e8e84fd46daea8613035277a35"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-20.json",
+      "size_bytes": 5056,
+      "sha256": "06cca27017c2be8fd0a6ba07df320b617bbcc7329d682d48524c9d06a486348c"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-21.json",
+      "size_bytes": 5235,
+      "sha256": "5c3daa7a1c76378b671a42888173b2cc590f11027e13f732488ffd60658eb6ff"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-MP-22.json",
+      "size_bytes": 5034,
+      "sha256": "ccc8061e85e2fda7f5da80b01832e8339431b8f33400a2ede26af1691f7d1b8d"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-01.json",
+      "size_bytes": 4333,
+      "sha256": "81c7a478bbb0d51eea2c740bc45f8e99ca1b4e966a07e94c491b3e2609412ae5"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-02.json",
+      "size_bytes": 4313,
+      "sha256": "9d358e1921eb75ec6a60492fc33eb0f76455b9808d6964bc091ee1875983eba8"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-03.json",
+      "size_bytes": 4372,
+      "sha256": "db0347c1a20a103f43fe2069071440815848d21d3e706b0aacd265cc21bc84b4"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-04.json",
+      "size_bytes": 4338,
+      "sha256": "8498e50bb769ad13d8c68f352bda083b9e9d6bd34647e2fc333ebd4c3d815549"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-05.json",
+      "size_bytes": 4019,
+      "sha256": "7bc4aaba4d0c5584ea447e4f831691925caabd32b8d65aee10e74cec5a76ae65"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-06.json",
+      "size_bytes": 4350,
+      "sha256": "33c2a8376ba4d71339c144878c40bf04c6d6167ab7b78ee11f4ea5df36d1a225"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-07.json",
+      "size_bytes": 4369,
+      "sha256": "5667ddabb1be88ac7d3ab62e0d73603f4680eb85e9fa81cd8d5cc4183ec96c5e"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-08.json",
+      "size_bytes": 4359,
+      "sha256": "8fb4a0b4a8bfeaa6d79b767ccba5fb6a12ece49b3646334092c306a320aae0c3"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-09.json",
+      "size_bytes": 4218,
+      "sha256": "6b1e54e5e5a746ecf1f54dac56514277e7452416a3bcf5e53ab538176be559f4"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-10.json",
+      "size_bytes": 4279,
+      "sha256": "713db3274e966b2c8bf4e9bffa6ae42a1ca92ab1e0f9b27e0861a90b2d6f58e5"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-11.json",
+      "size_bytes": 4310,
+      "sha256": "5eba9ec59ae2b8034f4ef87c36e258f9db2db7d0fb9363261b3244aeefc5ef24"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-12.json",
+      "size_bytes": 4314,
+      "sha256": "db9586ef61b0f132d74a8fdf43470195d19b28caed90569ec91104b9c9bb9dfd"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-T1.json",
+      "size_bytes": 4075,
+      "sha256": "967df069d632c1c4bd9fa4a28132755c2bced2d910fa59ed3949ae9c5cf7ad45"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-T2.json",
+      "size_bytes": 4263,
+      "sha256": "dcddf4c1482f67bc15ed7b36bdea37afa2b3df4ef6f1a0a09cc49c4586e8a1ac"
+    },
+    {
+      "path": "raw/calls/calibration-rubrics-VPD-T3.json",
+      "size_bytes": 4395,
+      "sha256": "2cbe66e58b5e30ac153f03c23839aa0447137d155632e88e27e4fb274b5a4b9e"
+    }
+  ]
+}

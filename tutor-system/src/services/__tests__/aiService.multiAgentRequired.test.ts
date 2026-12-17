@@ -115,6 +115,11 @@ describe('aiService deprecated Multi-agent mode', () => {
       }));
       expect(index).toBeGreaterThanOrEqual(0);
     });
+    invokeMock.mockImplementationOnce(async (_name, { body }) => {
+      const content = JSON.stringify({ response: JSON.parse(body.messages[1].content).draft });
+      return { data: { content, provenance_attempt: { request: { ...body, model: 'qwen3.5-flash' },
+        output: { choices: [{ message: { content }, finish_reason: 'stop' }] } } }, error: null };
+    });
     return invokeMock;
   };
 
@@ -127,7 +132,7 @@ describe('aiService deprecated Multi-agent mode', () => {
     const { generateTutorSuggestion } = await import('../aiService');
     const result = await generateTutorSuggestion('room-1', 'tutor-1');
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(result.success).toBe(true);
     expect(result.decision).toMatchObject({ guard_mode: false, instruction: 'scaffolding' });
     expect(result.suggestion).not.toContain('[agent:riley]');
@@ -149,7 +154,7 @@ describe('aiService deprecated Multi-agent mode', () => {
     const { generateTutorSuggestion } = await import('../aiService');
     const result = await generateTutorSuggestion('room-1', 'tutor-1');
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(result.success).toBe(true);
     expect(result.decision).toMatchObject(expectedDecision);
   });
@@ -164,7 +169,7 @@ describe('aiService deprecated Multi-agent mode', () => {
     const { generateTutorSuggestion } = await import('../aiService');
     const result = await generateTutorSuggestion('room-1', 'tutor-1');
 
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(3);
     expect(result).toMatchObject({ success: true, decision: { guard_mode: false, instruction: 'correction' } });
     const firstRequest = requestBody(fetchMock, 0);
     const repairRequest = requestBody(fetchMock, 1);
@@ -182,7 +187,7 @@ describe('aiService deprecated Multi-agent mode', () => {
     const { generateTutorSuggestion } = await import('../aiService');
     const result = await generateTutorSuggestion('room-1', 'tutor-1');
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(result).toMatchObject({ success: true, decision: { guard_mode: false, instruction: 'correction' } });
   });
 
@@ -193,7 +198,7 @@ describe('aiService deprecated Multi-agent mode', () => {
     const { generateTutorSuggestion } = await import('../aiService');
     const result = await generateTutorSuggestion('room-1', 'tutor-1');
 
-    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
     expect(result.success).toBe(true);
     const request = requestBody(fetchMock, 0);
     expect(request.max_tokens).toBe(600);

@@ -1,0 +1,15 @@
+{
+  "policy": "Use the user's specified recent tutor reply content without speaker prefixes.",
+  "production_builder_and_settings": "Exact extracted TutorSuggestionService, buildTutorVoiceMessages and TUTOR_VOICE_SETTINGS; candidate stage-1 calls replay verified original responses.",
+  "history_adapter": "The harness reconstructs assistant content from serialized cases and removes outer and nested speaker labels before the production voice selection runs.",
+  "production_difference": "ecologicalTutorCall.ts prePopulatedToContextMessages embeds Tutor (name): in assistant content; conversationMessagesToHistoryText adds outer Tutor/AI:. The production voice call maps message.content unchanged. simplifiedAIContext.ts also prefixes saved tutor content. Thus the explicit prefix-free evaluation is not byte-identical to every raw product-context adapter input.",
+  "evidence": [
+    "tutor-system/src/services/ecologicalTutorCall.ts:439",
+    "tutor-system/src/services/ecologicalTutorCall.ts:493",
+    "tutor-system/src/services/simplifiedAIContext.ts:251",
+    "tutor-system/src/services/aiService.ts:818",
+    "recent-replies-verification.json",
+    "integrity-audit.json"
+  ],
+  "limitation": "Results establish the requested plain-reply-content benchmark with exact production voice builder/settings. They do not establish equality to raw labeled product history or a product release verification."
+}

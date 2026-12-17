@@ -1,0 +1,15 @@
+{
+  "status": "completed",
+  "summary": "Completed the six-iteration experiment; no candidate met all acceptance gates. Retained iteration 5 at temperature 0.5: meaning 713/720 (99.0%), protective 92/92, Guard 153/153 byte-identical. Peer classmate voice 136/284 (47.9%) and restructuring 120/284 (42.3%) fail, and independent review found critical semantic errors. Final Jest passed 129 suites and 1,464 tests; TypeScript reported 427 diagnostics, identical to HEAD. Changes remain uncommitted because the sandbox blocks the shared Git index.",
+  "artifacts": [
+    "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/report.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/experiment_log.md",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/acceptance.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/independent-selection-review.json",
+    "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/typescript-final-summary.json",
+    "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+    "tutor-system/docs/doc_update_record/documentation_update_record_v2026_12_15_tutor_voice_refinement_2.md"
+  ],
+  "branch": "feat/tutor-voice-stage",
+  "commits": []
+}

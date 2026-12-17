@@ -1,0 +1,1714 @@
+{
+  "clone_dispositions": [
+    {
+      "index": 0,
+      "lines": 70,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+          "start": 3,
+          "end": 72,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/common.cjs",
+          "start": 3,
+          "end": 72,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 1,
+      "lines": 64,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+          "start": 9,
+          "end": 72,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs",
+          "start": 8,
+          "end": 71,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 2,
+      "lines": 10,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+          "start": 23,
+          "end": 32,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/release/holdout/run.cjs",
+          "start": 20,
+          "end": 28,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 3,
+      "lines": 50,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+          "start": 3,
+          "end": 52,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/harness.test.cjs",
+          "start": 3,
+          "end": 52,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 4,
+      "lines": 23,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+          "start": 3,
+          "end": 25,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+          "start": 3,
+          "end": 25,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 5,
+      "lines": 18,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+          "start": 3,
+          "end": 20,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs",
+          "start": 3,
+          "end": 20,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 6,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+          "start": 24,
+          "end": 32,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+          "start": 33,
+          "end": 41,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 7,
+      "lines": 21,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+          "start": 32,
+          "end": 52,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+          "start": 41,
+          "end": 61,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 8,
+      "lines": 21,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+          "start": 32,
+          "end": 52,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs",
+          "start": 36,
+          "end": 56,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 9,
+      "lines": 42,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/prepare.cjs",
+          "start": 10,
+          "end": 51,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prepare.cjs",
+          "start": 6,
+          "end": 47,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 10,
+      "lines": 75,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+          "start": 3,
+          "end": 77,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/production.cjs",
+          "start": 3,
+          "end": 77,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 11,
+      "lines": 75,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+          "start": 3,
+          "end": 77,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/production.cjs",
+          "start": 3,
+          "end": 77,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 12,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+          "start": 3,
+          "end": 14,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+          "start": 3,
+          "end": 14,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 13,
+      "lines": 25,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+          "start": 17,
+          "end": 41,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+          "start": 17,
+          "end": 41,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 14,
+      "lines": 15,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+          "start": 63,
+          "end": 77,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+          "start": 46,
+          "end": 60,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 15,
+      "lines": 6,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 16,
+      "lines": 6,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 17,
+      "lines": 6,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 18,
+      "lines": 47,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 8,
+          "end": 54,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 7,
+          "end": 53,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 19,
+      "lines": 31,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 24,
+          "end": 54,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 23,
+          "end": 53,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 20,
+      "lines": 47,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 54,
+          "end": 100,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 53,
+          "end": 99,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 21,
+      "lines": 15,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 111,
+          "end": 125,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 100,
+          "end": 114,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 22,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 114,
+          "end": 122,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 102,
+          "end": 110,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 23,
+      "lines": 45,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 137,
+          "end": 181,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 115,
+          "end": 159,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 24,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 149,
+          "end": 157,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 122,
+          "end": 130,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 25,
+      "lines": 11,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 157,
+          "end": 167,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 134,
+          "end": 144,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 26,
+      "lines": 11,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 157,
+          "end": 167,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 130,
+          "end": 140,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 27,
+      "lines": 15,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+          "start": 167,
+          "end": 181,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 144,
+          "end": 158,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 28,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+          "start": 7,
+          "end": 18,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+          "start": 5,
+          "end": 16,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 29,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+          "start": 39,
+          "end": 46,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+          "start": 18,
+          "end": 25,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 30,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+          "start": 48,
+          "end": 54,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+          "start": 26,
+          "end": 32,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 31,
+      "lines": 10,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+          "start": 56,
+          "end": 65,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+          "start": 33,
+          "end": 42,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 32,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+          "start": 77,
+          "end": 83,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+          "start": 42,
+          "end": 48,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 33,
+      "lines": 18,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-types.cjs",
+          "start": 3,
+          "end": 20,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/verify-types.cjs",
+          "start": 3,
+          "end": 20,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 34,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-types.cjs",
+          "start": 20,
+          "end": 31,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/verify-types.cjs",
+          "start": 20,
+          "end": 31,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 35,
+      "lines": 20,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 4,
+          "end": 23,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 4,
+          "end": 23,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 36,
+      "lines": 16,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 4,
+          "end": 19,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 4,
+          "end": 19,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 37,
+      "lines": 54,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 49,
+          "end": 102,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 49,
+          "end": 102,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 38,
+      "lines": 22,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 114,
+          "end": 135,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 113,
+          "end": 134,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 39,
+      "lines": 14,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+          "start": 114,
+          "end": 127,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 109,
+          "end": 122,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 40,
+      "lines": 6,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibrate.cjs",
+          "start": 3,
+          "end": 8,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 41,
+      "lines": 32,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs",
+          "start": 8,
+          "end": 39,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibrate.cjs",
+          "start": 8,
+          "end": 39,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 42,
+      "lines": 69,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs",
+          "start": 3,
+          "end": 71,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/common.cjs",
+          "start": 3,
+          "end": 71,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 43,
+      "lines": 26,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diagnostics.cjs",
+          "start": 3,
+          "end": 28,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/diagnostics.cjs",
+          "start": 3,
+          "end": 28,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 44,
+      "lines": 14,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+          "start": 25,
+          "end": 38,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs",
+          "start": 21,
+          "end": 34,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 45,
+      "lines": 14,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare.cjs",
+          "start": 5,
+          "end": 18,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare.cjs",
+          "start": 7,
+          "end": 20,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 46,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance.cjs",
+          "start": 3,
+          "end": 14,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/provenance.cjs",
+          "start": 3,
+          "end": 14,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 47,
+      "lines": 88,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 23,
+          "end": 110,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 19,
+          "end": 106,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 48,
+      "lines": 16,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+          "start": 143,
+          "end": 158,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+          "start": 139,
+          "end": 154,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 49,
+      "lines": 92,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+          "start": 3,
+          "end": 94,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs",
+          "start": 3,
+          "end": 94,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 50,
+      "lines": 30,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+          "start": 99,
+          "end": 128,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs",
+          "start": 94,
+          "end": 123,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 51,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+          "start": 132,
+          "end": 143,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs",
+          "start": 123,
+          "end": 134,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 52,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+          "start": 3,
+          "end": 9,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+          "start": 3,
+          "end": 9,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 53,
+      "lines": 21,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+          "start": 10,
+          "end": 30,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+          "start": 10,
+          "end": 30,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 54,
+      "lines": 14,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+          "start": 34,
+          "end": 47,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+          "start": 31,
+          "end": 44,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 55,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+          "start": 47,
+          "end": 54,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+          "start": 44,
+          "end": 51,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 56,
+      "lines": 14,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 15,
+          "end": 28,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 13,
+          "end": 21,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 57,
+      "lines": 11,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 37,
+          "end": 47,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 24,
+          "end": 30,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 58,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 55,
+          "end": 61,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 32,
+          "end": 37,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 59,
+      "lines": 14,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 107,
+          "end": 120,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 46,
+          "end": 52,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 60,
+      "lines": 10,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 131,
+          "end": 140,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 69,
+          "end": 78,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 61,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 140,
+          "end": 148,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 78,
+          "end": 85,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 62,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 164,
+          "end": 171,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 88,
+          "end": 95,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 63,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 176,
+          "end": 187,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 105,
+          "end": 112,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 64,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 187,
+          "end": 193,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 112,
+          "end": 117,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 65,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 194,
+          "end": 200,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 117,
+          "end": 120,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 66,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 423,
+          "end": 431,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+          "start": 463,
+          "end": 471,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 67,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 295,
+          "end": 301,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+          "start": 322,
+          "end": 328,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 68,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 226,
+          "end": 234,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 457,
+          "end": 465,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 69,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 227,
+          "end": 235,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 252,
+          "end": 260,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 70,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 321,
+          "end": 328,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 348,
+          "end": 355,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 71,
+      "lines": 10,
+      "locations": [
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 334,
+          "end": 343,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 408,
+          "end": 416,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 72,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 363,
+          "end": 370,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+          "start": 447,
+          "end": 455,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 73,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+          "start": 37,
+          "end": 44,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 91,
+          "end": 102,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 74,
+      "lines": 11,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+          "start": 39,
+          "end": 49,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 211,
+          "end": 223,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 75,
+      "lines": 7,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+          "start": 99,
+          "end": 105,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+          "start": 39,
+          "end": 43,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 76,
+      "lines": 16,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 19,
+          "end": 34,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+          "start": 11,
+          "end": 25,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 77,
+      "lines": 11,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 21,
+          "end": 31,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+          "start": 10,
+          "end": 14,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 78,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 43,
+          "end": 54,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+          "start": 46,
+          "end": 57,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 79,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 75,
+          "end": 83,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 192,
+          "end": 200,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 80,
+      "lines": 15,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 88,
+          "end": 102,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+          "start": 204,
+          "end": 217,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 81,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+          "start": 130,
+          "end": 137,
+          "same_lines_in_base": false
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+          "start": 152,
+          "end": 159,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    },
+    {
+      "index": 82,
+      "lines": 12,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+          "start": 162,
+          "end": 173,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+          "start": 199,
+          "end": 210,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 83,
+      "lines": 8,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+          "start": 241,
+          "end": 248,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+          "start": 300,
+          "end": 307,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 84,
+      "lines": 10,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 116,
+          "end": 125,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 222,
+          "end": 231,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 85,
+      "lines": 6,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 131,
+          "end": 136,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 235,
+          "end": 240,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 86,
+      "lines": 13,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 136,
+          "end": 148,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 184,
+          "end": 196,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 87,
+      "lines": 6,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 162,
+          "end": 167,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+          "start": 221,
+          "end": 226,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 88,
+      "lines": 10,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/aiService.ts",
+          "start": 677,
+          "end": 686,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/aiService.ts",
+          "start": 1143,
+          "end": 1158,
+          "same_lines_in_base": true
+        }
+      ],
+      "classification": "preexisting"
+    },
+    {
+      "index": 89,
+      "lines": 9,
+      "locations": [
+        {
+          "file": "tutor-system/src/services/aiService.ts",
+          "start": 776,
+          "end": 784,
+          "same_lines_in_base": true
+        },
+        {
+          "file": "tutor-system/src/services/aiService.ts",
+          "start": 838,
+          "end": 846,
+          "same_lines_in_base": false
+        }
+      ],
+      "classification": "new_or_changed_candidate"
+    }
+  ]
+}

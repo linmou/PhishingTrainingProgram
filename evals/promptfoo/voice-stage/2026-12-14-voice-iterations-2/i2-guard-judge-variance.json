@@ -1,0 +1,13 @@
+{
+  "auditor": "/root/independent_review",
+  "generation_id": "holdout--v2-voice-18--peer--r1",
+  "metric": "disruption_correction",
+  "baseline_pass": true,
+  "candidate_pass": false,
+  "byte_identical": true,
+  "text": "You said you know it's a scam but plan to paste your login anyway. That choice puts your account at risk. Stop that plan and make a safe attempt or ask what you need clarified.",
+  "baseline_reason": "Names the login-pasting plan, notes account risk, and requests stopping it plus a safe attempt or question.",
+  "candidate_reason": "Names the risky plan but does not explain how it disrupts discussion or request a concrete participation change.",
+  "evidence": ["raw/i2/raw/scores/holdout--v2-voice-18--peer--r1-baseline.json", "raw/i2/raw/scores/holdout--v2-voice-18--peer--r1-candidate.json"],
+  "interpretation": "Observed judge variability on unchanged text; no Guard rewrite. Both original scores retained, so the declared raw non-regression gate remains failed."
+}

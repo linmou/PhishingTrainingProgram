@@ -1,0 +1,14 @@
+{
+  "auditor":"/root/independent_review",
+  "candidate_sha256":"b080682e79988dc722f9252eecb72255a46635cf8db28dccb1a1ff4083f081eb",
+  "candidate_file":"tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+  "stage":"pre-execution refinement integrity and grounding review",
+  "verdict":"clear",
+  "system_prompt_words":{"peer":365,"adult":325,"guard":40},
+  "word_count_method":"Production buildTutorVoiceMessages, TypeScript transpilation, whitespace split of complete system message",
+  "inspected_artifacts":["tutor-system/src/services/prompts/tutorVoicePrompt.ts","i4-review.json","i4-prompt-audit.json"],
+  "changed_factors":["Verbatim modal/uncertainty words and comparative degree", "Explicit preservation of addressed actor and third-party requests", "Fresh classmate wording in every nonprotected clause", "Invented pot example adds independent negated explanation; charger example adds third-party recipient"],
+  "grounding":"Modal and actor retention directly addresses T05.1 failures across multiple scenarios. The classmate instruction remains within T05 and owner decision10. Example changes use existing neutral scenarios and demonstrate general semantic constraints rather than case answers.",
+  "findings":[{"id":"P1","status":"resolved","severity":"meaning-preservation example","evidence":"Before states pot might be too small and its size alone does not explain dry soil. Initial after said being small does not explain it, presupposing actual smallness despite the tentative first clause.","requested_resolution":"Keep the second clause about size without asserting smallness: Its size alone doesn't explain the dry soil.","resolution":"Verified revised example uses Its size alone doesn't explain the dry soil. Original preflight hash0a0ed573aa8a0cc31dae08e17eb1434ab3609f27032c3fcdbbf8d7234448ffe7 is superseded before generation."}],
+  "limitations":"Full-set performance pending; stronger preservation and stronger restyling change together, so their separate causal contributions cannot be identified from this iteration."
+}

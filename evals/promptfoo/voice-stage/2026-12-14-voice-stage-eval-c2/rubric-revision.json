@@ -1,0 +1,19 @@
+{
+  "version": "meaning_preservation.v2",
+  "source": "../rubrics.json",
+  "candidate": "../rubrics.v2.json",
+  "requirement": "T05.1, owner decision 9, 2026-12-14",
+  "changes": [
+    "Permit sentence reordering in addition to within-sentence reordering.",
+    "Permit shortened or merged acknowledgments while keeping what they credit.",
+    "Replace the prohibition on any removed praise with no added praise and no removal of credited content."
+  ],
+  "unchanged": "All other meaning criteria, input fields, output schema, thresholds, and the entire run-1 calibrated voice_pair_discrimination rubric.",
+  "calibration_label_review": {
+    "labels_changed": [],
+    "old_praise_rule_dependent_items": [],
+    "finding": "MP-12 tests added praise and remains negative under both versions. No supplied item directly tests shortened or merged acknowledgment credit, so the revised permission has no dedicated annotated calibration item.",
+    "pending_human_review": ["MP-19", "MP-21"],
+    "results": "calibration-rubrics.v2.json"
+  }
+}

@@ -26,8 +26,8 @@ const interactions: AIInteraction[] = [{
   raw_guard_mode: false, final_guard_mode: false, guard_reason: 'fixture reason',
   ai_config_snapshot: { model_name: 'fixture', temperature: 0.2, max_tokens: 200, system_prompt: attack, prompt_config: null, is_active: true },
   generation_provenance: { model: 'fixture', attempts: [
-    { ordinal: 1, request: { model: 'first-model', messages: [{ role: 'user', content: attack }] }, error: 'provider-error' },
-    { ordinal: 2, request: { model: 'second-model', messages: [{ role: 'system', content: 'full request fixture' }] }, output: { content: attack } },
+    { ordinal: 1, stage: 'decision', request: { model: 'first-model', messages: [{ role: 'user', content: attack }] }, error: 'provider-error' },
+    { ordinal: 2, stage: 'voice', request: { model: 'second-model', messages: [{ role: 'system', content: 'full request fixture' }] }, output: { content: attack } },
   ] },
 }];
 const history: LearningProgressHistory = {
@@ -93,6 +93,15 @@ it('includes history only for the phishing owner and leaves cyberbullying histor
   expect(exportFor('tutor', 'other')).not.toHaveProperty('learning_progress_history');
   expect(exportFor('tutor', 'owner', 'cyberbullying')).not.toHaveProperty('learning_progress_history');
   expect(renderReport().document.querySelector('#progress-history')).not.toBeNull();
+});
+
+// roomHtmlReport.ts: render the stage metadata alongside each exact provider attempt.
+it('shows decision and voice labels in generation provenance', () => {
+  const { document } = renderReport();
+  const attempts = Array.from(document.querySelectorAll('.provenance .attempt'));
+  expect(attempts).toHaveLength(2);
+  expect(attempts[0].textContent).toContain('decision');
+  expect(attempts[1].textContent).toContain('voice');
 });
 
 // roomHtmlReport.ts: gate findings compare evidence timestamps against the parent learner message.

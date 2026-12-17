@@ -1,0 +1,32 @@
+{
+  "cwd": "tutor-system",
+  "checks": [
+    {
+      "command": "rtk proxy node /Users/admin/.npm/_npx/8d873e0e769cf1b4/node_modules/knip/bin/knip.js --reporter json",
+      "exit_code": 1
+    },
+    {
+      "command": "rtk proxy node /Users/admin/.npm/_npx/8d873e0e769cf1b4/node_modules/knip/bin/knip.js --production --reporter json",
+      "exit_code": 1
+    },
+    {
+      "command": "rtk proxy node /Users/admin/.npm/_npx/d2bd3cb5801d0b99/node_modules/depcheck/bin/depcheck.js --json",
+      "exit_code": 255,
+      "status": "failed/incomplete: truncated capture"
+    },
+    {
+      "command": "rtk proxy node /Users/admin/.npm/_npx/483d2954a4c5190c/node_modules/madge/bin/cli.js --circular --json --extensions ts,tsx --ts-config tsconfig.json src/services/aiService.ts src/services/prompts/tutorVoicePrompt.ts src/contexts/roomHtmlReport.ts",
+      "exit_code": 1,
+      "cycles": [
+        [
+          "services/transferAssessmentService.ts",
+          "services/supabase.ts"
+        ],
+        [
+          "types/index.ts",
+          "services/prompts/types.ts"
+        ]
+      ]
+    }
+  ]
+}

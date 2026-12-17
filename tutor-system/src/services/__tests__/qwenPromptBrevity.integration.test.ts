@@ -50,7 +50,12 @@ describe('Qwen prompt boundary behavior', () => {
       .mockResolvedValueOnce({ data: { content: overLimit, model: 'qwen3.5-flash', finish_reason: 'stop' }, error: null })
       .mockImplementationOnce(async (_name, { body }) => ({ data: { content, model: 'qwen3.5-flash', finish_reason: 'stop',
         provenance_attempt: { request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] } },
-      }, error: null }));
+      }, error: null }))
+      .mockImplementationOnce(async (_name, { body }) => {
+        const voiced = JSON.stringify({ response: overLimit });
+        return { data: { content: voiced, provenance_attempt: { request: { ...body, model: 'qwen3.5-flash' },
+          output: { choices: [{ message: { content: voiced }, finish_reason: 'stop' }] } } }, error: null };
+      });
 
     const aiService = await import('../aiService');
     const history: ConversationMessage[] = [{ role: 'user', content: 'The alert looks real.', timestamp: 1 }];
@@ -64,7 +69,7 @@ describe('Qwen prompt boundary behavior', () => {
 
     expect(direct).toMatchObject({ success: true, content: overLimit, model_used: 'qwen3.5-flash' });
     expect(suggestion).toMatchObject({ success: true, suggestion: overLimit });
-    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(invoke).toHaveBeenCalledTimes(3);
     expect(invoke.mock.calls[0][0]).toBe('ai-api');
     expect(invoke.mock.calls[0][1].body).toMatchObject({
       temperature: 0.25,

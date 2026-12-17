@@ -1,8 +1,8 @@
 # AI Suggestion Tracking Implementation
 
 > Intent: Document how AI suggestions are displayed, transferred to the composer, and tracked after the Guard Mode UI update.
-> Updated: 2026-12-12
-> Commit ID (baseline): `7da3956d`
+> Updated: 2026-12-17
+> Commit ID (baseline): `066c05e2` (i2 voice release); earlier provenance baseline `7da3956d`
 
 ## Overview
 This implementation modifies the AI assistant to only provide suggestions (not create posts), tracks how tutors interact with these suggestions, and records the Guard Mode decision separately from the reviewed wording.
@@ -52,8 +52,8 @@ Guard Mode uses `supabase/migrations/023_guard_mode.sql`. Migration `024_raw_ins
 - Stores the tutor's final response for comparison
 - Maintains context of which messages were used to generate the suggestion
 - Preserves the model's raw instructional decision for accepted, modified, rejected, and ignored suggestions
-- Stores `generation_provenance` for each reviewed phishing suggestion: `{ model, attempts: [{ ordinal, request, output?, error? }] }`. `request` is the exact JSON payload sent by `ai-api`, including its configured model and normalized messages; `output` retains the full provider response (or the raw text when it is not JSON). Invalid/truncated completions retain both output and the validation error. Provider HTTP/network failures retain the request and `AI_PROVIDER_ERROR`, without credential headers or provider error details.
-- One ordered attempt list includes the first draft, every consolidation-gate redraft, and format-repair retries. Client prompt version/source commit are omitted because arbitrary saved room prompts have no authoritative version metadata. Cyberbullying keeps its existing versioned provenance.
+- Stores `generation_provenance` for each reviewed phishing suggestion: `{ model, attempts: [{ ordinal, stage, request, output?, error? }] }`. New phishing attempts have `stage: 'decision' | 'voice'`; historical attempts may lack this field. `request` is the exact JSON payload sent by `ai-api`, including its configured model and normalized messages; `output` retains the full provider response (or the raw text when it is not JSON). Invalid/truncated completions retain both output and the validation error. Provider HTTP/network failures retain the request and `AI_PROVIDER_ERROR`, without credential headers or provider error details.
+- One ordered attempt list includes the first draft, every consolidation-gate redraft, the compulsory voice call and format-repair retries. Only the final voiced text replaces `suggested_response`; the teaching decision and rationale remain unchanged. HTML export labels available stages and reports provider-attempt counts without classifying every extra call as a retry. Client prompt version/source commit are omitted because arbitrary saved room prompts have no authoritative version metadata. Cyberbullying keeps its existing versioned provenance. See the [i2 release record](doc_update_record/documentation_update_record_v2026_12_17_tutor_voice_i2_release.md).
 - Accepted/modified sends pass provenance through `send_reviewed_tutor_response.p_generation_provenance`; rejected/ignored feedback inserts it directly. Both paths use one BEFORE row trigger to store the object privately and clear the public column before storage/RETURNING. Character-review validation runs first. The pending suggestion and local interaction export retain the same object. Missing provenance blocks a review write. For both practices, a failed feedback write keeps the draft and surfaces through the page's existing notice. Reject/Dismiss explains that the rejection could not be saved and invites retry; generation/regeneration use their existing error path.
 - A failed generation returns its collected attempts with `success: false`; it creates no suggestion row. Browser-to-Edge transport failures cannot supply an exact provider payload. Debug dummy suggestions identify `model: "debug-dummy"` with no provider attempts.
 

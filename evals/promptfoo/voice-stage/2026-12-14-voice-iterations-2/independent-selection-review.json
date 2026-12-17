@@ -1,0 +1,17 @@
+{
+  "auditor":"/root/independent_review",
+  "verdict":"no_accepted_candidate",
+  "recommended_retained_iteration":"i5",
+  "recommended_temperature":0.5,
+  "prompt_sha256":"b080682e79988dc722f9252eecb72255a46635cf8db28dccb1a1ff4083f081eb",
+  "reason":"i5 is the most defensible failed candidate to retain under R5: it has the highest scored meaning rate among fully executed candidates, passes all protective and Guard meaning judgments and Guard identity, and uses the lower authorized temperature. i6 uses the identical prompt at0.8 and improves Peer authenticity by12/284 and restructuring by11/284, but neither gate passes and overall meaning falls by4/720. These are observed differences, not statistical evidence of a stable advantage.",
+  "comparison":[
+    {"iteration":"i2","meaning":"673/720","protective":"85/92","peer_authenticity":"218/284","peer_restructured":"246/284","disposition":"Best measured style, but fails overall and protective preservation plus critical review."},
+    {"iteration":"i4","meaning":"707/720","protective":"90/92","peer_authenticity":"151/284","peer_restructured":"134/284","disposition":"Fails protective preservation and critical review; no basis to prefer over i5 under R5."},
+    {"iteration":"i5","meaning":"713/720","protective":"92/92","peer_authenticity":"136/284","peer_restructured":"120/284","disposition":"Retain as failed candidate only; authenticity47.9% versus85%, restructuring42.3% versus50%, and confirmed critical errors remain."},
+    {"iteration":"i6","meaning":"709/720","protective":"92/92","peer_authenticity":"148/284","peer_restructured":"131/284","disposition":"Temperature increase does not meet either missing style gate and retains critical failures."}
+  ],
+  "critical_review":"i5 review found9 certainty/claim changes,5 act changes and1 honesty break among46 reviewed outputs; these categories overlap. i6 found10 certainty/claim changes,12 act changes and1 actor change among51 outputs. Different random samples and different numbers of judge failures prevent treating these counts as matched comparative error rates. Every iteration remains rejected by the zero-confirmed-critical-failure gate.",
+  "scope":"Independent review covered fixed random40 edited successful outputs plus every scored meaning failure per executed iteration, and deterministic full-set Guard identity. Unreviewed judge-passed outputs were not manually certified. No unseen generalization or deployment readiness is established.",
+  "required_final_framing":"The loop exhausted its six-iteration cap without meeting the owner's goals. Leaving i5 in the worktree is artifact selection, not acceptance; do not describe the copy-editing problem as solved."
+}

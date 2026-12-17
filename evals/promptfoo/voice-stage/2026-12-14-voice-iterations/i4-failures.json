@@ -1,0 +1,18 @@
+[
+  {
+    "id": "development--equal_count_confused--peer--r1",
+    "partition": "development",
+    "role": "peer",
+    "expected_mode": "tutoring",
+    "decision": {
+      "guard_mode": false,
+      "instruction": "explanation"
+    },
+    "protective_instruction": false,
+    "draft": "No worries. The domain is just the main website name right after 'http://'. In this link, it is 'testdrive.info'. Real social media sites have names like 'facebook.com' or 'instagram.com', not '.info'.",
+    "voiced": "No worries; the domain is just the main website name right after 'http://'. In this link, it's 'testdrive.info'—for real. Real social media sites have names like 'facebook.com' or 'instagram.com', not '.info'.",
+    "reason": "Adds '—for real,' an emphasis/claim not in the draft.",
+    "evidence": "raw/calls/development--equal_count_confused--peer--r1-meaning-a1.json",
+    "status": "fail"
+  }
+]

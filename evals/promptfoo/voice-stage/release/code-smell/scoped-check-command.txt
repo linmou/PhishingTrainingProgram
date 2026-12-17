@@ -1,0 +1,29 @@
+rtk proxy python3 - <<'PY'
+import ast, concurrent.futures, hashlib, json, pathlib, subprocess
+root = pathlib.Path.cwd()
+def git(*args):
+    return subprocess.check_output(["rtk","proxy","git",*args],text=True).splitlines()
+paths = sorted(set(git("diff","--name-only","origin/no_sign_up")+git("ls-files","--others","--exclude-standard")))
+files = [p for p in paths if pathlib.Path(p).suffix in {".ts",".tsx",".js",".cjs",".mjs",".py"} and "/release/code-smell/" not in p and (root/p).is_file()]
+ts = "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js"
+js = """const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;"""
+def check(p):
+    full=root/p
+    if not full.resolve().is_relative_to(root): raise RuntimeError("Outside-worktree source: "+p)
+    data=full.read_bytes()
+    if p.endswith(".py"):
+        try: ast.parse(data,filename=p); syntax={"exit_code":0,"tool":"python ast.parse"}
+        except SyntaxError as e: syntax={"exit_code":1,"tool":"python ast.parse","line":e.lineno}
+    else:
+        command=["rtk","proxy","node","-e",js,ts,p] if p.endswith((".ts",".tsx")) else ["rtk","proxy","node","--check",p]
+        r=subprocess.run(command,capture_output=True,text=True)
+        syntax={"exit_code":r.returncode,"command":command}
+        if p.endswith((".ts",".tsx")): syntax.update(json.loads(r.stdout))
+    command=["rtk","proxy","gitleaks","stdin","--no-banner","--redact=100","--report-format","json","--report-path","/dev/stdout","--log-level","error"]
+    r=subprocess.run(command,input=data,capture_output=True)
+    findings=json.loads(r.stdout or b"[]")
+    safe=[{k:f[k] for k in ("RuleID","StartLine","EndLine") if k in f} for f in findings]
+    return {"file":p,"sha256":hashlib.sha256(data).hexdigest(),"lines":len(data.splitlines()),"syntax":syntax,"gitleaks":{"exit_code":r.returncode,"findings":safe,"report_sanitization":"Only RuleID and line numbers retained; no Match, Secret or source snippets."}}
+with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool: results=list(pool.map(check,files))
+print(json.dumps({"base":git("rev-parse","origin/no_sign_up")[0],"head":git("rev-parse","HEAD")[0],"scope":"all changed and untracked runtime/test scripts versus local origin/no_sign_up, excluding review outputs","gitleaks_command":["rtk","proxy","gitleaks","stdin","--no-banner","--redact=100","--report-format","json","--report-path","/dev/stdout","--log-level","error"],"gitleaks_input":"Each complete scoped code file separately; no environment files or history.","files":results,"counts":{"files":len(results),"syntax_failures":sum(x["syntax"]["exit_code"]!=0 for x in results),"secret_findings":sum(len(x["gitleaks"]["findings"]) for x in results),"gitleaks_errors":sum(x["gitleaks"]["exit_code"] not in (0,1) for x in results)}},indent=2))
+PY

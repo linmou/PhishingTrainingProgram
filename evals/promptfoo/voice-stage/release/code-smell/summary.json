@@ -1,0 +1,152 @@
+{
+  "status": "incomplete",
+  "freshness": "fresh",
+  "base": "2fdc73633422119fd5112f073b61f3b98fe2f9ad",
+  "head": "066c05e20869fe16d249a1f32e1e4387aeff3c21",
+  "scope_file": "scope-final.json",
+  "files": 72,
+  "app_files": 19,
+  "eval_files": 53,
+  "syntax_failures": 0,
+  "security": {
+    "tool": "gitleaks 8.30.1",
+    "clean": 72,
+    "scope": "changed code only; not whole-repository or history"
+  },
+  "duplication": {
+    "tool": "jscpd 5.4.3",
+    "clones": 90,
+    "preexisting_exact_line_pairs": 31,
+    "other_candidates": 59,
+    "source": "clone-dispositions.json"
+  },
+  "coverage_gaps": [
+    "npm audit terminated while stalled; dependency vulnerability coverage incomplete",
+    "Repository-history gitleaks terminated; changed-code Gitleaks passed",
+    "Behavioral analysis partial due to unresolved explicit .ts imports",
+    "53 evaluation scripts outside child package roots: syntax/secrets plus targeted manual review",
+    "Main-agent final full Jest rerun pending after machine-contention timeouts; earlier full pass remains historical"
+  ],
+  "main_agent_reported": {
+    "jest": {
+      "suites": 177,
+      "tests": 1976,
+      "status": "passed"
+    },
+    "build": "passed",
+    "typecheck": {
+      "current": 427,
+      "baseline": 428,
+      "new": 0
+    },
+    "latest_jest": {
+      "exit_code": 1,
+      "failed_suites": 6,
+      "failed_tests": 15,
+      "note": "UI async timeouts under contention; complete log, not terminated; maxWorkers2 rerun pending"
+    },
+    "build_final": {
+      "exit_code": 0
+    },
+    "final_typecheck": {
+      "comparison_exit": 0,
+      "current": 427,
+      "baseline": 428,
+      "new": 0
+    },
+    "bounded_jest": {
+      "status": "passed",
+      "exit_code": 0,
+      "suites": 177,
+      "tests": 1976,
+      "skipped": 62,
+      "snapshots": 1,
+      "duration_seconds": 92
+    }
+  },
+  "findings": [
+    {
+      "id": "CSM-01",
+      "priority": "P2",
+      "status": "excepted",
+      "location": "evals/promptfoo/voice-stage/release/holdout/run.cjs:60",
+      "evidence": "static_risk",
+      "title": "Interrupted freeze creation cannot resume",
+      "authority": "release-executor disposition"
+    },
+    {
+      "id": "CSM-02",
+      "priority": "P2",
+      "status": "excepted",
+      "location": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/prepare.cjs:29",
+      "evidence": "static_risk",
+      "title": "Historical prepare rerun stops on existing checkpoints",
+      "authority": "release-executor disposition"
+    },
+    {
+      "id": "CSM-03",
+      "priority": "P3",
+      "status": "resolved",
+      "location": "evals/promptfoo/voice-stage/release/verify-types.cjs:13",
+      "evidence": "static_risk",
+      "title": "Baseline overlay omits untracked source additions"
+    },
+    {
+      "id": "CSM-04",
+      "priority": "P3",
+      "status": "excepted",
+      "location": "tutor-system/src/services/aiService.ts:838",
+      "evidence": "observed_static_clone",
+      "title": "Voice retry duplicates decision retry bookkeeping",
+      "authority": "release-executor disposition"
+    },
+    {
+      "id": "CSM-05",
+      "status": "resolved",
+      "priority": "P2",
+      "location": "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+      "evidence": "configured_lint",
+      "title": "Two conditional expectations fixed by main agent",
+      "verification": "ESLint exit 0, zero findings"
+    }
+  ],
+  "snapshot_stability": {
+    "snapshot_changed_files": [],
+    "code_files": 71,
+    "app_files": 19
+  },
+  "toolchain": {
+    "status": "passed",
+    "exit_code": 0,
+    "install_target": "evals/promptfoo/voice-stage/release/code-smell/.tools"
+  },
+  "review_finished": true,
+  "processes_running": 0,
+  "unresolved_new_findings": 0,
+  "scoped_runner": {
+    "exit_code": 0,
+    "coverage": {
+      "complete": false,
+      "categories": {
+        "complexity": "covered",
+        "dead_code": "partial",
+        "static_safety": "partial",
+        "duplication": "covered",
+        "production_reachability": "unavailable",
+        "coupling": "unavailable",
+        "behavioral_redundancy": "partial",
+        "dependency_health": "partial",
+        "security": "failed",
+        "data_access": "covered"
+      }
+    },
+    "evidence": "scoped-outcomes.json"
+  },
+  "eslint": {
+    "baseline_errors": 25,
+    "baseline_warnings": 3,
+    "voice_test_after_fix_errors": 0,
+    "voice_test_after_fix_warnings": 0
+  },
+  "handoff": "Code-smell review finished; incomplete coverage explicitly retained; no unresolved new findings."
+}

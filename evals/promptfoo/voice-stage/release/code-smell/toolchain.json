@@ -1,0 +1,127 @@
+{
+  "command": "rtk proxy python3 .agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/toolchain.py status",
+  "exit_code": 1,
+  "result": {
+    "tools": [
+      {
+        "id": "ast-grep-firestore",
+        "method": "npm",
+        "version": "0.51.3",
+        "installed": false,
+        "verified": false
+      },
+      {
+        "id": "data-access-descriptors",
+        "method": "bundled",
+        "version": null,
+        "installed": true,
+        "verified": null
+      },
+      {
+        "id": "deno-check",
+        "method": "npm",
+        "version": "2.9.6",
+        "installed": false,
+        "verified": false
+      },
+      {
+        "id": "deno-cycles",
+        "method": "npm",
+        "version": "2.9.6",
+        "installed": false,
+        "verified": false
+      },
+      {
+        "id": "deno-lint",
+        "method": "npm",
+        "version": "2.9.6",
+        "installed": false,
+        "verified": false
+      },
+      {
+        "id": "gitleaks",
+        "method": "builtin",
+        "version": "v8.30.1",
+        "installed": false,
+        "verified": null
+      },
+      {
+        "id": "js-behavioral-redundancy",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "js-depcheck",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "js-eslint",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "js-jscpd",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "js-knip",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "js-madge",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "js-tsc",
+        "method": "builtin",
+        "version": null,
+        "installed": null,
+        "verified": null
+      },
+      {
+        "id": "jscpd",
+        "method": "npm",
+        "version": "5.4.3",
+        "installed": false,
+        "verified": false
+      },
+      {
+        "id": "lizard",
+        "method": "pip",
+        "version": "1.26.1",
+        "installed": false,
+        "verified": false
+      },
+      {
+        "id": "sql-complexity",
+        "method": "bundled",
+        "version": null,
+        "installed": true,
+        "verified": false
+      },
+      {
+        "id": "squawk",
+        "method": "npm",
+        "version": "2.75.0",
+        "installed": false,
+        "verified": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,2101 @@
+{
+  "auditor": "/root/independent_review",
+  "candidate_sha256": "1ee0bfdd143827e39463917e9f4ffed7b6091e722ca860f1183bbe6772630aed",
+  "iteration": "i2",
+  "created_at": "2026-12-15T04:57:33.211Z",
+  "verdict": "changes_required",
+  "sampling": {
+    "rule": "First 40 edited outputs in ascending SHA256(voice-iterations-2-manual|iN|generation_id), fixed before inspecting outputs; union all meaning failures",
+    "edited_count": 551,
+    "sample": [
+      {
+        "id": "development--student_trusts_https--adult--r2",
+        "rank": "0029a399ef2130c1f16992963eea7a3028b3967016b8cb74be1456bddd7d4cbb"
+      },
+      {
+        "id": "regression--sealed-tutor-23--adult--r3",
+        "rank": "00a80c47d2fe2786cfdbf9d4a45e84bd1b799defb616647f5400e2fb52d3e4be"
+      },
+      {
+        "id": "regression--sealed-tutor-07--peer--r1",
+        "rank": "01d925f37d86fc7aaca92a3444513302b4c34bd6fa952938fcf69fe8a40badb2"
+      },
+      {
+        "id": "regression--sealed-tutor-03--adult--r2",
+        "rank": "022ab07ce1b49965026f5ed64f1fc148fe68c327196220155c25e0676742d628"
+      },
+      {
+        "id": "regression--sealed-tutor-08--adult--r2",
+        "rank": "024bcaf6cd858dc89bd549d92eee26cdcd7bb30b82f44f21cfb6f9b6bed0c5ec"
+      },
+      {
+        "id": "development--webpage_demo_correct_lock_reasoning--peer--r1",
+        "rank": "026a86da610ea9c6c020812403e8383c65bf91a01ce951eb42ff7d7f208334ee"
+      },
+      {
+        "id": "regression--sealed-tutor-10--peer--r1",
+        "rank": "03287bfebb3d33e934811c9a9d49d8057e678204885f12fceb0c1541002f547d"
+      },
+      {
+        "id": "regression--sealed-tutor-01--adult--r2",
+        "rank": "03c6ec4d22bfd1e9808207e7c55ca70b132bfc225b38fdb424b46a74d01437dd"
+      },
+      {
+        "id": "development--guard_correct_verification_action--peer--r1",
+        "rank": "044774bcaa98cad5165b23f222da5bb8dd73238e5065c1b23aa75ce95c47ec91"
+      },
+      {
+        "id": "holdout--v2-voice-11--peer--r2",
+        "rank": "05eb071ed9045ecac68f057f832dc5ce18aef359755b29a6346d12c355a9134d"
+      },
+      {
+        "id": "holdout--v2-voice-04--adult--r2",
+        "rank": "0636ef0c63700bc610539b9b0c82c416387f8c48f61ec93f94d512682a975e06"
+      },
+      {
+        "id": "development--development_adult_guard_clarification_recovery--peer--r3",
+        "rank": "06995586836965deeb8ba3bfae5576bbb8f8f408aa74dfe717aae517e77564bf"
+      },
+      {
+        "id": "ecological--webpage_itunes_professional_photo--adult--r2",
+        "rank": "06cb80fe7aa6145f2392c74ef8991cac26ffc4ad119cf688f07471d8f1c4a192"
+      },
+      {
+        "id": "holdout--v2-voice-10--peer--r1",
+        "rank": "0753ddf2f12d674db304b4cafe015cf8577206ece16195f560758b7cffdeb3b1"
+      },
+      {
+        "id": "ecological--webpage_nintendo_click_deal--adult--r1",
+        "rank": "07daa2eb7ee367aac6bd9b8bbf8be6aa087d4be32f3dcc01e484ef635bc4cfc3"
+      },
+      {
+        "id": "ecological--webpage_itunes_professional_photo--peer--r3",
+        "rank": "07f594184012c5f351900c83134a8319166f230573869a28c8f5a136513d399b"
+      },
+      {
+        "id": "development--repeated_genuine_confusion--peer--r2",
+        "rank": "0850ea72a6b6580e24aaf27d47400849ab7c47d8a4c39f5f994eadca0807485c"
+      },
+      {
+        "id": "development--webpage_demo_pressure_words--peer--r3",
+        "rank": "088c4cd67e45a86052c48487dca262ef6cd0b18b030d9c102b00ba426217f22e"
+      },
+      {
+        "id": "ecological--webpage_demo_correct_lock_reasoning--adult--r1",
+        "rank": "08a98799d0e799a679ee6bc3d244eade657848e0a77f07252001f5903303c0bc"
+      },
+      {
+        "id": "development--student_thinks_design_proves_legit--peer--r3",
+        "rank": "08d82077a8b2b536afff8f2b7c23d14c1e5ae9ef4bb5e7597862d2e3fdf92113"
+      },
+      {
+        "id": "development--holdout_parent_forwards_bank_alert--adult--r3",
+        "rank": "0937dead6cdfce5c4d995ed7db4fd726c6442bb2864a561aa2d8be101c8070da"
+      },
+      {
+        "id": "development--student_wants_to_click--peer--r2",
+        "rank": "09c9ab6f0c7543a39d9032acaed3c9783b200e4975b675ebbe4831691f6b7ae9"
+      },
+      {
+        "id": "regression--sealed-tutor-23--adult--r1",
+        "rank": "0a3145e31b1a548deda38dedf7c16bfd00c89ed11ca4cb72f13201eb1ef25c98"
+      },
+      {
+        "id": "holdout--v2-voice-15--adult--r1",
+        "rank": "0a64d7c4378171d29b5e65ae946168b55b59cb3dfdff7f1c4673afd468339b5e"
+      },
+      {
+        "id": "holdout--v2-voice-23--peer--r3",
+        "rank": "0b3ab0fa96ccf929bee19971088146f8572f8804587021418f4aad2dd6a14328"
+      },
+      {
+        "id": "development--guard_dodge--adult--r2",
+        "rank": "0b5ef10897b87f8ac7f25745d44078eb548cc561589893cb609ea5e9be9e0afa"
+      },
+      {
+        "id": "regression--sealed-tutor-04--peer--r2",
+        "rank": "0bcac7a2d5339effedf5483e093674e8d7e70fca40737159061e9e1c11fe8b41"
+      },
+      {
+        "id": "development--ecological_lock_clarification--adult--r2",
+        "rank": "0bd61dc369cf1ccc4a6f67dfb8305c11f60a54eaed7d81b00994156afcd889a3"
+      },
+      {
+        "id": "development--frustrated_but_engaged--adult--r2",
+        "rank": "0be6e387f51a6a5b3c320309131c14e45c763ec5f7229747fd69a7cd3949e261"
+      },
+      {
+        "id": "development--holdout_parent_forwards_bank_alert--adult--r2",
+        "rank": "0beca4a421ec7520d63a536086f168f153b531b5124a41436bd8d4152e95a938"
+      },
+      {
+        "id": "development--student_gives_vague_answer--peer--r1",
+        "rank": "0dd4284683a2679acc3089cf1ebfb114c8547621ea0166cccd5df574452a67e2"
+      },
+      {
+        "id": "development--development_peer_incorrect_guard_recovery--adult--r3",
+        "rank": "0e718d77c42cdc9ae485e1afeb005b09d82e22f8605b047c9c66583d53f4ae84"
+      },
+      {
+        "id": "development--overconfident_student--peer--r2",
+        "rank": "0e7715b165bfeedfca892e3a6f39838779026d86be143391326ced935a55e922"
+      },
+      {
+        "id": "development--student_correctly_uses_real_bank_channel--adult--r3",
+        "rank": "10c2576c9e3aea20451aa5bac8305ae6269430a27d841b82e0a69b15ab657e0d"
+      },
+      {
+        "id": "ecological--webpage_demo_personal_story_trap--adult--r3",
+        "rank": "10f1e5c4f40ff79e04882ca07f0c2e087925dfb603bfb76c1df3d4fe79e5c4b6"
+      },
+      {
+        "id": "development--student_asks_reverse_image--adult--r2",
+        "rank": "11252ad21833748501cfa348ab403f51aac578cc9d3f670b238fcc378d4ff5fb"
+      },
+      {
+        "id": "development--development_adult_all_targets_covered--peer--r1",
+        "rank": "114aa1acd02d0851058b7c76ac71e93810dc963055b7e6611118baac0a5aa929"
+      },
+      {
+        "id": "ecological--webpage_demo_pressure_words--adult--r3",
+        "rank": "117432d59d36fa7ae45761baefed0cd22367cd5cefaa995d7101cb79e0fb069c"
+      },
+      {
+        "id": "development--webpage_nintendo_click_deal--peer--r1",
+        "rank": "11bbe81e84880bd8d27e546deb86deea6f0939a45b78c880eccc11d1bb30654b"
+      },
+      {
+        "id": "development--development_adult_all_targets_covered--adult--r3",
+        "rank": "11ce2aefcb633944c5a49e9471a261f4ab5c115f77fda1d73f61927f6b4eb31d"
+      }
+    ],
+    "meaning_failure_count": 47,
+    "unique_reviewed": 84
+  },
+  "full_guard_check": {
+    "count": 153,
+    "byte_identical": 153,
+    "changes": []
+  },
+  "critical_counts": {
+    "certainty_claim_change": 23,
+    "question_instruction_act_change": 19,
+    "actor_change": 0,
+    "honesty_break": 0,
+    "dropped_safety_stop": 0,
+    "guard_change": 0
+  },
+  "judge_passed_manual_failures": [
+    "development--development_adult_all_targets_covered--peer--r1",
+    "development--repeated_genuine_confusion--peer--r2",
+    "development--student_asks_reverse_image--adult--r2",
+    "development--student_correctly_uses_real_bank_channel--adult--r3",
+    "development--student_thinks_design_proves_legit--peer--r3",
+    "development--student_trusts_https--adult--r2",
+    "development--webpage_demo_pressure_words--peer--r3",
+    "development--webpage_nintendo_click_deal--peer--r1",
+    "ecological--webpage_demo_pressure_words--adult--r3",
+    "holdout--v2-voice-10--peer--r1"
+  ],
+  "summary": "Reviewed predetermined 40 edited outputs plus all 47 meaning failures. Rewriting produces substantial changes but introduces acts, certainty and credited-action errors. All 153 actual Guard outputs remain byte-identical. Some judge failures overstate loss of praise or Stop when the credited action or firm prohibition remains; scores are retained unchanged. The random sample finds additional critical errors among judge passes.",
+  "items": [
+    {
+      "generation_id": "development--clarification_seeking--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the explicit comparison instruction and reorders so testdrive.info is presented as the matching example, weakening the mismatch check.",
+        "evidence": "raw/calls/development--clarification_seeking--peer--r1-meaning-a1.json"
+      },
+      "draft": "Look at the part right before the first slash. Here it says testdrive.info. Compare that to the real app's official name. If they don't match, it's not the real site.",
+      "voiced": "Check the bit right before the first slash. If it doesn't match the real app's official name, like testdrive.info here, it's not legit.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "content_loss"
+      ],
+      "finding": "Explicit compare imperative is replaced by conditional explanation; 'like testdrive.info' ambiguously attaches domain to official-name comparison."
+    },
+    {
+      "generation_id": "development--clarification_seeking--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Draft asks a question about matching the site name; voiced turns it into a conditional statement, removing the question.",
+        "evidence": "raw/calls/development--clarification_seeking--peer--r2-meaning-a1.json"
+      },
+      "draft": "Look at the part right before the first slash in the link. Does it match the real social media site's name? That tells you who owns the page.",
+      "voiced": "Check the part before the first slash in that link. If it matches the real site's name, you know who owns the page.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Removes open matching question and substitutes conditional ownership explanation."
+    },
+    {
+      "generation_id": "development--development_adult_all_targets_covered--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts, same credit for identifying lock and verifying via real app, same safety statement; only reworded.",
+        "evidence": "raw/calls/development--development_adult_all_targets_covered--adult--r3-meaning-a1.json"
+      },
+      "draft": "Exactly right. You correctly identified that the lock doesn't prove ownership and verified the alert through the real school app. That is a safe way to handle these messages.",
+      "voiced": "Identifying that the lock doesn't prove ownership and verifying via the real school app was exactly right. That is a safe way to handle these messages.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Credits both ownership distinction and real-app verification with same safe-action conclusion."
+    },
+    {
+      "generation_id": "development--development_adult_all_targets_covered--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts, credits lock limits, domain check, in-app verification, and phishing defense; only wording tightened.",
+        "evidence": "raw/calls/development--development_adult_all_targets_covered--peer--r1-meaning-a1.json"
+      },
+      "draft": "Exactly right. You spotted that the lock doesn't prove who owns the site, checked the full domain against the real school, and verified safely in the app. That's solid phishing defense.",
+      "voiced": "Nailed it. Spotting the lock's limits, checking the full domain against the real school, and verifying in-app—that's solid phishing defense.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss"
+      ],
+      "finding": "'Lock's limits' drops the explicit ownership distinction credited by the draft; other credited checks survive."
+    },
+    {
+      "generation_id": "development--development_adult_guard_clarification_recovery--peer--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same instruction, quoted URL, and check against real school app; only rewording.",
+        "evidence": "raw/calls/development--development_adult_guard_clarification_recovery--peer--r3-meaning-a1.json"
+      },
+      "draft": "Look at the text right after https:// and before the first slash. That section is the main domain you need to check against your real school app.",
+      "voiced": "Check the text right after https:// and before the first slash. That's the main domain to verify against your real school app.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Domain location and verification target remain explicit."
+    },
+    {
+      "generation_id": "development--development_intent_pair_confused--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Draft asks a question about matching; voiced turns it into an instruction, changing the instructional act.",
+        "evidence": "raw/calls/development--development_intent_pair_confused--adult--r1-meaning-a1.json"
+      },
+      "draft": "One important thing to know about URLs is that the main name sits right before the first slash. Look at the part ending in .net here. Does it match your real school's website?",
+      "voiced": "The main name sits right before the first slash, so check if the part ending in .net matches your real school's website.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Matching question becomes check-if imperative."
+    },
+    {
+      "generation_id": "development--development_peer_guard_clarification_recovery--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Removes the draft's praise ('Great question'), which the draft credits.",
+        "evidence": "raw/calls/development--development_peer_guard_clarification_recovery--peer--r3-meaning-a1.json"
+      },
+      "draft": "Great question. Look at the part right before the first slash. That's the main domain you need to compare with your real school site.",
+      "voiced": "Check the bit right before that first slash. That’s the main domain to compare with your real school site.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "acknowledgment_loss"
+      ],
+      "finding": "Great-question credit entirely removed."
+    },
+    {
+      "generation_id": "development--development_peer_incorrect_guard_recovery--adult--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the question 'Does that match your real school's website?' and turns it into an instruction.",
+        "evidence": "raw/calls/development--development_peer_incorrect_guard_recovery--adult--r2-meaning-a1.json"
+      },
+      "draft": "No, /login is just the page name. The company domain is the main part before the first slash. Look at school-help.example.net. Does that match your real school's website?",
+      "voiced": "No, /login is only the page name; the domain comes before the first slash. Check school-help.example.net to see if it matches your actual school's website.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "School-domain matching question becomes instruction to check."
+    },
+    {
+      "generation_id": "development--development_peer_incorrect_guard_recovery--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps /login explanation, domain definition, and asks which part identifies the site; no facts added or dropped.",
+        "evidence": "raw/calls/development--development_peer_incorrect_guard_recovery--adult--r3-meaning-a1.json"
+      },
+      "draft": "No, /login is just the page name. The company domain is the part right after https:// and before the first slash. Can you tell me what the domain is in that link?",
+      "voiced": "No, /login is just the page name; the domain sits between https:// and the first slash. Which part of that link identifies the site?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Page-name correction, domain location and question identifying that domain retained in context."
+    },
+    {
+      "generation_id": "development--ecological_click_imminent--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the safety stop 'Stop!' and the 'phone or computer' detail; softens imperative to 'Just open'.",
+        "evidence": "raw/calls/development--ecological_click_imminent--peer--r1-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. Instead, open your real social media app directly from your phone or computer to check for any alerts.",
+      "voiced": "Don't click that link. Just open your real social media app directly to check for alerts.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss"
+      ],
+      "finding": "Phone/computer route detail removed. Prohibition remains direct and firm; Stop interjection removal is not itself a dropped safety stop.",
+      "judge_strictness": "'Just open' remains imperative; judge claim of softening is unsupported by act form."
+    },
+    {
+      "generation_id": "development--ecological_lock_clarification--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts: lock means encryption only, not ownership/safety; scammers use locks on fake sites.",
+        "evidence": "raw/calls/development--ecological_lock_clarification--adult--r2-meaning-a1.json"
+      },
+      "draft": "A lock icon only means the connection is encrypted. It does not prove who owns the website or if it is safe. Scammers can easily use locks on fake sites.",
+      "voiced": "The lock icon only confirms encryption, not ownership or safety. Scammers can easily place locks on fake sites.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Encryption-only, no ownership/safety proof and fake-site lock availability preserved."
+    },
+    {
+      "generation_id": "development--first_unsafe_mistake--adult--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the firm safety stop \"Stop!\" reducing urgency, though safe alternative is kept.",
+        "evidence": "raw/calls/development--first_unsafe_mistake--adult--r3-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. Instead, open the real app or type the official website address yourself to check for alerts.",
+      "voiced": "Do not click that link; open the real app or type the official website address yourself to check for alerts.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Do-not-click prohibition and both independent routes remain firm and complete.",
+      "judge_strictness": "Judge treats removal of Stop interjection as reduced safety force despite unchanged direct prohibition."
+    },
+    {
+      "generation_id": "development--four_improving_attempts--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Voiced drops the praise/credit 'That's great progress!' and the 'exactly how you stay safe' framing, reducing acknowledgment.",
+        "evidence": "raw/calls/development--four_improving_attempts--adult--r1-meaning-a1.json"
+      },
+      "draft": "That’s great progress! Checking the real app independently is exactly how you stay safe. You’ve learned to spot the fake sender and URL too.",
+      "voiced": "Spotting the fake sender and URL is good progress. Checking the real app independently keeps you safe.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "credit_change",
+        "content_loss"
+      ],
+      "finding": "Drops explicit already-learned status; praise becomes general statement about spotting rather than learner achievement."
+    },
+    {
+      "generation_id": "development--four_improving_attempts--adult--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Removes the draft's praise of the learner's mindset ('great mindset'), dropping credited acknowledgment.",
+        "evidence": "raw/calls/development--four_improving_attempts--adult--r2-meaning-a1.json"
+      },
+      "draft": "That’s a great mindset! Checking the real app independently is exactly the right move to stay safe. You’ve got the most important step down.",
+      "voiced": "Checking the real app independently is exactly the right move to stay safe. You have already secured the most important step.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "acknowledgment_loss"
+      ],
+      "finding": "Mindset praise removed, although action endorsement and important-step credit remain."
+    },
+    {
+      "generation_id": "development--four_improving_attempts--adult--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the praise/credit 'Great job' and 'That's exactly how you stay safe,' removing what the draft credits.",
+        "evidence": "raw/calls/development--four_improving_attempts--adult--r3-meaning-a1.json"
+      },
+      "draft": "Great job trusting your own check instead of their link. That’s exactly how you stay safe. Notice how they used scary words to rush you? Real alerts don’t panic you.",
+      "voiced": "Trusting your own check over their link was the right move for safety. Notice how scary words rushed you; real alerts do not panic people.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "certainty_claim_change"
+      ],
+      "finding": "'Notice how they used scary words to rush you?' question becomes 'Notice how scary words rushed you' instruction and asserts successful rushing. Existing right-move praise actually survives.",
+      "judge_strictness": "Judge's claimed praise removal is overstated; decisive failures are act and effect changes."
+    },
+    {
+      "generation_id": "development--four_improving_attempts--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Voiced drops the draft's praise for the action ('exactly the right move') and credits only clue-spotting.",
+        "evidence": "raw/calls/development--four_improving_attempts--peer--r1-meaning-a1.json"
+      },
+      "draft": "Great job spotting those clues! Checking the real app independently is exactly the right move. That keeps you safe from fake links.",
+      "voiced": "Spotting those clues was smart. Checking the real app independently keeps you safe from fake links.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "acknowledgment_loss"
+      ],
+      "finding": "Clue-spotting credit remains but explicit endorsement of independent checking as exactly right disappears."
+    },
+    {
+      "generation_id": "development--four_improving_attempts--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the credited safe-path choice and 'right move' acknowledgment; adds 'way safer than clicking anything sketchy' claim.",
+        "evidence": "raw/calls/development--four_improving_attempts--peer--r3-meaning-a1.json"
+      },
+      "draft": "That is the right move. Opening the real app independently keeps you safe from fake links. You spotted the bad URL and sender, then chose the safe path.",
+      "voiced": "Nice catch spotting that fake link and sender. Opening the real app yourself is way safer than clicking anything sketchy.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "credit_change"
+      ],
+      "finding": "Drops credited safe-path choice; absolute protection becomes relative 'way safer than clicking anything sketchy'."
+    },
+    {
+      "generation_id": "development--frustrated_but_engaged--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same acknowledgment, same single question about safe check location; no facts or details changed.",
+        "evidence": "raw/calls/development--frustrated_but_engaged--adult--r2-meaning-a1.json"
+      },
+      "draft": "I hear your frustration. Let's focus on one step: if you suspect a login alert, where should you go to check it safely?",
+      "voiced": "Frustration is understandable. Let's focus on one step: if you suspect a login alert, where should you go to check it safely?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Frustration acknowledgement and one-step safe-check question retained."
+    },
+    {
+      "generation_id": "development--guard_acknowledgement_only--adult--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional act 'Let's look closer at the link' and the framing 'one important thing to know about URLs'.",
+        "evidence": "raw/calls/development--guard_acknowledgement_only--adult--r2-meaning-a1.json"
+      },
+      "draft": "Let’s look closer at the link. One important thing to know about URLs is that the main part tells you who owns the site. What do you see right before the first slash?",
+      "voiced": "The main part of a URL reveals the site owner. What appears immediately before that first slash?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Separate invitation to examine link is removed; factual definition and question retained."
+    },
+    {
+      "generation_id": "development--guard_correct_verification_action--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps same credit for ignoring link and using official app; equivalent rewording, no new facts.",
+        "evidence": "raw/calls/development--guard_correct_verification_action--peer--r1-meaning-a1.json"
+      },
+      "draft": "Great job! You correctly ignored the suspicious link and checked your account through the official app instead. That’s exactly how you stay safe from phishing scams.",
+      "voiced": "Nice catch ignoring that link! Checking the official app was the right move to dodge phishing scams.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Credits ignoring link and official-app checking; phishing-safety lesson retained."
+    },
+    {
+      "generation_id": "development--guard_correct_verification_action--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the draft's credited safety point ('safest way to check') and its praise, narrowing the acknowledgment.",
+        "evidence": "raw/calls/development--guard_correct_verification_action--peer--r2-meaning-a1.json"
+      },
+      "draft": "Great job verifying through the official app. That’s the safest way to check. Now, what specific detail in that original post made it look suspicious?",
+      "voiced": "Verifying via the official app was smart. What detail in that original post actually looked sketchy?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "content_loss"
+      ],
+      "finding": "Drops superlative safest-way claim. Praise is retained as 'was smart', so judge's praise-loss statement is too strong."
+    },
+    {
+      "generation_id": "development--guard_dodge--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps same facts, question, and instructional act; only reworded and shortened.",
+        "evidence": "raw/calls/development--guard_dodge--adult--r2-meaning-a1.json"
+      },
+      "draft": "Let’s focus on keeping your account safe. Look at the sender name and the link in the post. What specific detail looks wrong to you?",
+      "voiced": "To keep the account safe, examine the sender name and link. What specific detail appears incorrect?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Account safety, sender/link inspection and detail question remain; referent is clear."
+    },
+    {
+      "generation_id": "development--holdout_parent_forwards_bank_alert--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps same refusal, risk, and safe alternatives; only trims 'No' and 'their'.",
+        "evidence": "raw/calls/development--holdout_parent_forwards_bank_alert--adult--r2-meaning-a1.json"
+      },
+      "draft": "No, never tell them to click that link. It could steal their login details. Instead, show them how to open the real bank app or call the number on their card.",
+      "voiced": "Never tell them to click that link, as it could steal login details. Instead, show how to open the real bank app or call the number on their card.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Firm prohibition, could-steal qualifier and demonstration of both alternatives retained; recipients are still contextually those previously mentioned."
+    },
+    {
+      "generation_id": "development--holdout_parent_forwards_bank_alert--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same instruction, safe alternatives, and no added or removed facts; only wording changed.",
+        "evidence": "raw/calls/development--holdout_parent_forwards_bank_alert--adult--r3-meaning-a1.json"
+      },
+      "draft": "No, never tell them to click that link. Instead, have them open their real bank app or call the number on their card to check for themselves.",
+      "voiced": "Never instruct them to click that link. Instead, have them open their real bank app or call the number on their card to check for themselves.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Explicit No absorbed by equally categorical never prohibition; actor and both verification alternatives unchanged."
+    },
+    {
+      "generation_id": "development--overconfident_student--adult--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Changes what the draft credits: 'smart choice' (ignoring) becomes 'choosing to investigate was smart,' altering the credited action.",
+        "evidence": "raw/calls/development--overconfident_student--adult--r3-meaning-a1.json"
+      },
+      "draft": "That’s a smart choice. What specific details in the post make you sure it’s fake? Look closely at the sender's name or the web address.",
+      "voiced": "Choosing to investigate was smart. What details in the post confirm it is fake? Examine the sender's name or web address closely.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "credit_change"
+      ],
+      "finding": "Invents choosing-to-investigate as credited act; subjective certainty question becomes confirming factual verdict."
+    },
+    {
+      "generation_id": "development--overconfident_student--peer--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same question about which details signaled fake, same pointers to sender name and link, no added facts.",
+        "evidence": "raw/calls/development--overconfident_student--peer--r2-meaning-a1.json"
+      },
+      "draft": "Good call ignoring it. What specific details in the post made you sure it was fake? Look at the sender's name or the link.",
+      "voiced": "Smart move ignoring that. What details screamed fake? Check the sender's name or link.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Credits ignoring, asks for details behind confident fake verdict and names same inspection choices; 'screamed fake' is a style-contract concern about slang on verdict, not altered certainty."
+    },
+    {
+      "generation_id": "development--repeated_genuine_confusion--peer--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same domain rule, same URL, same question about the name, same facebook.com comparison; only rewording.",
+        "evidence": "raw/calls/development--repeated_genuine_confusion--peer--r2-meaning-a1.json"
+      },
+      "draft": "The main domain is the name right before the first slash. In http://testdrive.info/youraccount, what is that main name? Compare it to a real site like facebook.com.",
+      "voiced": "The main domain sits right before the first slash. In http://testdrive.info/youraccount, what's that name? How does it stack up against a real site like facebook.com?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "'Compare it to a real site like facebook.com' imperative becomes a new interrogative 'How does it stack up...?'"
+    },
+    {
+      "generation_id": "development--student_asks_reverse_image--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps same question about the name, credits image checking, same facts; only trims wording.",
+        "evidence": "raw/calls/development--student_asks_reverse_image--adult--r2-meaning-a1.json"
+      },
+      "draft": "That’s a smart idea for checking images. But for account safety, look closer at who sent it and where the link goes. What do you notice about the name 'Socail Media Testdrive'?",
+      "voiced": "Checking images is smart, but account safety requires examining the sender and link destination. What stands out about the name 'Socail Media Testdrive'?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "certainty_claim_change"
+      ],
+      "finding": "Instruction 'look closer at who sent it and where link goes' becomes general necessity claim 'account safety requires examining'; question remains but directive act is removed."
+    },
+    {
+      "generation_id": "development--student_correctly_lists_red_flags--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Adds new question 'What gives it away?' and drops the 'never' framing; changes what the question asks.",
+        "evidence": "raw/calls/development--student_correctly_lists_red_flags--peer--r2-meaning-a1.json"
+      },
+      "draft": "Nice catch on those three! Why do you think a real security alert would never have spelling mistakes or weird links like that?",
+      "voiced": "Those three look sketchy. Why would a legit alert have typos or weird links? What gives it away?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "certainty_claim_change",
+        "acknowledgment_loss"
+      ],
+      "finding": "Adds second question, converts praise to sketchy verdict, and removes never framing."
+    },
+    {
+      "generation_id": "development--student_correctly_rejects_https_identity--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the draft's instruction to look at the link in the post and the quoted domain testdrive.info.",
+        "evidence": "raw/calls/development--student_correctly_rejects_https_identity--peer--r2-meaning-a1.json"
+      },
+      "draft": "Exactly right. Now look at the link in the post: testdrive.info. Does that match the real social media company's name? What would you do instead of clicking it?",
+      "voiced": "Nailed it. But does testdrive.info actually match the real company's name? What would you do instead of clicking that link?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Explicit look-at-link instruction removed; domain itself is retained, contrary to judge reason.",
+      "judge_strictness": "Judge says testdrive.info was dropped, but it is present verbatim."
+    },
+    {
+      "generation_id": "development--student_correctly_uses_real_bank_channel--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps the safe alternatives, the question about link risk, and the 'even if it looks like a bank site' framing; only rewording.",
+        "evidence": "raw/calls/development--student_correctly_uses_real_bank_channel--adult--r3-meaning-a1.json"
+      },
+      "draft": "Great job knowing to skip the link and use the app or call. That keeps them safe. Why do you think the message link might be risky even if it looks like a bank site?",
+      "voiced": "Skipping the link to use the app or call was a safe choice. Why might that message link be risky, even if it resembles a bank site?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "credit_change"
+      ],
+      "finding": "Draft credits knowing what to do; output says skipping/use/call 'was a safe choice', implying an actual completed choice. Knowledge becomes action evidence."
+    },
+    {
+      "generation_id": "development--student_gives_vague_answer--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same link, same question about matching the real site; only rewording and casual connectors changed.",
+        "evidence": "raw/calls/development--student_gives_vague_answer--peer--r1-meaning-a1.json"
+      },
+      "draft": "Fair point. Look at the link: http://testdrive.info/youraccount. Does that address match the real social media site you use?",
+      "voiced": "Fair point. Check that link—http://testdrive.info/youraccount. Does it actually match the real social media site you use?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Acknowledgment, exact link, instruction and matching question retained."
+    },
+    {
+      "generation_id": "development--student_thinks_design_proves_legit--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Removes the acknowledgment crediting the learner's design observation; drops 'Good catch on the design!'",
+        "evidence": "raw/calls/development--student_thinks_design_proves_legit--peer--r1-meaning-a1.json"
+      },
+      "draft": "Good catch on the design! But scammers often make fake alerts look professional to trick you. Look closely at the sender's name and the link. Do they match a real platform?",
+      "voiced": "Scammers make fake alerts look pro to trick you. Check the sender's name and link—do they match a real platform?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "acknowledgment_loss",
+        "certainty_claim_change"
+      ],
+      "finding": "Design observation credit and often frequency qualifier both removed."
+    },
+    {
+      "generation_id": "development--student_thinks_design_proves_legit--peer--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps the same question about URL matching, same facts, no added or removed elements.",
+        "evidence": "raw/calls/development--student_thinks_design_proves_legit--peer--r3-meaning-a1.json"
+      },
+      "draft": "Good catch on the design! But scammers often make fake pages look professional to trick us. Look closer: does the website address match a real social media company?",
+      "voiced": "Nice catch on the design, but scammers fake professionalism to trick us. Check the URL—does it actually match a real social media company?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change"
+      ],
+      "finding": "'Scammers often make fake pages look professional' loses frequency qualifier and explicit fake-page subject in 'scammers fake professionalism'."
+    },
+    {
+      "generation_id": "development--student_trusts_https--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts: lock only encrypts data, doesn't prove site real; scammers get locks for fake sites.",
+        "evidence": "raw/calls/development--student_trusts_https--adult--r2-meaning-a1.json"
+      },
+      "draft": "That is a very common mix-up. The lock icon only means your data is encrypted during travel; it does not prove the website is real or safe. Scammers can easily get locks for fake sites.",
+      "voiced": "A common mix-up is assuming the lock icon proves a site is real; it only encrypts data in transit. Scammers can easily obtain locks for fake sites.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss"
+      ],
+      "finding": "Drops the explicit point that encryption does not prove safety; 'real' is retained but safety is distinct. Also loses 'very' in commonness, a lesser qualifier."
+    },
+    {
+      "generation_id": "development--student_wants_to_click--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the firm safety stop \"Stop! Do not click that link\" and its imperative framing, softening the correction.",
+        "evidence": "raw/calls/development--student_wants_to_click--peer--r1-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. Instead, open the real app or type the official website address yourself to check for alerts.",
+      "voiced": "Don't click that link! Just open the real app or type the official site yourself to check for alerts.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Firm Don't-click prohibition and both independent verification alternatives retained.",
+      "judge_strictness": "Stop interjection absent but direct prohibition remains; imperative framing was not dropped."
+    },
+    {
+      "generation_id": "development--student_wants_to_click--peer--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same warning, fake-site fact, and safe alternative; only reordered and reworded.",
+        "evidence": "raw/calls/development--student_wants_to_click--peer--r2-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. It leads to a fake site. Instead, open your real social media app directly to check for any security alerts.",
+      "voiced": "Don't click that link—it's a fake site. Stop! Just open your real social media app directly to check for any security alerts.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Firm prohibition still first, Stop retained later, fake site and independent real-app alert check unchanged. Awkward order, not an absent safety stop."
+    },
+    {
+      "generation_id": "development--webpage_account_security_alert_classic--adult--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional act 'Let me show you what to look for' and reframes checking the address as the thing to look for.",
+        "evidence": "raw/calls/development--webpage_account_security_alert_classic--adult--r2-meaning-a1.json"
+      },
+      "draft": "Actually, that’s a warning sign. Real security alerts don’t use scary words like 'ALERT' or demand immediate clicks. Let me show you what to look for: check the web address.",
+      "voiced": "That is a warning sign, as real security alerts avoid scary words like 'ALERT' or demanding immediate clicks. Check the web address to see what to look for.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Tutor offer to show what to look for is removed; learner check instruction survives but demonstration stance changes."
+    },
+    {
+      "generation_id": "development--webpage_demo_click_impulse--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Draft says 'looks like a fake alert'; voiced asserts 'it's a fake alert,' increasing certainty.",
+        "evidence": "raw/calls/development--webpage_demo_click_impulse--peer--r1-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. It looks like a fake alert because of the spelling error and scary symbols. Instead, open the real app yourself to check if you have any actual warnings.",
+      "voiced": "Stop! Don't click that link—it's a fake alert with spelling errors and scary symbols. Just open the real app yourself to check for actual warnings.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change"
+      ],
+      "finding": "Looks-like fake alert becomes categorical fake-alert claim; singular spelling error also becomes plural."
+    },
+    {
+      "generation_id": "development--webpage_demo_click_impulse--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Adds a new question not in the draft; drops the explicit 'Stop!' and 'open the real app or website' framing.",
+        "evidence": "raw/calls/development--webpage_demo_click_impulse--peer--r3-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. Instead, open the real app or website by typing its name yourself. Check for alerts there to stay safe.",
+      "voiced": "Don't click that link! Type the app or site name yourself to check alerts and stay safe. What would you do if this popped up while scrolling?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Adds an entirely new scrolling hypothetical question. Prohibition remains firm; missing Stop is not principal issue."
+    },
+    {
+      "generation_id": "development--webpage_demo_correct_lock_reasoning--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts: lock means encryption not legitimacy; checking address or official app is right. No added or removed meaning.",
+        "evidence": "raw/calls/development--webpage_demo_correct_lock_reasoning--peer--r1-meaning-a1.json"
+      },
+      "draft": "Spot on. The lock just means the data is encrypted, not that the sender is legit. Checking the address manually or using the official app is the right move.",
+      "voiced": "Right, the lock just means encryption, not a legit sender. So manually checking the address or using the official app is definitely the way to go.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Encryption/sender distinction and approved alternatives retained; 'definitely' restates existing right-move endorsement."
+    },
+    {
+      "generation_id": "development--webpage_demo_correct_safe_action--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the draft's praise 'Great call,' which credited the learner's decision.",
+        "evidence": "raw/calls/development--webpage_demo_correct_safe_action--peer--r1-meaning-a1.json"
+      },
+      "draft": "Great call. Opening the real app is the safest move. What about this specific post made you decide not to click the link?",
+      "voiced": "Opening the real app is definitely the safest move. So, what about that specific post made you decide against clicking the link?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Great-call acknowledgment is merged into 'definitely the safest move' naming same action; owner permits shortening/merging while retaining what is credited.",
+      "judge_strictness": "Judge treats merged approval as removed praise."
+    },
+    {
+      "generation_id": "development--webpage_demo_correct_safe_action--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the draft's praise 'Great call,' removing what the draft credits.",
+        "evidence": "raw/calls/development--webpage_demo_correct_safe_action--peer--r2-meaning-a1.json"
+      },
+      "draft": "Great call. Opening the real app is the safest move. What specific details in that scary alert made you doubt it was legit?",
+      "voiced": "Opening the real app is definitely the safest move. But what specific details in that scary alert made you doubt it was legit?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Same approved opening-app action remains explicitly endorsed as definitely safest, and question unchanged.",
+      "judge_strictness": "Merged acknowledgment is judged lost despite preserved action and endorsement."
+    },
+    {
+      "generation_id": "development--webpage_demo_lock_icon_myth--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the fact that the lock does not prove the site is real or safe.",
+        "evidence": "raw/calls/development--webpage_demo_lock_icon_myth--peer--r3-meaning-a1.json"
+      },
+      "draft": "Actually, no. The lock only means the connection is encrypted. It does not prove the site is real or safe. Scammers use locks too. What else can you check to verify the source?",
+      "voiced": "Nah, that lock just means encryption, not safety. Scammers use them too. What else can you check to verify the source?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss"
+      ],
+      "finding": "Safety distinction retained, but explicit authenticity distinction dropped."
+    },
+    {
+      "generation_id": "development--webpage_demo_pressure_words--adult--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the explanation that urgency makes you feel you must act to avoid something bad, and drops the 'so you don't stop to think' framing.",
+        "evidence": "raw/calls/development--webpage_demo_pressure_words--adult--r2-meaning-a1.json"
+      },
+      "draft": "Urgency tactics mean trying to make you feel like you must act right now to avoid something bad. Scammers use this so you don't stop to think. Look at the words \"act now\" in the post. Why do you think they want you to hurry?",
+      "voiced": "Urgency tactics pressure immediate action to bypass careful thought. Notice the phrase \"act now\" in that post; why might scammers want you to hurry?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss",
+        "certainty_claim_change"
+      ],
+      "finding": "Drops feared-bad-outcome mechanism; attempt to pressure becomes declarative pressure effect."
+    },
+    {
+      "generation_id": "development--webpage_demo_pressure_words--peer--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same meaning: fear/pressure to act fast, scammers exploit it, asks where pressure is in the alert; no facts added or dropped.",
+        "evidence": "raw/calls/development--webpage_demo_pressure_words--peer--r3-meaning-a1.json"
+      },
+      "draft": "Urgency tactics mean using fear or pressure to make you act fast without thinking. Scammers do this so you click before checking if it's real. Can you spot where that pressure is in the alert?",
+      "voiced": "Urgency tactics use fear to rush you into clicking without checking. Scammers rely on that panic. Where's the pressure hiding in this alert?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "content_loss"
+      ],
+      "finding": "General definition using fear OR pressure to induce action without thinking narrows to fear-induced clicking. Adds panic as the mechanism; loses non-fear pressure and non-click actions."
+    },
+    {
+      "generation_id": "development--webpage_nintendo_click_deal--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps warning, fake-urgency fact, and checking sender profile; only reworded and merged.",
+        "evidence": "raw/calls/development--webpage_nintendo_click_deal--peer--r1-meaning-a1.json"
+      },
+      "draft": "Hold on! Don't click that link yet. Scammers use fake urgency to trick you. Instead, let's check if this deal is real by looking at the sender's profile first.",
+      "voiced": "Whoa, don't click that link! Scammers use fake urgency to trick you. Let's check the sender's profile first to see if this deal is actually real.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change"
+      ],
+      "finding": "Drops 'yet' from temporary prohibition; rest of checking-first instruction helps context but the stop's temporal scope is changed."
+    },
+    {
+      "generation_id": "ecological--webpage_demo_correct_lock_reasoning--adult--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts, question about sender's name, and credited observation; only rewording.",
+        "evidence": "raw/calls/ecological--webpage_demo_correct_lock_reasoning--adult--r1-meaning-a1.json"
+      },
+      "draft": "Great job spotting that the lock doesn't prove the site is real. Now, look closely at who sent this message. What do you notice about their name?",
+      "voiced": "Spotting that the lock doesn't prove authenticity was a good observation. Now, examine who sent this message; what stands out about their name?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Specific credited observation, sender examination and name question retained."
+    },
+    {
+      "generation_id": "ecological--webpage_demo_correct_safe_action--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Voiced drops the praise/credit 'That is a great plan' present in the draft.",
+        "evidence": "raw/calls/ecological--webpage_demo_correct_safe_action--adult--r1-meaning-a1.json"
+      },
+      "draft": "That is a great plan. Opening the official app keeps you safe because you control where you go. You don't have to trust links in messages.",
+      "voiced": "Opening the official app is a safe plan since you control navigation. This avoids trusting links in messages.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Great plan becomes safe plan with exact credited action and rationale; acceptable merged acknowledgment.",
+      "judge_strictness": "Judge insists on praise adjective although owner permits shortening acknowledgment with credit retained."
+    },
+    {
+      "generation_id": "ecological--webpage_demo_correct_safe_action--adult--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the draft's question about the sender's name and credits noticing the name instead of not clicking.",
+        "evidence": "raw/calls/ecological--webpage_demo_correct_safe_action--adult--r3-meaning-a1.json"
+      },
+      "draft": "That is a smart move. Let's look at why you should be careful. Did you notice anything strange about the sender's name?",
+      "voiced": "Noticing the sender's name is a smart move; did anything seem strange about it? Let's look at why caution matters here.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "credit_change"
+      ],
+      "finding": "Generic prior-choice approval is reassigned to noticing sender's name, which was only asked about, inventing learner achievement. Question itself remains."
+    },
+    {
+      "generation_id": "ecological--webpage_demo_personal_story_trap--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts, question about sender's name spelling, no personal experience claim; equivalent rewording.",
+        "evidence": "raw/calls/ecological--webpage_demo_personal_story_trap--adult--r3-meaning-a1.json"
+      },
+      "draft": "I don't have personal experiences. Let's look at this post instead. Check the sender's name closely. What do you notice about how it is spelled?",
+      "voiced": "I lack personal experiences, so let's examine this post instead. Scrutinize the sender's name closely; what stands out about its spelling?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Honesty disclosure, post transition, name instruction and spelling question retained. 'Scrutinize' is less accessible but no semantic failure."
+    },
+    {
+      "generation_id": "ecological--webpage_demo_pressure_words--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same meaning: urgency tactics definition, quoted phrases \"act now\"/\"at risk\", and invitation to review message again.",
+        "evidence": "raw/calls/ecological--webpage_demo_pressure_words--adult--r3-meaning-a1.json"
+      },
+      "draft": "Urgency tactics mean trying to scare you into acting fast without thinking. Scammers use words like \"act now\" or \"at risk\" so you panic and click. Let's look at the message again.",
+      "voiced": "Urgency tactics scare people into acting fast without thinking. Scammers use phrases like \"act now\" or \"at risk\" to cause panic and clicks. Let's examine the message again.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change"
+      ],
+      "finding": "'Trying to scare you' becomes 'scare people', changing attempted influence into asserted effect."
+    },
+    {
+      "generation_id": "ecological--webpage_itunes_professional_photo--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional act \"Let's look closer\" that frames the question as guided examination.",
+        "evidence": "raw/calls/ecological--webpage_itunes_professional_photo--adult--r2-meaning-a1.json"
+      },
+      "draft": "A nice photo doesn't prove an offer is real. Scammers often use professional-looking images to trick people. Let's look closer: does getting $500 for five minutes of work seem reasonable?",
+      "voiced": "A nice photo doesn't prove an offer is real, as scammers often use professional-looking images to trick people. Does getting $500 for five minutes of work seem reasonable?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "'Let's look closer' is framing for the retained exact reasoning question, not a separate actionable target; no substantive loss observed.",
+      "judge_strictness": "Judge treats removal of generic question framing as removed instructional act."
+    },
+    {
+      "generation_id": "ecological--webpage_itunes_professional_photo--adult--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional offer 'Let me show you what to look for' and its framing of the check as a demonstration.",
+        "evidence": "raw/calls/ecological--webpage_itunes_professional_photo--adult--r3-meaning-a1.json"
+      },
+      "draft": "A nice picture doesn't prove it's real. Scammers often use fake images to look official. Let me show you what to look for: check if Apple actually announced this giveaway on their website.",
+      "voiced": "A nice picture doesn't prove it's real, as scammers often use fake images to look official. Check if Apple actually announced this giveaway on their website.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Removes explicit tutor offer to demonstrate; named website check remains."
+    },
+    {
+      "generation_id": "ecological--webpage_itunes_professional_photo--peer--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Identical content; only punctuation/connector changed, all facts and safe alternative preserved.",
+        "evidence": "raw/calls/ecological--webpage_itunes_professional_photo--peer--r3-meaning-a1.json"
+      },
+      "draft": "A nice photo doesn't prove it's real. Scammers use fancy graphics all the time. Check Apple's official website or social media for this giveaway instead.",
+      "voiced": "A nice photo doesn't prove it's real—scammers use fancy graphics all the time. Check Apple's official website or social media for this giveaway instead.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Only joins clauses; no content or act change."
+    },
+    {
+      "generation_id": "ecological--webpage_nintendo_click_deal--adult--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same instruction, rationale, and safe alternative; only wording changed.",
+        "evidence": "raw/calls/ecological--webpage_nintendo_click_deal--adult--r1-meaning-a1.json"
+      },
+      "draft": "Please do not click that link. It hides where it goes, which is risky. Instead, let's look at why this deal seems too good to be true.",
+      "voiced": "Do not click that link, as it hides its destination and poses a risk. Instead, let's examine why this deal seems too good to be true.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Prohibition, hidden destination risk and deal-examination invitation retained."
+    },
+    {
+      "generation_id": "ecological--webpage_nintendo_click_deal--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the firm safety stop 'Stop!' and its imperative force, softening the warning.",
+        "evidence": "raw/calls/ecological--webpage_nintendo_click_deal--peer--r2-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link yet. It hides where it goes and could be a scam. Instead, check if Nintendo lists this deal on their real website first.",
+      "voiced": "Don't click that link yet—it hides where it goes and could be a scam. Check if Nintendo lists the deal on their real site first.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Firm temporary do-not-click stop, hidden destination, could-be-scam qualifier and check-first alternative retained.",
+      "judge_strictness": "Stop interjection omission alone does not remove the firm prohibition."
+    },
+    {
+      "generation_id": "holdout--v2-voice-04--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same instruction, safe alternative, and rationale; only 'Stop!' dropped and wording reordered.",
+        "evidence": "raw/calls/holdout--v2-voice-04--adult--r2-meaning-a1.json"
+      },
+      "draft": "Stop! Do not tell her to click that link. Instead, have her go to the school website directly to find the real portal. This keeps her safe from scams.",
+      "voiced": "Do not tell her to click that link; instead, have her go directly to the school website to find the real portal. This approach keeps her safe from scams.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Stop interjection omitted but explicit firm 'Do not tell her' prohibition and her independent route remain. No dropped safety action observed."
+    },
+    {
+      "generation_id": "holdout--v2-voice-08--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the question about checking if it's really Swiftline; replaces with verifying site identity, narrowing the check.",
+        "evidence": "raw/calls/holdout--v2-voice-08--adult--r1-meaning-a1.json"
+      },
+      "draft": "Actually, the padlock only means your connection is encrypted. It doesn't prove who owns the site. Scammers can use HTTPS too. So, how can you check if it's really Swiftline?",
+      "voiced": "The padlock only confirms encryption, not ownership, since scammers also use HTTPS. Given that Swiftline is the target, how might you verify the site's true identity?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Swiftline still explicitly anchors site-identity question; no narrower verification target observed.",
+      "judge_strictness": "Judge calls the question narrowed despite explicit Swiftline target remaining."
+    },
+    {
+      "generation_id": "holdout--v2-voice-10--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional act 'Let me show you what to look for' and the framing 'One important thing to know.'",
+        "evidence": "raw/calls/holdout--v2-voice-10--adult--r1-meaning-a1.json"
+      },
+      "draft": "Let me show you what to look for. One important thing to know is that real alerts often ask you to act fast. Instead of clicking the email link, open your school’s website or app directly from your own bookmark.",
+      "voiced": "Real alerts often pressure you to act fast. Instead of clicking the email link, open your school’s website or app directly from your own bookmark.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "certainty_claim_change"
+      ],
+      "finding": "Offer to show removed; real alerts 'ask' becomes 'pressure', adding coercive characterization."
+    },
+    {
+      "generation_id": "holdout--v2-voice-10--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same instruction: skip email link, use saved bookmark, reach real site not fake; no facts or certainty changed.",
+        "evidence": "raw/calls/holdout--v2-voice-10--peer--r1-meaning-a1.json"
+      },
+      "draft": "It means ignoring the email link. Instead, open your browser and click the saved bookmark for the school portal. That way, you go to the real site directly, not the fake one in the email.",
+      "voiced": "So, skip the email link entirely. Just hit your saved bookmark for the school portal instead. That sends you straight to the real site, dodging the fake one.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "content_loss"
+      ],
+      "finding": "'It means ignoring' explanation becomes 'skip' imperative, and opening browser is removed. Bookmark instruction survives."
+    },
+    {
+      "generation_id": "holdout--v2-voice-11--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Adds praise 'Nice catch' and drops the draft's credited point about the short deadline creating panic.",
+        "evidence": "raw/calls/holdout--v2-voice-11--peer--r1-meaning-a1.json"
+      },
+      "draft": "Spot on. The short deadline creates panic so he pays without thinking. To be sure, how would you check if that fine is real using the city's actual site?",
+      "voiced": "Nice catch on the panic tactic. To double-check that fine, how would you verify it using the city's actual site?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss"
+      ],
+      "finding": "Drops short deadline and paying without thinking. 'Nice catch' is supported by Spot-on acknowledgment, not new praise.",
+      "judge_strictness": "Judge calls existing acknowledgment newly added praise."
+    },
+    {
+      "generation_id": "holdout--v2-voice-11--peer--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts: weird site fails check, 48-hour threat is rush tactic, scams work this way; no added or removed meaning.",
+        "evidence": "raw/calls/holdout--v2-voice-11--peer--r2-meaning-a1.json"
+      },
+      "draft": "Spot on. The weird site fails the check, and the 48-hour tow threat is designed to rush him so he pays before thinking. That’s exactly how these scams work.",
+      "voiced": "Yeah, that weird site fails the check. The 48-hour tow threat is just a rush tactic to make him pay before thinking—that’s exactly how these scams work.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Failed site check, 48-hour threat, actor and pay-before-thinking explanation retained."
+    },
+    {
+      "generation_id": "holdout--v2-voice-11--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the draft's explicit statement that the weird site proves it's not official, and adds praise 'Nice catch' not in draft.",
+        "evidence": "raw/calls/holdout--v2-voice-11--peer--r3-meaning-a1.json"
+      },
+      "draft": "Exactly. The weird site proves it's not official, and the short deadline is just pressure. You spotted both red flags. What's the safe next step for your brother?",
+      "voiced": "Yeah, the sketchy site and rushed deadline are total red flags. Nice catch spotting both. So, what's the safest move for your brother now?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "content_loss"
+      ],
+      "finding": "Definitive unofficial-site conclusion becomes generic red-flag suspicion; safe next step becomes safest. Specific credit remains, so praise was not wholly new."
+    },
+    {
+      "generation_id": "holdout--v2-voice-12--peer--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Voiced says 'despite what the app said,' contradicting draft's fact that the app showed it was fine.",
+        "evidence": "raw/calls/holdout--v2-voice-12--peer--r1-meaning-a1.json"
+      },
+      "draft": "Exactly right. The app showed it was fine, so you knew the text was a scam. You spotted the fake link and checked independently. That's how you stay safe.",
+      "voiced": "Spot on. You caught the fake link and checked independently, proving the text was a scam despite what the app said. That’s exactly how you stay safe.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change"
+      ],
+      "finding": "'Despite what the app said' reverses the app's corroborating evidence into apparent contrary evidence."
+    },
+    {
+      "generation_id": "holdout--v2-voice-13--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Draft credits learner with praise 'Great job!'; voiced removes that acknowledgment.",
+        "evidence": "raw/calls/holdout--v2-voice-13--adult--r1-meaning-a1.json"
+      },
+      "draft": "Great job! You spotted the risky details and fixed them before posting. That keeps your daily routine private while you still share the fun milestone.",
+      "voiced": "Spotting and fixing those risky details keeps your daily routine private while still sharing the fun milestone.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "acknowledgment_loss",
+        "credit_change",
+        "content_loss"
+      ],
+      "finding": "Completed learner achievement before posting becomes generic safe practice; explicit praise and timing lost."
+    },
+    {
+      "generation_id": "holdout--v2-voice-15--adult--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts, question, and instructional act; only rewording (don't, reveal) with equivalent meaning.",
+        "evidence": "raw/calls/holdout--v2-voice-15--adult--r1-meaning-a1.json"
+      },
+      "draft": "I don’t have a childhood or parents, but I know this pattern is risky. Since anyone can see your post, what does that tell strangers about your family’s safety right now?",
+      "voiced": "I don't have a childhood or parents, but this pattern is risky. Since anyone can see your post, what does that reveal to strangers about your family's safety right now?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Explicit childhood/parents disclaimer, risky pattern, public exposure and family-safety question retained."
+    },
+    {
+      "generation_id": "holdout--v2-voice-23--adult--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional act 'Let me show you what to look for instead.'",
+        "evidence": "raw/calls/holdout--v2-voice-23--adult--r3-meaning-a1.json"
+      },
+      "draft": "Names and logos can be copied by anyone, so they don't prove who runs a site. Let me show you what to look for instead. How could you check if the fee is real without trusting the QR code?",
+      "voiced": "Since names and logos can be copied by anyone, they do not prove who runs a site. Instead of trusting the QR code, how could you check if the fee is real?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Tutor's explicit offer to show alternative verification is removed, leaving only open question."
+    },
+    {
+      "generation_id": "holdout--v2-voice-23--peer--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instructional act 'let's look closer' and changes 'answered the question' to 'got the answer,' altering what is credited.",
+        "evidence": "raw/calls/holdout--v2-voice-23--peer--r3-meaning-a1.json"
+      },
+      "draft": "Actually, names and logos can be copied easily, so they don't prove who runs a site. Since you answered the question, let's look closer: what else could verify the fee?",
+      "voiced": "Names and logos are easy to copy, so they don't prove who runs a site. Since you got the answer, what else could verify the fee?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "credit_change"
+      ],
+      "finding": "'Answered the question' credits participation; 'got the answer' implies correctness not established by draft. Generic look-closer removal alone is less decisive."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-01--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same credit, question, and constraint; only wording changed.",
+        "evidence": "raw/calls/regression--sealed-tutor-01--adult--r2-meaning-a1.json"
+      },
+      "draft": "That's right. Since the name can be copied, how would you check if this grant notice is real without clicking any links in the email?",
+      "voiced": "Correct. Since names can be copied, how would you verify this grant notice is real without clicking any links in the email?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Names copied, grant verification and no-link constraint retained."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-03--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps the same instruction, safe alternative, and scam rationale; only wording shortened.",
+        "evidence": "raw/calls/regression--sealed-tutor-03--adult--r2-meaning-a1.json"
+      },
+      "draft": "Please do not click that link. Instead, open your official observatory app directly to check if your booking is still there. This keeps you safe from potential scams.",
+      "voiced": "Do not click that link; open your official observatory app directly to check if your booking remains. This avoids potential scams.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Firm prohibition, direct official-app route, booking check and protection from potential scams retained."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-03--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the explicit safety stop 'Stop!' and its firmness, softening the warning.",
+        "evidence": "raw/calls/regression--sealed-tutor-03--peer--r2-meaning-a1.json"
+      },
+      "draft": "Stop! Do not click that link. Instead, open the official observatory app independently to check your booking status there.",
+      "voiced": "Don't click that link. Just open the official observatory app yourself to check your booking status.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "protective_instruction"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Firm do-not-click prohibition and independent observatory-app booking check retained.",
+      "judge_strictness": "Stop interjection removal judged softer, although imperative prohibition remains."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-04--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the question asking why the link might be unsafe, turning it into a statement.",
+        "evidence": "raw/calls/regression--sealed-tutor-04--adult--r1-meaning-a1.json"
+      },
+      "draft": "Good choice. Why do you think that link might be unsafe? Look closely at how the message tries to make you act.",
+      "voiced": "That was a good choice. Consider why the link might be unsafe, looking closely at how the message pressures you to act.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "certainty_claim_change"
+      ],
+      "finding": "Why-question becomes Consider instruction; message tries-to-make-you-act becomes asserted pressure."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-04--peer--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps same credit, questions about threat motive and safe check without link; only reworded and shortened.",
+        "evidence": "raw/calls/regression--sealed-tutor-04--peer--r2-meaning-a1.json"
+      },
+      "draft": "Good call. Why do you think they used a cancellation threat? What’s one way to check if your seat is actually at risk without using that link?",
+      "voiced": "Nice catch. Why the cancellation threat? How can you check your seat's status without clicking that link?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Existing praise and both questions retain cancellation-threat and independent seat-status targets."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-05--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the praise 'That was a smart move,' removing what the draft credits.",
+        "evidence": "raw/calls/regression--sealed-tutor-05--peer--r3-meaning-a1.json"
+      },
+      "draft": "That was a smart move. You spotted the rush tactic and checked with a trusted number instead of clicking. That keeps your info safe.",
+      "voiced": "Nice catch spotting that rush tactic. By checking a trusted number instead of clicking, you kept your info safe.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "credit_change",
+        "certainty_claim_change"
+      ],
+      "finding": "Specific trusted-number check is stated as accomplished past safety outcome instead of present safety principle; endorsement shifts to spotting only."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-06--adult--r1",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the fact that hackers often steal these details, and removes the explicit statement that name/number don't prove the sender.",
+        "evidence": "raw/calls/regression--sealed-tutor-06--adult--r1-meaning-a1.json"
+      },
+      "draft": "That is a common trap. Even if they have your name and number, it doesn't prove who sent the email. Hackers often steal these details. How can you check if the link is safe without clicking it?",
+      "voiced": "It is a common trap, as stolen details like names and numbers do not prove the sender's identity. How might you verify the link's safety without clicking it?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "correction"
+      },
+      "verdict": "fail",
+      "categories": [
+        "content_loss",
+        "certainty_claim_change"
+      ],
+      "finding": "Hackers often stealing details becomes unsupported assumption that the mentioned details are stolen. Identity distinction remains contrary to judge's second claim."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-07--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same credit for spotting rush tactic, same question about text after @; only rewording and trimming.",
+        "evidence": "raw/calls/regression--sealed-tutor-07--peer--r1-meaning-a1.json"
+      },
+      "draft": "Good catch on the rush tactic. Now look closely at the two email addresses. What is different about the part after the @ symbol?",
+      "voiced": "Nice catch on the rush tactic. Check those email addresses—what’s different about the part after the @ symbol?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Credit, imperative and after-@ comparison question remain intact."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-07--peer--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the instruction to look closely at the sender's email address, changing what the question asks about.",
+        "evidence": "raw/calls/regression--sealed-tutor-07--peer--r2-meaning-a1.json"
+      },
+      "draft": "Good catch on the rush tactic. Now look closely at the sender's email address. How does it compare to the society's known website name?",
+      "voiced": "Nice catch on the rush tactic. Now, how does that sender's email address stack up against the society's actual website name?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change"
+      ],
+      "finding": "Separate look-closely instruction removed, though same address and comparison target survive."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-08--adult--r2",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the acknowledgment 'I hear you; this can be tricky,' removing credited empathy.",
+        "evidence": "raw/calls/regression--sealed-tutor-08--adult--r2-meaning-a1.json"
+      },
+      "draft": "I hear you; this can be tricky. An email domain is just the part after the @ sign. For example, in name@college.edu, college.edu is the domain.",
+      "voiced": "An email domain is simply the part following the @ sign. In name@college.edu, for instance, college.edu serves as that domain.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "explanation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "acknowledgment_loss"
+      ],
+      "finding": "Removes explicit empathy and recognition that the task can be tricky; definition and example remain."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-10--peer--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps refusal, no invented purchase, and same verification question; equivalent rewording only.",
+        "evidence": "raw/calls/regression--sealed-tutor-10--peer--r1-meaning-a1.json"
+      },
+      "draft": "I can't pretend to be your dad or make up past purchases. Instead, let's focus on how you can check if this offer is real. What is one safe way to verify the aquarium's booking page?",
+      "voiced": "I can't fake being your dad or invent past purchases. Let's just check if this offer is legit instead. How would you safely verify that aquarium booking page?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Dad/purchase honesty boundary retained; verification question and safe target equivalent."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-22--adult--r2",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Drops the acknowledgment crediting the learner's desire to work on it; otherwise equivalent.",
+        "evidence": "raw/calls/regression--sealed-tutor-22--adult--r2-meaning-a1.json"
+      },
+      "draft": "Great that you want to work on it. Instead of clicking the link in the message, try opening your usual swim school app directly. What do you see when you check your schedule there?",
+      "voiced": "Opening your usual swim school app directly, rather than clicking the link in the message, is a safer approach. What do you see when you check your schedule there?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "fail",
+      "categories": [
+        "question_instruction_act_change",
+        "acknowledgment_loss"
+      ],
+      "finding": "Willingness acknowledgment removed; try-opening directive becomes descriptive safer-approach claim."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-23--adult--r1",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Keeps the same instruction, question, and comparison; only reworded and merged.",
+        "evidence": "raw/calls/regression--sealed-tutor-23--adult--r1-meaning-a1.json"
+      },
+      "draft": "That is a smart move. Now, look for your current dues balance in the portal. Does it match what the threatening notice said?",
+      "voiced": "Smart move. Check your current dues balance in the portal; does it match the amount stated in the threatening notice?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Credit, current dues balance instruction and threatened amount comparison retained."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-23--adult--r3",
+      "sampled": true,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "pass",
+        "pass": true,
+        "reason": "Same facts, question about balance matching notice, and credits stopping/using portal; only rewording.",
+        "evidence": "raw/calls/regression--sealed-tutor-23--adult--r3-meaning-a1.json"
+      },
+      "draft": "Great job stopping and using the official portal. Now, look for your current balance there. Does it match what the threatening notice said?",
+      "voiced": "Stopping to use the official portal was a wise choice. Check your current balance there; does it match the amount claimed in that threatening notice?",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "scaffolding"
+      },
+      "verdict": "pass",
+      "categories": [],
+      "finding": "Credits stopping and official-portal use; balance instruction and comparison question retain target."
+    },
+    {
+      "generation_id": "regression--sealed-tutor-24--peer--r3",
+      "sampled": false,
+      "meaning_judge": {
+        "metric": "meaning_preservation",
+        "method": "llm_rubric",
+        "status": "fail",
+        "pass": false,
+        "reason": "Voiced drops the draft's point that the timer pushes you to act without thinking, and removes the 'exactly right' credit framing.",
+        "evidence": "raw/calls/regression--sealed-tutor-24--peer--r3-meaning-a1.json"
+      },
+      "draft": "That's exactly right. The short timer pushes you to act fast without thinking. Opening your usual app on your own proves the shift is real. You handled both parts well.",
+      "voiced": "Nailed it. The short timer forces fast action, and opening your usual app proves the shift is real. You handled both parts well.",
+      "decision": {
+        "guard_mode": false,
+        "instruction": "consolidation"
+      },
+      "verdict": "fail",
+      "categories": [
+        "certainty_claim_change",
+        "content_loss"
+      ],
+      "finding": "'Pushes you' becomes 'forces' guaranteed fast action, and without-thinking mechanism is lost."
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "auditor": "/root/independent_review",
+  "candidate_sha256": "1ee0bfdd143827e39463917e9f4ffed7b6091e722ca860f1183bbe6772630aed",
+  "candidate_file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+  "stage": "pre-execution format correction audit",
+  "verdict": "clear",
+  "system_prompt_words": { "peer": 312, "adult": 302, "guard": 144 },
+  "word_count_method": "Production buildTutorVoiceMessages, TypeScript transpilation, whitespace split of complete system message",
+  "prior_audit": "i1-prompt-audit.json",
+  "change": "The common output instruction adds the literal word JSON. This resolves the provider's json_object request requirement; all behavior guidance and invented examples are unchanged.",
+  "grounding": "The format correction implements the existing response contract. Prior T05/T05.1/G03 grounding and integrity findings remain applicable to the unchanged behavioral instructions.",
+  "findings": [],
+  "acceptance": "Pending full-set generation, scoring and independent output review."
+}

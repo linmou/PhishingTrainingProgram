@@ -1,0 +1,240 @@
+{
+  "baseline": "origin/no_sign_up",
+  "files": [
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "command": [
+        "rtk",
+        "proxy",
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "--stdin",
+        "--stdin-filename",
+        "src/__tests__/ai_assistant.bdd.test.tsx"
+      ],
+      "exit_code": 1,
+      "errors": 8,
+      "warnings": 0,
+      "messages": [
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 240,
+          "severity": 2
+        },
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 240,
+          "severity": 2
+        },
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 358,
+          "severity": 2
+        },
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 361,
+          "severity": 2
+        },
+        {
+          "ruleId": "react-hooks/rules-of-hooks",
+          "line": 511,
+          "severity": 2
+        },
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 537,
+          "severity": 2
+        },
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 538,
+          "severity": 2
+        },
+        {
+          "ruleId": "testing-library/no-node-access",
+          "line": 539,
+          "severity": 2
+        }
+      ]
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "command": [
+        "rtk",
+        "proxy",
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "--stdin",
+        "--stdin-filename",
+        "src/__tests__/ai_suggestion_tracking.bdd.test.tsx"
+      ],
+      "exit_code": 1,
+      "errors": 1,
+      "warnings": 3,
+      "messages": [
+        {
+          "ruleId": "testing-library/prefer-find-by",
+          "line": 156,
+          "severity": 2
+        },
+        {
+          "ruleId": "no-loop-func",
+          "line": 208,
+          "severity": 1
+        },
+        {
+          "ruleId": "no-loop-func",
+          "line": 209,
+          "severity": 1
+        },
+        {
+          "ruleId": "no-loop-func",
+          "line": 214,
+          "severity": 1
+        }
+      ]
+    },
+    {
+      "file": "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+      "command": [
+        "rtk",
+        "proxy",
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "--stdin",
+        "--stdin-filename",
+        "src/contexts/__tests__/roomHtmlReport.test.ts"
+      ],
+      "exit_code": 1,
+      "errors": 1,
+      "warnings": 0,
+      "messages": [
+        {
+          "ruleId": "testing-library/render-result-naming-convention",
+          "line": 267,
+          "severity": 2
+        }
+      ]
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "command": [
+        "rtk",
+        "proxy",
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "--stdin",
+        "--stdin-filename",
+        "src/services/__tests__/aiService.authFallback.test.ts"
+      ],
+      "exit_code": 1,
+      "errors": 3,
+      "warnings": 0,
+      "messages": [
+        {
+          "ruleId": "import/first",
+          "line": 15,
+          "severity": 2
+        },
+        {
+          "ruleId": "import/first",
+          "line": 16,
+          "severity": 2
+        },
+        {
+          "ruleId": "import/first",
+          "line": 17,
+          "severity": 2
+        }
+      ]
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "command": [
+        "rtk",
+        "proxy",
+        "node",
+        "node_modules/eslint/bin/eslint.js",
+        "--format",
+        "json",
+        "--stdin",
+        "--stdin-filename",
+        "src/services/__tests__/aiService.requestOwnership.test.ts"
+      ],
+      "exit_code": 1,
+      "errors": 12,
+      "warnings": 0,
+      "messages": [
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 345,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 346,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 347,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 348,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 350,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 351,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 352,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 354,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 355,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 356,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 357,
+          "severity": 2
+        },
+        {
+          "ruleId": "jest/no-conditional-expect",
+          "line": 358,
+          "severity": 2
+        }
+      ]
+    }
+  ]
+}

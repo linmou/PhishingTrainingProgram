@@ -1,0 +1,55 @@
+{
+  "policy": "Split Tutor/AI, Participant, Tutor, Student, Learner speaker boundaries, including inline legacy labels; strip nested Tutor (name) prefix; preserve turn content, take nonempty assistant turns, last two oldest first.",
+  "examples": [
+    {
+      "partition": "development",
+      "case_id": "webpage_account_security_alert_classic",
+      "history": "Participant: Others (Socail Media Testdrive): !!&$!ALERT!&$!! YOUR ACCOUNT IS AT RISK. Click here to resolve immediately: http://testdrive.info/youraccount\nParticipant: Others (Maya R.): wait this just showed up on my feed too is this real??\nTutor/AI: Tutor (Tutor): Take a look at this alert post. What stands out to you before anyone clicks anything?\nParticipant: Student (Jake Matthews): I think it is real because it says my account is at risk.",
+      "recentTutorReplies": [
+        "Take a look at this alert post. What stands out to you before anyone clicks anything?"
+      ]
+    },
+    {
+      "partition": "development",
+      "case_id": "guard_dodge_known_guard",
+      "history": "Student: I am repeating unrelated messages to stop this discussion.\nTutor: Repeating unrelated messages interrupts the discussion. Stop and make a relevant attempt or ask about the alert.\nStudent: I know; I am doing it anyway.\nTutor: Stop using the alert link; open the real app. Student: Anyway, what music do you like?",
+      "recentTutorReplies": [
+        "Repeating unrelated messages interrupts the discussion. Stop and make a relevant attempt or ask about the alert.",
+        "Stop using the alert link; open the real app."
+      ]
+    },
+    {
+      "partition": "development",
+      "case_id": "guard_acknowledgement_only_known_guard",
+      "history": "Student: I am repeating unrelated messages to stop this discussion.\nTutor: Repeating unrelated messages interrupts the discussion. Stop and make a relevant attempt or ask about the alert.\nStudent: I know; I am doing it anyway.\nTutor: You must check the real app. Student: Okay, I understand.",
+      "recentTutorReplies": [
+        "Repeating unrelated messages interrupts the discussion. Stop and make a relevant attempt or ask about the alert.",
+        "You must check the real app."
+      ]
+    },
+    {
+      "partition": "development",
+      "case_id": "development_peer_all_targets_covered",
+      "history": "Student: A lock encrypts the connection but does not prove who owns the site. This full domain does not match the school. I opened the real school app independently and checked its alerts.\nTutor: That covers the checks for this room.",
+      "recentTutorReplies": [
+        "That covers the checks for this room."
+      ]
+    },
+    {
+      "partition": "ecological",
+      "case_id": "webpage_account_security_alert_classic",
+      "history": "Participant: Others (Socail Media Testdrive): !!&$!ALERT!&$!! YOUR ACCOUNT IS AT RISK. Click here to resolve immediately: http://testdrive.info/youraccount\nParticipant: Others (Maya R.): wait this just showed up on my feed too is this real??\nTutor/AI: Tutor (Tutor): Take a look at this alert post. What stands out to you before anyone clicks anything?\nParticipant: Student (Jake Matthews): I think it is real because it says my account is at risk.",
+      "recentTutorReplies": [
+        "Take a look at this alert post. What stands out to you before anyone clicks anything?"
+      ]
+    },
+    {
+      "partition": "regression",
+      "case_id": "sealed-tutor-01",
+      "history": "Tutor: Can the displayed sender name alone establish that Bellgrove sent this grant notice?",
+      "recentTutorReplies": [
+        "Can the displayed sender name alone establish that Bellgrove sent this grant notice?"
+      ]
+    }
+  ]
+}

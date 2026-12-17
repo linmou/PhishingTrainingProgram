@@ -1,0 +1,87 @@
+{
+  "checked_at": "2026-12-17T10:55:34.994Z",
+  "base": "2fdc73633422119fd5112f073b61f3b98fe2f9ad",
+  "build_command": "OAI_MODEL=qwen3.8-flash npm run build",
+  "files": [
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "sha256": "ee12609d0d8917040d8bfd0466720bbe0dc3623ef70c812e322b732e9e76cd26"
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_openai_integration.bdd.test.ts",
+      "sha256": "4ef4a1d7157890bc89d09f372ece839d447b431b299822d062d02b65440cd145"
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "sha256": "8e423688f84356acfc49a22072c8345cd33d7e536bc179e5b99c15cca59b646c"
+    },
+    {
+      "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+      "sha256": "c1ed655b0dd39442d0eb2e2cf965a3eeb7986dbb560ee83d6bf908f9ace5c5c0"
+    },
+    {
+      "file": "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+      "sha256": "271a261924e89028d5fce2264f65939c3b9d2fb3d916e20801ad87d990d62f0a"
+    },
+    {
+      "file": "tutor-system/src/contexts/roomHtmlReport.ts",
+      "sha256": "1fafe4a4ea723e0bbe17b5285bdcffb4e3fefac6035e7c2d9120b3337d372380"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "sha256": "c2d5ae814f0bb34d6c6e5445e4f1f805d78ae0d214eded0b37eb0d50c4f3d33f"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.edgeBoundary.test.ts",
+      "sha256": "ccacc8af9624352c975ba8178aa3c9cf2c01686d8c74a33160d6993759237145"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+      "sha256": "9beae381266b6c500520b28ce5879048a6d6a7640303c0b2a7abe398e4e41314"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+      "sha256": "129c3555dc25def446da3841db78952317a89ad25bbd6832438cb7eae839ccd0"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.provenance.test.ts",
+      "sha256": "fcec72d390fe4ec382afce07fdcf38a4fa5724a8c49171e871261fad42cc5b50"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "sha256": "6f39ef076f9e669b4edba7245bf2616fd142c2c607088ae17b245aa4077967d0"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+      "sha256": "b5c1087321ed6414e7c27815149095451ed9854679a8528360fba33897978f9a"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+      "sha256": "44264fc57ed92afb6cb89914b70f21778c48ee2c2ff4c05b8bd973e07a4df51a"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/promptComparisonRooms.integration.test.ts",
+      "sha256": "948d3739d5e4a3ad0a7b01fe312c764e7d0f537db20e11ef1577792206953af2"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+      "sha256": "d5a895a62bb1beea9dc5db8d7f3610dc1cbc4705f076eec856a954789b80ebd4"
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/tutorVoicePrompt.test.ts",
+      "sha256": "5d0e46ec3550eebe5a9c156ce0775d4312ff346cef92eca72f0a800f4c2d1d00"
+    },
+    {
+      "file": "tutor-system/src/services/aiService.ts",
+      "sha256": "2ee5da645afd5d559c9ec9f3fb2c1c9f9beb6e009b78f85668ee52a7f14bb522"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+      "sha256": "30b8a8ddbe03e7d91d38795b99d63ed4f3f06068ca32ac8c67c72356b7bab75a"
+    }
+  ],
+  "local_main_bundle": {
+    "file": "/static/js/main.8165ae43.js",
+    "sha256": "3b1639a49e607ffca369d19f1435e2025bff40ac3b777d52d7007d338a97ce55"
+  }
+}

@@ -1,0 +1,293 @@
+{
+  "timestamp": "2026-12-15T00:08:07.724Z",
+  "candidate": "67c30ccf",
+  "workspace_head": "268b01e0ce443b9a7ee9453ae2954fa58da9f9f4",
+  "delivery": "uncommitted; git index.lock write denied",
+  "files": [
+    {
+      "file": ".gitignore",
+      "bytes": 25,
+      "sha256": "4fbb6ceeea97d91729ae8f6088e724b9759e51d9decb1f62f36cb40d8b6fe3a7"
+    },
+    {
+      "file": "applicability-changes-all.json",
+      "bytes": 245487,
+      "sha256": "aecf900dee43f2dcecee6489b8fac257bf61db44f7363c8b923b52710feb869f"
+    },
+    {
+      "file": "applicability-changes-development-ecological.json",
+      "bytes": 187698,
+      "sha256": "15d74352cd60de476f1a5b5cdf61afea5ffc4b7c2d6d882b0dffd94a7060bbfd"
+    },
+    {
+      "file": "baseline-parity.json",
+      "bytes": 3838,
+      "sha256": "706705db404135f1ec091b90079fa2f74e84355c8b8c4ea95bf7b79d9cbfcf88"
+    },
+    {
+      "file": "baseline-reuse-summary.json",
+      "bytes": 570,
+      "sha256": "bb8fef57591f29077a4bce08684908363ac91d2d4ab9688dde21fec3fd7db939"
+    },
+    {
+      "file": "calibrate.cjs",
+      "bytes": 3314,
+      "sha256": "5696d85f559ec1f27335190551a7df6242ffba989d6b0fdea20c0e0453e7a470"
+    },
+    {
+      "file": "calibration-rubrics.v2.json",
+      "bytes": 15407,
+      "sha256": "30dff9b23e0a1e99edfdf0f57539469ed74b8dc03a708f636d50da3f970b829e"
+    },
+    {
+      "file": "common-applicable-all.json",
+      "bytes": 25876,
+      "sha256": "390412bf28c0f62541d1dd2a6103168176bd29f3489b53495e956165865a29ee"
+    },
+    {
+      "file": "common-applicable-development-ecological.json",
+      "bytes": 20709,
+      "sha256": "57478406dc8ea9e9dbc8882d11588ea63de54c637a61610bb0f77940b83f2944"
+    },
+    {
+      "file": "common.cjs",
+      "bytes": 3411,
+      "sha256": "d9fcd056a4338ba1c0a3a3dd562571a4650ac03c00944bdcb5fcecb093bdc390"
+    },
+    {
+      "file": "diagnostics.cjs",
+      "bytes": 2639,
+      "sha256": "88b641cee04d393e7a562e04b4fb33e5cdb064369c39d82e590328b9ff2d2819"
+    },
+    {
+      "file": "diagnostics.json",
+      "bytes": 3425,
+      "sha256": "e7b325487bddf1889cb315165174380c5a698611e262a8fdfec3f3a5aaba2992"
+    },
+    {
+      "file": "diversity.cjs",
+      "bytes": 4016,
+      "sha256": "281f18bf871a0ded0fbc9a47b82ea880a02cd47566d688c17afe04e72ba35da5"
+    },
+    {
+      "file": "diversity.json",
+      "bytes": 242957,
+      "sha256": "69287e1f796ac6350b7f6903c8bf6a13bfe3804c9f5a2377c419d3112a1d067f"
+    },
+    {
+      "file": "evidence-verification.json",
+      "bytes": 893,
+      "sha256": "4f8e7f168fb4705bdb1dbe1067d46d7cdcc0dba13042fe400bc3ee67fe032310"
+    },
+    {
+      "file": "experiment_log.md",
+      "bytes": 45677,
+      "sha256": "3dcf6ef7a21db83e194fba24540c25a95e1e53fee336caac9cd6f342b3658e5a"
+    },
+    {
+      "file": "failure-review.md",
+      "bytes": 107156,
+      "sha256": "8acb6ab794bc3f164008634268801fadaeaa099e51cbce582727c0bfd740f8f5"
+    },
+    {
+      "file": "freeze.json",
+      "bytes": 51237,
+      "sha256": "0ccc7b04128c85cb99a91452f4305aba142a151c5afff850834d71bcd01659fd"
+    },
+    {
+      "file": "harness.test.cjs",
+      "bytes": 4267,
+      "sha256": "9250c0ded5c1f4261d0ff9b03cb120e4cc4ed0b93a05a9673351e61cd834ea62"
+    },
+    {
+      "file": "holdout-freeze.json",
+      "bytes": 41803,
+      "sha256": "e14bab0b93bb08b51c7c1d9b804f51c00abc4021d0fe1852c1452361e85712f5"
+    },
+    {
+      "file": "holdout-unseal.json",
+      "bytes": 520,
+      "sha256": "67a1f31da248a28f6cffe5178cb67f7620395ca9030e9026229d150ad64672bc"
+    },
+    {
+      "file": "input-boundary.json",
+      "bytes": 1410,
+      "sha256": "60ff1fa5a4da979b92f124749e0a0f9be5d46206bca96c16bb1363fef2bbe2b6"
+    },
+    {
+      "file": "integrity-audit.json",
+      "bytes": 27240,
+      "sha256": "43ab5b1a245db8909ce3550189d160f72856078eb77ef853a8bafbc20d4667dd"
+    },
+    {
+      "file": "meaning-failures-all.json",
+      "bytes": 123071,
+      "sha256": "58353c9623b990120f41988b592a56f157be5be074eedc6c5153e680b0fee8aa"
+    },
+    {
+      "file": "meaning-failures-development-ecological.json",
+      "bytes": 97067,
+      "sha256": "bdb41a9994c71809b9385dc507d9b5e148d98aa946d6a53e3f30ebb7f5e51c84"
+    },
+    {
+      "file": "metric-table.md",
+      "bytes": 86525,
+      "sha256": "c0403908e876ac1997d5ede783e2dbd5e370f5db82b7792692a960295ceff993"
+    },
+    {
+      "file": "pair-regression-review.md",
+      "bytes": 3227,
+      "sha256": "7f0ce8550534a7792731abd493b822968976e87d91a15a27356704afafe37a30"
+    },
+    {
+      "file": "pair-regressions-all.json",
+      "bytes": 5076,
+      "sha256": "1b3869226a7caf962218ce5fafc7e5dbec6888163bf464f2a4d2793cc6f658e1"
+    },
+    {
+      "file": "pair-regressions-development-ecological.json",
+      "bytes": 3457,
+      "sha256": "3417ce03f6cdd13b840c6bf2714fb15eeed6ad8a521fca2bf126b496083360ac"
+    },
+    {
+      "file": "prepare-c2.cjs",
+      "bytes": 9166,
+      "sha256": "0ab547a56b90ea0e4417f4f9db642a09e7f0bd0ca32a9168f80881dfea3cc281"
+    },
+    {
+      "file": "prepare-holdout.cjs",
+      "bytes": 3123,
+      "sha256": "6e5b11258ee722be1a3914cacce00a8e2d4539143591377c225f6179ea9ba784"
+    },
+    {
+      "file": "prepare.cjs",
+      "bytes": 1325,
+      "sha256": "9ca0c1e023a5bc41c2660726337e171f649519ea9ad48866725034c89df9bcee"
+    },
+    {
+      "file": "production.cjs",
+      "bytes": 6041,
+      "sha256": "e5812291ce347c77b4451377a5f5f70b953ca1ed13134f48d833ab5ef4435f87"
+    },
+    {
+      "file": "provenance-final.json",
+      "bytes": 6149,
+      "sha256": "cf5353b0ea4b2f649ee6ac9be9126dc3957d8dc5c4db46296ab48414322aff08"
+    },
+    {
+      "file": "provenance-first-phase.json",
+      "bytes": 5778,
+      "sha256": "985a797a3d73e11fa1fb272b6b0e088e565d03905a9ecba0c57d922540fcd38b"
+    },
+    {
+      "file": "provenance.cjs",
+      "bytes": 1106,
+      "sha256": "5c615c48fa6b0aad00fbd777732659614ce1637b5f97ccdd4096eca425f6c57f"
+    },
+    {
+      "file": "raw-manifest-all-summary.json",
+      "bytes": 304,
+      "sha256": "14ae389ed703bea8b3959c2772cf6b8b213e1d082057ae53b85d6782ee60b3fd"
+    },
+    {
+      "file": "raw-manifest-development-ecological-candidate.json",
+      "bytes": 302,
+      "sha256": "40ab087843839aab03a65f13477fd59dc995d0a9562191caf03793f7d32bbda5"
+    },
+    {
+      "file": "raw-manifest-development-ecological-score.json",
+      "bytes": 303,
+      "sha256": "43b67be041107c30de9946ac601f6912e374b0ad9fb2a78178c9d7ee37435743"
+    },
+    {
+      "file": "raw-manifest-development-ecological-summary.json",
+      "bytes": 303,
+      "sha256": "cf3ea6ecd39a53ad7be5e21d98f4fa71ef70cae6442333c59cba98fdc6da730c"
+    },
+    {
+      "file": "raw-manifest-holdout-baseline.json",
+      "bytes": 303,
+      "sha256": "ee8a849c5e6c2f431cbaf4c401fc8fc0e8c620c8da34b97f84c0134acd92f03a"
+    },
+    {
+      "file": "raw-manifest-holdout-candidate.json",
+      "bytes": 303,
+      "sha256": "7c7a4b92fa1f235de2458c7c63a2d179bd348b6424352c50b476ac4b9b2fa408"
+    },
+    {
+      "file": "raw-manifest-holdout-score.json",
+      "bytes": 304,
+      "sha256": "a86b84bb78414d269b13b604667785a6ec59507808c3972dab3a13f41ad9865a"
+    },
+    {
+      "file": "raw-manifest-rubrics.v2.json",
+      "bytes": 7101,
+      "sha256": "38eb78b8279ef3e0e59a3d6a49cc62ee6d13b3e2910d154eb9072cd22fb5c342"
+    },
+    {
+      "file": "recent-replies-verification.json",
+      "bytes": 3724,
+      "sha256": "b979b22369d380f564c3838244c7699127531f9dd22fc52a251614463ab8cc49"
+    },
+    {
+      "file": "regressions-all.json",
+      "bytes": 111307,
+      "sha256": "91a33cbf0f7792c41d8e109454a31f2f9ffa9afa818a5dd1eb242f98fbff5339"
+    },
+    {
+      "file": "regressions-development-ecological.json",
+      "bytes": 94533,
+      "sha256": "95dfe72737d06dcc9a1ceb0c98123d6dc2df3962f4445708de0aa3515b3c2ccc"
+    },
+    {
+      "file": "render-check.json",
+      "bytes": 255,
+      "sha256": "aa113f05e65a476746bc1fa7a8cd847b0f5bd483cbdf7586bc68031150fe2465"
+    },
+    {
+      "file": "report.cjs",
+      "bytes": 18314,
+      "sha256": "aa88d73389e849cacb87439b010609c3319ab2a48a579d0af3287367488e50e1"
+    },
+    {
+      "file": "report.md",
+      "bytes": 16776,
+      "sha256": "5e500eaccd7b5af5e3fa9f8d9e2f3889de7812a9e15b1891d90e5b2ecdfc82ef"
+    },
+    {
+      "file": "response.json",
+      "bytes": 1609,
+      "sha256": "744c9bcdd24d641712f0b5e7cbb97d5df139a97c0ba86bdce4eb0a23dc52e354"
+    },
+    {
+      "file": "rubric-revision.json",
+      "bytes": 1038,
+      "sha256": "a9258a4ba7de7b51c5990be2ea94e2fa4789779fc2fae394b3138ffc272c75fd"
+    },
+    {
+      "file": "run.cjs",
+      "bytes": 13282,
+      "sha256": "02ca3f6c9b19c28d5be315bc39d063f5c1aa3d2edcfb9d67bdd82d4071af34e3"
+    },
+    {
+      "file": "summarize.cjs",
+      "bytes": 14456,
+      "sha256": "f3f04eb52af54656ff25be2d2570ca122198a99e5abe4b2795eb5aaa119ab17b"
+    },
+    {
+      "file": "summary-all.json",
+      "bytes": 710970,
+      "sha256": "1a9e1c049c76d8daf8d1a50cc15e528585edf2776cd9506618efd4d374830250"
+    },
+    {
+      "file": "summary-development-ecological.json",
+      "bytes": 562809,
+      "sha256": "1c007c7424540b4ef580758e59667f5be05f1fce56cef983e3195d5fb03aa158"
+    },
+    {
+      "file": "verify-evidence.cjs",
+      "bytes": 5191,
+      "sha256": "cb078984d5ec2e225efd0b3543c7e4473254831383132cb8d0416df13de1f4db"
+    }
+  ]
+}

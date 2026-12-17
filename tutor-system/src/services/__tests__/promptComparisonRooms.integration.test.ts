@@ -51,14 +51,17 @@ describe('controlled prompt comparison integration', () => {
   it('sends phase 0 and refined prompt layers through ai-api with equal controls', async () => {
     const { supabase } = await import('../supabase');
     const invoke = supabase.functions.invoke as jest.Mock;
-    const content = JSON.stringify({
+    const decisionContent = JSON.stringify({
       reason: 'The learner stated a misconception.',
       decision: { guard_mode: false, instruction: 'correction' },
       response: 'Captured response',
     });
-    invoke.mockImplementation(async (_name, { body }) => ({ data: { content, model: 'qwen3.5-flash', finish_reason: 'stop',
+    invoke.mockImplementation(async (_name, { body }) => {
+      const content = invoke.mock.calls.length % 2 === 1 ? decisionContent : JSON.stringify({ response: 'Captured response' });
+      return { data: { content, model: 'qwen3.5-flash', finish_reason: 'stop',
       provenance_attempt: { request: { ...body, model: 'qwen3.5-flash' }, output: { choices: [{ message: { content }, finish_reason: 'stop' }] } },
-    }, error: null }));
+      }, error: null };
+    });
 
     const { TutorSuggestionService } = await import('../aiService');
     const options = {
@@ -71,9 +74,9 @@ describe('controlled prompt comparison integration', () => {
 
     expect(phase0Result).toMatchObject({ success: true, suggestion: 'Captured response' });
     expect(refinedResult).toMatchObject({ success: true, suggestion: 'Captured response' });
-    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(invoke).toHaveBeenCalledTimes(4);
     const phase0 = invoke.mock.calls[0][1].body;
-    const refined = invoke.mock.calls[1][1].body;
+    const refined = invoke.mock.calls[2][1].body;
     expect(phase0.temperature).toBe(0.3);
     expect(refined.temperature).toBe(phase0.temperature);
     expect(phase0.max_tokens).toBe(600);

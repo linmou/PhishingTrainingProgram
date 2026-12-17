@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-15T04:51:25Z",
+  "time_note": "Command start timestamps were not captured. Terminal results observed in this session.",
+  "jest": {
+    "command": "rtk proxy env OAI_MODEL=qwen3.8-flash CI=true npm test -- --watchAll=false src/services src/__tests__ src/contexts --silent",
+    "cwd": "tutor-system",
+    "exit_status": 0,
+    "suites_passed": 129,
+    "suites_skipped": 4,
+    "tests_passed": 1464,
+    "tests_skipped": 28,
+    "snapshots_passed": 1,
+    "duration_seconds": 15.17,
+    "warning": "A worker process failed to exit gracefully and was force exited; test command returned 0."
+  },
+  "premature_harness_check": {
+    "command": "rtk proxy env VOICE_ITERATION=i1 node --test evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+    "exit_status": 1,
+    "error": "ENOENT: raw/i1/raw/cases-development-ecological.json",
+    "cause": "Invoked before prepare.cjs had materialized the verified cases.",
+    "assertions_executed": 0,
+    "resolution": "Rerun after preparation."
+  }
+}

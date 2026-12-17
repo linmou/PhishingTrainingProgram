@@ -303,6 +303,12 @@ describe('Issue #145: deterministic checklist item ordering and KP numbering', (
       } }, error: null }));
     }
 
+    invoke.mockImplementationOnce(async (_name, { body }) => {
+      const content = JSON.stringify({ response: JSON.parse(body.messages[1].content).draft });
+      return { data: { content, provenance_attempt: { request: { ...body, model: 'qwen3.8-flash' },
+        output: { choices: [{ message: { content }, finish_reason: 'stop' }] } } }, error: null };
+    });
+
     const config = {
       id: 'config',
       room_id: '58112992-0dac-4b61-9d45-06139bffc0b0',
