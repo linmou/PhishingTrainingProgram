@@ -37,7 +37,7 @@ test('voices the successful decision once, preserves other fields and records bo
   const bodies = invoke.mock.calls.map(call => call[1].body);
   expect(bodies[1].messages).toEqual(buildTutorVoiceMessages({ draft: draft.response, guardMode: false,
     instruction: 'scaffolding', voice: 'adult', recentTutorReplies: [] }));
-  expect(bodies.map(body => body.temperature)).toEqual([0.3, 0.8]);
+  expect(bodies.map(body => body.temperature)).toEqual([0.3, 0.5]);
   bodies.forEach(body => expect(body).toMatchObject({ max_tokens: 600,
     enable_thinking: false, response_format: { type: 'json_object' } }));
   expect(invoke.mock.calls.map(call => call[0])).toEqual(['ai-api', 'ai-api']);
@@ -121,7 +121,7 @@ test.each(['not JSON', '{"response":"ok","extra":true}', 'truncated', 'AI_OUTPUT
   const result = await run();
   expect(result).toMatchObject({ success: true, suggestion: 'Repaired response.' });
   expect(invoke).toHaveBeenCalledTimes(3);
-  expect(invoke.mock.calls.map(call => call[1].body.temperature)).toEqual([0.3, 0.8, 0.8]);
+  expect(invoke.mock.calls.map(call => call[1].body.temperature)).toEqual([0.3, 0.5, 0.5]);
   const first = invoke.mock.calls[1][1].body.messages;
   const repaired = invoke.mock.calls[2][1].body.messages;
   expect(repaired).toEqual([first[0], { ...first[1], content: first[1].content + '\n\n' + TUTOR_VOICE_REPAIR_INSTRUCTION }]);

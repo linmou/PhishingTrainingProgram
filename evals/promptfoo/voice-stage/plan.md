@@ -1,10 +1,10 @@
 # Voice stage evaluation plan
 
-Intent: measure whether a separate voice call makes the learner's Peer/Adult choice recognizable without changing what the tutor decided to say, and accept it only on comparable baseline evidence.
+Intent: measure whether a separate voice call makes the learner's Peer/Adult choice recognizable without changing what the tutor decided to say, and record benchmark results and release decisions separately.
 
 Plan ID and status: `tutor_voice_stage_20261214`; draft, not frozen.
 Prepared: 2026-12-14. Source baseline: `2fdc7363` (`origin/no_sign_up`), branch `feat/tutor-voice-stage`.
-Evaluation record updated: 2026-12-14. Evaluated candidate: `67c30ccf`; results link added after frozen-source verification.
+Evaluation record updated: 2026-12-17. Release documentation baseline: `066c05e2`; owner-selected loop-2 i2 frozen at experiment baseline `779b93ce`.
 Requirements: [T05, T05.1, G03](../../../tutor-system/docs/ai-behaviors/tutor-behavior-specification.md) and the [voice stage contract](../../../tutor-system/docs/ai-behaviors/tutor-response-contract.md#voice-stage). Constitution `phishing_tutor_constitution 1.2`, unchanged. Hashes are pinned at freeze.
 Parent plan: [tutor behavior evaluation plan](../../../tutor-system/docs/ai-behaviors/tutor-behavior-evaluation-plan.md); shared rules: [evaluation contract](../../../.agents/skills/ai-behavior-design-eval/references/evaluation-contract.md).
 Experiment root: `evals/promptfoo/voice-stage/` (repository-relative, chosen by the caller for this increment; each run is a fresh dated child).
@@ -81,3 +81,9 @@ T01 and G01 are decision fields that the voice call does not touch; they are cop
 ## Executed candidate 2
 
 [Candidate-2 report](2026-12-14-voice-stage-eval-c2/report.md): 120 cases, 720 paired generations; voice discrimination 275/281, meaning preservation 588/720. Candidate rejected under the frozen gates. Eligible v2 holdout: 53/54 discrimination and 115/144 preservation. The report retains contested v2 praise judgments and the explicit prefix-free history boundary; current production context adapters can retain speaker labels. The frozen plan used for the run is the version at `67c30ccf`, before this results-only link was added.
+
+## Owner-selected i2 release
+
+[Second refinement report](2026-12-14-voice-iterations-2/report.md) and [i2 summary](2026-12-14-voice-iterations-2/i2-summary.json): meaning 673/720, protective meaning 85/92, Peer classmate voice 218/284, restructured Peer 246/284 and Adult 262/283, pairs 266/281, length 709/720; Guard byte-identical. Independent review identified 23 certainty/claim and 19 speech-act findings. Benchmark gates were not met. On 2026-12-17 the owner accepted that residual risk and directed shipment of loop-2 i2 exactly (specification decision 11); this is an owner override, not benchmark acceptance.
+
+Release factors: restored i2 prompt, voice temperature 0.5, unchanged decision temperature 0.3 and input boundary (draft, guard_mode, instruction, last two tutor replies). The owner authorized unsealing `tutor-v3-voice-sealed` after prompt freeze for baseline plus voice, Peer/Adult × one repetition. This run supplies release evidence only and does not tune or gate the selected prompt. Results are linked from the [release record](../../../tutor-system/docs/doc_update_record/documentation_update_record_v2026_12_17_tutor_voice_i2_release.md).
