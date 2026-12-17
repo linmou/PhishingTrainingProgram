@@ -2,7 +2,7 @@
 
 Intent: record exact i2 parity, verification, accepted risk and production delivery evidence.
 
-Updated: 2026-12-17. Baseline commit: `066c05e2`; integration base: `2fdc73633422119fd5112f073b61f3b98fe2f9ad` (`origin/no_sign_up`). Release owner: Codex in `feat/tutor-voice-stage`. Issue: [#159](https://github.com/linmou/PhishingTrainingProgram/issues/159). Status: verification in progress; PR, merge and production acceptance pending.
+Updated: 2026-12-17. Baseline commit: `066c05e2`; tested integration base: `2fdc73633422119fd5112f073b61f3b98fe2f9ad`. Release owner: Codex in `feat/tutor-voice-stage`. Issue: [#159](https://github.com/linmou/PhishingTrainingProgram/issues/159). PR: [#160](https://github.com/linmou/PhishingTrainingProgram/pull/160). Integrated release commit: `2e0cc242d56b490f34581f5077b32057f82538e1`, merged 2026-12-17 11:03:22 UTC. Status: **released — production bundle verified** at 11:05:16 UTC.
 
 Implementation commit: `3e9003f8e3b673325f58fe422cbf25b0a6ee9ef1`. [Manifest](../../../evals/promptfoo/voice-stage/release/artifact-manifest.json) pins all 19 changed frontend source/test artifacts and the successful local bundle. Runtime bytes remained unchanged after tests/build, holdout and debate. Nearest behavior, response, evaluation and suggestion-tracking docs were reviewed and updated before committing, with dates and source baseline IDs; both refinement records distinguish historical candidates from selected i2.
 
@@ -37,4 +37,14 @@ After the test-only lint repair, the repeated fully parallel suite encountered 1
 
 ## Delivery and recovery
 
-Before merge: pass Verify PR checks, resolve review findings, record tested source hashes and recheck deployed Edge compatibility/base drift. Production acceptance: fetch site/main JS bundle, verify distinctive i2 text and absence of old candidate-2 Peer text, correlate Render deployment with merge commit. Record issue/PR/merge and bundle hashes here. Keep issue open until this succeeds. No live suggestion smoke is planned if it requires production data writes. Recovery owner remains Codex; a production failure requires a corrective PR and renewed affected verification.
+Merge gate: candidate `49c20365461bdab4c7946980b3e703f40a0ae3eb` passed [Verify PR run 50036716196](https://github.com/linmou/PhishingTrainingProgram/actions/runs/50036716196): isolation-harness, frontend-jest and frontend-build all succeeded. Automatic Codex code and security reviews completed on that head with no posted findings or unresolved inline threads. The base remained `2fdc7363`; all 19 committed source/test hashes matched the tested manifest. The merge retained identical frontend source/package artifacts (`git diff --exit-code 49c20365 HEAD -- tutor-system/src tutor-system/package.json tutor-system/package-lock.json` exited 0), so existing behavior evidence remains valid.
+
+Render deployment `dep-dchs2v3ncjis73f0jhpg` for integrated commit `2e0cc242d56b490f34581f5077b32057f82538e1` became **live** at 2026-12-17 11:05:03 UTC. `verify-deployment.cjs` exited 0 at 11:05:16 UTC: production site and main bundle both HTTP 200; all four distinctive i2 policy/Peer/variation/Guard markers present; old candidate-2 Peer phrase absent. [Machine-readable evidence](../../../evals/promptfoo/voice-stage/release/deployment-verification.json).
+
+- Site: https://phishingtrainingprogram.onrender.com
+- Bundle: https://phishingtrainingprogram.onrender.com/static/js/main.ccca5f14.js (730,048 bytes).
+- Bundle SHA-256: `c8c7f29e3238e3df2e7b70a06cd75049a1c2d86ef4ffdbf27ee1053ede30085f`.
+- HTML SHA-256: `37a6f814c38276b7d9c7c6792f58a7d27291bc1c1ef85faa67bef645b78fd01d`.
+- An earlier check while Render was building correctly still saw the previous bundle; that observation is retained locally in `release/raw/deployment-during-build.json` and is superseded by live verification.
+
+Production acceptance is the requested deployed-artifact check, correlated with Render's exact merge commit. No live tutor-suggestion smoke was performed; end-to-end hosted model behavior is not claimed verified. No database/Edge/fixture mutations were made and no hosted test data needed cleanup. Raw evaluation/deployment evidence, build logs, managed review tools and audits remain local/ignored. Issue #159 may now be closed. Recovery owner remains Codex; a later production failure requires a corrective PR and renewed affected verification.
