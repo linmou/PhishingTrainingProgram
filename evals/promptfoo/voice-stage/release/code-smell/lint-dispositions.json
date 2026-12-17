@@ -1,0 +1,214 @@
+{
+  "findings": [
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 240,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 240,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 360,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 363,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 513,
+      "rule": "react-hooks/rules-of-hooks",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 539,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 540,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "line": 541,
+      "rule": "testing-library/no-node-access",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "line": 156,
+      "rule": "testing-library/prefer-find-by",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "line": 208,
+      "rule": "no-loop-func",
+      "severity": 1,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "line": 209,
+      "rule": "no-loop-func",
+      "severity": 1,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "line": 214,
+      "rule": "no-loop-func",
+      "severity": 1,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+      "line": 276,
+      "rule": "testing-library/render-result-naming-convention",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "line": 15,
+      "rule": "import/first",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "line": 16,
+      "rule": "import/first",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "line": 17,
+      "rule": "import/first",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 349,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 350,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 351,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 352,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 354,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 355,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 356,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 358,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 359,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 360,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 361,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "line": 362,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": true
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+      "line": 156,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": false
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+      "line": 172,
+      "rule": "jest/no-conditional-expect",
+      "severity": 2,
+      "same_line_in_base": false
+    }
+  ]
+}

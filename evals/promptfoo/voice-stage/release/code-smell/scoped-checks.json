@@ -1,0 +1,1611 @@
+{
+  "base": "2fdc73633422119fd5112f073b61f3b98fe2f9ad",
+  "head": "066c05e20869fe16d249a1f32e1e4387aeff3c21",
+  "scope": "all changed and untracked runtime/test scripts versus local origin/no_sign_up, excluding review outputs",
+  "gitleaks_command": [
+    "rtk",
+    "proxy",
+    "gitleaks",
+    "stdin",
+    "--no-banner",
+    "--redact=100",
+    "--report-format",
+    "json",
+    "--report-path",
+    "/dev/stdout",
+    "--log-level",
+    "error"
+  ],
+  "gitleaks_input": "Each complete scoped code file separately; no environment files or history.",
+  "files": [
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+      "sha256": "403019bdc5e3f41e5bdf9cbd190e6f04fd01ff6b704197e4dccbfe7770cefc72",
+      "lines": 72,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs",
+      "sha256": "df2354a796d6d34f5fa8653511c7ecbeefa61a7554f521e2a16333d3f0669844",
+      "lines": 52,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/harness.test.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/package-review.cjs",
+      "sha256": "fd0dd318433f87566d60a5e34a6ed2627a37709e540f9bf52b786522fe0e3d94",
+      "lines": 31,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/package-review.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/prepare.cjs",
+      "sha256": "905c444e5e16069f8177a803a3f3cbcde992cbc9196882f08cae09a9acd382f4",
+      "lines": 65,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/prepare.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+      "sha256": "e5812291ce347c77b4451377a5f5f70b953ca1ed13134f48d833ab5ef4435f87",
+      "lines": 77,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/report-data.cjs",
+      "sha256": "68941919fb874cb87d1ecf1228baf6fe626bf98a707517339f4cd061c6b55aa1",
+      "lines": 150,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/report-data.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/restructured.py",
+      "sha256": "c41cf851955c5b7b4c505647719b551aa060496cbe9a55713df9a0120c3bd4c4",
+      "lines": 73,
+      "syntax": {
+        "exit_code": 0,
+        "tool": "python ast.parse"
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+      "sha256": "48dc3e486dcb28ec8cf5d5bc416171647e0de31873e70ad3cb106d546a1e8e71",
+      "lines": 181,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/runner-repair.test.cjs",
+      "sha256": "c682d350fb38382b5bebe73340c2615c3d68ad06b0ad432bb6fba2b39b2a2c4c",
+      "lines": 86,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/runner-repair.test.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs",
+      "sha256": "e06fbeda0fbb232ed17b9f4140f144479e0799dc52828ff2a0f312bc298bb934",
+      "lines": 115,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/summarize.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/test_restructured.py",
+      "sha256": "812a3fac16c37c812903cc8083d6be4c372f5acd989f0e5a608b71ae17077197",
+      "lines": 58,
+      "syntax": {
+        "exit_code": 0,
+        "tool": "python ast.parse"
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-i2.cjs",
+      "sha256": "025543e35d7f4e56768282533c6e4dd3e8652ec79ad9850fb350a6a6939683e7",
+      "lines": 23,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-i2.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-types.cjs",
+      "sha256": "78120bdd287d88650a9ba4cd90f431335a5479e063328aed6eece8e002450bb0",
+      "lines": 31,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/verify-types.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/common.cjs",
+      "sha256": "403019bdc5e3f41e5bdf9cbd190e6f04fd01ff6b704197e4dccbfe7770cefc72",
+      "lines": 72,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/common.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/harness.test.cjs",
+      "sha256": "df2354a796d6d34f5fa8653511c7ecbeefa61a7554f521e2a16333d3f0669844",
+      "lines": 52,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/harness.test.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prepare.cjs",
+      "sha256": "45d491743b81dde6a88727ecd2b8e5a054fbcd70c02d93983881b720aeedaa84",
+      "lines": 51,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prepare.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/production.cjs",
+      "sha256": "e5812291ce347c77b4451377a5f5f70b953ca1ed13134f48d833ab5ef4435f87",
+      "lines": 77,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/production.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prompt-diff.cjs",
+      "sha256": "a46dcd8e6b35bd0bc9b93c8edbb4bc87a7e9066f8d539a2b9dc211627b18cd83",
+      "lines": 22,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/prompt-diff.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/review-edits.cjs",
+      "sha256": "24a84674e6b5c2a3268158798072839af4c56a7b4d7c83c63a937cbc98ee6d8a",
+      "lines": 38,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/review-edits.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs",
+      "sha256": "ae60649a587fce64d0c842bb6012beb0255e733e0ef158b4d206165bd15dc652",
+      "lines": 159,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/run.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs",
+      "sha256": "6f24f2cc1daaae6ac27e16fecb6bbcca9e78d02e75c98c8ee1365935f751788c",
+      "lines": 61,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/summarize.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/supplement.cjs",
+      "sha256": "3795ad40b8a9b77908748d43005a0c5d2926aad908d03987b55a2f52aec5c61a",
+      "lines": 28,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/supplement.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/verify-types.cjs",
+      "sha256": "44219d9cdb67c75c4bf814df0f22fe0c24e2bc531fc6b993d758a5fd9a9efdc1",
+      "lines": 31,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-iterations/verify-types.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs",
+      "sha256": "5696d85f559ec1f27335190551a7df6242ffba989d6b0fdea20c0e0453e7a470",
+      "lines": 39,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/calibrate.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs",
+      "sha256": "d9fcd056a4338ba1c0a3a3dd562571a4650ac03c00944bdcb5fcecb093bdc390",
+      "lines": 71,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/common.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diagnostics.cjs",
+      "sha256": "88b641cee04d393e7a562e04b4fb33e5cdb064369c39d82e590328b9ff2d2819",
+      "lines": 28,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diagnostics.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diversity.cjs",
+      "sha256": "281f18bf871a0ded0fbc9a47b82ea880a02cd47566d688c17afe04e72ba35da5",
+      "lines": 37,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/diversity.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs",
+      "sha256": "9250c0ded5c1f4261d0ff9b03cb120e4cc4ed0b93a05a9673351e61cd834ea62",
+      "lines": 61,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/harness.test.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-c2.cjs",
+      "sha256": "0ab547a56b90ea0e4417f4f9db642a09e7f0bd0ca32a9168f80881dfea3cc281",
+      "lines": 85,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-c2.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-holdout.cjs",
+      "sha256": "6e5b11258ee722be1a3914cacce00a8e2d4539143591377c225f6179ea9ba784",
+      "lines": 41,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare-holdout.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare.cjs",
+      "sha256": "9ca0c1e023a5bc41c2660726337e171f649519ea9ad48866725034c89df9bcee",
+      "lines": 19,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/prepare.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/production.cjs",
+      "sha256": "e5812291ce347c77b4451377a5f5f70b953ca1ed13134f48d833ab5ef4435f87",
+      "lines": 77,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/production.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance.cjs",
+      "sha256": "5c615c48fa6b0aad00fbd777732659614ce1637b5f97ccdd4096eca425f6c57f",
+      "lines": 14,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/provenance.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/report.cjs",
+      "sha256": "aa88d73389e849cacb87439b010609c3319ab2a48a579d0af3287367488e50e1",
+      "lines": 73,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/report.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs",
+      "sha256": "02ca3f6c9b19c28d5be315bc39d063f5c1aa3d2edcfb9d67bdd82d4071af34e3",
+      "lines": 158,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/run.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs",
+      "sha256": "f3f04eb52af54656ff25be2d2570ca122198a99e5abe4b2795eb5aaa119ab17b",
+      "lines": 143,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/summarize.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs",
+      "sha256": "cb078984d5ec2e225efd0b3543c7e4473254831383132cb8d0416df13de1f4db",
+      "lines": 71,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval-c2/verify-evidence.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibrate.cjs",
+      "sha256": "dcc4242cfc95b95aa7851f5d91eadc1cb164488028c9586c9e8a0ec559ff295c",
+      "lines": 39,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/calibrate.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/common.cjs",
+      "sha256": "d9fcd056a4338ba1c0a3a3dd562571a4650ac03c00944bdcb5fcecb093bdc390",
+      "lines": 71,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/common.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/diagnostics.cjs",
+      "sha256": "88b641cee04d393e7a562e04b4fb33e5cdb064369c39d82e590328b9ff2d2819",
+      "lines": 28,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/diagnostics.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs",
+      "sha256": "d739c9bed620ef9a50bed518fc454b57a345c807c3a5f9d7001bed69a0db1ef2",
+      "lines": 56,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/harness.test.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare-holdout.cjs",
+      "sha256": "a88f12920a8d0d9e7dbdd2dbada31d601e174a2ff4d05ec292519a7be7dba84c",
+      "lines": 18,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare-holdout.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare.cjs",
+      "sha256": "b4f97516742be5c2450afe6514fef3decb934bf5fdafea9875a168bb4a1bc386",
+      "lines": 60,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/prepare.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs",
+      "sha256": "d998b0aa2e4dbfeacc1e65047e1d2786c5122aa8c248a80226633cb3e5324c66",
+      "lines": 60,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/production.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/provenance.cjs",
+      "sha256": "5c615c48fa6b0aad00fbd777732659614ce1637b5f97ccdd4096eca425f6c57f",
+      "lines": 14,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/provenance.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs",
+      "sha256": "1eac6b7242f9dcdf875ac68a92d9a02531239e43ab1d1c68a8a6dd2d766b3a69",
+      "lines": 154,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/run.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs",
+      "sha256": "3f7a7f89023088fda6fcb294bc7ba398888bede92b64f5f70986386a74fda98d",
+      "lines": 134,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/summarize.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs",
+      "sha256": "4be964d396a0684cbe3b8b6edd2cd7c63f2cea6cc8591ecedbc3728f844c0f2e",
+      "lines": 55,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/2026-12-14-voice-stage-eval/verify-evidence.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/calibrate-peer-authenticity.cjs",
+      "sha256": "e1abfa540ff4bc9d53c407421a3cfe9acd081099de1bd8fa0c8caf06be966656",
+      "lines": 28,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/calibrate-peer-authenticity.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/release/holdout/run.cjs",
+      "sha256": "17c3937368b413dc7a8d3fcdaf1dae057caad5a37db6135c5d4824cfc3786b59",
+      "lines": 122,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "--check",
+          "evals/promptfoo/voice-stage/release/holdout/run.cjs"
+        ]
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+      "sha256": "ee12609d0d8917040d8bfd0466720bbe0dc3623ef70c812e322b732e9e76cd26",
+      "lines": 616,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_openai_integration.bdd.test.ts",
+      "sha256": "4ef4a1d7157890bc89d09f372ece839d447b431b299822d062d02b65440cd145",
+      "lines": 137,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/__tests__/ai_openai_integration.bdd.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+      "sha256": "8e423688f84356acfc49a22072c8345cd33d7e536bc179e5b99c15cca59b646c",
+      "lines": 425,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+      "sha256": "c1ed655b0dd39442d0eb2e2cf965a3eeb7986dbb560ee83d6bf908f9ace5c5c0",
+      "lines": 637,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+      "sha256": "271a261924e89028d5fce2264f65939c3b9d2fb3d916e20801ad87d990d62f0a",
+      "lines": 279,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/contexts/roomHtmlReport.ts",
+      "sha256": "1fafe4a4ea723e0bbe17b5285bdcffb4e3fefac6035e7c2d9120b3337d372380",
+      "lines": 225,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/contexts/roomHtmlReport.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+      "sha256": "c2d5ae814f0bb34d6c6e5445e4f1f805d78ae0d214eded0b37eb0d50c4f3d33f",
+      "lines": 115,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.authFallback.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.edgeBoundary.test.ts",
+      "sha256": "ccacc8af9624352c975ba8178aa3c9cf2c01686d8c74a33160d6993759237145",
+      "lines": 154,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.edgeBoundary.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+      "sha256": "9beae381266b6c500520b28ce5879048a6d6a7640303c0b2a7abe398e4e41314",
+      "lines": 396,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.guardMode.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+      "sha256": "129c3555dc25def446da3841db78952317a89ad25bbd6832438cb7eae839ccd0",
+      "lines": 208,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.provenance.test.ts",
+      "sha256": "fcec72d390fe4ec382afce07fdcf38a4fa5724a8c49171e871261fad42cc5b50",
+      "lines": 84,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.provenance.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+      "sha256": "6f39ef076f9e669b4edba7245bf2616fd142c2c607088ae17b245aa4077967d0",
+      "lines": 383,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+      "sha256": "5f2c6f523c2ea315ad83f2369ee93a5773295cb75800aa76d59d2a14860b05f6",
+      "lines": 174,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+      "sha256": "44264fc57ed92afb6cb89914b70f21778c48ee2c2ff4c05b8bd973e07a4df51a",
+      "lines": 363,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/promptComparisonRooms.integration.test.ts",
+      "sha256": "948d3739d5e4a3ad0a7b01fe312c764e7d0f537db20e11ef1577792206953af2",
+      "lines": 121,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/promptComparisonRooms.integration.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+      "sha256": "d5a895a62bb1beea9dc5db8d7f3610dc1cbc4705f076eec856a954789b80ebd4",
+      "lines": 94,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/qwenPromptBrevity.integration.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/__tests__/tutorVoicePrompt.test.ts",
+      "sha256": "5d0e46ec3550eebe5a9c156ce0775d4312ff346cef92eca72f0a800f4c2d1d00",
+      "lines": 34,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/__tests__/tutorVoicePrompt.test.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/aiService.ts",
+      "sha256": "2ee5da645afd5d559c9ec9f3fb2c1c9f9beb6e009b78f85668ee52a7f14bb522",
+      "lines": 1572,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/aiService.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    },
+    {
+      "file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+      "sha256": "30b8a8ddbe03e7d91d38795b99d63ed4f3f06068ca32ac8c67c72356b7bab75a",
+      "lines": 58,
+      "syntax": {
+        "exit_code": 0,
+        "command": [
+          "rtk",
+          "proxy",
+          "node",
+          "-e",
+          "const fs=require('node:fs');const ts=require(process.argv[1]);const f=process.argv[2];const sf=ts.createSourceFile(f,fs.readFileSync(f,'utf8'),ts.ScriptTarget.Latest,true);console.log(JSON.stringify({version:ts.version,diagnostics:sf.parseDiagnostics.map(d=>({code:d.code,line:sf.getLineAndCharacterOfPosition(d.start).line+1}))}));process.exitCode=sf.parseDiagnostics.length?1:0;",
+          "/Users/admin/.npm/_npx/cd53aabf71f3f793/node_modules/typescript/lib/typescript.js",
+          "tutor-system/src/services/prompts/tutorVoicePrompt.ts"
+        ],
+        "version": "4.9.5",
+        "diagnostics": []
+      },
+      "gitleaks": {
+        "exit_code": 1,
+        "findings": [],
+        "report_sanitization": "Only RuleID and line numbers retained; no Match, Secret or source snippets.",
+        "status": "failed",
+        "error": "Report path is not writable: /dev/stdout"
+      }
+    }
+  ],
+  "counts": {
+    "files": 69,
+    "syntax_failures": 0,
+    "secret_findings": null,
+    "gitleaks_errors": 69
+  },
+  "gitleaks_status": "failed: /dev/stdout report destination is not writable; no clean-scan conclusion"
+}

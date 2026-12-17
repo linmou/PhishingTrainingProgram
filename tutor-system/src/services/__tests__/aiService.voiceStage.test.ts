@@ -153,7 +153,8 @@ test.each(['provider', 'network', 'missing provenance'])('propagates %s voice fa
     : failure === 'provider' ? 'AI_PROVIDER_ERROR' : expect.stringContaining('provenance is missing') });
   expect(invoke).toHaveBeenCalledTimes(2);
   expect(result.generation_provenance.attempts[0].error).toBeUndefined();
-  if (failure === 'provider') expect(result.generation_provenance.attempts[1]).toMatchObject({ stage: 'voice', error: 'AI_PROVIDER_ERROR' });
+  expect(result.generation_provenance.attempts[1]).toEqual(failure === 'provider'
+    ? expect.objectContaining({ stage: 'voice', error: 'AI_PROVIDER_ERROR' }) : undefined);
 });
 
 test.each(['consolidation', null])('voices only the final gate-continuation draft for instruction %p', async instruction => {
@@ -168,7 +169,6 @@ test.each(['consolidation', null])('voices only the final gate-continuation draf
   expect(invoke).toHaveBeenCalledTimes(4);
   const input = JSON.parse(invoke.mock.calls[3][1].body.messages[1].content);
   expect(input.instruction).toBe(instruction === null ? 'scaffolding' : 'consolidation');
-  expect(input.draft).toEqual(expect.any(String));
-  if (instruction === 'consolidation') expect(input.draft).toBe(draft.response);
+  expect(input.draft).toEqual(instruction === 'consolidation' ? draft.response : expect.any(String));
   expect(result.generation_provenance.attempts.map(attempt => attempt.stage)).toEqual(['decision', 'decision', 'decision', 'voice']);
 });

@@ -1,0 +1,34 @@
+{
+  "started_at": "2026-12-17T10:50:55.176Z",
+  "ended_at": "2026-12-17T10:55:04.437Z",
+  "base": "2fdc73633422119fd5112f073b61f3b98fe2f9ad",
+  "command": "npx tsc --noEmit -p .",
+  "exit_status": 2,
+  "current": 427,
+  "baseline": 428,
+  "new_diagnostics": [],
+  "removed_diagnostics": [
+    "{\"file\":\"src/__tests__/ai_openai_integration.bdd.test.ts\",\"code\":2741,\"message\":\"Property 'timestamp' is missing in type '{ role: \\\"user\\\"; content: string; }' but required in type 'AIContextMessage'.\"}"
+  ],
+  "overlay_files": [
+    "tutor-system/src/__tests__/ai_assistant.bdd.test.tsx",
+    "tutor-system/src/__tests__/ai_openai_integration.bdd.test.ts",
+    "tutor-system/src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+    "tutor-system/src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+    "tutor-system/src/contexts/__tests__/roomHtmlReport.test.ts",
+    "tutor-system/src/contexts/roomHtmlReport.ts",
+    "tutor-system/src/services/__tests__/aiService.authFallback.test.ts",
+    "tutor-system/src/services/__tests__/aiService.edgeBoundary.test.ts",
+    "tutor-system/src/services/__tests__/aiService.guardMode.test.ts",
+    "tutor-system/src/services/__tests__/aiService.multiAgentRequired.test.ts",
+    "tutor-system/src/services/__tests__/aiService.provenance.test.ts",
+    "tutor-system/src/services/__tests__/aiService.requestOwnership.test.ts",
+    "tutor-system/src/services/__tests__/aiService.voiceStage.test.ts",
+    "tutor-system/src/services/__tests__/checklistOrdering.regression.test.ts",
+    "tutor-system/src/services/__tests__/promptComparisonRooms.integration.test.ts",
+    "tutor-system/src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+    "tutor-system/src/services/__tests__/tutorVoicePrompt.test.ts",
+    "tutor-system/src/services/aiService.ts",
+    "tutor-system/src/services/prompts/tutorVoicePrompt.ts"
+  ]
+}

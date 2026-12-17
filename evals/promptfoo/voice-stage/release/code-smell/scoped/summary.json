@@ -1,0 +1,1269 @@
+{
+  "coverage": {
+    "complete": false,
+    "categories": {
+      "complexity": "covered",
+      "dead_code": "partial",
+      "static_safety": "partial",
+      "duplication": "covered",
+      "production_reachability": "unavailable",
+      "coupling": "unavailable",
+      "behavioral_redundancy": "partial",
+      "dependency_health": "partial",
+      "security": "failed",
+      "data_access": "covered"
+    }
+  },
+  "behavioral_redundancy": {
+    "status": "partial",
+    "detector": "typescript-compiler-api",
+    "analysis_scope": "package",
+    "scanned_files": 172,
+    "omissions": {
+      "file_limit": 0,
+      "parse_errors": [],
+      "unresolved_relative_imports": [
+        {
+          "file": "src/types/assessment.ts",
+          "module": "./learningProgress.ts"
+        },
+        {
+          "file": "src/services/assessmentRendering.ts",
+          "module": "../types/assessment.ts"
+        },
+        {
+          "file": "src/services/assessmentValidation.ts",
+          "module": "./assessmentRendering.ts"
+        },
+        {
+          "file": "src/services/ecologicalTutorCall.ts",
+          "module": "../types/index.ts"
+        },
+        {
+          "file": "src/services/ecologicalTutorCall.ts",
+          "module": "../types/checklist.ts"
+        },
+        {
+          "file": "src/services/ecologicalTutorCall.ts",
+          "module": "./prompts/activeTutorAgentPrompt.ts"
+        },
+        {
+          "file": "src/services/ecologicalTutorCall.ts",
+          "module": "../contexts/assessmentCondition.ts"
+        },
+        {
+          "file": "src/services/assessmentAnswerParser.ts",
+          "module": "../types/assessment.ts"
+        },
+        {
+          "file": "src/services/assessmentGrading.ts",
+          "module": "../types/assessment.ts"
+        },
+        {
+          "file": "src/services/learningProgressTransitions.ts",
+          "module": "../types/learningProgress.ts"
+        },
+        {
+          "file": "src/services/learningProgressTransitions.ts",
+          "module": "../types/learningProgress.ts"
+        },
+        {
+          "file": "src/services/transferAssessmentOrchestrator.ts",
+          "module": "../types/assessment.ts"
+        },
+        {
+          "file": "src/services/transferAssessmentOrchestrator.ts",
+          "module": "../types/assessment.ts"
+        },
+        {
+          "file": "src/services/transferAssessmentOrchestrator.ts",
+          "module": "../types/learningProgress.ts"
+        },
+        {
+          "file": "src/services/transferAssessmentOrchestrator.ts",
+          "module": "./assessmentAnswerParser.ts"
+        },
+        {
+          "file": "src/services/transferAssessmentOrchestrator.ts",
+          "module": "./assessmentGrading.ts"
+        },
+        {
+          "file": "src/services/transferAssessmentOrchestrator.ts",
+          "module": "./learningProgressTransitions.ts"
+        },
+        {
+          "file": "supabase/functions/ai-api/index.ts",
+          "module": "./cyberbullying.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/learningAnalysisPrompt.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/transferAssessmentOrchestrator.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/ecologicalTutorCall.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/assessmentValidation.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/assessmentAnswerParser.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/assessmentRendering.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/learningProgressTransitions.ts"
+        },
+        {
+          "file": "supabase/functions/assessment-api/index.ts",
+          "module": "../../../src/services/learningProgressTransitions.ts"
+        }
+      ]
+    },
+    "findings": [
+      {
+        "type": "state_effect_resource_overlap",
+        "classification": "candidate",
+        "resource": "db:messages",
+        "resourceKey": "room_id=roomId",
+        "trigger": "state update setCurrentRoom -> effect dependency currentRoom",
+        "source": {
+          "entrypoint": "joinRoom",
+          "file": "src/contexts/useRoomMembership.ts",
+          "line": 141,
+          "column": 34,
+          "path": [
+            {
+              "name": "joinRoom",
+              "file": "src/contexts/useRoomMembership.ts",
+              "line": 141
+            },
+            {
+              "name": "readRoomMessagePages",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 10
+            }
+          ],
+          "operation": {
+            "file": "src/contexts/roomMessageSync.ts",
+            "line": 17,
+            "column": 17
+          }
+        },
+        "counterpart": {
+          "entrypoint": "useEffect@36",
+          "file": "src/contexts/useRoomRealtime.ts",
+          "line": 36,
+          "path": [
+            {
+              "name": "useEffect@36",
+              "file": "src/contexts/useRoomRealtime.ts",
+              "line": 36
+            },
+            {
+              "name": "startRoomMessageSync",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 33
+            },
+            {
+              "name": "reconcile",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 42
+            },
+            {
+              "name": "readRoomMessagePages",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 10
+            }
+          ],
+          "operation": {
+            "file": "src/contexts/roomMessageSync.ts",
+            "line": 17,
+            "column": 17
+          }
+        },
+        "wiring": {
+          "file": "src/contexts/RoomContext.tsx",
+          "line": 119,
+          "provider": "useRoomMembership",
+          "consumer": "useRoomRealtime",
+          "sharedState": [
+            "currentRoom"
+          ]
+        },
+        "note": "Both paths can read the same resource around a state transition. Recovery/subscription timing may justify both reads."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "scripts/browser-e2e/workflows/assessment-configuration.js",
+          "line": 26,
+          "column": 1
+        },
+        "resource": "db:feature_flags",
+        "callSites": [
+          {
+            "file": "scripts/browser-e2e/workflows/assessment-configuration.js",
+            "line": 27,
+            "column": 26
+          },
+          {
+            "file": "scripts/browser-e2e/workflows/assessment-configuration.js",
+            "line": 34,
+            "column": 26
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/services/checklistService.ts",
+          "line": 142,
+          "column": 3
+        },
+        "resource": "db:session_checklists",
+        "callSites": [
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 160,
+            "column": 29
+          },
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 167,
+            "column": 36
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/services/checklistService.ts",
+          "line": 142,
+          "column": 3
+        },
+        "resource": "db:checklist_items",
+        "callSites": [
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 160,
+            "column": 29
+          },
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 167,
+            "column": 36
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/pages/StudentView.tsx",
+          "line": 157,
+          "column": 15
+        },
+        "resource": "db:rooms",
+        "callSites": [
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 185,
+            "column": 33
+          },
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 204,
+            "column": 33
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/pages/StudentView.tsx",
+          "line": 157,
+          "column": 15
+        },
+        "resource": "db:sessions",
+        "callSites": [
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 185,
+            "column": 33
+          },
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 204,
+            "column": 33
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:sessions",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:users",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:session_checklists",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:messages",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/pages/ObserverView.tsx",
+          "line": 45,
+          "column": 15
+        },
+        "resource": "db:rooms",
+        "callSites": [
+          {
+            "file": "src/pages/ObserverView.tsx",
+            "line": 46,
+            "column": 9
+          },
+          {
+            "file": "src/pages/ObserverView.tsx",
+            "line": 61,
+            "column": 21
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "periodic_state_allocation",
+        "classification": "candidate",
+        "at": {
+          "file": "src/contexts/useRoomRealtime.ts",
+          "line": 205,
+          "column": 26
+        },
+        "setter": [
+          "setTypingUsers"
+        ],
+        "timer": "1000",
+        "explanation": "Periodic callback may allocate a new state value even when its logical contents are unchanged."
+      },
+      {
+        "type": "periodic_state_allocation",
+        "classification": "candidate",
+        "at": {
+          "file": "src/components/ImageUpload.tsx",
+          "line": 179,
+          "column": 34
+        },
+        "setter": [
+          "setUploadState"
+        ],
+        "timer": "100",
+        "explanation": "Periodic callback may allocate a new state value even when its logical contents are unchanged."
+      }
+    ],
+    "limitations": [
+      "Static call paths cannot establish runtime ordering or whether repeated reads are necessary.",
+      "Dynamic/reflective calls and unresolved imports may hide paths.",
+      "State/effect overlap detection currently covers directly wired custom React hooks with visible state names.",
+      "No application code is executed or mutated."
+    ]
+  },
+  "architecture": null,
+  "requirement_interpretation": null,
+  "local_detectors": [
+    {
+      "name": "local:data-access",
+      "status": "findings",
+      "categories": [
+        "data_access"
+      ],
+      "advisory": false,
+      "findings": 1,
+      "raw": "raw/local_data-access.json"
+    },
+    {
+      "name": "local:deno-check",
+      "status": "not_applicable",
+      "categories": [
+        "static_safety"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_deno-check.json"
+    },
+    {
+      "name": "local:deno-lint",
+      "status": "not_applicable",
+      "categories": [
+        "static_safety",
+        "dead_code"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_deno-lint.json"
+    },
+    {
+      "name": "local:jscpd",
+      "status": "not_applicable",
+      "categories": [
+        "duplication"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_jscpd.json"
+    },
+    {
+      "name": "local:lizard",
+      "status": "not_applicable",
+      "categories": [
+        "complexity"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_lizard.json"
+    },
+    {
+      "name": "local:squawk",
+      "status": "not_applicable",
+      "categories": [
+        "static_safety"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_squawk.json"
+    },
+    {
+      "name": "local:deno-cycles",
+      "status": "not_applicable",
+      "categories": [
+        "coupling"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_deno-cycles.json"
+    },
+    {
+      "name": "local:sql-complexity",
+      "status": "not_applicable",
+      "categories": [
+        "complexity"
+      ],
+      "advisory": false,
+      "findings": 0,
+      "raw": "raw/local_sql-complexity.json"
+    }
+  ],
+  "child_skill": ".agents/skills/phishingtrainingprogram-code-smell-monitor",
+  "repo": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system",
+  "scope": [
+    "src/__tests__/ai_assistant.bdd.test.tsx",
+    "src/__tests__/ai_openai_integration.bdd.test.ts",
+    "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+    "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+    "src/contexts/__tests__/roomHtmlReport.test.ts",
+    "src/contexts/roomHtmlReport.ts",
+    "src/services/__tests__/aiService.authFallback.test.ts",
+    "src/services/__tests__/aiService.edgeBoundary.test.ts",
+    "src/services/__tests__/aiService.guardMode.test.ts",
+    "src/services/__tests__/aiService.multiAgentRequired.test.ts",
+    "src/services/__tests__/aiService.provenance.test.ts",
+    "src/services/__tests__/aiService.requestOwnership.test.ts",
+    "src/services/__tests__/aiService.voiceStage.test.ts",
+    "src/services/__tests__/checklistOrdering.regression.test.ts",
+    "src/services/__tests__/promptComparisonRooms.integration.test.ts",
+    "src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+    "src/services/__tests__/tutorVoicePrompt.test.ts",
+    "src/services/aiService.ts",
+    "src/services/prompts/tutorVoicePrompt.ts"
+  ],
+  "out_dir": "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped",
+  "stack": {
+    "python": false,
+    "javascript": true,
+    "typescript": true
+  },
+  "install_mode": "never",
+  "headlines": {
+    "jscpd_clones": 34,
+    "eslint_errors": 27,
+    "eslint_warnings": 3,
+    "behavioral_redundancy_findings": [
+      {
+        "type": "state_effect_resource_overlap",
+        "classification": "candidate",
+        "resource": "db:messages",
+        "resourceKey": "room_id=roomId",
+        "trigger": "state update setCurrentRoom -> effect dependency currentRoom",
+        "source": {
+          "entrypoint": "joinRoom",
+          "file": "src/contexts/useRoomMembership.ts",
+          "line": 141,
+          "column": 34,
+          "path": [
+            {
+              "name": "joinRoom",
+              "file": "src/contexts/useRoomMembership.ts",
+              "line": 141
+            },
+            {
+              "name": "readRoomMessagePages",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 10
+            }
+          ],
+          "operation": {
+            "file": "src/contexts/roomMessageSync.ts",
+            "line": 17,
+            "column": 17
+          }
+        },
+        "counterpart": {
+          "entrypoint": "useEffect@36",
+          "file": "src/contexts/useRoomRealtime.ts",
+          "line": 36,
+          "path": [
+            {
+              "name": "useEffect@36",
+              "file": "src/contexts/useRoomRealtime.ts",
+              "line": 36
+            },
+            {
+              "name": "startRoomMessageSync",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 33
+            },
+            {
+              "name": "reconcile",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 42
+            },
+            {
+              "name": "readRoomMessagePages",
+              "file": "src/contexts/roomMessageSync.ts",
+              "line": 10
+            }
+          ],
+          "operation": {
+            "file": "src/contexts/roomMessageSync.ts",
+            "line": 17,
+            "column": 17
+          }
+        },
+        "wiring": {
+          "file": "src/contexts/RoomContext.tsx",
+          "line": 119,
+          "provider": "useRoomMembership",
+          "consumer": "useRoomRealtime",
+          "sharedState": [
+            "currentRoom"
+          ]
+        },
+        "note": "Both paths can read the same resource around a state transition. Recovery/subscription timing may justify both reads."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "scripts/browser-e2e/workflows/assessment-configuration.js",
+          "line": 26,
+          "column": 1
+        },
+        "resource": "db:feature_flags",
+        "callSites": [
+          {
+            "file": "scripts/browser-e2e/workflows/assessment-configuration.js",
+            "line": 27,
+            "column": 26
+          },
+          {
+            "file": "scripts/browser-e2e/workflows/assessment-configuration.js",
+            "line": 34,
+            "column": 26
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/services/checklistService.ts",
+          "line": 142,
+          "column": 3
+        },
+        "resource": "db:session_checklists",
+        "callSites": [
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 160,
+            "column": 29
+          },
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 167,
+            "column": 36
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/services/checklistService.ts",
+          "line": 142,
+          "column": 3
+        },
+        "resource": "db:checklist_items",
+        "callSites": [
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 160,
+            "column": 29
+          },
+          {
+            "file": "src/services/checklistService.ts",
+            "line": 167,
+            "column": 36
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/pages/StudentView.tsx",
+          "line": 157,
+          "column": 15
+        },
+        "resource": "db:rooms",
+        "callSites": [
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 185,
+            "column": 33
+          },
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 204,
+            "column": 33
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/pages/StudentView.tsx",
+          "line": 157,
+          "column": 15
+        },
+        "resource": "db:sessions",
+        "callSites": [
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 185,
+            "column": 33
+          },
+          {
+            "file": "src/pages/StudentView.tsx",
+            "line": 204,
+            "column": 33
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:sessions",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:users",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:session_checklists",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/hooks/useRoomLearningStatus.ts",
+          "line": 11,
+          "column": 13
+        },
+        "resource": "db:messages",
+        "callSites": [
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 41,
+            "column": 102
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 45,
+            "column": 41
+          },
+          {
+            "file": "src/hooks/useRoomLearningStatus.ts",
+            "line": 47,
+            "column": 10
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "same_entrypoint_repeated_read",
+        "classification": "candidate",
+        "source": {
+          "file": "src/pages/ObserverView.tsx",
+          "line": 45,
+          "column": 15
+        },
+        "resource": "db:rooms",
+        "callSites": [
+          {
+            "file": "src/pages/ObserverView.tsx",
+            "line": 46,
+            "column": 9
+          },
+          {
+            "file": "src/pages/ObserverView.tsx",
+            "line": 61,
+            "column": 21
+          }
+        ],
+        "note": "The same entrypoint calls a read-producing callee multiple times with comparable arguments; control-flow guards may make paths exclusive."
+      },
+      {
+        "type": "periodic_state_allocation",
+        "classification": "candidate",
+        "at": {
+          "file": "src/contexts/useRoomRealtime.ts",
+          "line": 205,
+          "column": 26
+        },
+        "setter": [
+          "setTypingUsers"
+        ],
+        "timer": "1000",
+        "explanation": "Periodic callback may allocate a new state value even when its logical contents are unchanged."
+      },
+      {
+        "type": "periodic_state_allocation",
+        "classification": "candidate",
+        "at": {
+          "file": "src/components/ImageUpload.tsx",
+          "line": 179,
+          "column": 34
+        },
+        "setter": [
+          "setUploadState"
+        ],
+        "timer": "100",
+        "explanation": "Periodic callback may allocate a new state value even when its logical contents are unchanged."
+      }
+    ],
+    "behavioral_redundancy_status": "partial",
+    "knip_production_comparison": "incomplete: both normal and production Knip must run successfully"
+  },
+  "results": [
+    {
+      "name": "eslint",
+      "cmd": [
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system/node_modules/.bin/eslint",
+        "--format",
+        "json",
+        "src/__tests__/ai_assistant.bdd.test.tsx",
+        "src/__tests__/ai_openai_integration.bdd.test.ts",
+        "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "src/contexts/__tests__/roomHtmlReport.test.ts",
+        "src/contexts/roomHtmlReport.ts",
+        "src/services/__tests__/aiService.authFallback.test.ts",
+        "src/services/__tests__/aiService.edgeBoundary.test.ts",
+        "src/services/__tests__/aiService.guardMode.test.ts",
+        "src/services/__tests__/aiService.multiAgentRequired.test.ts",
+        "src/services/__tests__/aiService.provenance.test.ts",
+        "src/services/__tests__/aiService.requestOwnership.test.ts",
+        "src/services/__tests__/aiService.voiceStage.test.ts",
+        "src/services/__tests__/checklistOrdering.regression.test.ts",
+        "src/services/__tests__/promptComparisonRooms.integration.test.ts",
+        "src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+        "src/services/__tests__/tutorVoicePrompt.test.ts",
+        "src/services/aiService.ts",
+        "src/services/prompts/tutorVoicePrompt.ts"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 4.477,
+      "timed_out": false,
+      "status": "findings",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "jscpd",
+      "cmd": [
+        "jscpd",
+        "--reporters",
+        "json",
+        "--output",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped/raw/jscpd_report",
+        "--ignore",
+        "**/.git/**,**/node_modules/**,**/.code-smell-monitor/**,**/coverage/**,**/dist/**,**/build/**",
+        "src/__tests__/ai_assistant.bdd.test.tsx",
+        "src/__tests__/ai_openai_integration.bdd.test.ts",
+        "src/__tests__/ai_suggestion_tracking.bdd.test.tsx",
+        "src/contexts/__tests__/RoomContext.transferModes.test.tsx",
+        "src/contexts/__tests__/roomHtmlReport.test.ts",
+        "src/contexts/roomHtmlReport.ts",
+        "src/services/__tests__/aiService.authFallback.test.ts",
+        "src/services/__tests__/aiService.edgeBoundary.test.ts",
+        "src/services/__tests__/aiService.guardMode.test.ts",
+        "src/services/__tests__/aiService.multiAgentRequired.test.ts",
+        "src/services/__tests__/aiService.provenance.test.ts",
+        "src/services/__tests__/aiService.requestOwnership.test.ts",
+        "src/services/__tests__/aiService.voiceStage.test.ts",
+        "src/services/__tests__/checklistOrdering.regression.test.ts",
+        "src/services/__tests__/promptComparisonRooms.integration.test.ts",
+        "src/services/__tests__/qwenPromptBrevity.integration.test.ts",
+        "src/services/__tests__/tutorVoicePrompt.test.ts",
+        "src/services/aiService.ts",
+        "src/services/prompts/tutorVoicePrompt.ts"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 0.302,
+      "timed_out": false,
+      "status": "findings",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "knip_dead_code",
+      "cmd": [
+        "knip_dead_code"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false,
+      "status": "unavailable",
+      "analysis_scope": "package"
+    },
+    {
+      "name": "knip_production",
+      "cmd": [
+        "knip_production"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false,
+      "status": "unavailable",
+      "analysis_scope": "package"
+    },
+    {
+      "name": "madge_circular",
+      "cmd": [
+        "madge_circular"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false,
+      "status": "unavailable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "behavioral_redundancy",
+      "cmd": [
+        "node",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/.agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/behavioral_redundancy.cjs",
+        "--repo",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system"
+      ],
+      "exit_code": 0,
+      "duration_seconds": 11.368,
+      "timed_out": false,
+      "status": "partial",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "depcheck",
+      "cmd": [
+        "depcheck"
+      ],
+      "exit_code": 127,
+      "duration_seconds": 0,
+      "timed_out": false,
+      "status": "unavailable",
+      "analysis_scope": "package"
+    },
+    {
+      "name": "package_audit",
+      "cmd": [
+        "npm",
+        "audit",
+        "--json"
+      ],
+      "exit_code": 1,
+      "duration_seconds": 93.159,
+      "timed_out": false,
+      "status": "findings",
+      "analysis_scope": "package"
+    },
+    {
+      "name": "tsc_no_emit",
+      "cmd": [
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system/node_modules/.bin/tsc",
+        "--noEmit"
+      ],
+      "exit_code": 2,
+      "duration_seconds": 29.32,
+      "timed_out": false,
+      "status": "failed",
+      "analysis_scope": "package"
+    },
+    {
+      "name": "gitleaks",
+      "cmd": [
+        "gitleaks",
+        "detect",
+        "--no-banner",
+        "--redact",
+        "--report-format",
+        "json",
+        "--report-path",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped/raw/gitleaks.json"
+      ],
+      "exit_code": -15,
+      "duration_seconds": 155.88,
+      "timed_out": false,
+      "status": "failed",
+      "analysis_scope": "repository"
+    },
+    {
+      "name": "local:data-access",
+      "local": true,
+      "format": "csm",
+      "categories": [
+        "data_access"
+      ],
+      "advisory": false,
+      "duration_seconds": 77.647,
+      "timed_out": false,
+      "cmd": [
+        "node",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/.agents/skills/phishingtrainingprogram-code-smell-monitor/scripts/data_access.cjs",
+        "--repo",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/tutor-system",
+        "--scope-file",
+        "/var/folders/l2/1wqq76v13t776y0_974q5skw0000gp/T/tmplgfw0moy.txt",
+        "--out",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/evals/promptfoo/voice-stage/release/code-smell/scoped/raw/local_data-access.json",
+        "--query-apis",
+        "/Users/admin/Documents/GitHub.nosynchr/PhishingTrainingProgram-worktrees/tutor-voice-stage/.agents/skills/phishingtrainingprogram-code-smell-monitor/detectors/tutor-system.query-apis.json"
+      ],
+      "exit_code": 1,
+      "status": "findings",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:deno-check",
+      "local": true,
+      "format": "deno_check_text",
+      "categories": [
+        "static_safety"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:deno-lint",
+      "local": true,
+      "format": "deno_lint_json",
+      "categories": [
+        "static_safety",
+        "dead_code"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:jscpd",
+      "local": true,
+      "format": "jscpd_json",
+      "categories": [
+        "duplication"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:lizard",
+      "local": true,
+      "format": "lizard_csv",
+      "categories": [
+        "complexity"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:squawk",
+      "local": true,
+      "format": "squawk_json",
+      "categories": [
+        "static_safety"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:deno-cycles",
+      "local": true,
+      "format": "deno_info_json",
+      "categories": [
+        "coupling"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    },
+    {
+      "name": "local:sql-complexity",
+      "local": true,
+      "format": "csm",
+      "categories": [
+        "complexity"
+      ],
+      "advisory": false,
+      "duration_seconds": 0.0,
+      "timed_out": false,
+      "cmd": [],
+      "exit_code": 0,
+      "status": "not_applicable",
+      "analysis_scope": "requested"
+    }
+  ],
+  "install_results": []
+}

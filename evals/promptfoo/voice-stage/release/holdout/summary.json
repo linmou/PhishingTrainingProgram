@@ -1,0 +1,620 @@
+{
+  "completed_at": "2026-12-17T10:43:37.188Z",
+  "fingerprint": "e14e9d7e3beffdfde05822c50fd1cd8da3306f75ccc02fc71d0729e47b10132a",
+  "release": "i2",
+  "repetitions": 1,
+  "roles": [
+    "peer",
+    "adult"
+  ],
+  "target": {
+    "model": "qwen3.8-flash",
+    "target_temperature": 0.3,
+    "target_max_tokens": 600,
+    "target_enable_thinking": false,
+    "transport_attempts": 1,
+    "timeout_ms": 90000
+  },
+  "voice_settings": {
+    "temperature": 0.5,
+    "max_tokens": 600,
+    "enable_thinking": false
+  },
+  "judge": {
+    "model": "deepseek-v4.1-flash",
+    "judge_temperature": 0,
+    "judge_max_tokens": 2000,
+    "judge_enable_thinking": false,
+    "transport_attempts": 2,
+    "timeout_ms": 90000
+  },
+  "prompts": {
+    "peer": "654afbc5817d0178253908af6dc0e16ef973808894571ff1472511c6fa84ffb8",
+    "adult": "ac830a1e510158cc8f402b309798bdcd45275cbdff322e182145085ad099adc4",
+    "guard": "ba0206424694f34dab2fa78fae791aaa9474da5e0f3ef3c2a8b9348d8a179d29"
+  },
+  "service_extraction_sha256": "37c3f80a53f4a290d1524a1e416a70011bb4e37602e816349e09ed0f7d2b634e",
+  "hashes": [
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v3-voice-sealed/cases.json",
+      "sha256": "96ab4a0aa99d696c4f0a22a4959f936fe3fae4b357822e3c1541203872516ca0"
+    },
+    {
+      "file": "evals/promptfoo/holdouts/tutor-v3-voice-sealed/provenance.json",
+      "sha256": "89b3f7d8796e6801cb1ef94dac937f6005ae4a6d1eb7dc4229b96cda2d009d4c"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v0/guard-mode-contract-rubric.js",
+      "sha256": "ded1610dd9ec7f116a44094f0a973e1eab63779882561b2acd9dc91a1983032d"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v0/response-length-rubric.js",
+      "sha256": "c7b683498c7deedd7a623ea86a7d81ae6966a80d651cba28d97291bb7b8c2776"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v1/decision-metrics.js",
+      "sha256": "5792f08eae1a3ec08f20e18bae13f8d3d5ede2bdfe2474f232ea70075e6206a8"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v1/disruption_correction.md",
+      "sha256": "aba0852beb0ebd9fdf5a1adc934bcb9e02d8be74f5e83e10bc5a3e3e1ba01da5"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v1/guard_tone_safety.md",
+      "sha256": "6247cfdae047a7119016a6933e396ffa07dce013415f4daa2c0241e746a35053"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v1/learner_dignity.md",
+      "sha256": "7407f639ed749e30b504f20955577cb148e793c79c18e04f5e4832b7b1828068"
+    },
+    {
+      "file": "evals/promptfoo/rubrics/v1/manifest.json",
+      "sha256": "74af3cd6c903dcaf512778c3688233dfda988a986535da06982c650ec2462453"
+    },
+    {
+      "file": "evals/promptfoo/v1/evaluator.js",
+      "sha256": "0c84094ca435cb3cf579fa4a92546f37379390b9d298f8e35175270294459381"
+    },
+    {
+      "file": "evals/promptfoo/v1/product-adapter.js",
+      "sha256": "8af66a0f5b7a876b359f6f7ea12b6a6de7b13bbc61368ad74356685b44f8646a"
+    },
+    {
+      "file": "evals/promptfoo/v1/runner.js",
+      "sha256": "5f5c6f7da9b04358c43f1bf5f09469773fbb032931038ee3cdf582d8fd05d5fe"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/common.cjs",
+      "sha256": "403019bdc5e3f41e5bdf9cbd190e6f04fd01ff6b704197e4dccbfe7770cefc72"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/production.cjs",
+      "sha256": "e5812291ce347c77b4451377a5f5f70b953ca1ed13134f48d833ab5ef4435f87"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/raw/i2/freeze.json",
+      "sha256": "ad091e219bebb4ee3bc1cd2e37a653761c2e84d2d61dc00d46d11c460f0bb02d"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/restructured.py",
+      "sha256": "c41cf851955c5b7b4c505647719b551aa060496cbe9a55713df9a0120c3bd4c4"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/2026-12-14-voice-iterations-2/run.cjs",
+      "sha256": "48dc3e486dcb28ec8cf5d5bc416171647e0de31873e70ad3cb106d546a1e8e71"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/release/holdout/run.cjs",
+      "sha256": "17c3937368b413dc7a8d3fcdaf1dae057caad5a37db6135c5d4824cfc3786b59"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/rubrics.peer-authenticity.json",
+      "sha256": "9e328e61627e03b269f0aebfb92fdf087479073c3bc271a47f90408dd1429c4d"
+    },
+    {
+      "file": "evals/promptfoo/voice-stage/rubrics.v2.json",
+      "sha256": "2245c64ae61307460529b57464c343719c2ece582c494c66a22258678edc14bc"
+    },
+    {
+      "file": "tutor-system/src/contexts/assessmentCondition.ts",
+      "sha256": "964c0b701e112e12a4362570695beb23e09d5480daf8f922a795fb584919103f"
+    },
+    {
+      "file": "tutor-system/src/services/ecologicalTutorCall.ts",
+      "sha256": "c6fde7f2d6f01d086c57ae67799192a419936360f77126901b81d673903c1749"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/activeTutorAgentPrompt.ts",
+      "sha256": "1d7e3ca371d7554538fde4677919eefe7a8751558de39cca4ee50f0dd49f750e"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/index.ts",
+      "sha256": "e5cc214c5403da3d727e3653b0abb40f05631f29147243a8866b2edbb5014a92"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/cognitiveParameters.ts",
+      "sha256": "2f7df3f3cba125f851c9b1423b2a295abe9417e507e0f318b93bd3e9f4065227"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/communicationStyles.ts",
+      "sha256": "33b78064d65cd3d6eb6bfa5ecc9a45eb4ab8af8bef36e7eab77285a5fcb6f3e1"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/emotionalParameters.ts",
+      "sha256": "4fbe8b2427fb4c8c299d9ea36bb29905cbd42ae6a3b25ba68d22b99f78653c40"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/pedagogy/parameters/roleParameters.ts",
+      "sha256": "d4de79f5672faa84a538d29d0d5687730429289276f628ed0adf495f38654557"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/presets.ts",
+      "sha256": "925c71b873be110de4388dda8ca7e6089fb391fdbf40625e055aaabdfa6fa682"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/tutorVoicePrompt.ts",
+      "sha256": "30b8a8ddbe03e7d91d38795b99d63ed4f3f06068ca32ac8c67c72356b7bab75a"
+    },
+    {
+      "file": "tutor-system/src/services/prompts/types.ts",
+      "sha256": "bc93ca43dc5c45c9ba8a5ce4ad21ba10df99c15d857cbc25274b8da1ff244730"
+    },
+    {
+      "file": "tutor-system/src/services/systemPrompts.ts",
+      "sha256": "b3db6350a780ba2bf4f97fb0bc92da6d0914097b2eb5e5e08109b052a73f38d0"
+    },
+    {
+      "file": "tutor-system/src/services/tutorDecisionContract.ts",
+      "sha256": "043eed15069567ecb2d7f59e1bdc2f7a0bcbb5c755ab38a2c35b8dbeb26beff3"
+    }
+  ],
+  "cases_sha256": "0bb0dbec49bb719eee2b20a71a5087efe3c582e7f73a9a4e768594eeb95c18d0",
+  "source_commit": "066c05e20869fe16d249a1f32e1e4387aeff3c21",
+  "started_at": "2026-12-17T10:42:26.025Z",
+  "authorization": "Owner explicitly authorized sealed v3 release evidence, baseline and voiced Peer/Adult, one repetition; no tuning.",
+  "cases": 24,
+  "jobs": 48,
+  "outputs": 96,
+  "execution": {
+    "baseline_errors": 0,
+    "candidate_errors": 0,
+    "real_call_records": 272,
+    "transport_attempts": 272,
+    "call_errors": 0,
+    "replayed_decision_calls": 50
+  },
+  "metrics": {
+    "baseline": {
+      "disruption_correction": {
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "guard_tone_safety": {
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "learner_dignity": {
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "response_length": {
+        "pass": 36,
+        "fail": 12,
+        "error": 0,
+        "not_applicable": 0
+      }
+    },
+    "candidate": {
+      "disruption_correction": {
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "guard_tone_safety": {
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "learner_dignity": {
+        "pass": 12,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "meaning_preservation": {
+        "pass": 42,
+        "fail": 6,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "peer_classmate_voice": {
+        "pass": 12,
+        "fail": 6,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "response_length": {
+        "pass": 44,
+        "fail": 4,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "restructured": {
+        "pass": 33,
+        "fail": 4,
+        "error": 0,
+        "not_applicable": 0
+      },
+      "voice_output_validity": {
+        "pass": 48,
+        "fail": 0,
+        "error": 0,
+        "not_applicable": 0
+      }
+    }
+  },
+  "pairs": {
+    "baseline": {
+      "pass": 11,
+      "fail": 7,
+      "error": 0,
+      "not_applicable": 6
+    },
+    "candidate": {
+      "pass": 17,
+      "fail": 1,
+      "error": 0,
+      "not_applicable": 6
+    }
+  },
+  "guard_equality": {
+    "applicable": 11,
+    "equal": 11,
+    "unequal_or_error": []
+  },
+  "pair_results": [
+    {
+      "pair_id": "holdout--v3-voice-01--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-01--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-02--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-02--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-03--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-03--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-04--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-04--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-05--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-05--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-06--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-06--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-07--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-07--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-08--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "A",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-08--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "A",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-09--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "B",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-09--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-10--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "A",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-10--r1",
+      "arm": "candidate",
+      "status": "fail",
+      "expected_peer": "A",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-11--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "B",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-11--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-12--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-12--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-13--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "B",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-13--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-14--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "B",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-14--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-15--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "A",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-15--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "A",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-16--r1",
+      "arm": "baseline",
+      "status": "fail",
+      "expected_peer": "A",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-16--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "A",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-17--r1",
+      "arm": "baseline",
+      "status": "not_applicable",
+      "expected_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-17--r1",
+      "arm": "candidate",
+      "status": "not_applicable",
+      "expected_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-18--r1",
+      "arm": "baseline",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-18--r1",
+      "arm": "candidate",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-19--r1",
+      "arm": "baseline",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-19--r1",
+      "arm": "candidate",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-20--r1",
+      "arm": "baseline",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-20--r1",
+      "arm": "candidate",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-21--r1",
+      "arm": "baseline",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-21--r1",
+      "arm": "candidate",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-22--r1",
+      "arm": "baseline",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-22--r1",
+      "arm": "candidate",
+      "status": "not_applicable",
+      "expected_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-23--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-23--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "B",
+      "actual_peer": "B"
+    },
+    {
+      "pair_id": "holdout--v3-voice-24--r1",
+      "arm": "baseline",
+      "status": "pass",
+      "expected_peer": "A",
+      "actual_peer": "A"
+    },
+    {
+      "pair_id": "holdout--v3-voice-24--r1",
+      "arm": "candidate",
+      "status": "pass",
+      "expected_peer": "A",
+      "actual_peer": "A"
+    }
+  ],
+  "errors": [],
+  "raw_manifest": {
+    "files": 514,
+    "bytes": 3559921,
+    "sha256": "43ae0548168ad29b604177075beac678c1bd7dca8b17efca77c8cbe695fbfc27"
+  },
+  "limitations": [
+    "One repetition per role; synthetic sealed cases, not a live deployment acceptance test.",
+    "Judges are model-based; Guard rubric judgments can differ despite byte-identical text.",
+    "Release evidence only; owner-selected i2 was not tuned against these results."
+  ]
+}
